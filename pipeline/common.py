@@ -1,0 +1,161 @@
+"""Shared paths, download cache, and the drop log.
+
+Every script in pipeline/ imports from here. Outputs are always overwritten, never appended,
+so a rerun from the same raw files gives byte-identical processed files.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import os
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw"
+INTERIM = ROOT / "data" / "interim"
+PROCESSED = ROOT / "data" / "processed"
+LOGS = ROOT / "data" / "logs"
+SITE_DATA = ROOT / "site" / "data"
+CROSSWALKS = ROOT / "pipeline" / "crosswalks"
+for d in (RAW, INTERIM, PROCESSED, LOGS, SITE_DATA):
+    d.mkdir(parents=True, exist_ok=True)
+
+MANIFEST = RAW / "manifest.json"
+USER_AGENT = "world-schools-map/0.1 (research pipeline; contact via repository)"
+
+# The common schema for school points (Layer B now, Layer C registries later).
+# Extra columns after these are allowed per source; these must always be present.
+SCHEMA = ["source", "source_id", "country_iso3", "lat", "lon", "level", "mgmt_type_raw", "mgmt_type", "year"]
+
+# Target management classification (UIS/OECD). A source that cannot make the
+# government-dependent / independent split maps private schools to private_unspecified.
+MGMT_TYPES = [
+    "public",
+    "private_government_dependent",
+    "private_independent",
+    "private_unspecified",
+    "unknown",
+]
+PRIVATE_TYPES = {"private_government_dependent", "private_independent", "private_unspecified"}
+
+
+# --------------------------------------------------------------------------- manifest
+
+def _load_manifest() -> dict:
+    if MANIFEST.exists():
+        return json.loads(MANIFEST.read_text())
+    return {}
+
+
+def _save_manifest(m: dict) -> None:
+    MANIFEST.write_text(json.dumps(dict(sorted(m.items())), indent=2) + "\n")
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def record(path: Path, url: str, note: str = "") -> None:
+    m = _load_manifest()
+    m[str(path.relative_to(RAW))] = {
+        "url": url,
+        "retrieved_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "bytes": path.stat().st_size,
+        "sha256": sha256(path),
+        "note": note,
+    }
+    _save_manifest(m)
+
+
+def manifest_entry(rel: str) -> dict:
+    return _load_manifest().get(rel, {})
+
+
+def fetch(url: str, dest: Path, *, refresh: bool = False, method: str = "GET", data: dict | None = None,
+          headers: dict | None = None, timeout: int = 1800, tries: int = 4, note: str = "") -> Path:
+    """Download url to dest unless a cached copy exists. Writes atomically, records in the manifest."""
+    if dest.exists() and not refresh:
+        print(f"  cached  {dest.relative_to(ROOT)}")
+        return dest
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    h = {"User-Agent": USER_AGENT, **(headers or {})}
+    for attempt in range(1, tries + 1):
+        try:
+            print(f"  fetch   {url[:110]}{'...' if len(url) > 110 else ''}")
+            with requests.request(method, url, data=data, headers=h, stream=True, timeout=timeout) as r:
+                r.raise_for_status()
+                with open(tmp, "wb") as f:
+                    for chunk in r.iter_content(1 << 20):
+                        f.write(chunk)
+            os.replace(tmp, dest)
+            record(dest, url, note)
+            return dest
+        except Exception as e:  # noqa: BLE001 - retry any network failure, then re-raise
+            print(f"  attempt {attempt}/{tries} failed: {e}")
+            if attempt == tries:
+                raise
+            time.sleep(10 * attempt)
+    return dest
+
+
+# --------------------------------------------------------------------------- drop log
+
+DROP_FIELDS = ["stage", "source", "record_id", "reason", "detail"]
+
+
+class DropLog:
+    """Collects every dropped, duplicate, merged or unmatched record with its reason.
+
+    One CSV per pipeline stage, overwritten on each run, sorted on (reason, record_id) so it is
+    deterministic. `kind` distinguishes records that leave the data (drop) from records that stay
+    but are flagged (flag), e.g. a school point with no country match.
+    """
+
+    def __init__(self, stage: str):
+        self.stage = stage
+        self.rows: list[dict] = []
+
+    def add(self, source: str, record_id: str, reason: str, detail: str = "") -> None:
+        self.rows.append({"stage": self.stage, "source": source, "record_id": str(record_id),
+                          "reason": reason, "detail": detail})
+
+    def extend(self, rows) -> None:
+        for r in rows:
+            self.add(*r)
+
+    def write(self) -> Path:
+        path = LOGS / f"drops_{self.stage}.csv"
+        rows = sorted(self.rows, key=lambda r: (r["reason"], r["source"], r["record_id"], r["detail"]))
+        with open(path, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=DROP_FIELDS)
+            w.writeheader()
+            w.writerows(rows)
+        counts: dict[str, int] = {}
+        for r in rows:
+            counts[r["reason"]] = counts.get(r["reason"], 0) + 1
+        print(f"  drop log {path.relative_to(ROOT)}: {len(rows)} rows {counts}")
+        return path
+
+
+def write_json(obj, path: Path, *, indent: int | None = 2) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=indent, sort_keys=False,
+                  separators=None if indent else (",", ":"))
+        if indent:
+            f.write("\n")
+
+
+def read_json(path: Path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)

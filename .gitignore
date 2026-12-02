@@ -1,0 +1,7 @@
+# Raw downloads and intermediates: rebuilt by the pipeline, never committed
+data/raw/
+data/interim/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

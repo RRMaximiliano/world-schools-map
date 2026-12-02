@@ -1,0 +1,30 @@
+stage,source,record_id,reason,detail
+layer_a,naturalearth,ALA,boundary_without_uis_value,Åland (Country); drawn as no data
+layer_a,naturalearth,ATA,boundary_without_uis_value,Antarctica (Indeterminate); drawn as no data
+layer_a,naturalearth,ATF,boundary_without_uis_value,Fr. S. Antarctic Lands (Dependency); drawn as no data
+layer_a,naturalearth,BLM,boundary_without_uis_value,St-Barthélemy (Dependency); drawn as no data
+layer_a,naturalearth,CYN,boundary_without_uis_value,N. Cyprus (Sovereign country); drawn as no data
+layer_a,naturalearth,FRO,boundary_without_uis_value,Faeroe Is. (Dependency); drawn as no data
+layer_a,naturalearth,GGY,boundary_without_uis_value,Guernsey (Country); drawn as no data
+layer_a,naturalearth,GRL,boundary_without_uis_value,Greenland (Country); drawn as no data
+layer_a,naturalearth,HMD,boundary_without_uis_value,Heard I. and McDonald Is. (Dependency); drawn as no data
+layer_a,naturalearth,IMN,boundary_without_uis_value,Isle of Man (Country); drawn as no data
+layer_a,naturalearth,IOT,boundary_without_uis_value,Br. Indian Ocean Ter. (Disputed); drawn as no data
+layer_a,naturalearth,JEY,boundary_without_uis_value,Jersey (Country); drawn as no data
+layer_a,naturalearth,KAS,boundary_without_uis_value,Siachen Glacier (Indeterminate); drawn as no data
+layer_a,naturalearth,KOS,boundary_without_uis_value,Kosovo (Disputed); drawn as no data
+layer_a,naturalearth,MAF,boundary_without_uis_value,St-Martin (Dependency); drawn as no data
+layer_a,naturalearth,MNP,boundary_without_uis_value,N. Mariana Is. (Dependency); drawn as no data
+layer_a,naturalearth,NFK,boundary_without_uis_value,Norfolk Island (Dependency); drawn as no data
+layer_a,naturalearth,PCN,boundary_without_uis_value,Pitcairn Is. (Dependency); drawn as no data
+layer_a,naturalearth,SGS,boundary_without_uis_value,S. Geo. and the Is. (Dependency); drawn as no data
+layer_a,naturalearth,SOL,boundary_without_uis_value,Somaliland (Sovereign country); drawn as no data
+layer_a,naturalearth,TWN,boundary_without_uis_value,Taiwan (Sovereign country); drawn as no data
+layer_a,naturalearth,WLF,boundary_without_uis_value,Wallis and Futuna Is. (Dependency); drawn as no data
+layer_a,uis,GIB,uis_unit_without_separate_boundary,"levels pre,prm,sec; not drawn (no separate Natural Earth 1:50m polygon, e.g. French overseas departments are part of France's polygon, former Netherlands Antilles)"
+layer_a,uis,GLP,uis_unit_without_separate_boundary,"levels pre,prm; not drawn (no separate Natural Earth 1:50m polygon, e.g. French overseas departments are part of France's polygon, former Netherlands Antilles)"
+layer_a,uis,GUF,uis_unit_without_separate_boundary,"levels pre,prm; not drawn (no separate Natural Earth 1:50m polygon, e.g. French overseas departments are part of France's polygon, former Netherlands Antilles)"
+layer_a,uis,MTQ,uis_unit_without_separate_boundary,"levels pre,prm; not drawn (no separate Natural Earth 1:50m polygon, e.g. French overseas departments are part of France's polygon, former Netherlands Antilles)"
+layer_a,uis,REU,uis_unit_without_separate_boundary,"levels pre,prm; not drawn (no separate Natural Earth 1:50m polygon, e.g. French overseas departments are part of France's polygon, former Netherlands Antilles)"
+layer_a,uis,TKL,uis_unit_without_separate_boundary,"levels pre,prm,sec; not drawn (no separate Natural Earth 1:50m polygon, e.g. French overseas departments are part of France's polygon, former Netherlands Antilles)"
+layer_a,uis,XDN,uis_unit_without_separate_boundary,"levels pre,prm,sec; not drawn (no separate Natural Earth 1:50m polygon, e.g. French overseas departments are part of France's polygon, former Netherlands Antilles)"

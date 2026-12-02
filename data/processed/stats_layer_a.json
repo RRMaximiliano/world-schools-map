@@ -1,0 +1,84 @@
+{
+  "source": "UIS",
+  "uis_version": "20261125-0771d5ca",
+  "uis_publication_date": "2026-11-25T22:02:15.296Z",
+  "levels": {
+    "pre": {
+      "name": "Pre-primary",
+      "uis_indicator": "ETOIP.02.PR",
+      "worldbank_indicator": "SE.PRE.PRIV.ZS",
+      "n_units_with_data": 225,
+      "n_units_drawn_on_map": 218,
+      "drawn_latest_year_min": 1979,
+      "drawn_latest_year_max": 2026,
+      "drawn_latest_year_median": 2024,
+      "drawn_latest_year_bins": {
+        "2010-2014": 4,
+        "2015-2019": 25,
+        "2020+": 171,
+        "before 2010": 18
+      },
+      "n_flagged_nil_or_na": 17,
+      "n_flagged_estimate": 4,
+      "worldbank_n_countries_with_data": 208,
+      "worldbank_latest_year_max": 2020
+    },
+    "prm": {
+      "name": "Primary",
+      "uis_indicator": "ETOIP.1.PR",
+      "worldbank_indicator": "SE.PRM.PRIV.ZS",
+      "n_units_with_data": 224,
+      "n_units_drawn_on_map": 217,
+      "drawn_latest_year_min": 1974,
+      "drawn_latest_year_max": 2026,
+      "drawn_latest_year_median": 2024,
+      "drawn_latest_year_bins": {
+        "2010-2014": 3,
+        "2015-2019": 24,
+        "2020+": 179,
+        "before 2010": 11
+      },
+      "n_flagged_nil_or_na": 12,
+      "n_flagged_estimate": 4,
+      "worldbank_n_countries_with_data": 207,
+      "worldbank_latest_year_max": 2025
+    },
+    "sec": {
+      "name": "Secondary",
+      "uis_indicator": "ETOIP.2T3.PR",
+      "worldbank_indicator": "SE.SEC.PRIV.ZS",
+      "n_units_with_data": 209,
+      "n_units_drawn_on_map": 206,
+      "drawn_latest_year_min": 1998,
+      "drawn_latest_year_max": 2026,
+      "drawn_latest_year_median": 2024,
+      "drawn_latest_year_bins": {
+        "2010-2014": 7,
+        "2015-2019": 29,
+        "2020+": 161,
+        "before 2010": 9
+      },
+      "n_flagged_nil_or_na": 11,
+      "n_flagged_estimate": 3,
+      "worldbank_n_countries_with_data": 196,
+      "worldbank_latest_year_max": 2025
+    }
+  },
+  "uis_vs_worldbank": {
+    "pre": {
+      "n_country_years_in_both": 4928,
+      "share_within_0.1pp": 0.9961,
+      "max_abs_diff_pp": 12.153
+    },
+    "prm": {
+      "n_country_years_in_both": 6162,
+      "share_within_0.1pp": 0.9995,
+      "max_abs_diff_pp": 9.954
+    },
+    "sec": {
+      "n_country_years_in_both": 3058,
+      "share_within_0.1pp": 0.999,
+      "max_abs_diff_pp": 16.14
+    }
+  }
+}
