@@ -5,3 +5,5 @@ data/interim/
 __pycache__/
 *.pyc
 .DS_Store
+# Large derived point file (ODbL); rebuilt by pipeline/03_schools.py
+data/processed/schools.parquet

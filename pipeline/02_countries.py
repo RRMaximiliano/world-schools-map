@@ -31,6 +31,11 @@ LEVELS = {  # key: (UIS indicator, World Bank indicator, label)
 }
 
 
+# A latest value this many percentage points away from the previous observation is flagged on the map as a possible
+# reclassification (e.g. the Netherlands 2022 -> 2024) rather than silently shown as a level.
+JUMP_PP = 20.0
+
+
 def year_bin(y: int) -> str:
     return "2020+" if y >= 2020 else "2015-2019" if y >= 2015 else "2010-2014" if y >= 2010 else "before 2010"
 
@@ -48,7 +53,10 @@ def load_uis(ind: str) -> dict[str, dict]:
         rs.sort(key=lambda r: r["year"])
         last = rs[-1]
         src = "; ".join(f["value"] for f in (last.get("footnotes") or []) if f.get("subtype") == "Data sources")
+        prev = rs[-2] if len(rs) > 1 else None
         out[g] = {"value": float(last["value"]), "year": int(last["year"]), "qualifier": last["qualifier"] or "",
+                  "prev_value": float(prev["value"]) if prev else None, "prev_year": int(prev["year"]) if prev else None,
+                  "jump": prev is not None and abs(float(last["value"]) - float(prev["value"])) >= JUMP_PP,
                   "magnitude": last["magnitude"] or "", "source_note": src,
                   "first_year": int(rs[0]["year"]), "n_years": len(rs), "series": [(int(r["year"]), float(r["value"])) for r in rs]}
     return out
@@ -128,18 +136,26 @@ def main() -> None:
             row |= {f"{lv}_private_pct": round(d["value"], 2) if d else "", f"{lv}_year": d["year"] if d else "",
                     f"{lv}_flag": (d["qualifier"] or d["magnitude"]) if d else "",
                     f"{lv}_first_year": d["first_year"] if d else "", f"{lv}_n_years": d["n_years"] if d else "",
+                    f"{lv}_prev_pct": round(d["prev_value"], 2) if d and d["prev_value"] is not None else "",
+                    f"{lv}_prev_year": d["prev_year"] if d and d["prev_year"] else "",
+                    f"{lv}_jump_flag": int(d["jump"]) if d else "",
                     f"{lv}_uis_source_note": d["source_note"] if d else "",
                     f"{lv}_wb_latest_pct": round(wl[wy], 2) if wy else "", f"{lv}_wb_latest_year": wy or ""}
         out_rows.append(row)
         if g in ne_iso:
-            layer[g] = {lv: {"v": round(uis[lv][g]["value"], 1), "y": uis[lv][g]["year"],
-                             "f": uis[lv][g]["qualifier"] or uis[lv][g]["magnitude"]}
-                        for lv in LEVELS if g in uis[lv]}
+            layer[g] = {}
+            for lv in LEVELS:
+                d = uis[lv].get(g)
+                if not d:
+                    continue
+                layer[g][lv] = {"v": round(d["value"], 1), "y": d["year"], "f": d["qualifier"] or d["magnitude"]}
+                if d["jump"]:
+                    layer[g][lv] |= {"pv": round(d["prev_value"], 1), "py": d["prev_year"]}
     pop_by_iso = {}
     for r in recs:
         if r["wb_code"] in pop_wb and r["iso3"] not in pop_by_iso:
             pop_by_iso[r["iso3"]] = {"pop": int(pop_wb[r["wb_code"]][1]), "pop_year": pop_wb[r["wb_code"]][0],
-                                     "wb_code": r["wb_code"], "wb_region": wb_countries[r["wb_code"]]["region"]["value"]}
+                                     "wb_code": r["wb_code"], "wb_region": wb_countries[r["wb_code"]]["region"]["value"].strip()}
 
     with open(PROCESSED / "private_enrolment_latest.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(out_rows[0]))
@@ -171,6 +187,7 @@ def main() -> None:
             "drawn_latest_year_bins": dict(sorted(bins.items())),
             "n_flagged_nil_or_na": sum(1 for g in drawn if uis[lv][g]["magnitude"]),
             "n_flagged_estimate": sum(1 for g in drawn if uis[lv][g]["qualifier"]),
+            "jump_flagged": sorted(g for g in drawn if uis[lv][g]["jump"]),
             "worldbank_n_countries_with_data": len(wb[lv]),
             "worldbank_latest_year_max": max(max(v) for v in wb[lv].values()),
         }

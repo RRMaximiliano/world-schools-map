@@ -1,0 +1,175 @@
+# Schools on the map
+
+An interactive world map of public and private schooling, as far as open data allow. It is a static site with
+no server, built with MapLibre GL JS and PMTiles from a reproducible Python and DuckDB pipeline.
+
+![Layer A: private share of primary enrolment](docs/screenshot_layer_a.png)
+![Layer B: OpenStreetMap schools, private share among schools with a known operator type](docs/screenshot_layer_b.png)
+![Layer B: tag coverage, the share of mapped schools with a known operator type](docs/screenshot_coverage.png)
+
+## What the two layers measure
+
+The two layers measure different things. The page labels each one, so neither can be read as the other.
+
+| Layer | Estimand | Unit | Source |
+|---|---|---|---|
+| **A. Students, by country** | Share of enrolled **students** attending private institutions, by level (pre-primary, primary, secondary), in each country's **latest reported year** | Country or territory | UNESCO Institute for Statistics (UIS) `ETOIP.02.PR`, `ETOIP.1.PR`, `ETOIP.2T3.PR` |
+| **B. Mapped schools, gridded** | Among **mapped schools whose operator type is tagged**, the share run by a non-state operator; plus tag coverage (share tagged) and density (schools per 1,000 km²) | 1° squares (zoom 0–3), 0.25° squares (zoom 4+) | OpenStreetMap `amenity=school` via QLever |
+
+Layer A is a share of students. Layer B is a share of mapped and tagged schools. Private schools are often
+smaller than public ones, so the two would differ even if OpenStreetMap were complete, and it is far from complete.
+
+**Years.** Layer A takes each country's latest year, so the map mixes years, and it says so. Every tooltip shows
+the year. A "Year of data" view colours countries by year, and an "Oldest year shown" filter greys out stale values.
+A UIS "year" is the calendar year in which the school year ends.
+
+## Definition of private and the crosswalk
+
+The target classification is the UIS/OECD one, based on who controls and manages a school rather than who funds it:
+
+| Class (`mgmt_type`) | Meaning |
+|---|---|
+| `public` | Controlled and managed by a public authority |
+| `private_government_dependent` | Privately managed, mostly publicly funded |
+| `private_independent` | Privately managed, mostly privately funded |
+| `private_unspecified` | Private, but the source cannot make the split |
+| `unknown` | Type not recorded, or recorded ambiguously. Never imputed. |
+
+- **Layer A** cannot make the split, because UIS publishes the private total. It therefore combines both kinds of private.
+- **Layer B** classifies with [`pipeline/crosswalks/osm_operator_type.csv`](pipeline/crosswalks/osm_operator_type.csv).
+  That file maps 109 normalised `operator:type` values to `mgmt_type`, with a finer `osm_group` (public, private,
+  religious, community, ngo_nonprofit). A note column explains each non-obvious row. The split is possible only for
+  India's `private_aided` (government-dependent) and `private_unaided`/`un_recognised` (independent): 409 schools.
+  Everything else private is `private_unspecified`. The map offers two definitions of private:
+  - all non-state operators (the default, consistent with UIS);
+  - `operator:type=private` only.
+- Rows marked `OPEN QUESTION` in the crosswalk are judgement calls for the project owner: US charter schools →
+  public, First Nations band-operated schools → public, religious → private, community → private.
+- `data/processed/operator_type_values.csv` lists every raw value seen with its class and count. Values not in the
+  crosswalk stay `unknown` and are logged (`unmapped_operator_type_value_flag`).
+
+Country notes, also in the page's About panel:
+
+- **Netherlands.** Most schools are privately governed but publicly funded. UIS reports 74.4% private in primary for
+  2024, against 0.3% for 2022: a reporting reclassification.
+- **Chile.** Voucher-funded *particular subvencionado* schools are government-dependent private.
+- **Australia, Ireland.** Both have large Catholic systems, classified in opposite ways. Australia reports its
+  Catholic schools as private; Ireland reports its state-funded, church-patroned primary schools as public (1.0% private).
+- **United Kingdom.** England's academies count as government-dependent private, so the share has risen every year since 2012.
+- **Lagos and Pakistan.** Unregistered low-fee private schools are undercounted in official data.
+
+Layer A flags any latest value that is 20 or more points from the previous observation, and the map hatches it.
+Flagged in this build: pre-primary BMU, MLI, NLD, SSD, SWZ; primary NLD, SOM, UGA; secondary NLD.
+
+## Run it locally
+
+Requirements:
+
+- [uv](https://docs.astral.sh/uv/). Python 3.12 is pinned in `.python-version`, dependencies in `pyproject.toml` and `uv.lock`.
+- [tippecanoe](https://github.com/felt/tippecanoe) ≥ 2.17 for PMTiles output (`brew install tippecanoe`). This build used v2.79.0.
+- Optional: Node 22+ and Google Chrome, for `tools/screenshot.mjs`.
+
+```sh
+uv sync
+uv run python pipeline/run_all.py            # rebuild everything; raw downloads are cached in data/raw/
+uv run python pipeline/run_all.py --refresh  # re-download every source first (new data vintage)
+uv run python pipeline/serve.py              # http://127.0.0.1:8000 (serves byte ranges, which PMTiles needs)
+```
+
+A full run from cached raw files takes about 30 seconds. With `--refresh` it adds about two minutes of downloads.
+`python -m http.server` will not work, because it ignores HTTP Range requests.
+`site/` is a self-contained static site; any static host that supports Range requests can serve it.
+
+Screenshot: `node tools/screenshot.mjs http://127.0.0.1:8000/ out.png 1440 860`
+
+## Pipeline
+
+| Step | Does | Main outputs |
+|---|---|---|
+| `01_download.py` | Downloads UIS, World Bank, Natural Earth, and OSM via QLever (one SPARQL query per element type, plus ID lists for reconciliation). Records URL, time, size and SHA-256 in `data/raw/manifest.json`. | `data/raw/**` (git-ignored) |
+| `02_countries.py` | Layer A: latest UIS value per country and level, with year, UIS flags and jump flag; World Bank cross-check | `data/processed/private_enrolment_latest.csv`, `private_enrolment_all_years.csv`, `stats_layer_a.json` |
+| `03_schools.py` | Layer B points: parse, reconcile, crosswalk, assign country (Natural Earth 1:10m), deduplicate within OSM | `data/processed/schools.parquet` (git-ignored, 40 MB), `stats_schools.json`, `operator_type_values.csv` |
+| `04_grid.py` | 1° and 0.25° grids, PMTiles, OSM coverage by country | `site/data/schools_grid.pmtiles`, `data/processed/grid_*.csv`, `osm_by_country.csv` |
+| `05_site.py` | Country GeoJSON (Natural Earth 1:50m) with Layer A values and OSM coverage, plus `meta.json` | `site/data/countries.geojson`, `site/data/meta.json`, `data/processed/summary.json` |
+| `06_checks.py` | Asserts that every count reconciles with the drop logs and the site data | (fails loudly) |
+
+**Why QLever.** The public QLever endpoint for the full OSM planet (University of Freiburg, via osm2rdf) returns
+all 1.45 million `amenity=school` features, with server-side centroids for ways and relations, in about one minute.
+There is no planet download (about 80 GB) and no osmium run. A global Overpass query of this size is impractical on the public instances, which limit run time and memory. This build's
+index is `planet-260921` (21 September 2026). Hotham's religion map uses the same endpoint.
+
+**Determinism.** Every output is overwritten, never appended. Rows are sorted on unique keys (`source_id`; grid
+`y, x`), and ties are broken explicitly. Running the full pipeline twice from the same raw files gave byte-identical
+CSVs, JSON, drop logs, GeoJSON and PMTiles. There is no random step, so there is no seed to set.
+
+**Drop logs.** `data/logs/drops_<stage>.csv` has columns `stage, source, record_id, reason, detail`. Reasons ending
+in `_flag` mark records that are kept but flagged; all other reasons mark records that are removed.
+
+| Reason | Count | Meaning |
+|---|---:|---|
+| `no_geometry_in_qlever` | 16 | OSM school with no geometry in the index; cannot be placed |
+| `duplicate_within_osm` | 27,763 | Same normalised name within 250 m as a better record (area beats node, then lowest ID) |
+| `operator_type_merged_from_duplicate_flag` | 1,068 | The kept record had no `operator:type`; it takes the value from its dropped duplicate |
+| `no_country_match_flag` | 655 | No Natural Earth country within 0.1° (offshore or on small islands); kept without a country |
+| `unmapped_operator_type_value_flag` | 194 values | Rare `operator:type` values not in the crosswalk, kept as unknown |
+| `suspicious_lat_equals_lon_flag` | 1 | Latitude equals longitude, a typical entry error; kept as mapped |
+| `aggregate_not_country`, `boundary_without_uis_value`, `uis_unit_without_separate_boundary` | (Layer A) | e.g. French overseas departments have UIS values but are drawn inside France's polygon |
+
+## Common schema (ready for Layer C)
+
+`data/processed/schools.parquet` begins with the common schema. Source-specific columns follow it.
+
+| Column | Type | Notes |
+|---|---|---|
+| `source` | text | `osm` now; later `us_nces_ccd`, `us_nces_pss`, `in_udise`, `br_inep`, `pe_escale`, `cl_mineduc`, `fr_annuaire`, `gb_gias`, `au_acara`, ... |
+| `source_id` | text | Unique within `source` (`node/123`, an NCES ID, a UDISE code, ...) |
+| `country_iso3` | text | ISO 3166-1 alpha-3, or the Natural Earth `ADM0_A3` code where none exists (e.g. `KOS`) |
+| `lat`, `lon` | double | WGS84; ways and relations use their centroid |
+| `level` | text | `pre_primary`, `primary`, `secondary`, `multiple`, `unknown` |
+| `mgmt_type_raw` | text | The source's own value, verbatim |
+| `mgmt_type` | text | The UIS/OECD class above, via `pipeline/crosswalks/<source>_*.csv` |
+| `year` | int | Reference year (OSM: snapshot year) |
+
+To add a registry:
+
+1. Write `pipeline/sources/<source>.py` that emits these columns to `data/interim/points_<source>.parquet`.
+2. Add a crosswalk CSV in `pipeline/crosswalks/`.
+3. Add a combine step that unions all point files, deduplicates across sources by name and distance with an explicit
+   source priority (official registry over OSM), and logs every match to the drop log.
+
+`04_grid.py` already aggregates by `mgmt_type`, so it needs no change. Official registries can make the
+government-dependent/independent split where OSM cannot, for example India's UDISE+ management codes and England's
+GIAS establishment types.
+
+## Sources and licences
+
+| Source | Used for | Licence and attribution |
+|---|---|---|
+| UNESCO Institute for Statistics, Data API (release 20261125, published 2026-11-25) | Layer A | CC BY-SA 3.0 IGO. Derived Layer A files (`private_enrolment_*.csv`, Layer A values in `countries.geojson`) are shared under the same licence. |
+| World Bank WDI: `SE.PRE/PRM/SEC.PRIV.ZS`, `SP.POP.TOTL` | Cross-check of Layer A; population for densities | CC BY 4.0, © World Bank |
+| OpenStreetMap, via QLever (University of Freiburg) | Layer B | © OpenStreetMap contributors, ODbL 1.0. `schools.parquet`, `grid_*.csv`, `osm_by_country.csv` and `schools_grid.pmtiles` are derived databases under the ODbL. |
+| Natural Earth admin-0 countries, 1:10m and 1:50m (v5.x) | Boundaries | Public domain. Shows de facto boundaries; no position on disputes is implied. |
+| OpenFreeMap "positron" base map | Page background | © OpenMapTiles, data © OpenStreetMap contributors. Loaded at runtime; the page falls back to a plain background if it is unreachable. |
+| MapLibre GL JS 4.7.1, PMTiles 3.2.1 (unpkg) | Front end | BSD-3-Clause |
+| UNICEF/ITU **Giga** school locations | **Not used** | The API (`uni-ooi-giga-maps-service.azurewebsites.net/api/v1/schools_location/...`) answers `401 Access denied. Token is missing.` without a registered key. Giga says its 2.1 million locations come from about 50 government bodies, OSM and its own AI model, so terms probably vary by country. Using it needs a key and a per-country licence check. |
+| Tristan Hotham, *Faith on the map* ([site](https://maps.tristanhotham.com/religion-map/), [code](https://github.com/Tristan-Hotham/religion-map), [paper](https://doi.org/10.5281/zenodo.23842991)) | Inspiration | His code is MIT. No code was copied. Borrowed ideas: QLever for the global OSM pull, the quarter-degree grid, mapping density per 100,000 people, and an up-front caveats panel. |
+
+This repository's own code has no licence yet. That decision is the owner's.
+
+## Known limitations
+
+- **OSM coverage is uneven.** Mapped schools per 100,000 people range from 42.2 (Latin America and the Caribbean)
+  and 40.5 (Europe and Central Asia) to 4.5 (South Asia). India has 37,215 mapped schools; it has roughly 1.5
+  million in total. Only 25.0% of mapped schools have a usable `operator:type`. Tagging comes mostly from national
+  imports: 84% of mapped schools in France and 90% in the Philippines have a known type, against 1.5% in China and 2.2% in Peru.
+- **The tagged subset may be selective.** Where few schools are tagged, they may be tagged *because* they are private
+  (or public). The default hides squares with fewer than 5 typed schools, and the coverage view shows where this applies.
+- **Deduplication is name-based.** Unnamed node-plus-area duplicates remain. Two distinct schools with the same name
+  within 250 m (e.g. separate primary and secondary schools on one campus that share a name) are merged.
+- **Country assignment** uses Natural Earth 1:10m. 1.3% of points (coastal) are assigned to the nearest country
+  within 0.1°. 641 points have no country.
+- **Layer A classification follows national reporting.** Similar systems can be classified differently across
+  countries (Ireland against the Netherlands), and reclassifications move series by tens of points.
+- **Layer A drawing.** UIS units without their own Natural Earth 1:50m polygon (French overseas departments,
+  Gibraltar, Tokelau, former Netherlands Antilles) are not drawn; French overseas departments take France's colour.
+- **No students in Layer B.** OSM has no enrolment data. School counts are not student counts.

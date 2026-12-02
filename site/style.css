@@ -1,0 +1,106 @@
+:root {
+  --bg: #f4f2ee;
+  --card: #fffdf9;
+  --fg: #1d1d1b;
+  --muted: #6b675f;
+  --line: #e2ddd3;
+  --accent: #1d5c8c;
+  --accent-b: #9a1f6a;
+  --shadow: 0 1px 2px rgb(0 0 0 / .06), 0 8px 24px rgb(0 0 0 / .08);
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17181a; --card: #222326; --fg: #ecebe8; --muted: #a29f98; --line: #36373b;
+    --accent: #7db7e3; --accent-b: #f08cc4; --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 8px 24px rgb(0 0 0 / .4);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 14px/1.45 var(--sans); }
+#map { position: fixed; inset: 0; }
+
+#panel {
+  position: absolute; top: 12px; left: 12px; width: 340px; max-height: calc(100% - 24px); overflow: auto;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow);
+  padding: 14px 16px 10px; z-index: 2;
+}
+h1 { font-size: 19px; line-height: 1.2; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.sub { margin: 4px 0 12px; color: var(--muted); font-size: 13px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.tabs button {
+  font: 600 13px/1.2 var(--sans); text-align: left; padding: 8px 10px; border-radius: 7px; cursor: pointer;
+  background: transparent; color: var(--fg); border: 1px solid var(--line);
+}
+.tabs button span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.tabs button[aria-selected="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+#tab-b[aria-selected="true"] { border-color: var(--accent-b); box-shadow: inset 0 0 0 1px var(--accent-b); }
+.estimand { margin: 0 0 10px; font-size: 12.5px; padding: 8px 10px; border-radius: 7px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+#ctl-b .estimand { background: color-mix(in srgb, var(--accent-b) 8%, transparent); }
+code { font: 11.5px var(--mono); }
+.field { display: block; font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 9px; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 4px; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+#amode { grid-template-columns: 1fr 1fr; }
+.seg button {
+  font: 500 12.5px var(--sans); padding: 6px 4px; border: 0; background: transparent; color: var(--fg); cursor: pointer;
+  text-transform: none; letter-spacing: 0; border-left: 1px solid var(--line);
+}
+.seg button:first-child { border-left: 0; }
+.seg button.on { background: var(--fg); color: var(--card); }
+select {
+  display: block; width: 100%; margin-top: 4px; font: 13px var(--sans); color: var(--fg); background: var(--card);
+  border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; text-transform: none; letter-spacing: 0;
+}
+button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.note { font-size: 12px; color: var(--muted); margin: 2px 0 8px; }
+.note b { color: var(--fg); font-weight: 600; }
+
+#legend { border-top: 1px solid var(--line); padding-top: 10px; }
+#legend .lt { font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+#legend .row { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 3px 0; font-variant-numeric: tabular-nums; }
+#legend i { width: 18px; height: 12px; border-radius: 2px; flex: none; border: 1px solid rgb(0 0 0 / .08); }
+#legend .ramp { display: flex; margin: 4px 0 2px; }
+#legend .ramp i { flex: 1; width: auto; height: 12px; border-radius: 0; }
+#legend .ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+#legend .extra { margin-top: 6px; }
+footer { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; }
+.link { font: 600 13px var(--sans); color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
+
+#tip {
+  position: fixed; pointer-events: none; z-index: 5; max-width: 300px; background: var(--card); color: var(--fg);
+  border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); padding: 9px 11px; font-size: 12.5px;
+}
+#tip b.t { display: block; font-size: 14px; margin-bottom: 3px; }
+#tip .r { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+#tip .r span:first-child { color: var(--muted); }
+#tip .cur { font-weight: 600; }
+#tip .warn { margin-top: 5px; color: #a35200; font-size: 12px; }
+#tip hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
+
+dialog {
+  max-width: 720px; width: calc(100% - 32px); max-height: calc(100% - 48px); border: 1px solid var(--line);
+  border-radius: 12px; background: var(--card); color: var(--fg); padding: 22px 26px; box-shadow: var(--shadow);
+}
+dialog::backdrop { background: rgb(0 0 0 / .35); }
+dialog h2 { margin: 0 0 6px; font-size: 20px; }
+dialog h3 { font-size: 14.5px; margin: 18px 0 4px; }
+dialog p, dialog li { max-width: 66ch; }
+dialog ul { padding-left: 18px; }
+dialog li { margin: 5px 0; }
+dialog .small li { font-size: 13px; }
+dialog .close { position: sticky; top: 0; float: right; font-size: 22px; line-height: 1; background: none; border: 0; color: var(--muted); cursor: pointer; }
+dialog a { color: var(--accent); }
+table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; margin: 6px 0 10px; }
+th, td { text-align: right; padding: 3px 10px; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+th { font-weight: 600; color: var(--muted); font-size: 12px; }
+
+.maplibregl-ctrl-attrib { font-size: 11px; }
+
+@media (max-width: 640px) {
+  #panel { top: auto; bottom: 0; left: 0; right: 0; width: auto; max-height: 48%; border-radius: 12px 12px 0 0; padding: 12px 16px 8px; }
+  .sub { display: none; }
+  .maplibregl-ctrl-bottom-right { bottom: 48%; }
+}

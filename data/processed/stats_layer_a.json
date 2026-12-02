@@ -20,6 +20,13 @@
       },
       "n_flagged_nil_or_na": 17,
       "n_flagged_estimate": 4,
+      "jump_flagged": [
+        "BMU",
+        "MLI",
+        "NLD",
+        "SSD",
+        "SWZ"
+      ],
       "worldbank_n_countries_with_data": 208,
       "worldbank_latest_year_max": 2020
     },
@@ -40,6 +47,11 @@
       },
       "n_flagged_nil_or_na": 12,
       "n_flagged_estimate": 4,
+      "jump_flagged": [
+        "NLD",
+        "SOM",
+        "UGA"
+      ],
       "worldbank_n_countries_with_data": 207,
       "worldbank_latest_year_max": 2025
     },
@@ -60,6 +72,9 @@
       },
       "n_flagged_nil_or_na": 11,
       "n_flagged_estimate": 3,
+      "jump_flagged": [
+        "NLD"
+      ],
       "worldbank_n_countries_with_data": 196,
       "worldbank_latest_year_max": 2025
     }

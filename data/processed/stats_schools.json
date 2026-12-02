@@ -1,0 +1,49 @@
+{
+  "source": "OpenStreetMap amenity=school via QLever",
+  "snapshot_date": "2026-09-21",
+  "n_ids_in_qlever": 1447460,
+  "n_rows_exported": 1447444,
+  "n_no_geometry": 16,
+  "n_invalid_coordinates": 0,
+  "n_repeated_ids": 0,
+  "n_duplicates_within_osm": 27763,
+  "n_operator_type_merged": 1068,
+  "n_schools_deduplicated": 1419681,
+  "n_no_country": 641,
+  "n_country_by_nearest": 18351,
+  "n_operator_type_tagged": 356640,
+  "n_known_type": 355462,
+  "share_known_type": 0.2504,
+  "by_mgmt_type": {
+    "unknown": 1064219,
+    "public": 291338,
+    "private_unspecified": 63715,
+    "private_government_dependent": 331,
+    "private_independent": 78
+  },
+  "by_osm_group": {
+    "untagged": 1063041,
+    "public": 291338,
+    "private": 50682,
+    "religious": 8056,
+    "community": 3663,
+    "ngo_nonprofit": 1723,
+    "unknown": 885,
+    "unmapped": 293
+  },
+  "by_level": {
+    "unknown": 1133044,
+    "primary": 139529,
+    "multiple": 90277,
+    "secondary": 54137,
+    "pre_primary": 2694
+  },
+  "by_element": {
+    "way": 859851,
+    "node": 530902,
+    "relation": 28928
+  },
+  "dedup_radius_m": 250,
+  "share_private_among_known_broad": 0.1804,
+  "share_private_among_known_narrow": 0.1426
+}

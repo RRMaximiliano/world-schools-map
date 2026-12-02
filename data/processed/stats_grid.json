@@ -1,0 +1,90 @@
+{
+  "resolutions": {
+    "1": {
+      "degrees": 1.0,
+      "zoom": [
+        0,
+        3
+      ],
+      "n_cells": 10902,
+      "n_schools": 1419681,
+      "n_cells_with_known_type": 5123,
+      "n_cells_with_5plus_known": 3079,
+      "median_schools_per_cell": 25.0,
+      "max_schools_per_cell": 9371
+    },
+    "025": {
+      "degrees": 0.25,
+      "zoom": [
+        4,
+        8
+      ],
+      "n_cells": 76722,
+      "n_schools": 1419681,
+      "n_cells_with_known_type": 24211,
+      "n_cells_with_5plus_known": 10393,
+      "median_schools_per_cell": 5.0,
+      "max_schools_per_cell": 3673
+    }
+  },
+  "tippecanoe": "tippecanoe v2.79.0",
+  "pmtiles_bytes": 9290938,
+  "by_wb_region": [
+    {
+      "region": "Latin America & Caribbean",
+      "n_schools": 281133,
+      "n_known": 77728,
+      "population": 666592570,
+      "schools_per_100k": 42.2,
+      "share_known": 0.276
+    },
+    {
+      "region": "North America",
+      "n_schools": 156149,
+      "n_known": 26748,
+      "population": 383501065,
+      "schools_per_100k": 40.7,
+      "share_known": 0.171
+    },
+    {
+      "region": "Europe & Central Asia",
+      "n_schools": 377875,
+      "n_known": 116664,
+      "population": 932653375,
+      "schools_per_100k": 40.5,
+      "share_known": 0.309
+    },
+    {
+      "region": "East Asia & Pacific",
+      "n_schools": 290698,
+      "n_known": 69664,
+      "population": 2367527180,
+      "schools_per_100k": 12.3,
+      "share_known": 0.24
+    },
+    {
+      "region": "Sub-Saharan Africa",
+      "n_schools": 155881,
+      "n_known": 50824,
+      "population": 1321654217,
+      "schools_per_100k": 11.8,
+      "share_known": 0.326
+    },
+    {
+      "region": "Middle East, North Africa, Afghanistan & Pakistan",
+      "n_schools": 76551,
+      "n_known": 1399,
+      "population": 828025185,
+      "schools_per_100k": 9.2,
+      "share_known": 0.018
+    },
+    {
+      "region": "South Asia",
+      "n_schools": 76305,
+      "n_known": 11650,
+      "population": 1692252900,
+      "schools_per_100k": 4.5,
+      "share_known": 0.153
+    }
+  ]
+}

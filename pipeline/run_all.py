@@ -1,0 +1,29 @@
+"""Rebuild everything: downloads (cached in data/raw/), processing, tiles, site data and checks.
+
+    uv run python pipeline/run_all.py            # use cached raw downloads where present
+    uv run python pipeline/run_all.py --refresh  # re-download every source first
+"""
+from __future__ import annotations
+
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+STEPS = ["01_download.py", "02_countries.py", "03_schools.py", "04_grid.py", "05_site.py", "06_checks.py"]
+
+
+def main() -> None:
+    for step in STEPS:
+        args = [sys.executable, str(HERE / step)]
+        if step == "01_download.py" and "--refresh" in sys.argv:
+            args.append("--refresh")
+        print(f"== {step}", flush=True)
+        t = time.time()
+        subprocess.run(args, check=True)
+        print(f"   {step} done in {time.time() - t:.0f}s", flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,110 @@
+value,mgmt_type,osm_group,note
+public,public,public,
+government,public,public,
+public/government,public,public,
+oficial,public,public,Colombia: oficial = state school
+estatal,public,public,Argentina: state school
+publico,public,public,
+público,public,public,
+publica,public,public,
+pública,public,public,
+publi,public,public,truncated 'publico'/'publica'
+public_school,public,public,
+public_laic,public,public,Haiti import: secular public school
+government_facility_public,public,public,Haiti/HOT import value
+central_government_deb,public,public,Kenya: District Education Board (public)
+local_government_authority,public,public,
+autonomous_regional_government,public,public,Philippines BARMM regional government
+department_of_education,public,public,
+local_authority,public,public,
+council,public,public,
+county_government,public,public,
+county_government_of_baringo,public,public,Kenya county government
+national_government,public,public,
+government_of_kenya,public,public,
+municipal,public,public,
+комунальна,public,public,Ukrainian: communal (municipal) ownership
+school_district,public,public,US public school district
+pemerintah,public,public,Indonesian/Tetum: government
+governamental,public,public,
+military,public,public,state military schools
+military/public,public,public,
+public/military,public,public,
+government;military,public,public,
+مراقبة_التربية_والتعليم_صبراتة,public,public,Libya: Sabratha education supervision office (a public authority named as the type)
+charter,public,public,"US charter schools: publicly funded, privately managed; NCES and UIS/OECD reporting for the US count them as public. OPEN QUESTION"
+public_charter,public,public,see charter
+charter_school,public,public,see charter
+public_charter_school,public,public,see charter
+first_nation,public,public,"Canada: First Nation band-operated schools, managed by a First Nation government. Classed as public (public authority). OPEN QUESTION"
+private,private_unspecified,private,OSM cannot split government-dependent from independent
+privado,private_unspecified,private,
+privé,private_unspecified,private,
+privée,private_unspecified,private,
+privato,private_unspecified,private,
+privet,private_unspecified,private,misspelling of private
+private_for_profit,private_unspecified,private,
+private_laic,private_unspecified,private,Haiti import: secular private school
+private_individual,private_unspecified,private,
+private_individual_organization,private_unspecified,private,
+individual,private_unspecified,private,Kenya: privately owned by an individual
+business,private_unspecified,private,
+corporation,private_unspecified,private,
+private_non_profit;private_for_profit,private_unspecified,private,
+غیر_دولتی,private_unspecified,private,Persian: non-governmental
+private_aided,private_government_dependent,private,"India: private aided schools (privately managed, government-funded salaries) = government-dependent private"
+pvt_aided,private_government_dependent,private,see private_aided
+aided,private_government_dependent,private,see private_aided (all in India)
+government_aided,private_government_dependent,private,see private_aided (all in India)
+private_unaided,private_independent,private,India: private unaided schools = independent private
+pvt_unaided,private_independent,private,see private_unaided
+un_recognised,private_independent,private,India: unrecognised (unregistered) private schools receive no public funds
+religious,private_unspecified,religious,"UIS classifies by who controls and manages the school, so a school run by a religious body is private. Some state-funded faith schools (e.g. Ireland, England voluntary aided) may carry this tag. OPEN QUESTION"
+religious_organization,private_unspecified,religious,
+religious_institution,private_unspecified,religious,
+religous,private_unspecified,religious,misspelling of religious
+private_religious,private_unspecified,religious,
+religious;private,private_unspecified,religious,
+catholic,private_unspecified,religious,
+church,private_unspecified,religious,
+church_of_uganda,private_unspecified,religious,
+congreganisme,private_unspecified,religious,Haiti: congregational (religious order) school
+community,private_unspecified,community,"Community-run schools (e.g. Mali écoles communautaires) are not managed by a public authority. OPEN QUESTION"
+community_owned,private_unspecified,community,
+cbo,private_unspecified,community,Kenya: community-based organisation
+religious;community,private_unspecified,community,
+ngo,private_unspecified,ngo_nonprofit,
+n_g_o,private_unspecified,ngo_nonprofit,
+ong,private_unspecified,ngo_nonprofit,French: NGO
+ngo_cbo,private_unspecified,ngo_nonprofit,
+private_non_profit,private_unspecified,ngo_nonprofit,
+private_not_for_profit,private_unspecified,ngo_nonprofit,
+non_profit,private_unspecified,ngo_nonprofit,
+charitable,private_unspecified,ngo_nonprofit,
+foundation,private_unspecified,ngo_nonprofit,
+association,private_unspecified,ngo_nonprofit,
+private;association,private_unspecified,ngo_nonprofit,
+private;ngo,private_unspecified,ngo_nonprofit,
+vzw,private_unspecified,ngo_nonprofit,"Belgium: non-profit association; Belgian 'free' (mostly Catholic) schools are publicly subsidised, i.e. government-dependent, but the tag alone does not say so"
+cooperative,private_unspecified,ngo_nonprofit,
+consortium,private_unspecified,ngo_nonprofit,
+government_non_profit,unknown,unknown,India: ambiguous between government and non-profit
+public_no_for_profit,unknown,unknown,ambiguous
+government_facility_not_public,unknown,unknown,ambiguous
+public;religious,unknown,unknown,conflicting values
+religious;public,unknown,unknown,conflicting values
+private;public,unknown,unknown,conflicting values
+government_facility_public;private_non_profit,unknown,unknown,conflicting values
+mixte,unknown,unknown,Niger: 'mixed'
+school,unknown,unknown,not a management type
+university,unknown,unknown,not a management type
+primary,unknown,unknown,not a management type
+director,unknown,unknown,not a management type
+directora,unknown,unknown,not a management type
+intern,unknown,unknown,not a management type
+other,unknown,unknown,not a management type
+others,unknown,unknown,not a management type
+none,unknown,unknown,not a management type
+r,unknown,unknown,not a management type
+مدیریت,unknown,unknown,Persian: 'management'
+yayasan_yasmina,unknown,unknown,a named foundation; type not stated
