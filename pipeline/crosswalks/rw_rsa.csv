@@ -1,0 +1,30 @@
+value,mgmt_type,group,note
+|,unknown,unknown,Sector missing
+|catholic,unknown,unknown,Sector missing
+governement-aided|Catholic,private_government_dependent,religious,Religious proprietor
+governement-aided|EAR,private_government_dependent,religious,Religious proprietor
+governement-aided|Goverment,unknown,unknown,Government proprietor conflicts with aided sector
+governement-aided|Leta,unknown,unknown,Government proprietor conflicts with aided sector
+governement-aided|catholic,private_government_dependent,religious,Religious proprietor
+governement-aided|goverment,unknown,unknown,Government proprietor conflicts with aided sector
+government-aided|,private_government_dependent,private,No named religious or community proprietor
+government-aided|ADEPR,private_government_dependent,religious,Religious proprietor
+government-aided|AEBR,private_government_dependent,religious,Religious proprietor
+government-aided|Catholic,private_government_dependent,religious,Religious proprietor
+government-aided|EAR,private_government_dependent,religious,Religious proprietor
+government-aided|EML,private_government_dependent,religious,Religious proprietor
+government-aided|EPR,private_government_dependent,religious,Religious proprietor
+government-aided|GoR,unknown,unknown,Government proprietor conflicts with aided sector
+government-aided|Islam,private_government_dependent,religious,Religious proprietor
+government-aided|Parents,private_government_dependent,community,Parents listed as proprietor
+government-aided|SDA,private_government_dependent,religious,Religious proprietor
+private|,private_independent,private,No named religious or community proprietor
+private|AEBR,private_independent,religious,Religious proprietor
+private|Catholic,private_independent,religious,Religious proprietor
+private|EAR,private_independent,religious,Religious proprietor
+private|EPR,private_independent,religious,Religious proprietor
+private|Islam,private_independent,religious,Religious proprietor
+private|Parents,private_independent,community,Parents listed as proprietor
+private|others,private_independent,private,No named religious or community proprietor
+public|GoR,public,public,Public sector
+public|Public,public,public,Public sector

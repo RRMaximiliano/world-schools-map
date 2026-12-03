@@ -1,0 +1,4 @@
+value,mgmt_type,group,note
+PUBLIC,public,public,Public sector
+INDEPENDENT,private_unspecified,private,DBE independent sector includes subsidised schools
+Independent,private_unspecified,private,Capitalisation variant of INDEPENDENT

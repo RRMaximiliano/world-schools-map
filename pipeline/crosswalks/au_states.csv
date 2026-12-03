@@ -1,0 +1,11 @@
+value,mgmt_type,group,note
+Government,public,public,Victoria government school
+Catholic,private_government_dependent,religious,Victoria Catholic sector
+Independent,private_government_dependent,private,Victoria independent sector
+State,public,public,Queensland state school
+Non-State|Catholic,private_government_dependent,religious,Queensland Catholic sector
+Non-State|Independent,private_government_dependent,private,Queensland independent sector
+Non-State,private_government_dependent,private,Queensland non-state school without a recorded subsector
+TAS|government,public,public,Tasmania Department for Education Children and Young People layer
+TAS|catholic,private_government_dependent,religious,Tasmania Catholic school layer
+TAS|independent,private_government_dependent,private,Tasmania independent school layer

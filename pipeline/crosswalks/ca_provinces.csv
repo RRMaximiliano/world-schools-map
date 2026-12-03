@@ -1,0 +1,14 @@
+value,mgmt_type,group,note
+Public School,public,public,British Columbia public school
+Independent School,private_unspecified,private,British Columbia independent sector without funding group
+Public,public,public,Québec public school network
+Privé,private_unspecified,private,Québec private installation without funding status
+Gouvernemental,public,public,Québec governmental network including First Nations government schools
+ON public file|Public,public,public,Ontario public board
+ON public file|Catholic,public,public,Ontario publicly administered Catholic separate board
+ON public file|Protestant Separate,public,public,Ontario publicly administered Protestant separate board
+ON public file|Provincial,public,public,Ontario provincial school
+ON public file|Hospital,public,public,Ontario public hospital school
+ON public file|Consortium,public,public,Ontario public school board consortium
+ON private file,private_independent,private,Ontario private schools receive no provincial private-school funding
+ON private file|First Nation,unknown,unknown,Private-file First Nation designation does not establish managing authority

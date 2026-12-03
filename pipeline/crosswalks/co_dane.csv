@@ -1,0 +1,7 @@
+value,mgmt_type,group,note
+OFICIAL|OFICIAL,public,public,Official sector
+OFICIAL|RÉGIMEN ESPECIAL,public,public,Special regime in the official sector
+NO OFICIAL|ORGANIZACIÓN CON FINES DE LUCRO,private_unspecified,private,For-profit operator
+NO OFICIAL|PERSONA NATURAL,private_unspecified,private,Individual operator
+NO OFICIAL|ORGANIZACIÓN SOLIDARIA SIN FINES DE LUCRO,private_unspecified,community,Nonprofit solidarity-sector operator
+NO OFICIAL|COMUNIDAD RELIGIOSA,private_unspecified,religious,Religious community operator
