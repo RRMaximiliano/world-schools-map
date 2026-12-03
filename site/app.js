@@ -415,7 +415,8 @@ function sourceText(iso) {
   if (reg && reg.status === "integrated") {
     const src = Object.values(SOURCES).find((x) => x.country_iso3 === iso);
     const agreeTxt = src && src.agreement != null ? ` Where an OpenStreetMap school carried a type tag, it agreed with the register on public or non-state for ${pct(100 * src.agreement, 0)} of ${fmt(src.agreement_n)} matched schools.` : "";
-    return `${fmt(r.n_register)} schools and their public or private status come from ${esc(reg.register_name)} (${esc(reg.publisher)}, ${esc(reg.licence)}). ` +
+    const part = reg.coverage ? ` The register covers ${esc(reg.coverage)} only; elsewhere in the country, schools come from OpenStreetMap.` : "";
+    return `${fmt(r.n_register)} schools and their public or private status come from ${esc(reg.register_name)} (${esc(reg.publisher)}, ${esc(reg.licence)}).${part} ` +
       `${fmt(src ? src.osm_matched : 0)} OpenStreetMap schools matched a register school and were replaced by it; ${fmt(r.n_osm)} more OpenStreetMap schools with no match stay on the map.${agreeTxt}`;
   }
   const osmPart = r && r.n ? `OpenStreetMap tags cover ${pct(100 * r.pct, 0)} of the ${fmt(r.n)} schools on the map.` : "No schools are mapped in OpenStreetMap.";
@@ -440,7 +441,7 @@ function renderCoverage() {
   $("#cov-table tbody").innerHTML = rows.map((r) => `<tr data-iso="${esc(r.iso)}" tabindex="0">` +
     `<th scope="row">${esc(r.name)}</th><td>${r.n ? fmt(r.n) : "0"}</td><td>${r.per100k != null ? r.per100k.toFixed(1) : ""}</td>` +
     `<td class="pct"><span class="mini" aria-hidden="true"><i style="inline-size:${r.pct ? Math.max(1, 100 * r.pct) : 0}%"></i></span>${r.pct != null ? pct(100 * r.pct, 0) : ""}</td>` +
-    `<td class="src src-${r.src}">${SRC_LAB[r.src]}</td><td>${r.prm_y || ""}</td></tr>`).join("") ||
+    `<td class="src src-${r.src}">${SRC_LAB[r.src]}${r.reg && r.reg.coverage ? `<span class="cov-part">${esc(r.reg.coverage)} only</span>` : ""}</td><td>${r.prm_y || ""}</td></tr>`).join("") ||
     `<tr><td colspan="6" class="empty">No country matches.</td></tr>`;
   document.querySelectorAll("#cov-table th[data-sort]").forEach((th) =>
     th.setAttribute("aria-sort", th.dataset.sort === k ? (d < 0 ? "descending" : "ascending") : "none"));

@@ -39,6 +39,8 @@ def coverage(recs, vals, osm, pop, integrated: dict) -> dict:
     for iso, meta in integrated.items():   # registers in the pipeline override the checked status
         reg[iso] = {**reg.get(iso, {}), "status": "integrated", "register_name": meta["name"], "publisher": meta["publisher"],
                     "register_url": meta["url"], "licence": meta["licence"]}
+        if meta.get("coverage"):   # a register that covers only part of the country, e.g. some Spanish regions
+            reg[iso]["coverage"] = meta["coverage"]
     names = {}
     for r in recs:
         names.setdefault(r["iso3"], r["NAME_LONG"] or r["NAME"])
@@ -87,7 +89,8 @@ def source_list(sr: dict) -> list[dict]:
                     "url": m["url"], "licence": m["licence"], "licence_url": m.get("licence_url"), "version": str(m["reference_year"]),
                     "retrieved": v.get("retrieved", ""), "rows": v["build"]["n_schools"], "notes": m.get("notes", ""),
                     "osm_matched": v["n_osm_matched"], "osm_in_country": v["n_osm_schools_in_country"],
-                    "agreement": ag.get("share_agree"), "agreement_n": ag.get("n_osm_typed_and_matched")})
+                    "agreement": ag.get("share_agree"), "agreement_n": ag.get("n_osm_typed_and_matched"),
+                    "coverage": m.get("coverage")})
     return out
 
 

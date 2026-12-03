@@ -43,6 +43,131 @@
         "share_agree": 0.958
       }
     },
+    "de_jedeschule": {
+      "meta": {
+        "source": "de_jedeschule",
+        "country_iso3": "DEU",
+        "name": "jedeschule.de combined school registers of the 16 Länder (snapshot 2026-11-28)",
+        "publisher": "jedeschule.de (Datenschule / Code for Germany), from the school registers of the 16 Länder",
+        "url": "https://jedeschule.codefor.de/docs",
+        "download_urls": [
+          "https://jedeschule.codefor.de/csv-data/jedeschule-data-2026-11-28.csv"
+        ],
+        "licence": "Datenlizenz Deutschland and Länder terms, via jedeschule.de (CC BY 3.0)",
+        "licence_url": "https://www.govdata.de/dl-de/by-2-0",
+        "reference_year": 2026,
+        "notes": "General and vocational schools of the 16 Länder registers as scraped weekly by jedeschule.de; Hochschulen, Fachschulen, typed health-profession schools and administrative bodies removed, and the Bavarian geodata layer that repeats the KM register dropped. BW, HE and SN publish no public/private field (management unknown); health schools and Schulkindergärten filed under general vocational types remain. Records are sites in some Länder (BW, HH, SH branches) and schools in others."
+      },
+      "build": {
+        "n_schools": 31203,
+        "n_bad_coordinates": 3290,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 18732,
+          "unknown": 9653,
+          "private": 2371,
+          "religious": 447
+        },
+        "by_mgmt_type": {
+          "public": 18732,
+          "unknown": 9653,
+          "private_government_dependent": 1749,
+          "private_unspecified": 1018,
+          "private_independent": 51
+        },
+        "by_land": {
+          "BB": 963,
+          "BE": 915,
+          "BW": 5617,
+          "BY": 5128,
+          "HB": 229,
+          "HE": 1861,
+          "HH": 552,
+          "MV": 563,
+          "NI": 3038,
+          "NW": 5483,
+          "RP": 1600,
+          "SH": 1019,
+          "SL": 362,
+          "SN": 2028,
+          "ST": 857,
+          "TH": 988
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 34966,
+      "n_osm_matched": 26735,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 2266,
+        "n_agree": 2211,
+        "share_agree": 0.9757
+      }
+    },
+    "es_regions": {
+      "meta": {
+        "source": "es_regions",
+        "country_iso3": "ESP",
+        "name": "Regional directories of non-university education centres (5 autonomous communities)",
+        "publisher": "Generalitat de Catalunya; Generalitat Valenciana; Junta de Andalucía; Junta de Castilla y León; Comunidad de Madrid (education departments)",
+        "url": "https://analisi.transparenciacatalunya.cat/d/kvmv-ahh4",
+        "download_urls": [
+          "https://analisi.transparenciacatalunya.cat/resource/kvmv-ahh4.csv?$where=curs%3D%272026%2F2027%27&$limit=50000&$order=codi_centre",
+          "https://dadesobertes.gva.es/dataset/68eb1d94-76d3-4305-8507-e1aab7717d0e/resource/1aa53c3a-4639-41aa-ac85-d58254c428c0/download/centros-docentes-de-la-comunitat-valenciana.csv",
+          "https://www.juntadeandalucia.es/datosabiertos/portal/dataset/e039df22-4b82-4d0d-9884-0ab5952e24e4/resource/b5924e81-0b53-4418-9d93-b1f39ba1ef65/download/da_centros.csv",
+          "https://analisis.datosabiertos.jcyl.es/api/explore/v2.1/catalog/datasets/directorio-de-centros-docentes/exports/csv?delimiter=%3B&lang=es",
+          "https://datos.comunidad.madrid/dataset/c750856d-3166-4dac-8e80-d1b824c968b5/resource/28d60557-1d73-4281-ab08-6cfd3b2f5f83/download/centros_educativos.csv"
+        ],
+        "licence": "Catalonia: 'See Terms of Use' (Generalitat open data terms); Comunitat Valenciana: CC BY; Andalucía: CC BY 4.0; Castilla y León: CC BY 4.0 ES; Comunidad de Madrid: CC BY 4.0",
+        "licence_url": null,
+        "reference_year": 2026,
+        "coverage": "Catalonia, Comunitat Valenciana, Andalucía, Castilla y León and Comunidad de Madrid",
+        "notes": "Partial coverage of Spain: only Catalonia (2026/27), Comunitat Valenciana (Nov 2026), Andalucía (2024/25), Castilla y León (2026) and Comunidad de Madrid (May 2026); all other regions are missing. Centres teaching primary, ESO, bachillerato, FP básica or grado medio, or special education; Catalonia does not identify concertat schools, so its private schools are private_unspecified, and religious ownership is marked only where the titularity field or the titular's tax ID shows it."
+      },
+      "build": {
+        "n_schools": 12145,
+        "n_bad_coordinates": 30,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 8838,
+          "private": 2771,
+          "religious": 536
+        },
+        "by_mgmt_type": {
+          "public": 8838,
+          "private_government_dependent": 1663,
+          "private_unspecified": 876,
+          "private_independent": 768
+        },
+        "n_kept_before_checks_by_region": {
+          "AN": 3641,
+          "CL": 1142,
+          "CT": 3295,
+          "MD": 2136,
+          "VC": 1961
+        },
+        "by_region": {
+          "AN": 3640,
+          "CL": 1140,
+          "CT": 3295,
+          "MD": 2109,
+          "VC": 1961
+        },
+        "by_level": {
+          "primary": 5943,
+          "secondary": 3262,
+          "multiple": 2432,
+          "unknown": 508
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 20816,
+      "n_osm_matched": 9370,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 3289,
+        "n_agree": 3262,
+        "share_agree": 0.9918
+      }
+    },
     "in_udise": {
       "meta": {
         "source": "in_udise",
@@ -337,11 +462,14 @@
     }
   },
   "n_osm": 1419681,
-  "n_osm_matched": 230431,
-  "n_register": 1840219,
-  "n_combined": 3029469,
+  "n_osm_matched": 266536,
+  "n_register": 1883567,
+  "n_register_type_from_osm": 944,
+  "n_combined": 3036712,
   "register_countries": [
     "CHL",
+    "DEU",
+    "ESP",
     "IND",
     "JPN",
     "KOR",

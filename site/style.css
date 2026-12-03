@@ -321,6 +321,7 @@ dialog .intro { max-inline-size: 66ch; margin-block-start: 0; }
 #cov-table .mini i { display: block; block-size: 100%; background: var(--color-text-muted); }
 #cov-table td.src { font-family: var(--font-serif); font-size: 0.875rem; text-align: start; white-space: nowrap; }
 #cov-table td.src-integrated { color: var(--color-text); font-weight: 600; }
+#cov-table .cov-part { display: block; font-weight: 400; font-size: var(--text-small); color: var(--color-text-muted); white-space: normal; }
 #cov-table td.src-unchecked, #cov-table td.src-none { color: var(--color-text-muted); }
 #cov-table .empty { text-align: start; font-family: var(--font-serif); color: var(--color-text-muted); }
 

@@ -9,6 +9,8 @@
    match missed (a different name and position over MATCH_NEAR_M apart).
 3. Where a matched OpenStreetMap school carried an operator:type tag, its class is compared with the register's
    (public against non-state). That agreement rate is a check on OpenStreetMap tags in countries with no register.
+4. Where the register has no type for a school but the matched OpenStreetMap school has one, the register record keeps
+   the OpenStreetMap type (logged as register_type_from_osm_flag and marked in mgmt_type_raw).
 
 Inputs  data/processed/schools_osm.parquet, pipeline/registers/*.py, pipeline/crosswalks/<source>.csv
 Outputs data/processed/schools.parquet        the combined school table every later step reads (not in git)
@@ -97,19 +99,31 @@ def main() -> None:
         stats["sources"][src]["osm_tag_agreement"] = {"n_osm_typed_and_matched": n_typed, "n_agree": n_agree,
                                                       "share_agree": round(n_agree / n_typed, 4) if n_typed else None}
 
+    # Where a register has no management type for a school (e.g. German Länder without an ownership field) and a
+    # matched OpenStreetMap school does, the register record keeps the OpenStreetMap type, marked in mgmt_type_raw.
+    con.execute("""CREATE TABLE fill AS
+        SELECT m.reg_source, m.reg_id, o.mgmt_type, o.osm_group, o.mgmt_type_raw AS osm_raw, o.source_id AS osm_id
+        FROM matched m JOIN osm o ON o.source_id = m.osm_id
+        WHERE m.reg_mgmt = 'unknown' AND m.osm_mgmt <> 'unknown'
+        QUALIFY row_number() OVER (PARTITION BY m.reg_source, m.reg_id ORDER BY m.dist_m, o.source_id) = 1""")
+    for src, rid, mt, oid in con.execute("SELECT reg_source, reg_id, mgmt_type, osm_id FROM fill ORDER BY 1, 2").fetchall():
+        match_log.add(src, rid, "register_type_from_osm_flag", f"register type unknown; took {mt} from {oid}")
     con.execute(f"""COPY (
         SELECT source, source_id, country_iso3, lat, lon, level, mgmt_type_raw, mgmt_type, year, osm_group, name
         FROM (
           SELECT source, source_id, country_iso3, lat, lon, level, mgmt_type_raw, mgmt_type, year, osm_group, name
           FROM osm WHERE source_id NOT IN (SELECT osm_id FROM matched)
           UNION ALL
-          SELECT source, source_id, country_iso3, lat, lon, level, mgmt_type_raw, mgmt_type, year, "group" AS osm_group, name
-          FROM reg)
+          SELECT r.source, r.source_id, r.country_iso3, r.lat, r.lon, r.level,
+                 CASE WHEN f.reg_id IS NULL THEN r.mgmt_type_raw ELSE r.mgmt_type_raw || ' | type from OSM operator:type=' || f.osm_raw END,
+                 coalesce(f.mgmt_type, r.mgmt_type), r.year, coalesce(f.osm_group, r."group") AS osm_group, r.name
+          FROM reg r LEFT JOIN fill f ON f.reg_source = r.source AND f.reg_id = r.source_id)
         ORDER BY source, source_id) TO '{PROCESSED / 'schools.parquet'}' (FORMAT parquet, COMPRESSION zstd)""")
     q = lambda sql: con.execute(sql).fetchone()[0]  # noqa: E731
     stats["n_osm"] = q("SELECT count(*) FROM osm")
     stats["n_osm_matched"] = q("SELECT count(*) FROM matched")
     stats["n_register"] = q("SELECT count(*) FROM reg")
+    stats["n_register_type_from_osm"] = q("SELECT count(*) FROM fill")
     stats["n_combined"] = stats["n_osm"] - stats["n_osm_matched"] + stats["n_register"]
     stats["register_countries"] = reg_countries
     write_json(stats, PROCESSED / "stats_registers.json")

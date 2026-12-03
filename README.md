@@ -167,19 +167,22 @@ in `_flag` mark records that are kept but flagged; all other reasons mark record
 
 ## Official school registers
 
-Eight countries use an official school register in place of OpenStreetMap where the two overlap: Chile (MINEDUC),
-India (UDISE+, India Data Portal copy), Japan (MLIT P29), Mexico (SEP), Nigeria (GRID3), Peru (MINEDU ESCALE), South
-Korea (data.go.kr) and the United States (NCES EDGE). Together they add 1,840,219 schools. `SOURCES.md`, generated
+Ten countries use an official school register in place of OpenStreetMap where the two overlap: Chile (MINEDUC),
+Germany (jedeschule.de, from the 16 Länder registers), India (UDISE+, India Data Portal copy), Japan (MLIT P29),
+Mexico (SEP), Nigeria (GRID3), Peru (MINEDU ESCALE), South Korea (data.go.kr), Spain (five regional directories:
+Andalucía, Catalonia, Comunitat Valenciana, Castilla y León and Comunidad de Madrid) and the United States (NCES EDGE).
+Together they add 1,883,567 schools. Where a register has no type for a school (Baden-Württemberg, Hessen and Sachsen
+have no ownership field) and the matched OpenStreetMap school has one, the register record keeps the OpenStreetMap type. `SOURCES.md`, generated
 by the build, lists each one with its version, retrieval date, licence and the rows used, plus a dated history.
 
 `pipeline/03b_registers.py` combines them with OpenStreetMap. An OpenStreetMap school within 75 m of a register
 school, or within 400 m with a similar name (Jaro-Winkler 0.88 or more), is treated as the same school and replaced
-by the register record. 230,431 OpenStreetMap schools matched; every match is in `data/logs/drops_matching.csv.gz`.
+by the register record. 266,536 OpenStreetMap schools matched; every match is in `data/logs/drops_matching.csv.gz`.
 OpenStreetMap schools with no match stay on the map. Where a matched OpenStreetMap school had an `operator:type` tag,
-it agreed with the register on public against non-state for 92% to 99% of schools in six countries, 83% in Nigeria
+it agreed with the register on public against non-state for 92% to 99% of schools in eight countries, 83% in Nigeria
 and 75% in Peru.
 
-The map now holds 3,029,469 schools, 72% with a known public or private type.
+The map now holds 3,036,712 schools, 72% with a known public or private type.
 
 ## Common schema
 
@@ -187,7 +190,7 @@ The map now holds 3,029,469 schools, 72% with a known public or private type.
 
 | Column | Type | Notes |
 |---|---|---|
-| `source` | text | `osm`, `us_nces`, `in_udise`, `ng_grid3`, `mx_sep`, `pe_escale`, `jp_mlit`, `kr_moe`, `cl_mineduc` |
+| `source` | text | `osm`, `us_nces`, `in_udise`, `ng_grid3`, `mx_sep`, `pe_escale`, `jp_mlit`, `kr_moe`, `cl_mineduc`, `de_jedeschule`, `es_regions` |
 | `source_id` | text | Unique within `source` (`node/123`, an NCES ID, a UDISE code, ...) |
 | `country_iso3` | text | ISO 3166-1 alpha-3, or the Natural Earth `ADM0_A3` code where none exists (e.g. `KOS`) |
 | `lat`, `lon` | double | WGS84; ways and relations use their centroid |

@@ -1,0 +1,39 @@
+value,mgmt_type,group,note
+CT|Públic|Departament d'Educació i Formació Professional,public,public,Catalonia: public centre owned by the Education Department
+CT|Públic|Corporacions Locals,public,public,Catalonia: public centre owned by a municipality or other local body
+CT|Públic|Altres Departaments,public,public,Catalonia: public centre owned by another Generalitat department
+CT|Públic|Altres Ens Públics,public,public,Catalonia: public centre owned by another public body
+CT|Públic|No Informat,public,public,Catalonia: public centre with titularity not reported
+CT|Privat|Societats Mercantils,private_unspecified,private,Catalonia: private (companies); the directory does not say which private centres are concertats
+CT|Privat|Fundacions,private_unspecified,private,Catalonia: private (foundations); some are church foundations but the code does not say so; concertat status not given
+CT|Privat|Persones Físiques,private_unspecified,private,Catalonia: private (individuals); concertat status not given
+CT|Privat|Cooperatives,private_unspecified,private,Catalonia: private (cooperatives); concertat status not given
+CT|Privat|Associacions,private_unspecified,private,Catalonia: private (associations); concertat status not given
+CT|Privat|Societats Civils,private_unspecified,private,Catalonia: private (civil partnerships); concertat status not given
+CT|Privat|Altres Titularitats,private_unspecified,private,Catalonia: private (other owners); concertat status not given
+CT|Privat|Persones Jurídiques Estrangeres,private_unspecified,private,Catalonia: private (foreign legal persons); concertat status not given
+CT|Privat|Persones Físiques Estrangeres,private_unspecified,private,Catalonia: private (foreign individuals); concertat status not given
+CT|Privat|Altres estats UE,private_unspecified,private,Catalonia: private centre owned by another EU state; concertat status not given
+CT|Privat|Altres estats no UE,private_unspecified,private,Catalonia: private centre owned by a non-EU state; concertat status not given
+CT|Privat|No Informat,private_unspecified,private,Catalonia: private with titularity not reported; concertat status not given
+CT|Privat|Ordes i Congregacions Catòlics,private_unspecified,religious,Catalonia: owned by a Catholic order or congregation; concertat status not given
+CT|Privat|Església Catòlica,private_unspecified,religious,Catalonia: owned by the Catholic Church (diocese or parish); concertat status not given
+CT|Privat|Altres Confesions Religioses,private_unspecified,religious,Catalonia: owned by another religious confession; concertat status not given
+VC|PÚB.,public,public,Comunitat Valenciana: público
+VC|PRIV. CONC.,private_government_dependent,private,Comunitat Valenciana: privado concertado (state-funded private)
+VC|PRIV. CONC.|CIF R,private_government_dependent,religious,Comunitat Valenciana: privado concertado whose titular's tax ID starts with R (religious congregation or institution)
+VC|PRIV.,private_independent,private,Comunitat Valenciana: privado (not concertado)
+VC|PRIV.|CIF R,private_independent,religious,Comunitat Valenciana: privado (not concertado) whose titular's tax ID starts with R (religious congregation or institution)
+MD|PÚBLICO,public,public,Comunidad de Madrid: público
+MD|PÚBLICO-TITULARIDAD PRIVADA,public,public,Comunidad de Madrid: public centre whose titular is another public body (ministries; Servicio Madrileño de Salud)
+MD|PRIVADO CONCERTADO,private_government_dependent,private,Comunidad de Madrid: privado concertado (state-funded private)
+MD|PRIVADO CONCERTADO|NIF R,private_government_dependent,religious,Comunidad de Madrid: privado concertado whose titular's tax ID starts with R (religious congregation or institution)
+MD|PRIVADO,private_independent,private,Comunidad de Madrid: privado (not concertado)
+MD|PRIVADO|NIF R,private_independent,religious,Comunidad de Madrid: privado (not concertado) whose titular's tax ID starts with R (religious congregation or institution)
+CL|PÚBLICO|concierto=N,public,public,Castilla y León: público
+CL|PRIVADO|concierto=S,private_government_dependent,private,Castilla y León: privado with an educational concierto (state-funded private)
+CL|PRIVADO|concierto=N,private_independent,private,Castilla y León: privado without concierto
+AN|Público|público,public,public,Andalucía: public centre with public enrolment in the kept stages
+AN|Privado|concertado,private_government_dependent,private,Andalucía: private centre whose kept stages are all concertados
+AN|Privado|concertado+no concertado,private_government_dependent,private,Andalucía: private centre with concierto in some kept stages (typically not bachillerato); classed by its state-funded stages
+AN|Privado|no concertado,private_independent,private,Andalucía: private centre with no concierto in any kept stage

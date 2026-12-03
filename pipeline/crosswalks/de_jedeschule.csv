@@ -1,0 +1,531 @@
+value,mgmt_type,group,note
+BB|(missing),unknown,unknown,no value in the record
+BB|o: Amt,public,public,schultraeger_grp o (öffentlich): Amt
+BB|o: Gemeinde,public,public,schultraeger_grp o (öffentlich): Gemeinde
+BB|o: Kreis,public,public,schultraeger_grp o (öffentlich): Kreis
+BB|o: Kreisfreie Stadt,public,public,schultraeger_grp o (öffentlich): Kreisfreie Stadt
+BB|o: Schulverband,public,public,schultraeger_grp o (öffentlich): Schulverband
+BB|o: Verbandsgemeinde,public,public,schultraeger_grp o (öffentlich): Verbandsgemeinde
+BB|p: Caritasverb.o. Kolpingwerk (kath.),private_unspecified,religious,"schultraeger_grp p (privat), Ersatz/Ergänzung not given; Caritasverb.o. Kolpingwerk (kath.); church operator"
+BB|p: Erzbistum o.Bistum (kath.),private_unspecified,religious,"schultraeger_grp p (privat), Ersatz/Ergänzung not given; Erzbistum o.Bistum (kath.); church operator"
+"BB|p: Handelsgesellschaft (KG, GmbH, Genossenschaft)",private_unspecified,private,"schultraeger_grp p (privat), Ersatz/Ergänzung not given; Handelsgesellschaft (KG, GmbH, Genossenschaft)"
+BB|p: Handelsgesellschaft o. Verein (sonst. Einr.),private_unspecified,private,"schultraeger_grp p (privat), Ersatz/Ergänzung not given; Handelsgesellschaft o. Verein (sonst. Einr.)"
+BB|p: Handelsgesellschaft o. Verein (sonst. ev. Einr.),private_unspecified,religious,"schultraeger_grp p (privat), Ersatz/Ergänzung not given; Handelsgesellschaft o. Verein (sonst. ev. Einr.); church operator"
+BB|p: Handelsgesellschaft o. Verein (sonst. kath. Einr.),private_unspecified,religious,"schultraeger_grp p (privat), Ersatz/Ergänzung not given; Handelsgesellschaft o. Verein (sonst. kath. Einr.); church operator"
+BB|p: Schulverein (nicht konfessionell),private_unspecified,private,"schultraeger_grp p (privat), Ersatz/Ergänzung not given; Schulverein (nicht konfessionell)"
+BB|p: Sonst.Träger priv.Schulen,private_unspecified,private,"schultraeger_grp p (privat), Ersatz/Ergänzung not given; Sonst.Träger priv.Schulen"
+BB|p: Waldorf-Schultr.als e.V.,private_unspecified,private,"schultraeger_grp p (privat), Ersatz/Ergänzung not given; Waldorf-Schultr.als e.V."
+BE|oeffentlich,public,public,öffentlich
+BE|privat,private_unspecified,private,privat; Ersatz/Ergänzung status not given
+BE|öffentlich,public,public,öffentlich
+BW|(no ownership field),unknown,unknown,BW register publishes no public/private field
+BY|Privatschule (Ergänzungsschule),private_independent,private,private Ergänzungsschule (no public funding)
+"BY|Privatschule (Ersatzschule, staatlich anerkannt)",private_government_dependent,private,"private Ersatzschule (state-recognised or state-approved, publicly funded); no operator field"
+"BY|Privatschule (Ersatzschule, staatlich genehmigt)",private_government_dependent,private,"private Ersatzschule (state-recognised or state-approved, publicly funded); no operator field"
+BY|staatliche Schule (nicht durch KM betreut),public,public,public school (state or municipal)
+BY|öffentliche Schule (kommunal),public,public,public school (state or municipal)
+BY|öffentliche Schule (staatlich),public,public,public school (state or municipal)
+HB|(missing),unknown,unknown,no value in the record
+HB|Freier Träger,private_unspecified,private,freier Träger; Ersatz/Ergänzung status not given
+HB|Stadt Bremen,public,public,municipal (Stadtgemeinde) operator
+HB|Stadt Bremerhaven,public,public,municipal (Stadtgemeinde) operator
+HE|(no ownership field),unknown,unknown,HE register publishes no public/private field
+HH|anerkannte Ergänzungsschule,private_independent,private,private Ergänzungsschule (no public funding)
+HH|eingetragene Ergänzungsschule,private_independent,private,private Ergänzungsschule (no public funding)
+HH|sonstige Ergänzungsschule,private_independent,private,private Ergänzungsschule (no public funding)
+HH|staatlich,public,public,state school
+HH|staatlich anerkannte Ersatzschule,private_government_dependent,private,private Ersatzschule (publicly funded); no operator field
+HH|staatlich genehmigte Ersatzschule,private_government_dependent,private,private Ersatzschule (publicly funded); no operator field
+HH|unbekannt,unknown,unknown,rechtsform unbekannt
+MV|(missing),unknown,unknown,no value in the record
+MV|Privat,private_unspecified,private,privat; Ersatz/Ergänzung status not given
+MV|privat,private_unspecified,private,privat; Ersatz/Ergänzung status not given
+MV|Öffentlich,public,public,öffentlich
+NI|Ergänzungsschule - Private Schulträger (sonstige),private_independent,private,Ergänzungsschule (no public funding)
+NI|Ergänzungsschule - Weltanschauungsgemeinschaften,private_independent,private,Ergänzungsschule (no public funding)
+NI|Ergänzungsschule - ev.-luth. Religionsgemeinschaft,private_independent,religious,Ergänzungsschule (no public funding); religious community operator
+NI|Ergänzungsschule - ev.-ref. Religionsgemeinschaft,private_independent,religious,Ergänzungsschule (no public funding); religious community operator
+NI|Ergänzungsschule - röm.-kath. Religionsgemeinschaf,private_independent,religious,Ergänzungsschule (no public funding); religious community operator
+NI|Ersatzschule - Private Schulträger (Montessori),private_government_dependent,private,Ersatzschule
+NI|Ersatzschule - Private Schulträger (Waldorfschule),private_government_dependent,private,Ersatzschule
+NI|Ersatzschule - Private Schulträger (sonstige),private_government_dependent,private,Ersatzschule
+NI|Ersatzschule - Private Schulträger (sonstige)|kirchlicher Träger,private_government_dependent,religious,Ersatzschule; provider name shows a church operator
+NI|Ersatzschule - Sonstige Religionsgemeinschaft|kirchlicher Träger,private_government_dependent,religious,Ersatzschule; religious community operator; provider name shows a church operator
+NI|Ersatzschule - Weltanschauungsgemeinschaften,private_government_dependent,private,Ersatzschule
+NI|Ersatzschule - Weltanschauungsgemeinschaften|kirchlicher Träger,private_government_dependent,religious,Ersatzschule; provider name shows a church operator
+NI|Ersatzschule - ev.-luth. Religionsgemeinschaft,private_government_dependent,religious,Ersatzschule; religious community operator
+NI|Ersatzschule - ev.-luth. Religionsgemeinschaft|kirchlicher Träger,private_government_dependent,religious,Ersatzschule; religious community operator; provider name shows a church operator
+NI|Ersatzschule - ev.-ref. Religionsgemeinschaft,private_government_dependent,religious,Ersatzschule; religious community operator
+NI|Ersatzschule - ev.-ref. Religionsgemeinschaft|kirchlicher Träger,private_government_dependent,religious,Ersatzschule; religious community operator; provider name shows a church operator
+NI|Ersatzschule - röm.-kath. Religionsgemeinschaft,private_government_dependent,religious,Ersatzschule; religious community operator
+NI|Ersatzschule - röm.-kath. Religionsgemeinschaft|kirchlicher Träger,private_government_dependent,religious,Ersatzschule; religious community operator; provider name shows a church operator
+NI|freie Trägerschaft,private_unspecified,private,freie Trägerschaft; Ersatz/Ergänzung status not given
+NI|freie Trägerschaft|kirchlicher Träger,private_unspecified,religious,freie Trägerschaft; Ersatz/Ergänzung status not given; provider name shows a church operator
+NI|Öffentlich,public,public,öffentlich
+NW|in Trägerschaft eines Ersatzschulträgers (privat),private_government_dependent,private,Ersatzschule (publicly funded)
+NW|in Trägerschaft eines Ersatzschulträgers (privat)|kirchlicher Träger,private_government_dependent,religious,Ersatzschule (publicly funded); provider name shows a church operator
+NW|in öffentlicher Trägerschaft,public,public,öffentlicher Träger
+"RP|""Lernen für das Leben"", freie Waldorfschule e.V.",private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Arbeits- und Förderkreis für Waldorfpädagogik e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Bekenntnisorient. Christl. Schule Frankenthal e.V.,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Betriebsgesellschaft Abtei Marienstatt mbH,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Bezirksverband Pfalz,public,public,"operator is a municipality, district, Land or public school association"
+RP|Bischof von Weis-Stiftung / Landstuhl,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Bischöfliches Generalvikariat Trier - Hauptabteilung Schule u. Hochschule,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|CBS Caritas Betriebsträgergesellschaft mbH Speyer,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Caritasverband Westerwald-Rhein-Lahn,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Caritasverband für die Diözese Speyer e.V.,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Christlicher Schulverein Ludwigshafen e.V.,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Christlicher Schulverein Vorderpfalz e.V.,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Christlicher Schulverein e. V.,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Cusanus Trägergesellschaft Trier mbH,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|DRK Landesverband Rheinland-Pfalz,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Deutsche Provinz der Salesianer Don Boscos,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Dietrich Bonhoeffer Stiftung,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Diözese Speyer (Bischöfliches Ordinariat),private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Elisabeth-Stiftung des DRK,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Elterninitiative Evangelische Grundschule Mogendorf und Nordhofen e.V.,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Elterninitiative Freie Montessori Schule-Westerwald e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Elterninitiative Freie Reformschule Speyer e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Elterninitiative freie Montessori-Schule Landau e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Ev. Diakonissenanstalt,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Ev. Gymnasium Bad Marienberg gGmbH,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Ev. Heimstiftung Pfalz,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Ev. Kinder- und Jugendhilfe Oberbieber (kirchliche Stiftung),private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Ev. Kirche der Pfalz,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Evangelische Kirche im Rheinland Landeskirchenamt,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Freie Hofnaturschule gGmbH,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Freie Martinus-Schule Gonsenheim gGmbH,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Freie Montessori-Schule Bitburg-Prüm e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Freie Montessori-Schule Trier e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Freie Waldorfschule Mayen e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Freie ev. Bekenntnisschule Altenkirchen e.V.,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Frohe Kinder- und Elternzeit e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Förderverein Waldorfschule Lahn/Taunus e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Gemeindeverwaltung Altrip,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Bassenheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Bellheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Berg,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Birken-Honigsessen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Birkenheide,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Bobenheim-Roxheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Breitscheid,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Brey,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Budenheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Böhl-Iggelheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Büchel,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Erpel,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Ettringen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Friesenhagen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Fußgönheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Fürfeld,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Gimbsheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Grafschaft,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Greimerath,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Hackenheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Hanhofen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Hargesheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Harthausen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Haßloch,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Hillscheid,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Hinterweidenthal,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Insheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Irsch,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Kaltenengers,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Katzwinkel,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Kehrig,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Kenn,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Kirchwald,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Klingenmünster,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Kottenheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Limburgerhof,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Malborn,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Maxdorf,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Melsbach,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Morbach,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Mutterstadt,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Mörsdorf,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Neuhofen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Niederfell,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Niederwerth,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Norken,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Obrigheim (Pfalz),public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Orenhofen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Otterstadt,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Rheinbreitbach,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Roxheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Rödersheim-Gronau,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Römerberg,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Sankt Johann,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Sankt Katharinen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Sankt Sebastian,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Scheuerfeld,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Serrig,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Spay,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Steinweiler,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Urbar,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Urmitz,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Vettelschoß,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Waldesch,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Waldsee,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Wassenach,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Weisenheim am Sand,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Weitefeld,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Weitersburg,public,public,"operator is a municipality, district, Land or public school association"
+RP|Gemeindeverwaltung Zeiskam,public,public,"operator is a municipality, district, Land or public school association"
+RP|Genossenschaft zur Förderung naturwissenschaftlich-technischer Bildung eG,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Gymnasium Speicher eG,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Heinrich Kimmle Stiftung Pirmasens,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|JG-Gruppe Heinrich-Haus gGmbH (Josefs-Gesellschaft),private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Kath. Jugendfürsorgeverein für die Diözese Speyer e.V.,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Katholischer Erziehungsverein GmbH,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Katholisches Bildungsnetzwerk für Pflegeberufe Eifel-Mosel GmbH,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Kongregation der Dominikanerinnen zur Hl. Maria Magdalena Speyer,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Kreisverwaltung Ahrweiler,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Altenkirchen (Ww.),public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Alzey-Worms,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Bad Dürkheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Bad Kreuznach,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Bernkastel-Wittlich,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Birkenfeld,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Cochem-Zell,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Donnersbergkreis,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Germersheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Kaiserslautern,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Kusel,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Mainz-Bingen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Mayen-Koblenz,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Neuwied,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Rhein-Hunsrück-Kreis,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Rhein-Lahn-Kreis,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Rhein-Pfalz-Kreis,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Südliche Weinstraße,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Südwestpfalz,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Trier-Saarburg,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Vulkaneifel,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung Westerwaldkreis,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kreisverwaltung des Eifelkreises Bitburg-Prüm,public,public,"operator is a municipality, district, Land or public school association"
+RP|Kührer Fürsorge GmbH Herz Jesu Haus Kühr,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Land Rheinland-Pfalz,public,public,"operator is a municipality, district, Land or public school association"
+RP|Lebenshilfe Kreisvereinigung Mayen-Koblenz e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Lebenshilfe für Menschen mit geistiger Behinderung - Kreisvereinigung Bad Dürkheim e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Leifheit-Campus eG,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Ludwig Fresenius Schulen gemeinnützige GmbH,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Marienhaus Jugendhilfe und Bildungswerk GmbH,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Marienhaus Kliniken GmbH,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Missionsverein der Vinzentiner,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Montessori Fördergemeinschaft Ingelheim e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Montessorizentrum Sonnenschein gemeinnütziger e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|NaKiBi e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Nardinihaus Pirmasens Zentrum für Erziehungshilfe gGmbH,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Oranien - Campus Altendiez eG,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Ortsgemeinde Kettig,public,public,"operator is a municipality, district, Land or public school association"
+RP|PHS-Bildungsträger GmbH,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Priv. Gymnasium Nonnenwerth gGmbH,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Provinzialat der Schönstätter Marienschwestern Vallendar e.V.,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Raiffeisen-Campus eG,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Rheinische Gesellschaft für Diakonie gGmbH,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Saarländischer Schwesternverband e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Schulgesellschaft St. Martinus gGmbH,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Schulstiftung Blandine-Merten-Realschule Trier,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Schulstiftung Calvarienberg Ahrweiler,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Schulträgergesellschaft Eberhard Scholl Ornau,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Schulverband der Paul-Moor-Schule,public,public,"operator is a municipality, district, Land or public school association"
+RP|Schulverein Weierhof e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+"RP|Schulzweckverband Enkenbach-Alsenborn, Geschäftsstelle: Verbandsgemeindeverwaltung Enkenbach-A.",public,public,"operator is a municipality, district, Land or public school association"
+RP|Schulzweckverband Grundschule Landkern,public,public,"operator is a municipality, district, Land or public school association"
+RP|Schulzweckverband IGS Otterberg,public,public,"operator is a municipality, district, Land or public school association"
+RP|Schulzweckverband Integrierte Gesamtschule Landstuhl,public,public,"operator is a municipality, district, Land or public school association"
+RP|Schulzweckverband Integrierte Gesamtschule Stromberg,public,public,"operator is a municipality, district, Land or public school association"
+RP|St. Dominikus Schulen gGmbH,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|St. Hildegard-Schulgesellschaft mbH,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|St. Hildegardishaus gGmbH - Jugend- und Behindertenhilfe,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|St. Raphael Caritas Alten- und Behindertenhilfe GmbH,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|StD i. Pr. Corinna Gahl-Haupt,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Stadtverwaltung Alzey,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Andernach,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Bad Dürkheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Bad Kreuznach,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Bad Neuenahr-Ahrweiler,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Bendorf,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Bingen am Rhein,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Bitburg,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Boppard,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Frankenthal (Pfalz),public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Germersheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Grünstadt,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Herdorf,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Höhr-Grenzhausen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Idar-Oberstein,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Ingelheim am Rhein,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Kaiserslautern,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Koblenz,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Konz,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Lahnstein,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Landau/Pfalz,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Ludwigshafen am Rhein,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Mainz,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Mayen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Mülheim-Kärlich,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Neustadt/Weinstraße,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Neuwied,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Pirmasens,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Remagen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Sankt Goar,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Schifferstadt,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Sinzig,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Speyer,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Trier,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Vallendar,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Weißenthurm,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Wittlich,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Worms,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Wörth am Rhein,public,public,"operator is a municipality, district, Land or public school association"
+RP|Stadtverwaltung Zweibrücken,public,public,"operator is a municipality, district, Land or public school association"
+RP|Steinhöfelschule gGmbH,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Stiftung Maria-Ward-Schule,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Stiftung kreuznacher diakonie,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Trägergesellschaft St.-Josef-Gymnasium Biesdorf gGmbH,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Trägerverein der Montessori Schule Pirmasens e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Verbandsgemeindeverwaltung Aar-Einrich,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Adenau,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Altenahr,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Altenkirchen-Flammersfeld,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Alzey-Land,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Annweiler am Trifels,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Arzfeld,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Asbach,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Bad Bergzabern,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Bad Breisig,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Bad Ems-Nassau,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Bad Hönningen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Bad Kreuznach,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Bad Marienberg (Westerwald),public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Baumholder,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Bellheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Bernkastel-Kues,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Betzdorf-Gebhardshain,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Birkenfeld,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Bitburger Land,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Bodenheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Brohltal,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Bruchmühlbach-Miesau,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Cochem,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Daaden-Herdorf,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Dahner Felsenland,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Dannstadt-Schauernheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Daun,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Deidesheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Dierdorf,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Diez,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Edenkoben,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Eich,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Eisenberg (Pfalz),public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Enkenbach-Alsenborn,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Freinsheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Gau-Algesheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Gerolstein,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Göllheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Hachenburg,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Hagenbach,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Hamm (Sieg),public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Hauenstein,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Hermeskeil,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Herrstein-Rhaunen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Herxheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Hunsrück-Mittelrhein,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Höhr-Grenzhausen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Jockgrim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Kaisersesch,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Kandel,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Kastellaun,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Kelberg,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Kirchberg (Hunsrück),public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Kirchen (Sieg),public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Kirchheimbolanden,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Kirner-Land,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Konz,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Kusel-Altenglan,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Lambrecht (Pfalz),public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Lambsheim-Heßheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Landau-Land,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Landstuhl,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Langenlonsheim-Stromberg,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Lauterecken-Wolfstein,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Leiningerland,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Lingenfeld,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Linz am Rhein,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Loreley,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Maifeld,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Maikammer,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Mendig,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Monsheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Montabaur,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Nahe-Glan,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Nastätten,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Nieder-Olm,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Nordpfälzer Land,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Oberes Glantal,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Offenbach an der Queich,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Otterbach-Otterberg,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Pellenz,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Pirmasens-Land,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Prüm,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Puderbach,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Ramstein-Miesenbach,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Ransbach-Baumbach,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Rengsdorf-Waldbreitbach,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Rennerod,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Rhein-Mosel,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Rhein-Nahe,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Rhein-Selz,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Rodalben,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Ruwer,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Römerberg-Dudenhofen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Rüdesheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Rülzheim,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Saarburg-Kell,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Schweich an der Römischen Weinstraße,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Selters (Westerwald),public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Simmern-Rheinböllen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Speicher,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Sprendlingen-Gensingen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Südeifel,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Thaleischweiler-Wallhalben,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Thalfang am Erbeskopf,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Traben-Trarbach,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Trier-Land,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Ulmen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Unkel,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Vallendar,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Vordereifel,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Wachenheim an der Weinstraße,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Waldfischbach-Burgalben,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Wallmerod,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Weilerbach,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Weißenthurm,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Westerburg,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Winnweiler,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Wirges,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Wissen,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Wittlich-Land,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Wonnegau,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Wöllstein,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Wörrstadt,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Zell (Mosel),public,public,"operator is a municipality, district, Land or public school association"
+RP|Verbandsgemeindeverwaltung Zweibrücken-Land,public,public,"operator is a municipality, district, Land or public school association"
+RP|Verein Freie Bauernhof-Waldschule Südpfalz e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Verein Freie Christliche Schule Dierdorf e.V.,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Verein Freie Christliche Schule Neuwied e.V.,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+RP|Verein für ein freies Erziehungswesen e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Verein zur Förderung der Waldorfpädagogik Kaiserslautern e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Waldorfschulverein Frankenthal/Pfalz e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Waldorfschulverein Hunsrück-Mosel e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Waldorfschulverein Mainz e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Waldorfschulverein Mittelrhein e.V.,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Zweckverband Liesel-Metten-Schule,public,public,"operator is a municipality, district, Land or public school association"
+RP|Zweckverband Schule mit dem Förderschwerpunkt motorische Entwicklung,public,public,"operator is a municipality, district, Land or public school association"
+RP|gemeinnütziges Montessorizentrum natürlich lernen UG (haftungsbeschränkt) gGmbH,private_unspecified,private,private operator; Ersatz/Ergänzung status not given
+RP|Ökumenisches Gemeinschaftswerk Pfalz GmbH,private_unspecified,religious,"private operator, church or religious body by name; Ersatz/Ergänzung status not given"
+SH|main_school_type=(missing),unknown,unknown,no main school type (branches and a few offices)
+SH|main_school_type=1,public,public,"main school type 1 Grundschule; the register files every private school under type 256 Freie Trägerschaft, so other types are public"
+SH|main_school_type=1024,public,public,"main school type 1024 Gemeinschaftsschule; the register files every private school under type 256 Freie Trägerschaft, so other types are public"
+SH|main_school_type=128,public,public,"main school type 128 berufsbildende Schule; the register files every private school under type 256 Freie Trägerschaft, so other types are public"
+SH|main_school_type=2048,public,public,"main school type 2048 Gemeinschaftsschule mit Oberstufe; the register files every private school under type 256 Freie Trägerschaft, so other types are public"
+SH|main_school_type=256,private_unspecified,private,main school type 256 Freie Trägerschaft; Ersatz/Ergänzung status not given
+SH|main_school_type=32,public,public,"main school type 32 Gymnasium; the register files every private school under type 256 Freie Trägerschaft, so other types are public"
+SH|main_school_type=8,public,public,"main school type 8 Förderzentrum; the register files every private school under type 256 Freie Trägerschaft, so other types are public"
+SL|(missing),unknown,unknown,no value in the record
+SL|privat,private_unspecified,private,privat; Ersatz/Ergänzung status not given
+SL|öffentlich,public,public,öffentlich
+SN|(no ownership field),unknown,unknown,SN register publishes no public/private field
+ST|(missing),unknown,unknown,no value in the record
+ST|frei,private_unspecified,private,freier Träger; Ersatz/Ergänzung status not given
+ST|öffentlich (Kommune),public,public,öffentlich (Kommune)
+ST|öffentlich (Land),public,public,öffentlich (Land)
+TH|(missing),unknown,unknown,no value in the record
+TH|AWO Regionalverband Mitte-West-Thüringen e.V.,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|AWO Soziale Dienste Rudolstadt gGmbH,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Berufsschule Freier Träger,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Blindeninstitutsstiftung Würzburg,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|DRK Landesverband Thüringen,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|DRK-Kreisverband Jena-Eisenberg-Stadtroda e.V.,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Deutsches Erwachsenen-Bildungswerk,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Diakonie,private_unspecified,religious,freier/sonstiger Träger; church or religious operator; Ersatz/Ergänzung status not given
+TH|Diakonieverein Carolinenfeld e. V.,private_unspecified,religious,freier/sonstiger Träger; church or religious operator; Ersatz/Ergänzung status not given
+TH|Diakoniewerk der Superintendenturen Sonneberg und Hildburghausen/Eisfeld e.V.,private_unspecified,religious,freier/sonstiger Träger; church or religious operator; Ersatz/Ergänzung status not given
+TH|Evangelische Grundschule Jena e.V.,private_unspecified,religious,freier/sonstiger Träger; church or religious operator; Ersatz/Ergänzung status not given
+TH|Evangelische Kirche von Kurhessen-Waldeck,private_unspecified,religious,freier/sonstiger Träger; church or religious operator; Ersatz/Ergänzung status not given
+TH|Evangelische Schulstiftung Mitteldeutschland,private_unspecified,religious,freier/sonstiger Träger; church or religious operator; Ersatz/Ergänzung status not given
+TH|Evangelische Schulstiftung in Mitteldeutschland,private_unspecified,religious,freier/sonstiger Träger; church or religious operator; Ersatz/Ergänzung status not given
+TH|Freie Regelschule Reudnitz IGZELIT e. V.,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+"TH|Freie Waldorfschule Eisenach/Wartburgkreis e.V., Schulträger",private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Freier Schulträger,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Freier Träger,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Förderschule Freier Träger,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Förderverein Grundschule Asbach,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|GAW-Institut für berufliche Bildung gemeinnützige GmbH,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Gemeinde,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Gemeinde Weißenborn,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Gemeinschaftsschule Freier Träger,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Gesamtschule Freier Träger,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Grundschule Freier Träger,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Gymnasium Freier Träger,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Hildburghäuser Bildungszentrum e. V.,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Institut für Weiterbildung gemeinnützige GmbH,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Internationale Bildungs- und Sozialwerk e.V.,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Jugendsozialwerk Nordhausen,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+"TH|Kultur- und Schulverein ""Mandala"" e.V.",private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Land Thüringen,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Landesinnung Kälte-Klima-Technik Hessen-Thüringen/ Baden-Württemberg,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Landkreis,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Landkreis Altenburger Land,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Landkreis Hildburghausen,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Landkreis Kyffhäuserkreis,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Landkreis Nordhausen,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Landkreis Saalfeld-Rudolstadt,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Landkreis Schmalkalden-Meiningen,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Landkreis Sömmerda,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Landkreis Unstrut-Hainich,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Landratsamt Greiz,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+"TH|Landratsamt Greiz, Staatlicher Schulträger",public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+"TH|Landratsamt Wartburgkreis, Staatlicher Schulträger",public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|QuerWege e.V,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|QuerWege e.V.,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Regelschule Freier Träger,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Saale-Holzland-Kreis,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Saale-Orla-Kreis,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Schule in freier Trägerschaft,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Schulstiftung der EKM,private_unspecified,religious,freier/sonstiger Träger; church or religious operator; Ersatz/Ergänzung status not given
+TH|Staatlich anerkannte Förderberufsschule im Christlichen Jugenddorfwerk Deutschland,private_government_dependent,religious,staatlich anerkannte Schule in freier Trägerschaft (Ersatzschule)
+"TH|Staatlich anerkannte Höhere Berufsfachschule, Staatlich anerkannte Fachschule für Wirtschaft und Technik, Staatlich anerkannte Berufsfachschule",private_government_dependent,private,staatlich anerkannte Schule in freier Trägerschaft (Ersatzschule)
+TH|Staatlich anerkannte berufsbildende Schule in freier Trägerschaft,private_government_dependent,private,staatlich anerkannte Schule in freier Trägerschaft (Ersatzschule)
+TH|Staatlicher Träger,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+"TH|Staatlicher Träger, Landratsamt Gotha",public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Staatliches Gymnasium in Trägerschaft des Landkreises Greiz,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Stadt Altenburg,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Stadt Erfurt,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Stadt Nordhausen,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Stadt Rudolstadt,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Stadt Saalfeld,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Stadt Weißensee,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+"TH|Stadtverwaltung Eisenach, Staatlicher Schulträger",public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+"TH|Stadtverwaltung Jena, Staatlicher Schulträger",public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Stadtverwaltung Zeulenroda-Triebes,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
+TH|Stiftung Deutsche Landerziehungsheime,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Stiftung Rehabilitationszentrum Thüringer Wald,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Südthüringer Bildungszentrum Holz e.V.,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|WENDEPUNKT e.V.,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|Waldorfpädagogik Ostthüringen e.V.,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|frei,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|freie Träger,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|freie Trägerschaft,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+"TH|freie Trägerschaft, DBI - Diakonisches Bildungsinstitut Johannes Falk gGmbH , Schulträger",private_unspecified,religious,freier/sonstiger Träger; church or religious operator; Ersatz/Ergänzung status not given
+"TH|freie Trägerschaft, Diakonie-Verbund-Eisenach gem. GmbH, Schulträger",private_unspecified,religious,freier/sonstiger Träger; church or religious operator; Ersatz/Ergänzung status not given
+"TH|freie Trägerschaft, Evangelische Schulstiftung in Mitteldeutschland",private_unspecified,religious,freier/sonstiger Träger; church or religious operator; Ersatz/Ergänzung status not given
+"TH|freie Trägerschaft, IB Gesellschaft für interdisziplinäre Studien gGmbH (GIS)",private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+"TH|freie Trägerschaft, St. Georg Klinikum Eisenach gGmbH, Schulträger",private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|freier Träger,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|pro vita Akademie Nordhausen gGmbH,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|sonstige Träger,private_unspecified,private,freier/sonstiger Träger; Ersatz/Ergänzung status not given
+TH|staatlich,public,public,"operator is a municipality, district or the Land (staatlicher Schulträger)"
