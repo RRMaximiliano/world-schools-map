@@ -2,7 +2,14 @@
 
 Inputs  data/interim/layer_a.json, data/processed/osm_by_country.csv, data/processed/stats_*.json,
         data/raw/naturalearth/ne_50m_admin_0_countries.zip, data/raw/manifest.json
-Outputs site/data/countries.geojson, site/data/meta.json, data/processed/summary.json
+        data/raw/naturalearth/ne_10m_populated_places_simple.zip
+Outputs site/data/countries.geojson, site/data/meta.json, site/data/places.json, data/processed/summary.json
+
+countries.geojson carries, per Natural Earth unit: UIS values by level (v, y, flags), OSM school counts by type
+(osm_n, osm_known, osm_pub, osm_privn, osm_rel, osm_com, osm_priv), mapping density, population, and `bb`, the
+bounding box of the unit's largest polygon (so "zoom to country" frames mainland France, not its overseas regions).
+places.json lists Natural Earth populated places for the page's search: [name, ascii name, iso3, lon, lat, population],
+sorted by population then name.
 """
 from __future__ import annotations
 
@@ -34,7 +41,7 @@ def main() -> None:
     feats = []
     for r, g in sorted(zip(recs, geoms), key=lambda t: (t[0]["iso3"], t[0]["ADM0_A3"])):
         iso = r["iso3"]
-        p = {"iso": iso, "name": r["NAME_LONG"] or r["NAME"]}
+        p = {"iso": iso, "a3": r["ADM0_A3"], "name": r["NAME_LONG"] or r["NAME"]}
         for lv, d in vals.get(iso, {}).items():
             p[f"{lv}_v"], p[f"{lv}_y"] = d["v"], d["y"]
             if d["f"]:
@@ -43,16 +50,32 @@ def main() -> None:
                 p[f"{lv}_pv"], p[f"{lv}_py"] = d["pv"], d["py"]
         o = osm.get(iso)
         if o:
-            p |= {"osm_n": int(o["n"]), "osm_known": int(o["known"]), "osm_priv": int(o["priv"]), "osm_privn": int(o["privn"])}
+            p |= {k_out: int(o[k_in]) for k_out, k_in in (("osm_n", "n"), ("osm_known", "known"), ("osm_pub", "pub"),
+                  ("osm_priv", "priv"), ("osm_privn", "privn"), ("osm_rel", "rel"), ("osm_com", "com"))}
             if o["schools_per_100k"]:
                 p["osm_per100k"] = float(o["schools_per_100k"])
         if iso in pop:
             p["pop"], p["pop_y"] = pop[iso]["pop"], pop[iso]["pop_year"]
+        parts = list(g.geoms) if hasattr(g, "geoms") else [g]
+        big = max(parts, key=lambda q: q.area)
+        p["bb"] = [round(v, 2) for v in big.bounds]
         geo = json.loads(shapely.to_geojson(g))
         geo["coordinates"] = rnd(geo["coordinates"])
         feats.append({"type": "Feature", "properties": p, "geometry": geo})
     out = SITE_DATA / "countries.geojson"
     write_json({"type": "FeatureCollection", "features": feats}, out, indent=None)
+
+    # Place search: Natural Earth populated places.
+    import pyogrio.raw
+    meta_p, _f, _g, fields = pyogrio.raw.read(RAW / "naturalearth" / "ne_10m_populated_places_simple.zip",
+                                              columns=["name", "nameascii", "adm0_a3", "longitude", "latitude", "pop_max"],
+                                              read_geometry=False)
+    col = {n: fields[i] for i, n in enumerate(meta_p["fields"])}
+    places = sorted(
+        ([str(col["name"][i]), str(col["nameascii"][i]), str(col["adm0_a3"][i]), round(float(col["longitude"][i]), 3),
+          round(float(col["latitude"][i]), 3), int(col["pop_max"][i] or 0)] for i in range(len(col["name"]))),
+        key=lambda r: (-r[5], r[0], r[2]))
+    write_json(places, SITE_DATA / "places.json", indent=None)
 
     sa, ss, sg = (read_json(PROCESSED / f"stats_{k}.json") for k in ("layer_a", "schools", "grid"))
     meta = {

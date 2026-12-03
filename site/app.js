@@ -10,21 +10,24 @@
 const BASE_STYLE = "https://tiles.openfreemap.org/styles/positron";
 const DETAIL_ZOOM = 5;   // street-map detail comes in from here; below it, plain land and sea as in Hotham's figure
 const PTS_ZOOM = 8;      // individual schools from here
-const S = { view: "schools", dsel: "top", showunk: true, level: "prm", amode: "value", minyear: 0, dots: false,
+const DEFAULTS = { view: "schools", dsel: "top", showunk: true, level: "prm", amode: "value", minyear: 0, dots: false,
   bmode: "share", pdef: "priv", minknown: 5 };
+const S = { ...DEFAULTS };
 const LEVEL = { pre: "pre-primary", prm: "primary", sec: "secondary" };
+const narrow = () => matchMedia("(max-width: 47.5rem)").matches;
 
-/* ---------- colours ---------- */
+/* ---------- map colours (one source; CSS swatches are set from these) ---------- */
 const SEA = "#f4f1ea", LAND = "#e6dfd1";
 // School types: 0 public, 1 private, 2 religious, 3 community/NGO, 4 unknown (same codes as the tiles).
 const TYPE_COL = ["#3b5ba9", "#c8364f", "#e39b1b", "#2e8b57", "#a89e8e"];
 const TYPE_LAB = ["Public", "Private", "Religious operator", "Community or NGO", "Type unknown"];
 const TYPE_KEY = ["public", "private", "religious", "community_ngo", "unknown"];
+const NONSTATE_COL = "#8e2a6b";
 const SEL = {  // dot-map selections: property counted, colour, label, point categories at zoom 8+
   top: { col: null, lab: "Most common tagged type", cats: null },
   n: { prop: "n", col: "#1f1d2b", lab: "All mapped schools", cats: null },
   pub: { prop: "pub", col: TYPE_COL[0], lab: "Public schools", cats: [0] },
-  priv: { prop: "priv", col: "#8e2a6b", lab: "Schools with a non-state operator", cats: [1, 2, 3] },
+  priv: { prop: "priv", col: NONSTATE_COL, lab: "Schools with a non-state operator", cats: [1, 2, 3] },
   privn: { prop: "privn", col: TYPE_COL[1], lab: "Private schools (operator:type = private)", cats: [1] },
   rel: { prop: "rel", col: TYPE_COL[2], lab: "Schools with a religious operator", cats: [2] },
   com: { prop: "com", col: TYPE_COL[3], lab: "Community or NGO schools", cats: [3] },
@@ -40,13 +43,14 @@ const BRK_COV = [5, 25, 50, 75];
 const RAMP_COV = ["#d9d1c3", "#cfe3df", "#8ec5bc", "#3f9a8f", "#0d5f58"];
 const BRK_DEN = [1, 5, 20, 50, 200, 1000];
 const RAMP_DEN = ["#fff6d5", "#fde39a", "#fbbf5c", "#f2913a", "#d9622b", "#a63a1f", "#6b1f12"];
+const BAR_COL = RAMP_A[5];  // one solid fill for card bars; the printed value carries the number
 const NODATA = "#d9d5cd", OLD = "#ebe8e2", NOTYPE = "#c4beb3", FEW = "#e7e3db";
 
 const $ = (s) => document.querySelector(s);
 const fmt = (n) => Number(n).toLocaleString("en-GB");
 const pct = (x, d = 1) => (x == null ? "no data" : `${Number(x).toFixed(d)}%`);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-let META = null, COUNTRIES = null, NAMES = {}, map;
+let META = null, BYISO = {}, NAMES = {}, A3NAME = {}, PLACES = [], map, selected = null;
 
 function step(input, colors, breaks) {
   const e = ["step", input, colors[0]];
@@ -102,10 +106,10 @@ function bColor() {
 /* ---------- legend ---------- */
 function ramp(colors, ticks, title, extra = "") {
   return `<div class="lt">${title}</div><div class="ramp">${colors.map((c) => `<i style="background:${c}"></i>`).join("")}</div>
-    <div class="ticks">${ticks.map((t) => `<span>${t}</span>`).join("")}</div><div class="extra">${extra}</div>`;
+    <div class="ticks">${ticks.map((t) => `<span>${t}</span>`).join("")}</div>${extra}`;
 }
-const sw = (c, label, style = "") => `<div class="row"><i style="background:${c};${style}"></i>${label}</div>`;
-const dotRow = (c, label) => `<div class="row"><i class="dot" style="background:${c}"></i>${label}</div>`;
+const sw = (c, label, style = "") => `<div class="row"><i style="background:${c};${style}"></i><span>${label}</span></div>`;
+const dotRow = (c, label) => `<div class="row"><i class="dot" style="background:${c}"></i><span>${label}</span></div>`;
 const typeCount = (i) => (META ? ` <span class="n">(${fmt(META.points[TYPE_KEY[i]])})</span>` : "");
 function schoolsLegend(z) {
   if (z >= PTS_ZOOM) {
@@ -117,9 +121,9 @@ function schoolsLegend(z) {
       [0, 1, 2, 3].map((i) => dotRow(TYPE_COL[i], TYPE_LAB[i] + typeCount(i))).join("") +
       (S.showunk ? dotRow(TYPE_COL[4], "No school has a tagged type" + typeCount(4)) : "")
     : `<div class="lt">${SEL[S.dsel].lab}</div>` + dotRow(SEL[S.dsel].col, "A 0.25° square with at least one such school");
-  return h + `<p class="cap">Each dot is a 0.25° square, sized by the number of mapped schools. Counts in brackets
-    are schools. Zoom past level ${PTS_ZOOM} to see every school. © OpenStreetMap contributors, ODbL. Dot-map design
-    after Tristan Hotham's <i>Faith on the map</i>.</p>`;
+  return h + `<p class="cap">Dot size is the number of mapped schools in the square. Counts in brackets are schools.
+    Zoom past level ${PTS_ZOOM} to see every school. © OpenStreetMap contributors, ODbL. Dot-map design after
+    Tristan Hotham's <i>Faith on the map</i>.</p>`;
 }
 function legend() {
   const z = map ? map.getZoom() : 0;
@@ -131,7 +135,7 @@ function legend() {
       : ramp(RAMP_A, ["0", ...BRK_PCT, "100%"], `Students in private institutions, ${LEVEL[S.level]} (%)`);
     h += sw(NODATA, "No UIS value") + (S.minyear ? sw(OLD, `Latest value older than ${S.minyear}`) : "") +
       sw("repeating-linear-gradient(45deg,#333 0 1.5px,transparent 1.5px 5px)", "Latest value 20 or more points away from the previous one, probably a reclassification");
-    if (S.dots) h += `<div style="margin-top:10px">${schoolsLegend(z)}</div>`;
+    if (S.dots) h += schoolsLegend(z);
   } else {
     if (S.bmode === "share") {
       const what = S.pdef === "priv" ? "non-state operator" : "operator:type = private";
@@ -141,16 +145,36 @@ function legend() {
       h = ramp(RAMP_COV, ["0", ...BRK_COV, "100%"], "Share of mapped schools with a known operator type (%)");
     } else {
       h = ramp(RAMP_DEN, ["", ...BRK_DEN.map(fmt), ""], "Mapped schools per 1,000 km²",
-        `<span class="note">Squares are 1° at world view, 0.25° when zoomed in.</span>`);
+        `<p class="cap">Squares are 1° at world view and 0.25° when zoomed in.</p>`);
     }
-    if (z >= PTS_ZOOM) h += `<div style="margin-top:10px">${schoolsLegend(z)}</div>`;
+    if (z >= PTS_ZOOM) h += schoolsLegend(z);
   }
   $("#legend").innerHTML = h;
 }
 
-/* ---------- state -> map ---------- */
+/* ---------- state -> map and controls ---------- */
 const vis = (id, on) => map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+function syncControls() {
+  for (const [id, key] of [["#dsel", "dsel"], ["#level", "level"], ["#amode", "amode"], ["#bmode", "bmode"]]) {
+    $(id).querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === String(S[key]))));
+  }
+  $("#minyear").value = String(S.minyear); $("#pdef").value = S.pdef; $("#minknown").value = String(S.minknown);
+  $("#showunk").checked = S.showunk; $("#dots").checked = S.dots;
+  for (const k of ["schools", "enrol", "share"]) {
+    $(`#ctl-${k}`).hidden = S.view !== k;
+    $(`#tab-${k}`).setAttribute("aria-selected", String(S.view === k));
+    $(`#tab-${k}`).tabIndex = S.view === k ? 0 : -1;
+  }
+  $("#b-share-opts").hidden = S.bmode !== "share";
+  $("#showunk-row").hidden = S.dsel !== "top";
+  if (META) {
+    const L = META.layer_a[S.level], b = L.drawn_latest_year_bins;
+    $("#a-years").innerHTML = `The latest year varies by country, from <b>${L.drawn_latest_year_min} to ${L.drawn_latest_year_max}</b>, with a median of ${L.drawn_latest_year_median}. ` +
+      `${b["2020+"] || 0} of ${L.n_units_drawn_on_map} countries and territories have a value for 2020 or later.`;
+  }
+}
 function apply() {
+  syncControls();
   if (!map || !map.getLayer("cells")) return;
   const v = S.view;
   ["a-fill", "a-hatch", "a-line"].forEach((id) => vis(id, v === "enrol"));
@@ -164,25 +188,49 @@ function apply() {
   map.setPaintProperty("cells", "circle-color", dotColor());
   map.setPaintProperty("cells", "circle-radius", dotRadius());
   map.setFilter("pts", ptsFilter());
-  for (const k of ["schools", "enrol", "share"]) {
-    $(`#ctl-${k}`).hidden = v !== k;
-    $(`#tab-${k}`).setAttribute("aria-selected", v === k);
-  }
-  $("#b-share-opts").hidden = S.bmode !== "share";
-  $("#showunk-row").hidden = S.dsel !== "top";
-  if (META) {
-    const L = META.layer_a[S.level], b = L.drawn_latest_year_bins;
-    $("#a-years").innerHTML = `The latest year varies by country, from <b>${L.drawn_latest_year_min} to ${L.drawn_latest_year_max}</b>, with a median of ${L.drawn_latest_year_median}. ` +
-      `${b["2020+"] || 0} of ${L.n_units_drawn_on_map} countries and territories have a value for 2020 or later.`;
-  }
   legend();
   hideTip();
+  if (selected) renderCard(selected);
+  writeHash();
+}
+
+/* ---------- URL state: #v=…&t=…&m=zoom/lat/lng&c=ISO ---------- */
+const HASH = { v: "view", t: "dsel", u: "showunk", lv: "level", am: "amode", my: "minyear", d: "dots", bm: "bmode", pd: "pdef", mk: "minknown" };
+const ALLOWED = { view: ["schools", "enrol", "share"], dsel: Object.keys(SEL), level: Object.keys(LEVEL), amode: ["value", "year"],
+  minyear: [0, 2015, 2020], bmode: ["share", "coverage", "count"], pdef: ["priv", "privn"], minknown: [1, 5, 20] };
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1)), out = {};
+  for (const [k, key] of Object.entries(HASH)) {
+    if (!p.has(k)) continue;
+    let v = p.get(k);
+    if (typeof DEFAULTS[key] === "boolean") v = v === "1";
+    else if (typeof DEFAULTS[key] === "number") v = Number(v);
+    if (ALLOWED[key] && !ALLOWED[key].includes(v)) continue;
+    S[key] = v;
+  }
+  const m = (p.get("m") || "").split("/").map(Number);
+  if (m.length === 3 && m.every(Number.isFinite)) out.view = { zoom: m[0], center: [m[2], m[1]] };
+  if (p.get("c")) out.country = p.get("c");
+  return out;
+}
+let hashTimer = 0;
+function writeHash() {
+  clearTimeout(hashTimer);
+  hashTimer = setTimeout(() => {
+    const p = new URLSearchParams();
+    for (const [k, key] of Object.entries(HASH)) {
+      if (S[key] !== DEFAULTS[key]) p.set(k, typeof S[key] === "boolean" ? (S[key] ? "1" : "0") : String(S[key]));
+    }
+    if (map) { const c = map.getCenter(); p.set("m", `${map.getZoom().toFixed(2)}/${c.lat.toFixed(3)}/${c.lng.toFixed(3)}`); }
+    if (selected) p.set("c", selected);
+    history.replaceState(null, "", `#${p.toString().replaceAll("%2F", "/")}`);
+  }, 250);
 }
 
 /* ---------- tooltips ---------- */
 const tip = $("#tip");
 const row = (k, v, cur = false) => `<div class="r${cur ? " cur" : ""}"><span>${k}</span><span>${v}</span></div>`;
-function hideTip() { tip.hidden = true; if (map && map.getLayer("hover-a")) setHover(null); }
+function hideTip() { tip.hidden = true; tip.classList.remove("pinned"); if (map && map.getLayer("hover-a")) setHover(null); }
 function place(e) {
   const pad = 14, r = tip.getBoundingClientRect();
   let x = e.originalEvent.clientX + pad, y = e.originalEvent.clientY + pad;
@@ -200,14 +248,9 @@ function aTip(p) {
     h += row(LEVEL[lv][0].toUpperCase() + LEVEL[lv].slice(1), v == null ? "no data" : `${pct(v)} in ${p[`${lv}_y`]}${flagText(p[`${lv}_f`])}`, lv === S.level);
   }
   const pv = p[`${S.level}_pv`];
-  if (pv != null) h += `<div class="warn">The previous value was ${pct(pv)} in ${p[`${S.level}_py`]}. A jump this large usually comes from a change in how schools are classified, not a change in schooling.</div>`;
-  if (p[`${S.level}_y`] != null && p[`${S.level}_y`] < S.minyear) h += `<div class="warn">This value is older than the year filter.</div>`;
-  if (p.osm_n != null) {
-    h += `<hr><div class="note">OpenStreetMap</div>` + row("Mapped schools", fmt(p.osm_n)) +
-      row("Per 100,000 people", p.osm_per100k != null ? p.osm_per100k.toFixed(1) : "no data") +
-      row("Known operator type", `${fmt(p.osm_known)} (${pct(100 * p.osm_known / p.osm_n, 0)})`);
-  }
-  return h;
+  if (pv != null) h += `<p class="warn">The previous value was ${pct(pv)} in ${p[`${S.level}_py`]}. A jump this large usually comes from a change in how schools are classified, not a change in schooling.</p>`;
+  if (p[`${S.level}_y`] != null && p[`${S.level}_y`] < S.minyear) h += `<p class="warn">This value is older than the year filter.</p>`;
+  return h + `<div class="note">Click for the full country summary.</div>`;
 }
 function cellName(p) {
   const d = p.res === "1" ? 1 : 0.25;
@@ -222,8 +265,8 @@ function cellTip(p) {
     row(lab(0, "Public"), fmt(g("pub")), cur("pub")) + row(lab(1, "Private"), fmt(g("privn")), cur("privn")) +
     row(lab(2, "Religious operator"), fmt(g("rel")), cur("rel")) + row(lab(3, "Community or NGO"), fmt(g("com")), cur("com")) +
     row(lab(4, "Type unknown"), fmt(p.n - k), cur("unk"));
-  h += k > 0 ? `<div class="note" style="margin-top:4px">Most common tagged type: <b>${TYPE_LAB[p.top]}</b>.${k < 5 ? ` Only ${k} ${k === 1 ? "school here is" : "schools here are"} tagged.` : ""}</div>`
-    : `<div class="warn">No school here has an operator type tag.</div>`;
+  h += k > 0 ? `<div class="note">Most common tagged type: <b>${TYPE_LAB[p.top]}</b>.${k < 5 ? ` Only ${k} ${k === 1 ? "school here is" : "schools here are"} tagged.` : ""}</div>`
+    : `<p class="warn">No school here has an operator type tag.</p>`;
   return h;
 }
 function bTip(p) {
@@ -237,19 +280,20 @@ function bTip(p) {
       row("Non-state operator, all", `${fmt(g("priv"))} (${pct(100 * g("priv") / k, 0)} of known)`, S.bmode === "share" && S.pdef === "priv") +
       row("&nbsp;&nbsp;of which private", `${fmt(g("privn"))} (${pct(100 * g("privn") / k, 0)} of known)`, S.bmode === "share" && S.pdef === "privn") +
       row("&nbsp;&nbsp;religious", fmt(g("rel"))) + row("&nbsp;&nbsp;community or NGO", fmt(g("com")));
-    if (k < S.minknown && S.bmode === "share") h += `<div class="warn">Too few schools of known type to show a share.</div>`;
+    if (k < S.minknown && S.bmode === "share") h += `<p class="warn">Too few schools of known type to show a share.</p>`;
   }
-  if (k === 0) h += `<div class="warn">No mapped school here has an operator type.</div>`;
-  else if (k / n < 0.25) h += `<div class="warn">Most mapped schools here have no operator type, so the share describes the few that do.</div>`;
+  if (k === 0) h += `<p class="warn">No mapped school here has an operator type.</p>`;
+  else if (k / n < 0.25) h += `<p class="warn">Most mapped schools here have no operator type, so the share describes the few that do.</p>`;
   return h;
 }
 const LV = { pre_primary: "pre-primary", primary: "primary", secondary: "secondary", multiple: "several levels" };
-function ptTip(p) {
+function ptTip(p, pinned) {
   return `<b class="t">${p.nm ? esc(p.nm) : "<i>No name</i>"}</b>` +
     `<div class="row-cat"><i class="dot" style="background:${TYPE_COL[p.c]}"></i>${TYPE_LAB[p.c]}</div>` +
     row("operator:type", p.op ? `<code>${esc(p.op)}</code>` : "not tagged") +
     (p.lv ? row("Level", LV[p.lv] || p.lv) : "") +
-    row("OpenStreetMap", esc(p.id)) + `<div class="note">Click to open in OpenStreetMap.</div>`;
+    (pinned ? `<div class="note"><a href="https://www.openstreetmap.org/${esc(p.id)}" target="_blank" rel="noopener">Open ${esc(p.id)} in OpenStreetMap</a></div>`
+      : `<div class="note">Click for a link to OpenStreetMap.</div>`);
 }
 function setHover(f, kind) {
   map.setFilter("hover-a", ["==", ["get", "iso"], kind === "a" ? f.properties.iso : ""]);
@@ -258,11 +302,13 @@ function setHover(f, kind) {
 }
 const near = (e, layers, b = 4) => map.queryRenderedFeatures([[e.point.x - b, e.point.y - b], [e.point.x + b, e.point.y + b]], { layers });
 function show(e, html, cursor = "default") { tip.innerHTML = html; tip.hidden = false; place(e); map.getCanvas().style.cursor = cursor; }
+const pointsOn = () => map.getZoom() >= PTS_ZOOM && map.getLayoutProperty("pts", "visibility") !== "none";
 function onMove(e) {
+  if (tip.classList.contains("pinned")) return;
   const z = map.getZoom();
-  if (z >= PTS_ZOOM && map.getLayoutProperty("pts", "visibility") !== "none") {
+  if (pointsOn()) {
     const pt = near(e, ["pts"])[0];
-    if (pt) { setHover(null); return show(e, ptTip(pt.properties), "pointer"); }
+    if (pt) { setHover(null); return show(e, ptTip(pt.properties, false), "pointer"); }
   }
   if (z < PTS_ZOOM && map.getLayoutProperty("cells", "visibility") !== "none") {
     const fs = near(e, ["cells"], 2).sort((a, b) => b.properties.n - a.properties.n);  // largest dot under the pointer
@@ -279,9 +325,126 @@ function onMove(e) {
   show(e, S.view === "enrol" ? aTip(f.properties) : bTip(f.properties));
 }
 function onClick(e) {
-  if (map.getZoom() < PTS_ZOOM || map.getLayoutProperty("pts", "visibility") === "none") return;
-  const pt = near(e, ["pts"])[0];
-  if (pt) window.open(`https://www.openstreetmap.org/${pt.properties.id}`, "_blank", "noopener");
+  if (pointsOn()) {
+    const pt = near(e, ["pts"], 6)[0];
+    if (pt) { tip.classList.add("pinned"); return show(e, ptTip(pt.properties, true), "pointer"); }
+  }
+  hideTip();
+  const c = map.queryRenderedFeatures(e.point, { layers: ["land"] })[0];
+  if (c) openCard(c.properties.iso); else closeCard();
+}
+
+/* ---------- country card ---------- */
+const card = $("#card");
+function bars(p) {
+  return ["pre", "prm", "sec"].map((lv) => {
+    const v = p[`${lv}_v`], y = p[`${lv}_y`];
+    const fill = v == null ? "" : `<i style="inline-size:${Math.max(0.5, v)}%;background:${BAR_COL}"></i>`;
+    return `<div class="bar-row${S.view === "enrol" && lv === S.level ? " cur" : ""}"><span>${LEVEL[lv][0].toUpperCase() + LEVEL[lv].slice(1)}</span>` +
+      `<span class="bar" role="img" aria-label="${v == null ? "no data" : pct(v)}">${fill}</span><span>${v == null ? "no data" : `${pct(v)} in ${y}`}</span></div>`;
+  }).join("");
+}
+function renderCard(iso) {
+  const p = BYISO[iso];
+  if (!p) return;
+  const jl = ["pre", "prm", "sec"].filter((lv) => p[`${lv}_pv`] != null).map((lv) => `${LEVEL[lv]} ${pct(p[`${lv}_pv`])} in ${p[`${lv}_py`]}`);
+  const list = jl.length > 1 ? `${jl.slice(0, -1).join(", ")} and ${jl[jl.length - 1]}` : jl[0];
+  const jumps = jl.length ? `<p class="warn">The previous ${jl.length > 1 ? "values were" : "value was"} ${list}. A jump of 20 points or more usually comes from a change in how schools are classified.</p>` : "";
+  let osm = `<p class="note">No schools mapped in OpenStreetMap.</p>`;
+  if (p.osm_n) {
+    const n = p.osm_n, k = p.osm_known || 0;
+    const parts = [[0, p.osm_pub || 0], [1, p.osm_privn || 0], [2, p.osm_rel || 0], [3, p.osm_com || 0], [4, n - k]];
+    osm = `<div class="kv"><span>Mapped schools</span><span>${fmt(n)}</span></div>` +
+      `<div class="stack" role="img" aria-label="Schools by operator type">${parts.map(([i, c]) => c ? `<i style="inline-size:${100 * c / n}%;background:${TYPE_COL[i]}"></i>` : "").join("")}</div>` +
+      parts.map(([i, c]) => `<div class="kv"><span><i class="sw" style="background:${TYPE_COL[i]}"></i>${TYPE_LAB[i]}</span><span>${fmt(c)} (${pct(100 * c / n, 0)})</span></div>`).join("") +
+      `<div class="kv"><span>Per 100,000 people</span><span>${p.osm_per100k != null ? p.osm_per100k.toFixed(1) : "no data"}</span></div>` +
+      (k ? `<div class="kv"><span>Non-state share of tagged schools</span><span>${pct(100 * (p.osm_priv || 0) / k, 0)}</span></div>` : "") +
+      (k / n < 0.25 ? `<p class="warn">Only ${pct(100 * k / n, 0)} of mapped schools here carry a type tag, so type shares describe a small and possibly selective sample.</p>` : "");
+  }
+  card.innerHTML = `<div class="card-head"><div><p class="kicker">Country summary</p><h2 id="card-title">${esc(p.name)}</h2></div>` +
+    `<button class="close" type="button" aria-label="Close the country summary">×</button></div>` +
+    `<section><h3>Students in private institutions</h3>${bars(p)}${jumps}<p class="note">UNESCO Institute for Statistics, latest reported year for each level.</p></section>` +
+    `<section><h3>Schools mapped in OpenStreetMap</h3>${osm}<p class="note">A share of mapped schools, not of students.</p></section>` +
+    `<button class="primary" type="button" data-zoom="${esc(iso)}">Zoom to ${esc(p.name)}</button>`;
+}
+function openCard(iso) {
+  if (!BYISO[iso]) return;
+  selected = iso;
+  renderCard(iso);
+  card.classList.remove("closing");
+  card.classList.add("open");
+  map.setFilter("sel-line", ["==", ["get", "iso"], iso]);
+  writeHash();
+}
+function closeCard() {
+  if (!selected) return;
+  selected = null;
+  map.setFilter("sel-line", ["==", ["get", "iso"], ""]);
+  card.classList.add("closing");
+  setTimeout(() => card.classList.remove("open", "closing"), 150);
+  writeHash();
+}
+function zoomTo(iso) {
+  const bb = BYISO[iso] && BYISO[iso].bb;
+  if (!bb) return;
+  map.fitBounds([[bb[0], bb[1]], [bb[2], bb[3]]], { padding: fitPadding(), maxZoom: 7, duration: 900 });
+}
+function fitPadding() {
+  if (narrow()) return { top: 48, left: 24, right: 24, bottom: Math.round(innerHeight * 0.45) };
+  const left = Math.round($("#panel").getBoundingClientRect().right) + 24;
+  const right = card.classList.contains("open") ? Math.round(innerWidth - card.getBoundingClientRect().left) + 24 : 48;
+  return { top: 48, bottom: 48, left, right };
+}
+
+/* ---------- search: countries and Natural Earth populated places ---------- */
+const q = $("#q"), list = $("#q-list");
+let results = [], active = -1;
+const norm = (s) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim();
+function search(text) {
+  const t = norm(text);
+  if (!t) return [];
+  const out = [];
+  for (const [iso, name] of Object.entries(NAMES)) {
+    const n = norm(name);
+    if (n.startsWith(t)) out.push({ s: 0, kind: "country", iso, name });
+    else if (n.includes(t)) out.push({ s: 2, kind: "country", iso, name });
+  }
+  for (const pl of PLACES) {
+    if (out.length > 60) break;
+    const [name, ascii, a3, lon, lat] = pl, n = norm(name), a = ascii.toLowerCase();
+    if (n.startsWith(t) || a.startsWith(t)) out.push({ s: 1, kind: "city", name, a3, lon, lat });
+    else if (t.length > 2 && (n.includes(t) || a.includes(t))) out.push({ s: 3, kind: "city", name, a3, lon, lat });
+  }
+  return out.sort((a, b) => a.s - b.s).slice(0, 8);
+}
+function renderList() {
+  q.setAttribute("aria-expanded", String(!list.hidden));
+  if (!results.length) { list.innerHTML = `<li class="empty" role="option" aria-disabled="true">No country or city matches</li>`; return; }
+  list.innerHTML = results.map((r, i) => `<li role="option" id="q-opt-${i}" aria-selected="${i === active}" data-i="${i}">` +
+    `<span>${esc(r.name)}</span><span class="kind">${r.kind === "country" ? "Country" : esc(A3NAME[r.a3] || r.a3)}</span></li>`).join("");
+  q.setAttribute("aria-activedescendant", active >= 0 ? `q-opt-${active}` : "");
+}
+function choose(r) {
+  if (!r) return;
+  q.value = r.name; list.hidden = true; q.setAttribute("aria-expanded", "false");
+  if (r.kind === "country") { openCard(r.iso); zoomTo(r.iso); }
+  else map.flyTo({ center: [r.lon, r.lat], zoom: 11, duration: 1600 });
+  if (narrow()) setSheet(false);
+}
+function wireSearch() {
+  q.addEventListener("input", () => { results = search(q.value); active = results.length ? 0 : -1; list.hidden = !q.value.trim(); renderList(); });
+  q.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (list.hidden || !results.length) return;
+      e.preventDefault();
+      active = (active + (e.key === "ArrowDown" ? 1 : -1) + results.length) % results.length;
+      renderList();
+      $(`#q-opt-${active}`)?.scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter") { e.preventDefault(); choose(results[Math.max(0, active)]); }
+    else if (e.key === "Escape") { if (!list.hidden) { list.hidden = true; renderList(); } else q.value = ""; }
+  });
+  list.addEventListener("pointerdown", (e) => { const li = e.target.closest("li[data-i]"); if (li) { e.preventDefault(); choose(results[+li.dataset.i]); } });
+  q.addEventListener("blur", () => setTimeout(() => { list.hidden = true; q.setAttribute("aria-expanded", "false"); }, 120));
 }
 
 /* ---------- controls ---------- */
@@ -289,12 +452,24 @@ function seg(id, key) {
   $(id).addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     S[key] = b.dataset.v;
-    $(id).querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
     apply();
   });
 }
+function setSheet(open) {
+  $("#panel").classList.toggle("collapsed", !open);
+  $("#sheet-toggle").setAttribute("aria-expanded", String(open));
+  $("#sheet-toggle").textContent = open ? "Hide options" : "Show options";
+}
 function wire() {
-  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => { S.view = b.dataset.view; apply(); }));
+  const tabs = [...document.querySelectorAll(".tabs button")];
+  tabs.forEach((b, i) => {
+    b.addEventListener("click", () => { S.view = b.dataset.view; apply(); });
+    b.addEventListener("keydown", (e) => {   // arrow keys move between tabs
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const t = tabs[(i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+      t.focus(); t.click();
+    });
+  });
   seg("#dsel", "dsel"); seg("#level", "level"); seg("#amode", "amode"); seg("#bmode", "bmode");
   $("#showunk").addEventListener("change", (e) => { S.showunk = e.target.checked; apply(); });
   $("#dots").addEventListener("change", (e) => { S.dots = e.target.checked; apply(); });
@@ -302,15 +477,23 @@ function wire() {
   $("#pdef").addEventListener("change", (e) => { S.pdef = e.target.value; apply(); });
   $("#minknown").addEventListener("change", (e) => { S.minknown = +e.target.value; apply(); });
   $("#about-btn").addEventListener("click", () => $("#about").showModal());
-  $("#regions").addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b || !map) return;
-    const [w, s_, ea, n] = b.dataset.b.split(",").map(Number);
-    map.fitBounds([[w, s_], [ea, n]], { duration: 900 });
-  });
+  $("#sheet-toggle").addEventListener("click", () => setSheet($("#panel").classList.contains("collapsed")));
   $("#cities").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b || !map) return;
     map.flyTo({ center: b.dataset.city.split(",").map(Number), zoom: 11, duration: 1800 });
+    if (narrow()) setSheet(false);
   });
+  card.addEventListener("click", (e) => {
+    if (e.target.closest(".close")) closeCard();
+    const z = e.target.closest("[data-zoom]"); if (z) zoomTo(z.dataset.zoom);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || $("#about").open || document.activeElement === q) return;
+    if (tip.classList.contains("pinned")) hideTip(); else closeCard();
+  });
+  // Chip swatches take their colours from the map palette above.
+  document.querySelectorAll("[data-type]").forEach((i) => { i.style.background = i.dataset.type === "nonstate" ? NONSTATE_COL : TYPE_COL[+i.dataset.type]; });
+  if (narrow()) { setSheet(false); $("#legend-card").open = false; }
 }
 
 /* ---------- About panel numbers come from the build, never typed in ---------- */
@@ -321,9 +504,8 @@ function fillAbout() {
   set("radius", s.dedup_radius_m); set("dups", fmt(s.n_duplicates_within_osm));
   set("split", fmt((s.by_mgmt_type.private_government_dependent || 0) + (s.by_mgmt_type.private_independent || 0)));
   set("uis", m.built_from.uis_release); set("osm", m.built_from.osm_snapshot);
-  const byIso = {}; COUNTRIES.features.forEach((f) => (byIso[f.properties.iso] ||= f.properties));
   document.querySelectorAll("[data-c]").forEach((el) => {
-    const [iso, lv] = el.dataset.c.split(":"), p = byIso[iso] || {};
+    const [iso, lv] = el.dataset.c.split(":"), p = BYISO[iso] || {};
     el.textContent = p[`${lv}_v`] != null ? `${pct(p[`${lv}_v`])} in ${p[`${lv}_y`]}` : "no value";
   });
   $("#density tbody").innerHTML = m.by_region.map((r) => `<tr><td>${r.region}</td><td>${fmt(r.n_schools)}</td><td>${r.schools_per_100k.toFixed(1)}</td><td>${pct(100 * r.share_known, 0)}</td></tr>`).join("");
@@ -355,17 +537,25 @@ async function baseStyle() {
   }
 }
 async function init() {
+  const fromHash = readHash();
+  syncControls();
   const protocol = new pmtiles.Protocol();
   maplibregl.addProtocol("pmtiles", protocol.tile);
-  const [style, meta, countries] = await Promise.all([
-    baseStyle(), fetch("data/meta.json").then((r) => r.json()), fetch("data/countries.geojson").then((r) => r.json())]);
-  META = meta; COUNTRIES = countries;
-  countries.features.forEach((f) => (NAMES[f.properties.iso] ||= f.properties.name));
-  map = new maplibregl.Map({ container: "map", style, center: [5, 20], zoom: innerWidth < 640 ? 0.6 : 1.35, minZoom: 0.4, maxZoom: 14,
+  const [style, meta, countries, places] = await Promise.all([
+    baseStyle(), fetch("data/meta.json").then((r) => r.json()), fetch("data/countries.geojson").then((r) => r.json()),
+    fetch("data/places.json").then((r) => r.json())]);
+  META = meta; PLACES = places;
+  countries.features.forEach((f) => {
+    const p = f.properties;
+    if (!BYISO[p.iso]) { BYISO[p.iso] = p; NAMES[p.iso] = p.name; }
+    A3NAME[p.a3] = p.name;
+  });
+  const start = fromHash.view || { center: [5, 20], zoom: narrow() ? 0.6 : 1.35 };
+  map = new maplibregl.Map({ container: "map", style, ...start, minZoom: 0.4, maxZoom: 14,
     attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false });
   map.touchZoomRotate.disableRotation();
-  if (innerWidth >= 640) map.setPadding({ left: 380, top: 0, right: 0, bottom: 0 });
-  window.wsm = { map, S, apply };  // for tools/screenshot.mjs and console debugging
+  if (!narrow()) map.setPadding({ left: Math.round($("#panel").getBoundingClientRect().right), top: 0, right: 0, bottom: 0 });
+  window.wsm = { map, S, apply, openCard };  // for tools/screenshot.mjs and console debugging
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
   map.on("load", () => {
     const layers = map.getStyle().layers;
@@ -401,16 +591,20 @@ async function init() {
         "circle-stroke-color": "#ffffff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 9, 0, 11, 0.8] } });
     add({ id: "hover-a", type: "line", source: "countries", filter: ["==", ["get", "iso"], ""], paint: { "line-color": "#111", "line-width": 1.6 } });
     add({ id: "hover-b", type: "line", source: "grid", "source-layer": "grid", filter: ["==", ["get", "y"], -9999], paint: { "line-color": "#111", "line-width": 1.6 } });
+    add({ id: "sel-line", type: "line", source: "countries", filter: ["==", ["get", "iso"], ""], paint: { "line-color": "#1d1c1a", "line-width": 2 } });
     map.on("mousemove", onMove);
-    map.on("mouseout", () => { tip.hidden = true; setHover(null); });
-    map.on("movestart", () => (tip.hidden = true));
+    map.on("mouseout", () => { if (!tip.classList.contains("pinned")) { tip.hidden = true; setHover(null); } });
+    map.on("movestart", () => hideTip());
+    map.on("moveend", writeHash);
     map.on("click", onClick);
     let band = -1;
     map.on("zoomend", () => { const b = map.getZoom() >= PTS_ZOOM ? 1 : 0; if (b !== band) { band = b; legend(); } });
     fillAbout();
     apply();
+    if (fromHash.country) openCard(fromHash.country);
     document.body.dataset.ready = "1";
   });
 }
 wire();
+wireSearch();
 init();

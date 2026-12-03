@@ -6,6 +6,7 @@ no server, built with MapLibre GL JS and PMTiles from a reproducible Python and 
 ![Schools: one dot per quarter-degree square, coloured by the most common tagged type](docs/screenshot_schools.png)
 ![Layer A: private share of primary enrolment](docs/screenshot_layer_a.png)
 ![Individual schools in Paris, coloured by operator type](docs/screenshot_schools_paris.png)
+![Country summary card for Kenya, dark mode](docs/screenshot_country_card.png)
 ![Layer B: OpenStreetMap schools, private share among schools with a known operator type](docs/screenshot_layer_b.png)
 ![Layer B: tag coverage, the share of mapped schools with a known operator type](docs/screenshot_coverage.png)
 
@@ -33,6 +34,18 @@ smaller than public ones, so the two would differ even if OpenStreetMap were com
 **Years.** Layer A takes each country's latest year, so the map mixes years, and it says so. Every tooltip shows
 the year. A "Year of data" view colours countries by year, and an "Oldest year shown" filter greys out stale values.
 A UIS "year" is the calendar year in which the school year ends.
+
+## Using the map
+
+- Three views: **Schools** (dot map), **Enrolment** (UIS private share of enrolment by country) and **Tagged share**
+  (private share, tag coverage and density of OpenStreetMap schools by grid square).
+- Search finds any country or one of the 7,342 Natural Earth populated places. Picking a country zooms to it and opens
+  its summary.
+- Clicking a country opens a summary card. It shows the UIS private share for each level with its year, a flag for
+  any jump of 20 points or more, and the mapped OpenStreetMap schools by operator type with tag coverage and density.
+- Clicking a school (zoom 8 and closer) pins a tooltip with a link to the feature on openstreetmap.org.
+- The URL keeps the view, options, map position and open country, so a copied link reopens the same map.
+- On screens narrower than 47.5rem (760px), the controls become a bottom sheet and the legend collapses.
 
 ## Definition of private and the crosswalk
 

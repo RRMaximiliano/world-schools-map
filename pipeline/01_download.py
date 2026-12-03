@@ -6,7 +6,8 @@ Sources
 - World Bank WDI/EdStats API (CC BY 4.0): SE.PRE.PRIV.ZS, SE.PRM.PRIV.ZS, SE.SEC.PRIV.ZS (the same UIS
   series as republished by the World Bank; used only as a cross-check), SP.POP.TOTL
   (population, for mapping density), and the country list (to separate countries from aggregates).
-- Natural Earth admin-0 countries, 1:10m (point-in-country assignment) and 1:50m (display). Public domain.
+- Natural Earth admin-0 countries, 1:10m (point-in-country assignment) and 1:50m (display), and 1:10m populated
+  places (the page's place search). Public domain.
 - OpenStreetMap amenity=school via the QLever SPARQL endpoint for the OSM planet (ODbL). One query per OSM element
   type (node, way, relation); centroids are computed server side with geof:centroid.
 
@@ -32,6 +33,7 @@ UIS_INDICATORS = ["ETOIP.02.PR", "ETOIP.1.PR", "ETOIP.2T3.PR"]
 NE = {
     "ne_10m_admin_0_countries.zip": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip",
     "ne_50m_admin_0_countries.zip": "https://naciscdn.org/naturalearth/50m/cultural/ne_50m_admin_0_countries.zip",
+    "ne_10m_populated_places_simple.zip": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_populated_places_simple.zip",
 }
 
 QLEVER = "https://qlever.dev/api/osm-planet"

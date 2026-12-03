@@ -35,9 +35,9 @@ await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-sch
 await send("Page.navigate", { url });
 const t0 = Date.now();
 while (Date.now() - t0 < 60000 && !(await evaluate("document.body && document.body.dataset.ready === '1'"))) await new Promise((r) => setTimeout(r, 500));
-if (after) await evaluate(after);
+const afterResult = after ? await evaluate(after) : undefined;
 await evaluate("new Promise(r => { const m = window.wsm && window.wsm.map; if (!m) return r(); const done = () => setTimeout(r, 800); m.once('idle', done); m.triggerRepaint(); setTimeout(r, 20000); })");
 const shot = await send("Page.captureScreenshot", { format: "png" });
 writeFileSync(out, Buffer.from(shot.result.data, "base64"));
-console.log(JSON.stringify({ out, ready: await evaluate("document.body.dataset.ready"), errors }));
+console.log(JSON.stringify({ out, ready: await evaluate("document.body.dataset.ready"), after: afterResult, errors }));
 ws.close(); proc.kill();

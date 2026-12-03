@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Schools on the map</title>
 <meta name="description" content="Private enrolment shares by country (UNESCO UIS) and OpenStreetMap school locations by management type, with tag coverage shown.">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
@@ -11,95 +11,109 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="map" role="application" aria-label="World map"></div>
+<div id="map" role="application" aria-label="World map of schools"></div>
 
-<aside id="panel">
-  <header>
-    <h1>Schools on the map</h1>
-    <p class="sub">Public and private schooling around the world, as far as the data allow.</p>
-  </header>
-
-  <div class="tabs tabs3" role="tablist" aria-label="View">
-    <button role="tab" id="tab-schools" aria-selected="true" data-view="schools">Schools<span>1.4 million mapped</span></button>
-    <button role="tab" id="tab-enrol" aria-selected="false" data-view="enrol">Enrolment<span>by country</span></button>
-    <button role="tab" id="tab-share" aria-selected="false" data-view="share">Private share<span>and coverage</span></button>
+<aside id="panel" aria-label="Map controls">
+  <div class="sheet-head">
+    <header>
+      <h1>Schools on the map</h1>
+      <p class="sub">Public and private schooling around the world, as far as the data allow.</p>
+    </header>
+    <div class="search" role="search">
+      <label class="sr-only" for="q">Find a country or city</label>
+      <input id="q" type="search" placeholder="Find a country or city" autocomplete="off" spellcheck="false"
+        role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
+      <ul id="q-list" role="listbox" aria-label="Matching places" hidden></ul>
+    </div>
+    <div class="tabs" role="tablist" aria-label="View">
+      <button role="tab" id="tab-schools" aria-selected="true" aria-controls="ctl-schools" data-view="schools">Schools<span>as dots</span></button>
+      <button role="tab" id="tab-enrol" aria-selected="false" aria-controls="ctl-enrol" data-view="enrol">Enrolment<span>by country</span></button>
+      <button role="tab" id="tab-share" aria-selected="false" aria-controls="ctl-share" data-view="share">Tagged share<span>by square</span></button>
+    </div>
+    <button id="sheet-toggle" class="sheet-toggle" aria-expanded="false" aria-controls="sheet-body">Show options</button>
   </div>
 
-  <section id="ctl-schools" class="ctl">
-    <p class="estimand">This view shows every school mapped in OpenStreetMap. Each dot is a 0.25° square. Its colour is the most common <em>tagged</em> operator type among the square's schools, and its size is the number of schools mapped there.</p>
-    <div class="field">Schools</div>
-    <div class="chips types" id="dsel">
-      <button data-v="top" class="on">Most common type</button><button data-v="n">All schools</button>
-      <button data-v="pub"><i style="background:#3b5ba9"></i>Public</button><button data-v="priv"><i style="background:#8e2a6b"></i>All non-state</button>
-      <button data-v="privn"><i style="background:#c8364f"></i>Private</button><button data-v="rel"><i style="background:#e39b1b"></i>Religious</button>
-      <button data-v="com"><i style="background:#2e8b57"></i>Community or NGO</button><button data-v="unk"><i style="background:#a89e8e"></i>Type unknown</button>
-    </div>
-    <label class="check" id="showunk-row"><input type="checkbox" id="showunk" checked> Show squares where no school has a tagged type</label>
-  </section>
+  <div id="sheet-body" class="sheet-body">
+    <section id="ctl-schools" class="ctl" role="tabpanel" aria-labelledby="tab-schools">
+      <p class="estimand">This view shows every school mapped in OpenStreetMap. Each dot is a 0.25° square. Its colour is the most common <em>tagged</em> operator type among the square's schools, and its size is the number of schools mapped there.</p>
+      <div class="group">
+        <div class="field" id="dsel-label">Schools shown</div>
+        <div class="chips types" id="dsel" role="group" aria-labelledby="dsel-label">
+          <button data-v="top" aria-pressed="true">Most common type</button><button data-v="n" aria-pressed="false">All schools</button>
+          <button data-v="pub" aria-pressed="false"><i data-type="0"></i>Public</button><button data-v="priv" aria-pressed="false"><i data-type="nonstate"></i>All non-state</button>
+          <button data-v="privn" aria-pressed="false"><i data-type="1"></i>Private</button><button data-v="rel" aria-pressed="false"><i data-type="2"></i>Religious</button>
+          <button data-v="com" aria-pressed="false"><i data-type="3"></i>Community or NGO</button><button data-v="unk" aria-pressed="false"><i data-type="4"></i>Type unknown</button>
+        </div>
+        <label class="check" id="showunk-row"><input type="checkbox" id="showunk" checked> Show squares where no school has a tagged type</label>
+      </div>
+      <div class="group">
+        <div class="field" id="try-label">See individual schools in</div>
+        <div class="chips" id="cities" role="group" aria-labelledby="try-label">
+          <button data-city="2.35,48.86">Paris</button><button data-city="36.82,-1.29">Nairobi</button><button data-city="121.0,14.6">Manila</button>
+          <button data-city="-74.08,4.65">Bogotá</button><button data-city="3.38,6.52">Lagos</button><button data-city="77.21,28.61">Delhi</button>
+        </div>
+      </div>
+    </section>
 
-  <section id="ctl-enrol" class="ctl" hidden>
-    <p class="estimand">This view shows the share of <em>students</em> enrolled in private institutions in each country. Each country shows its latest year reported to the UNESCO Institute for Statistics.</p>
-    <label class="field">Level
-      <div class="seg" id="level">
-        <button data-v="pre">Pre-primary</button><button data-v="prm" class="on">Primary</button><button data-v="sec">Secondary</button>
+    <section id="ctl-enrol" class="ctl" role="tabpanel" aria-labelledby="tab-enrol" hidden>
+      <p class="estimand">This view shows the share of <em>students</em> enrolled in private institutions in each country. Each country shows its latest year reported to the UNESCO Institute for Statistics.</p>
+      <div class="group">
+        <div class="field" id="level-label">Level</div>
+        <div class="seg" id="level" role="group" aria-labelledby="level-label">
+          <button data-v="pre" aria-pressed="false">Pre-primary</button><button data-v="prm" aria-pressed="true">Primary</button><button data-v="sec" aria-pressed="false">Secondary</button>
+        </div>
       </div>
-    </label>
-    <label class="field">Colour by
-      <div class="seg" id="amode">
-        <button data-v="value" class="on">Private enrolment</button><button data-v="year">Year of data</button>
+      <div class="group">
+        <div class="field" id="amode-label">Colour by</div>
+        <div class="seg seg2" id="amode" role="group" aria-labelledby="amode-label">
+          <button data-v="value" aria-pressed="true">Private enrolment</button><button data-v="year" aria-pressed="false">Year of data</button>
+        </div>
       </div>
-    </label>
-    <label class="field">Oldest year shown
-      <select id="minyear">
-        <option value="0">Any year</option><option value="2015">2015 or later</option><option value="2020">2020 or later</option>
-      </select>
-    </label>
-    <p class="note" id="a-years"></p>
-    <label class="check"><input type="checkbox" id="dots"> Draw the school dots on top</label>
-  </section>
-
-  <section id="ctl-share" class="ctl" hidden>
-    <p class="estimand">This view counts OpenStreetMap schools in grid squares. The private share is the share of <em>mapped schools with a tagged type</em>. It is not a share of students or of all schools.</p>
-    <label class="field">Colour by
-      <div class="seg seg3" id="bmode">
-        <button data-v="share" class="on">Private share</button><button data-v="coverage">Tag coverage</button><button data-v="count">Density</button>
-      </div>
-    </label>
-    <div id="b-share-opts">
-      <label class="field">Count as private
-        <select id="pdef">
-          <option value="priv">All non-state operators (UIS definition)</option>
-          <option value="privn">operator:type = private only</option>
+      <div class="group">
+        <label class="field" for="minyear">Oldest year shown</label>
+        <select id="minyear">
+          <option value="0">Any year</option><option value="2015">2015 or later</option><option value="2020">2020 or later</option>
         </select>
-      </label>
-      <label class="field">Hide squares with fewer than
+        <p class="note" id="a-years"></p>
+      </div>
+      <label class="check"><input type="checkbox" id="dots"> Draw the school dots on top</label>
+    </section>
+
+    <section id="ctl-share" class="ctl" role="tabpanel" aria-labelledby="tab-share" hidden>
+      <p class="estimand">This view counts OpenStreetMap schools in grid squares. The private share is the share of <em>mapped schools with a tagged type</em>. It is not a share of students or of all schools.</p>
+      <div class="group">
+        <div class="field" id="bmode-label">Colour by</div>
+        <div class="seg" id="bmode" role="group" aria-labelledby="bmode-label">
+          <button data-v="share" aria-pressed="true">Private share</button><button data-v="coverage" aria-pressed="false">Tag coverage</button><button data-v="count" aria-pressed="false">Density</button>
+        </div>
+      </div>
+      <div class="group" id="b-share-opts">
+        <label class="field" for="pdef">Count as private</label>
+        <select id="pdef">
+          <option value="priv">All non-state operators, the UIS definition</option>
+          <option value="privn">Only operator:type = private</option>
+        </select>
+        <label class="field" for="minknown">Hide squares with fewer than</label>
         <select id="minknown">
           <option value="1">1 school of known type</option><option value="5" selected>5 schools of known type</option><option value="20">20 schools of known type</option>
         </select>
-      </label>
-    </div>
-    <p class="note" id="b-cov"></p>
-  </section>
+      </div>
+      <p class="note" id="b-cov"></p>
+    </section>
 
-  <div id="legend" aria-live="polite"></div>
-
-  <div class="zoomto">
-    <div class="field">Zoom to</div>
-    <div class="chips" id="regions">
-      <button data-b="-180,-58,180,78">World</button><button data-b="-25,34,45,71">Europe</button><button data-b="-20,-36,52,38">Africa</button>
-      <button data-b="-170,-56,-30,72">Americas</button><button data-b="60,5,98,37">South Asia</button><button data-b="95,-11,150,50">East Asia</button><button data-b="110,-48,180,0">Oceania</button>
-    </div>
-    <div class="field">See individual schools in</div>
-    <div class="chips" id="cities">
-      <button data-city="2.35,48.86">Paris</button><button data-city="36.82,-1.29">Nairobi</button><button data-city="121.0,14.6">Manila</button>
-      <button data-city="-74.08,4.65">Bogotá</button><button data-city="3.38,6.52">Lagos</button><button data-city="77.21,28.61">Delhi</button>
-    </div>
+    <footer>
+      <p class="note">Click any country for its numbers.</p>
+      <button id="about-btn" class="link">About, definitions and caveats</button>
+    </footer>
   </div>
-
-  <footer>
-    <button id="about-btn" class="link">About, definitions and caveats</button>
-  </footer>
 </aside>
+
+<details id="legend-card" class="legend-card" open>
+  <summary>Legend</summary>
+  <div id="legend" aria-live="polite"></div>
+</details>
+
+<aside id="card" class="card" aria-labelledby="card-title"></aside>
 
 <div id="tip" role="tooltip" hidden></div>
 
@@ -110,9 +124,9 @@
   <h3>Three views, three quantities</h3>
   <p><b>Schools</b> shows OpenStreetMap features tagged <code>amenity=school</code>. Each dot is a 0.25° square with at least one mapped school. The colour is the most common tagged operator type among the square's schools. Ties go to public, then private, then religious, then community. The size is the number of mapped schools. Grey dots are squares where no school has an <code>operator:type</code> tag, and most squares are grey. From zoom 8 the map draws each school as its own dot. The dots show where schools are mapped and tagged. They do not show where all schools are, and they do not show a private share.</p>
   <p><b>Enrolment</b> shows the percentage of enrolled students who attend a private institution, at one level of education. Each country shows the latest school year it reported to the UNESCO Institute for Statistics, in the UIS indicators ETOIP.02.PR, ETOIP.1.PR and ETOIP.2T3.PR. It is a share of students.</p>
-  <p><b>Private share</b> counts the same OpenStreetMap schools in 1° squares at world view and 0.25° squares when zoomed in. Its private share divides the schools with a non-state <code>operator:type</code> by the schools with any <code>operator:type</code>. It is a share of mapped and tagged schools. Private schools often enrol fewer students than public ones, so this share would differ from the Enrolment share even if OpenStreetMap were complete. Do not read one as the other.</p>
+  <p><b>Tagged share</b> counts the same OpenStreetMap schools in 1° squares at world view and 0.25° squares when zoomed in. Its private share divides the schools with a non-state <code>operator:type</code> by the schools with any <code>operator:type</code>. It is a share of mapped and tagged schools. Private schools often enrol fewer students than public ones, so this share would differ from the Enrolment share even if OpenStreetMap were complete. Do not read one as the other.</p>
 
-  <h3>What "private" means here</h3>
+  <h3>Definition of private</h3>
   <p>The map uses the UIS and OECD classification, which asks who controls and manages a school, not who pays for it. A public school is controlled by a public authority. A government-dependent private school is privately managed and mostly publicly funded. An independent private school is privately managed and mostly privately funded. A school run by a church, a community, a charity or a company is private in this sense even when the state pays for it.</p>
   <p>Neither source can split private schools into government-dependent and independent everywhere. UIS publishes only the private total, so the Enrolment view combines both kinds. OpenStreetMap values such as <code>private</code>, <code>religious</code>, <code>community</code> and <code>ngo</code> cannot be split either. The exceptions are India's <code>private_aided</code> schools, which are government-dependent, and <code>private_unaided</code> schools, which are independent. Together they cover <span data-m="split"></span> schools. The file <code>pipeline/crosswalks/osm_operator_type.csv</code> maps every tag value to a class. Untagged schools stay unknown, and the map never guesses their type.</p>
 
@@ -127,12 +141,12 @@
   <p>The Enrolment view follows each country's own reporting. Similar school systems can therefore carry different classifications, and one reclassification can move a figure by tens of points.</p>
 
   <h3>Years differ across countries</h3>
-  <p>The Enrolment view uses each country's latest reported year, so it is not a snapshot of a single year. Every tooltip gives the year. The "Year of data" option colours countries by year, and the "Oldest year shown" option greys out older values. <span id="about-years"></span> A UIS year is the calendar year in which the school year ends.</p>
+  <p>The Enrolment view uses each country's latest reported year, so it is not a snapshot of a single year. Every tooltip gives the year. The Year of data option colours countries by year, and the Oldest year shown option greys out older values. <span id="about-years"></span> A UIS year is the calendar year in which the school year ends.</p>
 
   <h3>OpenStreetMap shows where people have mapped</h3>
   <p>OpenStreetMap records where volunteers and imports have mapped schools, not where all schools are. Hotham makes the same point about places of worship. The table gives mapped schools per 100,000 people, using World Bank population figures.</p>
   <table id="density"><thead><tr><th>Region</th><th>Mapped schools</th><th>Per 100,000 people</th><th>Type tagged</th></tr></thead><tbody></tbody></table>
-  <p>Only <span data-m="known"></span> of the <span data-m="n"></span> mapped schools have a usable <code>operator:type</code> tag. National imports have tagged most schools in France and the Philippines and almost none in China and Peru. The Tag coverage option in the Private share view maps this. Where few schools are tagged, the tagged ones may be a selective sample. One mapper or one import might tag only private schools, for example.</p>
+  <p>Only <span data-m="known"></span> of the <span data-m="n"></span> mapped schools have a usable <code>operator:type</code> tag. National imports have tagged most schools in France and the Philippines and almost none in China and Peru. The Tag coverage option in the Tagged share view maps this. Where few schools are tagged, the tagged ones may be a selective sample. One mapper or one import might tag only private schools, for example.</p>
   <p>A school mapped twice, once as a point and once as an outline, counts once when both have the same name and lie within <span data-m="radius"></span> m of each other. The pipeline removed <span data-m="dups"></span> such duplicates. Duplicates without a name remain.</p>
 
   <h3>Sources and licences</h3>
