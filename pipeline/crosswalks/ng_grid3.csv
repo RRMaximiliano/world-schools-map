@@ -1,0 +1,13 @@
+value,mgmt_type,group,note
+Public,public,public,government school
+State Government,public,public,state government school
+Federal Government,public,public,federal government school (unity colleges etc.)
+Public Faith Based,public,public,publicly managed school of faith origin
+Private,private_unspecified,private,GRID3 does not split government-aided from independent private schools
+Private Faith Based,private_unspecified,religious,privately run faith school
+Faith Based,private_unspecified,religious,faith-based school (mission or Islamiyya); funding not stated
+NGO Funded,private_unspecified,community,NGO-funded school
+Public Private,unknown,unknown,ambiguous: public-private partnership or mixed management
+Unknown,unknown,unknown,management not recorded
+Private NGO Funded,private_unspecified,community,"Privately run, NGO funded; grouped with NGO operators"
+Faith Based NGO Funded,private_unspecified,religious,"Faith-based operator with NGO funding; grouped with religious operators"

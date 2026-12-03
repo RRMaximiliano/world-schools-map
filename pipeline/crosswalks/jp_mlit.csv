@@ -1,0 +1,6 @@
+value,mgmt_type,group,note
+1,public,public,国 national (national university attached schools)
+2,public,public,都道府県 prefecture
+3,public,public,市区町村 municipality (incl. municipal unions)
+4,private_unspecified,private,民間 private: private schools receive subsidies but no field separates government-dependent from independent
+0,unknown,unknown,その他 other (e.g. independent administrative institutions)

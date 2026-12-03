@@ -9,3 +9,4 @@ __pycache__/
 data/processed/schools.parquet
 # Individual school points (ODbL, ~80 MB); rebuilt by pipeline/04b_points.py
 site/data/schools_points.pmtiles
+data/processed/schools_osm.parquet

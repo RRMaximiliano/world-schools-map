@@ -1,0 +1,18 @@
+value,mgmt_type,group,note
+Department of Education,public,public,state education department school
+Local body,public,public,"municipal, panchayat or other local-body school"
+Tribal Welfare Department,public,public,state tribal welfare department school (ashram schools)
+Social welfare Department,public,public,state social welfare department school
+Other Govt. managed schools,public,public,other state government department
+Kendriya Vidyalaya,public,public,central government school (Ministry of Education)
+Jawahar Navodaya Vidyalaya,public,public,central government residential school
+Ministry of Labor,public,public,central government (Ministry of Labour) school
+Railway School,public,public,Indian Railways school
+Others Central Government School,public,public,other central government ministry or agency
+Sainik School,public,public,Ministry of Defence residential school
+Central Tibetan School,public,public,Central Tibetan Schools Administration (Ministry of Education)
+Government Aided,private_government_dependent,private,privately managed school receiving government grant-in-aid
+Private Unaided (Recognized),private_independent,private,recognised private school without public funds
+Unrecognized,private_independent,private,unrecognised private schools receive no public funds
+Madarsa recognized (by Wakf board/Madarsa Board),private_unspecified,religious,madrasa recognised by a Wakf or Madarsa board; public funding varies by state
+Madarsa unrecognized,private_independent,religious,unrecognised madrasa; no public funds

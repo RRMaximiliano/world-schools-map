@@ -1,0 +1,5 @@
+value,mgmt_type,group,note
+public,public,public,EDGE public school (CCD universe): operated by a public education agency
+private|RELIG=1,private_independent,religious,PSS RELIG=1 Catholic; US private schools get no general public funding so OECD reporting treats them as independent private
+private|RELIG=2,private_independent,religious,PSS RELIG=2 other religious; independent private (no general public funding)
+private|RELIG=3,private_independent,private,PSS RELIG=3 nonsectarian; independent private (no general public funding)

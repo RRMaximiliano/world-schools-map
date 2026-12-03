@@ -1,0 +1,132 @@
+"""Official school registers, combined with OpenStreetMap.
+
+1. Every module in pipeline/registers downloads (cached) and builds its register in the common schema.
+2. In each register country, every OpenStreetMap school is matched to the nearest register school that is within
+   MATCH_NEAR_M metres, or within MATCH_FAR_M metres with a name similarity of at least MATCH_NAME (Jaro-Winkler on
+   names folded to lower-case letters and digits). A matched OpenStreetMap school is the same school as the register
+   record: it is dropped, logged with the register record it matched, and the register's management type is used.
+   OpenStreetMap schools without a match stay on the map; they may be schools the register lacks, or schools the
+   match missed (a different name and position over MATCH_NEAR_M apart).
+3. Where a matched OpenStreetMap school carried an operator:type tag, its class is compared with the register's
+   (public against non-state). That agreement rate is a check on OpenStreetMap tags in countries with no register.
+
+Inputs  data/processed/schools_osm.parquet, pipeline/registers/*.py, pipeline/crosswalks/<source>.csv
+Outputs data/processed/schools.parquet        the combined school table every later step reads (not in git)
+        data/interim/registers/<source>.parquet
+        data/processed/stats_registers.json
+        data/logs/drops_registers.csv  register drops (out of scope, inactive, bad coordinates, ...)
+        data/logs/drops_matching.csv   one row per OpenStreetMap school matched to a register record
+"""
+from __future__ import annotations
+
+import argparse
+import json
+
+import duckdb
+
+from common import INTERIM, PROCESSED, DropLog, manifest_entry, write_json
+from registers import modules, out_path
+
+MATCH_NEAR_M = 75
+MATCH_FAR_M = 400
+MATCH_NAME = 0.88
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--refresh", action="store_true", help="re-download every register")
+    a = ap.parse_args()
+
+    reg_log, match_log = DropLog("registers", compress=True), DropLog("matching", compress=True)
+    stats: dict = {"match_rule": {"near_m": MATCH_NEAR_M, "far_m": MATCH_FAR_M, "name_similarity": MATCH_NAME},
+                   "sources": {}}
+    metas = []
+    for m in modules():
+        meta = m.META
+        print(f"== register {meta['source']} ({meta['country_iso3']})", flush=True)
+        m.fetch(a.refresh)
+        st = m.build(reg_log)
+        retrieved = sorted({v.get("retrieved_utc", "")[:10] for k, v in
+                            ((k, manifest_entry(k)) for k in _manifest_keys(meta["source"])) if v})
+        stats["sources"][meta["source"]] = {"meta": meta, "build": st, "retrieved": retrieved[-1] if retrieved else ""}
+        metas.append(meta)
+        print(f"   {st['n_schools']:,} schools", flush=True)
+
+    con = duckdb.connect()
+    con.execute("SET threads TO 4")
+    con.execute(f"CREATE TABLE osm AS SELECT * FROM '{PROCESSED / 'schools_osm.parquet'}'")
+    parts = " UNION ALL ".join(f"SELECT * FROM '{out_path(me['source'])}'" for me in metas)
+    con.execute(f"CREATE TABLE reg AS {parts}" if parts else
+                "CREATE TABLE reg AS SELECT * FROM osm WHERE false")
+    reg_countries = sorted({me["country_iso3"] for me in metas})
+
+    norm = r"nullif(regexp_replace(lower(strip_accents(coalesce({x}, ''))), '[^\p{{L}}\p{{N}}]+', '', 'g'), '')"
+    con.execute(f"""CREATE TABLE o AS SELECT source_id, country_iso3 AS iso, lat, lon, mgmt_type,
+            {norm.format(x='name')} AS nn, floor(lat * 200)::INT AS gy, floor(lon * 200)::INT AS gx
+        FROM osm WHERE country_iso3 IN (SELECT DISTINCT country_iso3 FROM reg)""")
+    con.execute(f"""CREATE TABLE r AS SELECT source, source_id, country_iso3 AS iso, lat, lon, mgmt_type,
+            {norm.format(x='name')} AS nn, floor(lat * 200)::INT AS gy, floor(lon * 200)::INT AS gx FROM reg""")
+    # Candidate pairs: same country, register school in the 3x3 block of 0.005-degree cells around the OSM school.
+    con.execute(f"""CREATE TABLE pairs AS
+        WITH rn AS (SELECT r.*, gy + dy AS jy, gx + dx AS jx FROM r, range(-1, 2) t1(dy), range(-1, 2) t2(dx))
+        SELECT o.source_id AS osm_id, rn.source_id AS reg_id, rn.source AS reg_source, o.mgmt_type AS osm_mgmt,
+               rn.mgmt_type AS reg_mgmt, o.iso,
+               2 * 6371008.8 * asin(sqrt(pow(sin(radians(rn.lat - o.lat) / 2), 2) +
+                   cos(radians(o.lat)) * cos(radians(rn.lat)) * pow(sin(radians(rn.lon - o.lon) / 2), 2))) AS dist_m,
+               CASE WHEN o.nn IS NULL OR rn.nn IS NULL THEN 0 ELSE jaro_winkler_similarity(o.nn, rn.nn) END AS sim
+        FROM o JOIN rn ON o.iso = rn.iso AND o.gy = rn.jy AND o.gx = rn.jx""")
+    con.execute(f"""CREATE TABLE matched AS SELECT * FROM pairs
+        WHERE dist_m <= {MATCH_NEAR_M} OR (dist_m <= {MATCH_FAR_M} AND sim >= {MATCH_NAME})
+        QUALIFY row_number() OVER (PARTITION BY osm_id ORDER BY (sim >= {MATCH_NAME}) DESC, dist_m, sim DESC, reg_id) = 1""")
+    for oid, rid, d, sim, om, rm in con.execute(
+            "SELECT osm_id, reg_id, dist_m, sim, osm_mgmt, reg_mgmt FROM matched ORDER BY osm_id").fetchall():
+        match_log.add("osm", oid, "osm_matched_to_register",
+                      f"{rid}; {d:.0f} m; name similarity {sim:.2f}; osm type {om}; register type {rm}")
+
+    # Agreement between OSM tags and the register, public against non-state, where OSM had a type.
+    agree = con.execute("""SELECT reg_source, count(*) AS n_typed,
+            count(*) FILTER ((osm_mgmt = 'public') = (reg_mgmt = 'public')) AS n_agree
+        FROM matched WHERE osm_mgmt <> 'unknown' AND reg_mgmt <> 'unknown' GROUP BY 1""").fetchall()
+    by_src = dict(con.execute("SELECT reg_source, count(*) FROM matched GROUP BY 1").fetchall())
+    osm_in = dict(con.execute("SELECT iso, count(*) FROM o GROUP BY 1").fetchall())
+    for me in metas:
+        s = stats["sources"][me["source"]]
+        s["n_osm_schools_in_country"] = osm_in.get(me["country_iso3"], 0)
+        s["n_osm_matched"] = by_src.get(me["source"], 0)
+    for src, n_typed, n_agree in agree:
+        stats["sources"][src]["osm_tag_agreement"] = {"n_osm_typed_and_matched": n_typed, "n_agree": n_agree,
+                                                      "share_agree": round(n_agree / n_typed, 4) if n_typed else None}
+
+    con.execute(f"""COPY (
+        SELECT source, source_id, country_iso3, lat, lon, level, mgmt_type_raw, mgmt_type, year, osm_group, name
+        FROM (
+          SELECT source, source_id, country_iso3, lat, lon, level, mgmt_type_raw, mgmt_type, year, osm_group, name
+          FROM osm WHERE source_id NOT IN (SELECT osm_id FROM matched)
+          UNION ALL
+          SELECT source, source_id, country_iso3, lat, lon, level, mgmt_type_raw, mgmt_type, year, "group" AS osm_group, name
+          FROM reg)
+        ORDER BY source, source_id) TO '{PROCESSED / 'schools.parquet'}' (FORMAT parquet, COMPRESSION zstd)""")
+    q = lambda sql: con.execute(sql).fetchone()[0]  # noqa: E731
+    stats["n_osm"] = q("SELECT count(*) FROM osm")
+    stats["n_osm_matched"] = q("SELECT count(*) FROM matched")
+    stats["n_register"] = q("SELECT count(*) FROM reg")
+    stats["n_combined"] = stats["n_osm"] - stats["n_osm_matched"] + stats["n_register"]
+    stats["register_countries"] = reg_countries
+    write_json(stats, PROCESSED / "stats_registers.json")
+    reg_log.write()
+    match_log.write()
+    print(json.dumps({k: v for k, v in stats.items() if k != "sources"}, indent=1))
+    for src, s in stats["sources"].items():
+        print(f"  {src}: {s['build']['n_schools']:,} register schools; {s['n_osm_matched']:,} of "
+              f"{s['n_osm_schools_in_country']:,} OSM schools matched; agreement {s.get('osm_tag_agreement')}")
+
+
+def _manifest_keys(source: str):
+    import json as _j
+    from common import MANIFEST
+    m = _j.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
+    return [k for k in m if k.startswith(f"registers/{source}/")]
+
+
+if __name__ == "__main__":
+    main()

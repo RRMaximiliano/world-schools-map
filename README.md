@@ -115,14 +115,14 @@ uv run python pipeline/serve.py              # http://127.0.0.1:8000 (serves byt
 
 A full run from cached raw files takes about a minute. With `--refresh` it adds about two minutes of downloads.
 `python -m http.server` will not work, because it ignores HTTP Range requests.
-`site/` is a self-contained static site; any static host that supports Range requests can serve it. `site/data/schools_points.pmtiles` is about 77 MB, too large for git, so run the pipeline (or `04b_points.py`) before serving or deploying.
+`site/` is a self-contained static site; any static host that supports Range requests can serve it. `site/data/schools_points.pmtiles` is about 155 MB, too large for git, so run the pipeline (or `04b_points.py`) before serving or deploying.
 
 Screenshot: `node tools/screenshot.mjs http://127.0.0.1:8000/ out.png 1440 860`
 
 ## Publishing
 
 GitHub Pages hosts the site through `.github/workflows/pages.yml`, which deploys `site/` on every push to `main`.
-`site/data/schools_points.pmtiles` (about 74 MB) stays out of git. It is an asset on the GitHub Release tagged
+`site/data/schools_points.pmtiles` (about 155 MB) stays out of git. It is an asset on the GitHub Release tagged
 `data-latest`, and the workflow downloads it before deploying. After rebuilding the data:
 
 ```sh
@@ -136,9 +136,10 @@ git add -A && git commit -m "New data build" && git push   # or: gh workflow run
 |---|---|---|
 | `01_download.py` | Downloads UIS, World Bank, Natural Earth, and OSM via QLever (one SPARQL query per element type, plus ID lists for reconciliation). Records URL, time, size and SHA-256 in `data/raw/manifest.json`. | `data/raw/**` (git-ignored) |
 | `02_countries.py` | Layer A: latest UIS value per country and level, with year, UIS flags and jump flag; World Bank cross-check | `data/processed/private_enrolment_latest.csv`, `private_enrolment_all_years.csv`, `stats_layer_a.json` |
-| `03_schools.py` | Layer B points: parse, reconcile, crosswalk, assign country (Natural Earth 1:10m), deduplicate within OSM | `data/processed/schools.parquet` (git-ignored, 40 MB), `stats_schools.json`, `operator_type_values.csv` |
+| `03_schools.py` | Layer B points: parse, reconcile, crosswalk, assign country (Natural Earth 1:10m), deduplicate within OSM | `data/processed/schools_osm.parquet` (git-ignored, 40 MB), `stats_schools.json`, `operator_type_values.csv` |
+| `03b_registers.py` | Downloads and builds the official registers, matches OpenStreetMap schools to them, writes the combined table | `data/processed/schools.parquet` (git-ignored), `stats_registers.json`, `data/logs/drops_registers.csv.gz`, `drops_matching.csv.gz` |
 | `04_grid.py` | 1° and 0.25° grids, PMTiles, OSM coverage by country | `site/data/schools_grid.pmtiles`, `data/processed/grid_*.csv`, `osm_by_country.csv` |
-| `04b_points.py` | Every school as a point (category, name, raw `operator:type`, level, OSM ID) for zoom 8 and closer | `site/data/schools_points.pmtiles` (about 77 MB, git-ignored), `stats_points.json` |
+| `04b_points.py` | Every school as a point (category, name, raw `operator:type`, level, OSM ID) for zoom 8 and closer | `site/data/schools_points.pmtiles` (about 155 MB, git-ignored), `stats_points.json` |
 | `05_site.py` | Country GeoJSON (Natural Earth 1:50m) with Layer A values and OSM coverage, plus `meta.json` | `site/data/countries.geojson`, `site/data/meta.json`, `data/processed/summary.json` |
 | `06_checks.py` | Asserts that every count reconciles with the drop logs and the site data | (fails loudly) |
 
@@ -164,31 +165,41 @@ in `_flag` mark records that are kept but flagged; all other reasons mark record
 | `suspicious_lat_equals_lon_flag` | 1 | Latitude equals longitude, a typical entry error; kept as mapped |
 | `aggregate_not_country`, `boundary_without_uis_value`, `uis_unit_without_separate_boundary` | (Layer A) | e.g. French overseas departments have UIS values but are drawn inside France's polygon |
 
-## Common schema (ready for Layer C)
+## Official school registers
 
-`data/processed/schools.parquet` begins with the common schema. Source-specific columns follow it.
+Eight countries use an official school register in place of OpenStreetMap where the two overlap: Chile (MINEDUC),
+India (UDISE+, India Data Portal copy), Japan (MLIT P29), Mexico (SEP), Nigeria (GRID3), Peru (MINEDU ESCALE), South
+Korea (data.go.kr) and the United States (NCES EDGE). Together they add 1,840,219 schools. `SOURCES.md`, generated
+by the build, lists each one with its version, retrieval date, licence and the rows used, plus a dated history.
+
+`pipeline/03b_registers.py` combines them with OpenStreetMap. An OpenStreetMap school within 75 m of a register
+school, or within 400 m with a similar name (Jaro-Winkler 0.88 or more), is treated as the same school and replaced
+by the register record. 230,431 OpenStreetMap schools matched; every match is in `data/logs/drops_matching.csv.gz`.
+OpenStreetMap schools with no match stay on the map. Where a matched OpenStreetMap school had an `operator:type` tag,
+it agreed with the register on public against non-state for 92% to 99% of schools in six countries, 83% in Nigeria
+and 75% in Peru.
+
+The map now holds 3,029,469 schools, 72% with a known public or private type.
+
+## Common schema
+
+`data/processed/schools.parquet` (OpenStreetMap plus registers) begins with the common schema.
 
 | Column | Type | Notes |
 |---|---|---|
-| `source` | text | `osm` now; later `us_nces_ccd`, `us_nces_pss`, `in_udise`, `br_inep`, `pe_escale`, `cl_mineduc`, `fr_annuaire`, `gb_gias`, `au_acara`, ... |
+| `source` | text | `osm`, `us_nces`, `in_udise`, `ng_grid3`, `mx_sep`, `pe_escale`, `jp_mlit`, `kr_moe`, `cl_mineduc` |
 | `source_id` | text | Unique within `source` (`node/123`, an NCES ID, a UDISE code, ...) |
 | `country_iso3` | text | ISO 3166-1 alpha-3, or the Natural Earth `ADM0_A3` code where none exists (e.g. `KOS`) |
 | `lat`, `lon` | double | WGS84; ways and relations use their centroid |
 | `level` | text | `pre_primary`, `primary`, `secondary`, `multiple`, `unknown` |
 | `mgmt_type_raw` | text | The source's own value, verbatim |
-| `mgmt_type` | text | The UIS/OECD class above, via `pipeline/crosswalks/<source>_*.csv` |
+| `mgmt_type` | text | The UIS/OECD class, via `pipeline/crosswalks/<source>.csv` |
 | `year` | int | Reference year (OSM: snapshot year) |
 
-To add a registry:
-
-1. Write `pipeline/sources/<source>.py` that emits these columns to `data/interim/points_<source>.parquet`.
-2. Add a crosswalk CSV in `pipeline/crosswalks/`.
-3. Add a combine step that unions all point files, deduplicates across sources by name and distance with an explicit
-   source priority (official registry over OSM), and logs every match to the drop log.
-
-`04_grid.py` already aggregates by `mgmt_type`, so it needs no change. Official registries can make the
-government-dependent/independent split where OSM cannot, for example India's UDISE+ management codes and England's
-GIAS establishment types.
+To add a register, write `pipeline/registers/<source>.py` following the contract in `pipeline/registers/__init__.py`
+(a `META` dict, `fetch()` and `build()`), add `pipeline/crosswalks/<source>.csv`, and add a line to
+`pipeline/sources/history.csv`. `03b_registers.py` picks it up on the next run. The checks of other countries are in
+`pipeline/sources/registry_status.csv` and `pipeline/sources/AUDIT_2026-12.md`.
 
 ## Sources and licences
 

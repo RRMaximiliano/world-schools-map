@@ -31,5 +31,11 @@ tools/. The data files keep their sources' licences:
 - Files derived from the UNESCO Institute for Statistics
   (data/processed/private_enrolment_*.csv and the enrolment values in
   site/data/countries.geojson) are shared under CC BY-SA 3.0 IGO.
+- Official school registers keep their publishers' terms, listed per register
+  in SOURCES.md: NCES (public domain), GRID3 Nigeria, SEP Mexico and MLIT Japan
+  (CC BY 4.0), India Data Portal copy of UDISE+ (ODC-BY), data.go.kr Korea
+  (free use), and MINEDUC Chile and MINEDU Peru (no licence stated; used with
+  attribution). Their records appear in site/data/schools_points.pmtiles,
+  site/data/schools_grid.pmtiles and the derived country counts.
 - World Bank population figures are used under CC BY 4.0.
 - Natural Earth boundaries and populated places are in the public domain.

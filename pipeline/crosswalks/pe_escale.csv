@@ -1,0 +1,11 @@
+value,mgmt_type,group,note
+GESTION=1|GES_DEP=A1,public,public,Pública de gestión directa; Sector Educación
+GESTION=1|GES_DEP=A2,public,public,Pública de gestión directa; otro sector público (armed forces)
+GESTION=1|GES_DEP=A3,public,public,Pública de gestión directa; municipalidad
+GESTION=2|GES_DEP=A4,private_government_dependent,private,Pública de gestión privada; convenio con Sector Educación (privately run with public funding)
+GESTION=3|GES_DEP=B1,private_independent,community,Privada; cooperativo
+GESTION=3|GES_DEP=B2,private_independent,religious,Privada; comunidad o asociación religiosa
+GESTION=3|GES_DEP=B3,private_independent,community,Privada; comunidad
+GESTION=3|GES_DEP=B4,private_independent,private,Privada; particular
+GESTION=3|GES_DEP=B5,private_independent,private,Privada; empresa (fiscalizado)
+GESTION=3|GES_DEP=B6,private_independent,community,Privada; asociación civil / institución benéfica

@@ -1,0 +1,4 @@
+date,change
+2026-12-02,"First build: OpenStreetMap amenity=school (QLever, planet of 2026-09-21), UNESCO Institute for Statistics private enrolment shares, World Bank population and cross-check series, Natural Earth boundaries and places."
+2026-12-03,"Checked 27 countries, Giga and HDX for official school registers (pipeline/sources/AUDIT_2026-12.md)."
+2026-12-03,"Added official registers for Chile (MINEDUC), India (UDISE+, India Data Portal copy), Japan (MLIT P29), Mexico (SEP), Nigeria (GRID3), Peru (MINEDU ESCALE), South Korea (data.go.kr) and the United States (NCES EDGE). OpenStreetMap schools that match a register school are replaced by it."

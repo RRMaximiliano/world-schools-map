@@ -37,7 +37,7 @@
 
   <div id="sheet-body" class="sheet-body">
     <section id="ctl-schools" class="ctl" role="tabpanel" aria-labelledby="tab-schools">
-      <p class="lede">The map shows every school mapped in OpenStreetMap. Each dot is a 0.25° square, coloured by the most common tagged operator among its schools and sized by how many are mapped there.</p>
+      <p class="lede">The map shows every school in OpenStreetMap, and every school in the official registers added so far. Each dot is a 0.25° square, coloured by the most common known operator among its schools and sized by how many schools are there.</p>
       <div class="group">
         <div class="field" id="dsel-label">Show</div>
         <div class="typelist" id="dsel" role="group" aria-labelledby="dsel-label">
@@ -48,9 +48,9 @@
           <button data-v="privn" aria-pressed="false" class="sub-row"><i class="sw" data-type="1" aria-hidden="true"></i><span class="lab">Private</span><span class="num" data-count="private"></span></button>
           <button data-v="rel" aria-pressed="false" class="sub-row"><i class="sw" data-type="2" aria-hidden="true"></i><span class="lab">Religious operator</span><span class="num" data-count="religious"></span></button>
           <button data-v="com" aria-pressed="false" class="sub-row"><i class="sw" data-type="3" aria-hidden="true"></i><span class="lab">Community or NGO</span><span class="num" data-count="community_ngo"></span></button>
-          <button data-v="unk" aria-pressed="false"><i class="sw" data-type="4" aria-hidden="true"></i><span class="lab">No type tagged</span><span class="num" data-count="unknown"></span></button>
+          <button data-v="unk" aria-pressed="false"><i class="sw" data-type="4" aria-hidden="true"></i><span class="lab">Type unknown</span><span class="num" data-count="unknown"></span></button>
         </div>
-        <label class="check" id="showunk-row"><input type="checkbox" id="showunk" checked> Include squares where no school has a tagged type</label>
+        <label class="check" id="showunk-row"><input type="checkbox" id="showunk" checked> Include squares where no school has a known type</label>
       </div>
       <p class="cities" id="cities">See every school in
         <button data-city="2.35,48.86">Paris</button>, <button data-city="36.82,-1.29">Nairobi</button>,
@@ -83,7 +83,7 @@
     </section>
 
     <section id="ctl-share" class="ctl" role="tabpanel" aria-labelledby="tab-share" hidden>
-      <p class="lede">The map counts OpenStreetMap schools in grid squares. Its private share is a share of mapped schools with a tagged type. It is not a share of students or of all schools.</p>
+      <p class="lede">The map counts schools in grid squares. Its private share is a share of schools with a known type. It is not a share of students or of all schools.</p>
       <div class="group">
         <div class="field" id="bmode-label">Colour by</div>
         <div class="seg" id="bmode" role="group" aria-labelledby="bmode-label">
@@ -127,7 +127,7 @@
 <dialog id="coverage" class="wide" aria-labelledby="coverage-h">
   <form method="dialog"><button class="close" aria-label="Close">×</button></form>
   <h2 id="coverage-h">Coverage by country</h2>
-  <p class="intro">Where the map knows whether a school is public or private, and where it does not. Every mapped school appears on the map. Its colour depends on whether OpenStreetMap tags its operator, or, where we have added one, on an official school register.</p>
+  <p class="intro">Where the map knows whether a school is public or private, and where it does not. Every school we have appears on the map. Its colour depends on whether OpenStreetMap tags its operator, or, where we have added one, on an official school register.</p>
   <div class="cov-summary" id="cov-summary"></div>
   <div class="cov-tools">
     <label class="sr-only" for="cov-q">Filter countries</label>
@@ -146,16 +146,16 @@
     <table id="cov-table">
       <thead><tr>
         <th scope="col" data-sort="name" aria-sort="none"><button type="button">Country</button></th>
-        <th scope="col" data-sort="n" aria-sort="descending"><button type="button">Mapped schools</button></th>
+        <th scope="col" data-sort="n" aria-sort="descending"><button type="button">Schools on the map</button></th>
         <th scope="col" data-sort="per100k" aria-sort="none"><button type="button">Per 100,000 people</button></th>
-        <th scope="col" data-sort="pct" aria-sort="none"><button type="button">Type tagged</button></th>
+        <th scope="col" data-sort="pct" aria-sort="none"><button type="button">Type known</button></th>
         <th scope="col" data-sort="src" aria-sort="none"><button type="button">Official register</button></th>
         <th scope="col" data-sort="prm_y" aria-sort="none"><button type="button">Enrolment year</button></th>
       </tr></thead>
       <tbody></tbody>
     </table>
   </div>
-  <p class="note">Type tagged is the share of mapped schools whose OpenStreetMap entry says who runs them. Official register is the result of a check, in December 2026, of whether the country publishes an open school list with coordinates and public or private status. Enrolment year is the latest primary-level year reported to the UNESCO Institute for Statistics. Click a country to see it on the map.</p>
+  <p class="note">Type known is the share of schools on the map whose operator is known, from an official register or an OpenStreetMap tag. Official register is the result of a check, in December 2026, of whether the country publishes an open school list with coordinates and public or private status. Enrolment year is the latest primary-level year reported to the UNESCO Institute for Statistics. Click a country to see it on the map.</p>
   <p class="note">The UNICEF and ITU Giga project holds about 2.2 million school locations in 54 countries, with a public or private field, but its data needs an approved access key and each government decides what is shared, so the map does not use it yet. The full check, with every source and licence, is in <a href="https://github.com/RRMaximiliano/world-schools-map/blob/main/pipeline/sources/AUDIT_2026-12.md" target="_blank" rel="noopener">AUDIT_2026-12.md</a>.</p>
 </dialog>
 
@@ -164,9 +164,14 @@
   <h2 id="about-h">About this map</h2>
 
   <h3>Three views, three quantities</h3>
-  <p><b>Schools</b> shows OpenStreetMap features tagged <code>amenity=school</code>. Each dot is a 0.25° square with at least one mapped school. The colour is the most common tagged operator type among the square's schools. Ties go to public, then private, then religious, then community. The size is the number of mapped schools. Grey dots are squares where no school has an <code>operator:type</code> tag, and most squares are grey. From zoom 8 the map draws each school as its own dot. The dots show where schools are mapped and tagged. They do not show where all schools are, and they do not show a private share.</p>
+  <p><b>Schools</b> shows OpenStreetMap features tagged <code>amenity=school</code>, together with the official school registers listed below. Each dot is a 0.25° square with at least one school. The colour is the most common known operator type among the square's schools. Ties go to public, then private, then religious, then community. The size is the number of schools. Grey dots are squares where no school has a known type: outside the register countries, that means no OpenStreetMap <code>operator:type</code> tag, and most squares are grey. From zoom 8 the map draws each school as its own dot. Outside the register countries the dots show where schools are mapped and tagged, not where all schools are, and they never show a private share.</p>
   <p><b>Enrolment</b> shows the percentage of enrolled students who attend a private institution, at one level of education. Each country shows the latest school year it reported to the UNESCO Institute for Statistics, in the UIS indicators ETOIP.02.PR, ETOIP.1.PR and ETOIP.2T3.PR. It is a share of students.</p>
   <p><b>Tagged share</b> counts the same OpenStreetMap schools in 1° squares at world view and 0.25° squares when zoomed in. Its private share divides the schools with a non-state <code>operator:type</code> by the schools with any <code>operator:type</code>. It is a share of mapped and tagged schools. Private schools often enrol fewer students than public ones, so this share would differ from the Enrolment share even if OpenStreetMap were complete. Do not read one as the other.</p>
+
+  <h3>Official school registers</h3>
+  <p>Where a country publishes an open list of its schools with coordinates and public or private status, the map uses it. An OpenStreetMap school that lies within <span data-m="near"></span> m of a register school, or within <span data-m="far"></span> m with a similar name, is treated as the same school: the register record replaces it. OpenStreetMap schools with no match stay on the map. In total <span data-m="matched"></span> OpenStreetMap schools were matched and <span data-m="nreg"></span> register schools added. Each register's own management codes are translated to the classes below in a file under <code>pipeline/crosswalks/</code>.</p>
+  <table id="reg-table"><thead><tr><th>Country</th><th>Register</th><th>Year</th><th>Schools</th><th>OSM tag agrees</th></tr></thead><tbody></tbody></table>
+  <p class="note">OSM tag agrees: where a matched OpenStreetMap school carried an operator:type tag, the share for which the tag and the register agree on public against non-state. It is a check on OpenStreetMap tags in countries without a register.</p>
 
   <h3>Definition of private</h3>
   <p>The map uses the UIS and OECD classification, which asks who controls and manages a school, not who pays for it. A public school is controlled by a public authority. A government-dependent private school is privately managed and mostly publicly funded. An independent private school is privately managed and mostly privately funded. A school run by a church, a community, a charity or a company is private in this sense even when the state pays for it.</p>
@@ -186,19 +191,19 @@
   <p>The Enrolment view uses each country's latest reported year, so it is not a snapshot of a single year. Every tooltip gives the year. The Year of data option colours countries by year, and the Oldest year shown option greys out older values. <span id="about-years"></span> A UIS year is the calendar year in which the school year ends.</p>
 
   <h3>OpenStreetMap shows where people have mapped</h3>
-  <p>OpenStreetMap records where volunteers and imports have mapped schools, not where all schools are. Hotham makes the same point about places of worship. The table gives mapped schools per 100,000 people, using World Bank population figures.</p>
-  <table id="density"><thead><tr><th>Region</th><th>Mapped schools</th><th>Per 100,000 people</th><th>Type tagged</th></tr></thead><tbody></tbody></table>
-  <p>Only <span data-m="known"></span> of the <span data-m="n"></span> mapped schools have a usable <code>operator:type</code> tag. National imports have tagged most schools in France and the Philippines and almost none in China and Peru. The Tag coverage option in the Tagged share view maps this. Where few schools are tagged, the tagged ones may be a selective sample. One mapper or one import might tag only private schools, for example.</p>
+  <p>Outside the register countries, OpenStreetMap records where volunteers and imports have mapped schools, not where all schools are. Hotham makes the same point about places of worship. The table gives schools on the map per 100,000 people, using World Bank population figures; register countries count their register schools.</p>
+  <table id="density"><thead><tr><th>Region</th><th>Schools</th><th>Per 100,000 people</th><th>Type known</th></tr></thead><tbody></tbody></table>
+  <p>Only <span data-m="known"></span> of the <span data-m="n"></span> OpenStreetMap schools have a usable <code>operator:type</code> tag. National imports have tagged most schools in France and the Philippines and almost none in China and Peru. The Tag coverage option in the Tagged share view maps this. Where few schools are tagged, the tagged ones may be a selective sample. One mapper or one import might tag only private schools, for example.</p>
   <p>A school mapped twice, once as a point and once as an outline, counts once when both have the same name and lie within <span data-m="radius"></span> m of each other. The pipeline removed <span data-m="dups"></span> such duplicates. Duplicates without a name remain.</p>
 
   <h3>Sources and licences</h3>
+  <ul class="small" id="src-list"></ul>
   <ul class="small">
-    <li>UNESCO Institute for Statistics Data API, release <span data-m="uis"></span>, licensed CC BY-SA 3.0 IGO. The World Bank's copy of the same series, WDI SE.PRE.PRIV.ZS, SE.PRM.PRIV.ZS and SE.SEC.PRIV.ZS under CC BY 4.0, is a cross-check. World Bank population, SP.POP.TOTL, gives the densities.</li>
-    <li>School locations © OpenStreetMap contributors under the ODbL 1.0, from the planet file of <span data-m="osm"></span>, queried through the QLever SPARQL endpoint of the University of Freiburg. The grid is a derived database under the ODbL.</li>
-    <li>Country boundaries come from Natural Earth, which is in the public domain and draws de facto boundaries. The map takes no position on any dispute.</li>
     <li>The street map comes from OpenFreeMap, © OpenMapTiles, with data © OpenStreetMap contributors.</li>
-    <li>The map leaves out the UNICEF and ITU Giga school locations because their API requires a registered key.</li>
+    <li>Country boundaries come from Natural Earth, which draws de facto boundaries. The map takes no position on any dispute.</li>
+    <li>The UNICEF and ITU Giga school locations are not used: their data needs an approved access key.</li>
     <li>The design follows Tristan Hotham's <a href="https://maps.tristanhotham.com/religion-map/" target="_blank" rel="noopener">Faith on the map</a>, whose <a href="https://github.com/Tristan-Hotham/religion-map" target="_blank" rel="noopener">code</a> is MIT-licensed. This map copies none of his code. It borrows the dot map of 0.25° squares coloured by the most common tagged category and sized by count, the mapping density per 100,000 people, and the caveats panel.</li>
+    <li>The dated history of every source is in <a href="https://github.com/RRMaximiliano/world-schools-map/blob/main/SOURCES.md" target="_blank" rel="noopener">SOURCES.md</a>.</li>
   </ul>
 </dialog>
 

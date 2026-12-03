@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import io
 import json
 import os
 import time
@@ -121,8 +122,9 @@ class DropLog:
     but are flagged (flag), e.g. a school point with no country match.
     """
 
-    def __init__(self, stage: str):
+    def __init__(self, stage: str, compress: bool = False):
         self.stage = stage
+        self.compress = compress   # large logs are written as .csv.gz to stay small in git
         self.rows: list[dict] = []
 
     def add(self, source: str, record_id: str, reason: str, detail: str = "") -> None:
@@ -134,9 +136,12 @@ class DropLog:
             self.add(*r)
 
     def write(self) -> Path:
-        path = LOGS / f"drops_{self.stage}.csv"
+        path = LOGS / f"drops_{self.stage}.csv{'.gz' if self.compress else ''}"
         rows = sorted(self.rows, key=lambda r: (r["reason"], r["source"], r["record_id"], r["detail"]))
-        with open(path, "w", newline="", encoding="utf-8") as f:
+        import gzip
+        opener = (lambda p: gzip.GzipFile(p, "wb", mtime=0)) if self.compress else None
+        with (io.TextIOWrapper(opener(path), encoding="utf-8", newline="") if opener else
+              open(path, "w", newline="", encoding="utf-8")) as f:
             w = csv.DictWriter(f, fieldnames=DROP_FIELDS)
             w.writeheader()
             w.writerows(rows)

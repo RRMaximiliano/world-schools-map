@@ -1,0 +1,353 @@
+{
+  "match_rule": {
+    "near_m": 75,
+    "far_m": 400,
+    "name_similarity": 0.88
+  },
+  "sources": {
+    "cl_mineduc": {
+      "meta": {
+        "source": "cl_mineduc",
+        "country_iso3": "CHL",
+        "name": "Directorio Oficial de Establecimientos Educacionales 2026",
+        "publisher": "Centro de Estudios, Ministerio de Educación (MINEDUC), Chile",
+        "url": "https://datosabiertos.mineduc.cl/directorio-de-establecimientos-educacionales/",
+        "download_urls": [
+          "https://datosabiertos.mineduc.cl/wp-content/uploads/2026/12/Directorio-EE-oficial-2026.rar"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2026,
+        "notes": "Functioning establishments (ESTADO_ESTAB = 1) as of 30 April 2026, minus those whose only enrolled teaching code is parvularia; about 1,200 functioning establishments without enrolment have no teaching codes and are kept with level unknown (some are kindergartens). Coordinates are approximate (referencial), and básica (grades 1-8) is coded primary."
+      },
+      "build": {
+        "n_schools": 11640,
+        "n_bad_coordinates": 38,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "private": 6585,
+          "public": 5055
+        },
+        "by_mgmt_type": {
+          "private_government_dependent": 5386,
+          "public": 5055,
+          "private_independent": 1199
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 12513,
+      "n_osm_matched": 9699,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 143,
+        "n_agree": 137,
+        "share_agree": 0.958
+      }
+    },
+    "in_udise": {
+      "meta": {
+        "source": "in_udise",
+        "country_iso3": "IND",
+        "name": "UDISE+ Basic Details of Schools (India Data Portal copy)",
+        "publisher": "India Data Portal (ISB Bharti Institute of Public Policy), from UDISE+, Ministry of Education",
+        "url": "https://ckandev.indiadataportal.com/dataset/udise/resource/457fddf1-982f-4c85-855d-5095578accc1",
+        "download_urls": [
+          "https://ckandev.indiadataportal.com/dataset/f1b2fdba-3b56-47ca-bfc6-819fc64b712a/resource/457fddf1-982f-4c85-855d-5095578accc1/download/basic-details-of-schools.csv"
+        ],
+        "licence": "ODC-BY",
+        "licence_url": "http://www.opendefinition.org/licenses/odc-by",
+        "reference_year": 2022,
+        "notes": "All operational recognised and unrecognised schools in UDISE+ for about 2021-22, every one with coordinates; the file has no pre-primary-only category, so nothing is dropped for scope. It is a third-party copy on a development server that is not refreshed, and recognised madrasas cannot be split into aided and unaided."
+      },
+      "build": {
+        "n_schools": 1372195,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 975891,
+          "private": 376884,
+          "religious": 19420
+        },
+        "by_mgmt_type": {
+          "public": 975891,
+          "private_independent": 302233,
+          "private_government_dependent": 77374,
+          "private_unspecified": 16697
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 37215,
+      "n_osm_matched": 18528,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 2184,
+        "n_agree": 2007,
+        "share_agree": 0.919
+      }
+    },
+    "jp_mlit": {
+      "meta": {
+        "source": "jp_mlit",
+        "country_iso3": "JPN",
+        "name": "National Land Numerical Information: school data (P29), FY2023",
+        "publisher": "Ministry of Land, Infrastructure, Transport and Tourism (MLIT), Japan",
+        "url": "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html",
+        "download_urls": [
+          "https://nlftp.mlit.go.jp/ksj/gml/data/P29/P29-23/P29-23_GML.zip"
+        ],
+        "licence": "CC BY 4.0 (cite: 国土数値情報（学校データ）, MLIT)",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2023,
+        "notes": "Elementary, lower and upper secondary, secondary education, compulsory education and special-needs schools, one point per campus; kindergartens, 認定こども園, universities, junior colleges, 高専, 専修学校 and 各種学校 are dropped, as are schools flagged closed. Private schools (manager 民間) cannot be split into government-dependent and independent, and the closure field carries an undocumented value 9 that is kept and flagged."
+      },
+      "build": {
+        "n_schools": 35364,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 32849,
+          "private": 2515
+        },
+        "by_mgmt_type": {
+          "public": 32849,
+          "private_unspecified": 2515
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 43690,
+      "n_osm_matched": 36227,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 2475,
+        "n_agree": 2449,
+        "share_agree": 0.9895
+      }
+    },
+    "kr_moe": {
+      "meta": {
+        "source": "kr_moe",
+        "country_iso3": "KOR",
+        "name": "National elementary, middle and high school location standard data (전국초중등학교위치표준데이터)",
+        "publisher": "Ministry of Education, Korea (data by the Korea Educational Facilities Safety Service), on data.go.kr",
+        "url": "https://www.data.go.kr/data/15021148/standard.do",
+        "download_urls": [
+          "https://www.data.go.kr/download/standard.json?publicDataPk=15021148&svcTableNm=tn_pubr_public_elesch_mskul_lc_svc&totalCount=12004&perPage=10000&page=1&colNmList=SCHOOL_ID&colNmList=SCHOOL_NM&colNmList=SCHOOL_SE&colNmList=FOND_TYPE&colNmList=BNHH_SE&colNmList=OPER_STTUS&colNmList=LATITUDE&colNmList=LONGITUDE&colNmList=REFERENCE_DATE",
+          "https://www.data.go.kr/download/standard.json?publicDataPk=15021148&svcTableNm=tn_pubr_public_elesch_mskul_lc_svc&totalCount=12004&perPage=10000&page=2&colNmList=SCHOOL_ID&colNmList=SCHOOL_NM&colNmList=SCHOOL_SE&colNmList=FOND_TYPE&colNmList=BNHH_SE&colNmList=OPER_STTUS&colNmList=LATITUDE&colNmList=LONGITUDE&colNmList=REFERENCE_DATE"
+        ],
+        "licence": "Free use without restriction (data.go.kr public data, 이용허락범위 제한 없음)",
+        "licence_url": "https://www.data.go.kr/ugs/selectPortalPolicyView.do",
+        "reference_year": 2026,
+        "notes": "Every elementary, middle and high school approved under the Elementary and Secondary Education Act (reference date 2026-10-01), with branch schools (분교) as separate points; special schools and kindergartens are not in this dataset. Most private secondary schools are publicly subsidised, but no field shows it, so private schools are private_unspecified."
+      },
+      "build": {
+        "n_schools": 12004,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 10344,
+          "private": 1660
+        },
+        "by_mgmt_type": {
+          "public": 10344,
+          "private_unspecified": 1660
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 13173,
+      "n_osm_matched": 11588,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 73,
+        "n_agree": 72,
+        "share_agree": 0.9863
+      }
+    },
+    "mx_sep": {
+      "meta": {
+        "source": "mx_sep",
+        "country_iso3": "MEX",
+        "name": "Catálogo de Centros de Trabajo (CCT)",
+        "publisher": "Secretaría de Educación Pública (SEP), Sistema de Información y Gestión Educativa (SIGED)",
+        "url": "https://www.siged.sep.gob.mx/SIGED/datos_abiertos.html",
+        "download_urls": [
+          "https://api.siged.sep.gob.mx/CoreServices/servicios/archivo/buscarArchivos/grupo=CCTS&id=4",
+          "https://api.siged.sep.gob.mx/CoreServices/servicios/archivo/buscarArchivos/grupo=CCTS&id=3",
+          "https://api.siged.sep.gob.mx/CoreServices/servicios/archivo/buscarArchivos/grupo=CCTS&id=5",
+          "http://crt.sectigo.com/EntrustOVTLSIssuingRSACA2.crt"
+        ],
+        "licence": "CC BY 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2026,
+        "notes": "Active CCTs of type ESCUELA at primaria, secundaria, media superior and CAM (special education), collapsed to one point per building (INMUEBLE_CV_INMUEBLE) and control; USAER support units, preescolar/inicial-only buildings, superior, job training and offices are dropped, and private schools stay private_unspecified because the SUBSIDIO subcontrol is not used."
+      },
+      "build": {
+        "n_schools": 139700,
+        "n_bad_coordinates": 748,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 122692,
+          "private": 17008
+        },
+        "by_mgmt_type": {
+          "public": 122692,
+          "private_unspecified": 17008
+        },
+        "n_cct_rows": 602673,
+        "by_level": {
+          "primary": 78608,
+          "secondary": 50323,
+          "multiple": 9250,
+          "unknown": 1519
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 39625,
+      "n_osm_matched": 26121,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 856,
+        "n_agree": 837,
+        "share_agree": 0.9778
+      }
+    },
+    "ng_grid3": {
+      "meta": {
+        "source": "ng_grid3",
+        "country_iso3": "NGA",
+        "name": "GRID3 Nigeria education facilities (version 2)",
+        "publisher": "GRID3 Nigeria, on the Humanitarian Data Exchange (HDX)",
+        "url": "https://data.humdata.org/dataset/nigeria-education-facilities",
+        "download_urls": [
+          "https://data.humdata.org/dataset/ec228c18-8edc-4f3c-94c9-a6b946af7229/resource/1a064a21-ffcf-4fb8-a0a6-5cf811d94664/download/nga_education.zip"
+        ],
+        "licence": "CC BY 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2020,
+        "notes": "Primary, secondary and mixed schools from GRID3's compiled facility list (field collection plus NMIS, OSGOF and partner surveys; HDX date 2020, file built November 2021); pre-primary, tertiary and informal (adult or vocational) facilities are dropped. Category 'Other' is kept with level unknown, and private schools cannot be split into government-aided and independent."
+      },
+      "build": {
+        "n_schools": 102368,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 72421,
+          "private": 27057,
+          "religious": 2102,
+          "unknown": 764,
+          "community": 24
+        },
+        "by_mgmt_type": {
+          "public": 72421,
+          "private_unspecified": 29183,
+          "unknown": 764
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 3712,
+      "n_osm_matched": 1825,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 103,
+        "n_agree": 85,
+        "share_agree": 0.8252
+      }
+    },
+    "pe_escale": {
+      "meta": {
+        "source": "pe_escale",
+        "country_iso3": "PER",
+        "name": "Padrón de Servicios Educativos (Padron_web)",
+        "publisher": "Ministerio de Educación del Perú (MINEDU), Unidad de Estadística, ESCALE",
+        "url": "https://escale.minedu.gob.pe/uee/-/document_library_display/GMv7/view/958881",
+        "download_urls": [
+          "https://escale.minedu.gob.pe/documents/10156/958881/Padron_web_20261125.zip"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2026,
+        "notes": "Active escolarizada services at primaria, secundaria and básica especial, collapsed to one point per local educativo (CODLOCAL), with inicial services folded into those locales; inicial-only locales, adult (básica alternativa), CETPRO and higher education are dropped. Coordinates are reported by DRE/UGEL offices, and MINEDU states no licence for the file."
+      },
+      "build": {
+        "n_schools": 44681,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 34555,
+          "private": 9754,
+          "religious": 247,
+          "community": 125
+        },
+        "by_mgmt_type": {
+          "public": 34555,
+          "private_independent": 9559,
+          "private_government_dependent": 567
+        },
+        "file": "Padron_web_20261125.zip",
+        "n_service_rows": 181006,
+        "by_level": {
+          "primary": 28544,
+          "multiple": 10767,
+          "secondary": 5367,
+          "unknown": 3
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 46773,
+      "n_osm_matched": 39912,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 766,
+        "n_agree": 574,
+        "share_agree": 0.7493
+      }
+    },
+    "us_nces": {
+      "meta": {
+        "source": "us_nces",
+        "country_iso3": "USA",
+        "name": "NCES EDGE public school locations 2024-25 and Private School Universe Survey 2023-24",
+        "publisher": "National Center for Education Statistics (NCES), U.S. Department of Education",
+        "url": "https://nces.ed.gov/programs/edge/Geographic/SchoolLocations",
+        "download_urls": [
+          "https://nces.ed.gov/programs/edge/data/EDGE_GEOCODE_PUBLICSCH_2425.zip",
+          "https://nces.ed.gov/surveys/pss/zip/pss2324_pu_csv.zip"
+        ],
+        "licence": "Public domain (U.S. federal government work)",
+        "licence_url": "https://www.usa.gov/government-copyright",
+        "reference_year": 2025,
+        "notes": "Public schools are every operational school in the EDGE 2024-25 geocode file (no type or grade field, so pre-K-only, adult and other non-standard public schools cannot be removed and public level is 'unknown'); private schools are PSS 2023-24 schools without kindergarten-terminal ones, with level from the PSS three-way LEVEL (elementary, secondary, combined)."
+      },
+      "build": {
+        "n_schools": 122267,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 102178,
+          "religious": 14405,
+          "private": 5684
+        },
+        "by_mgmt_type": {
+          "public": 102178,
+          "private_independent": 20089
+        },
+        "n_public": 102178,
+        "n_private": 20089
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 140917,
+      "n_osm_matched": 86531,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 17141,
+        "n_agree": 16789,
+        "share_agree": 0.9795
+      }
+    }
+  },
+  "n_osm": 1419681,
+  "n_osm_matched": 230431,
+  "n_register": 1840219,
+  "n_combined": 3029469,
+  "register_countries": [
+    "CHL",
+    "IND",
+    "JPN",
+    "KOR",
+    "MEX",
+    "NGA",
+    "PER",
+    "USA"
+  ]
+}

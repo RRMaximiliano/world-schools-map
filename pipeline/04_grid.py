@@ -123,7 +123,8 @@ def main() -> None:
     con.register("popt", {"iso": np.array(keys, dtype=object), "pop": np.array([pop[k]["pop"] for k in keys], dtype=np.int64),
                           "pop_year": np.array([pop[k]["pop_year"] for k in keys], dtype=np.int64),
                           "wb_region": np.array([pop[k]["wb_region"] for k in keys], dtype=object)})
-    con.execute(f"""CREATE TABLE bc AS SELECT country_iso3 AS iso, {agg} FROM s GROUP BY 1""")
+    con.execute(f"""CREATE TABLE bc AS SELECT country_iso3 AS iso, {agg},
+        count(*) FILTER (source = 'osm') AS n_osm, count(*) FILTER (source <> 'osm') AS n_register FROM s GROUP BY 1""")
     con.execute(f"""COPY (SELECT bc.*, round(known / n, 4) AS share_known,
             CASE WHEN known > 0 THEN round(priv / known, 4) END AS share_private_broad,
             CASE WHEN known > 0 THEN round(privn / known, 4) END AS share_private_narrow,

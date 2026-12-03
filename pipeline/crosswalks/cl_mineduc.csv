@@ -1,0 +1,6 @@
+value,mgmt_type,group,note
+1,public,public,Municipal (corporación municipal or DAEM)
+5,public,public,Servicio Local de Educación Pública (SLEP)
+2,private_government_dependent,private,Particular Subvencionado: privately run with state per-pupil subsidy
+3,private_independent,private,Particular Pagado: fee-paying without subsidy
+4,private_government_dependent,private,Corporación de Administración Delegada (DL 3166): state-funded schools run by private corporations

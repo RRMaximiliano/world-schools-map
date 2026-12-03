@@ -18,7 +18,8 @@ Steps
    the area (relation, then way, then node), then the lowest OSM ID. If the kept record has no operator:type and the
    dropped duplicate has one, the kept record takes it (same school, logged as a merge).
 
-Outputs data/processed/schools.parquet       common schema + extras, one row per deduplicated school (not in git)
+Outputs data/processed/schools_osm.parquet   common schema + extras, one row per deduplicated OSM school (not in git);
+                                             03b_registers.py combines it with official registers into schools.parquet
         data/processed/stats_schools.json
         data/processed/operator_type_values.csv  every raw operator:type value, its class and count
         data/logs/drops_schools.csv
@@ -186,7 +187,7 @@ def main() -> None:
                  CASE WHEN s.optype IS NULL THEN 'untagged' ELSE coalesce(x.osm_group, 'unmapped') END AS osm_group)
         FROM schools s LEFT JOIN xw x ON normv(s.optype) = x.value""")
 
-    out = PROCESSED / "schools.parquet"
+    out = PROCESSED / "schools_osm.parquet"
     con.execute(f"""COPY (
         SELECT '{SOURCE}' AS source, source_id, country_iso3, round(lat, 6) AS lat, round(lon, 6) AS lon, level,
                optype AS mgmt_type_raw, mgmt_type, {snap_year} AS year,

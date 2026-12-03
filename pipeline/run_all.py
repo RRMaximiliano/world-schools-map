@@ -11,13 +11,13 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STEPS = ["01_download.py", "02_countries.py", "03_schools.py", "04_grid.py", "04b_points.py", "05_site.py", "06_checks.py"]
+STEPS = ["01_download.py", "02_countries.py", "03_schools.py", "03b_registers.py", "04_grid.py", "04b_points.py", "05_site.py", "06_checks.py"]
 
 
 def main() -> None:
     for step in STEPS:
         args = [sys.executable, str(HERE / step)]
-        if step == "01_download.py" and "--refresh" in sys.argv:
+        if step in ("01_download.py", "03b_registers.py") and "--refresh" in sys.argv:
             args.append("--refresh")
         print(f"== {step}", flush=True)
         t = time.time()

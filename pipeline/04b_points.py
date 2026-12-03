@@ -3,9 +3,10 @@
 Each point carries:
   c   category: 0 public, 1 private (operator:type in the 'private' group), 2 religious, 3 community or NGO/non-profit,
       4 unknown (untagged, ambiguous or unmapped operator:type)
-  id  OSM element, e.g. way/123 (for a link to openstreetmap.org)
+  id  OSM element, e.g. way/123 (for a link to openstreetmap.org), or the register's own ID
+  s   register source id (only for schools from an official register)
   nm  name (first 80 characters), if any
-  op  raw operator:type value (first 40 characters), if any
+  op  raw operator:type value, or the register's raw management value (first 40 characters), if any
   lv  level, if known
 
 Input   data/processed/schools.parquet
@@ -35,13 +36,15 @@ def main() -> None:
                  WHEN osm_group = 'religious' THEN 2
                  WHEN osm_group IN ('community', 'ngo_nonprofit') THEN 3
                  ELSE 4 END AS c,
-            left(name, 80) AS nm, left(mgmt_type_raw, 40) AS op, nullif(level, 'unknown') AS lv
-        FROM s ORDER BY source_id""").fetchall()
+            left(name, 80) AS nm, left(mgmt_type_raw, 40) AS op, nullif(level, 'unknown') AS lv, source
+        FROM s ORDER BY source, source_id""").fetchall()
     ndjson = INTERIM / "points.ndjson"
     counts = [0] * len(CATS)
     with open(ndjson, "w", encoding="utf-8") as f:
-        for lon, lat, sid, c, nm, op, lv in rows:
+        for lon, lat, sid, c, nm, op, lv, src in rows:
             p = {"c": c, "id": sid}
+            if src != "osm":
+                p["s"] = src  # register source id; the page names it and drops the OpenStreetMap link
             if nm:
                 p["nm"] = nm
             if op:
