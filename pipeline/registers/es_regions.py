@@ -1,13 +1,16 @@
 """Spain: regional open school directories (Spain has no national open file with coordinates).
 
-Covered: Catalonia (CT), Comunitat Valenciana (VC), Andalucía (AN), Castilla y León (CL) and Comunidad de Madrid (MD),
-the regions whose open directory gives both coordinates and a public/private field. Not covered: Galicia (the open
-data portal abertos.xunta.gal did not answer), Euskadi (the only open geodata found is a 2019 file of public centres),
-and every other region (not checked).
+Covered: Catalonia (CT), Comunitat Valenciana (VC), Andalucía (AN), Castilla y León (CL), Comunidad de Madrid (MD),
+Navarra (NC), Euskadi (PV), Galicia (GA), Aragón (AR), Illes Balears (IB) and Canarias (CN), the regions whose open
+directory gives both coordinates and a public/private field. Not covered (reasons in META notes): Cantabria
+(non-commercial licence), Extremadura, Asturias, Castilla-La Mancha, Murcia, La Rioja, Ceuta and Melilla.
 
 source_id is '<ISO 3166-2:ES region code>:<centre code>' and mgmt_type_raw is '<region>|<value>', with '|CIF R' or
 '|NIF R' appended where the titular's tax ID starts with R (congregaciones e instituciones religiosas), which sets the
 group to religious; Catalonia's raw value carries the titularity name instead (its codes 23-25 are religious owners).
+Euskadi's raw value carries its undocumented dependencia code (DEPE); it gives no concierto status, so its private
+centres are private_unspecified. Illes Balears shows concierto only in a private centre's type, which its raw value
+carries.
 
 Scope. Kept: centres teaching primaria, ESO, bachillerato, FP básica or grado medio (upper-secondary vocational), or
 special education (educación especial). Dropped as register_out_of_scope: infant-only centres, adult education, official
@@ -15,13 +18,17 @@ language schools, music, dance, arts and sports schools (régimen especial), hig
 hospital classrooms, second-chance training units (PFI in Catalonia, UFIL in Madrid). How each region shows scope:
   CT  study flags per centre (EPRI; ESO, BATX, CFPM, IFE; EE; ESTR = foreign curriculum, level unknown).
   AN  per-stage enrolment flags by sector (pub_ / priv_c_ concertado / priv_noc_ no concertado).
-  VC, CL, MD  the generic centre type only (TYPES below); a private FP centre may teach grado superior only and is
-      kept anyway, because the type does not say which cycles it runs.
-Level: primary, secondary, multiple when both; special-education-only and foreign-curriculum centres are unknown.
-Madrid gives ETRS89 UTM zone 30N coordinates, converted here with the Krüger series (sub-millimetre in the zone).
+  NC  'Sí'/'No' flag per study (NC_STAGES); IB  list of stages per centre (IB_STAGES).
+  VC, CL, MD, PV, GA, AR, CN  the generic centre type only (TYPES below); a private FP centre may teach grado superior
+      only and is kept anyway, because the type does not say which cycles it runs.
+Level: primary, secondary, multiple when both; special-education-only and foreign-curriculum centres are unknown, and
+so are generic private types (Galicia CPR, Aragón 'varias enseñanzas').
+Coordinates: Madrid, Navarra (SITNA), Euskadi and Aragón give ETRS89 UTM zone 30N, converted here with the Krüger
+series (sub-millimetre in the zone); the others give WGS84 degrees (Canarias too, so no REGCAN95 conversion is needed).
 """
 from __future__ import annotations
 
+import functools
 import math
 
 import duckdb
@@ -43,37 +50,72 @@ URLS = {
            "exports/csv?delimiter=%3B&lang=es"),
     "MD": ("https://datos.comunidad.madrid/dataset/c750856d-3166-4dac-8e80-d1b824c968b5/resource/"
            "28d60557-1d73-4281-ab08-6cfd3b2f5f83/download/centros_educativos.csv"),
+    "NC": ("https://datosabiertos.navarra.es/dataset/37044915-b9fe-47f6-8e1e-f6bb9a3e1cc8/resource/"
+           "68bf4158-9db6-4dc4-9e37-a45f0bf12fbd/download/centros-educativos-2026-2027.csv"),
+    "PV": ("https://opendata.euskadi.eus/contenidos/ds_localizaciones/centros_docentes_no_universit/es_euskadi/"
+           "adjuntos/dirgennouniv.csv"),
+    "AR": "https://opendata.aragon.es/GA_OD_Core/download?resource_id=167&formato=csv",
+    "IB": "https://intranet.caib.es/opendatacataleg/datastore/dump/cebbad85-6531-4e2d-a240-f88465f2070e",
+    "CN": ("https://datos.canarias.es/catalogos/general/dataset/f6b15811-014b-46f7-a858-fe48b062ed05/resource/"
+           "b5e08adf-841b-4ba5-a599-4339e772d792/download/centros.csv"),
 }
+# Galicia: the open-data portal's download is the Consellería's search export, one CSV per province.
+GA_PROVINCES = ("15", "27", "32", "36")
+for _p in GA_PROVINCES:
+    URLS[f"GA{_p}"] = ("https://www.edu.xunta.gal/centroseducativos/BuscaCentros.do?campoDeControl=S&centrarMapa=N"
+                       f"&concello&provincia={_p}&d-148912-e=1&ensinoPrincipal=0&DIALOG-EVENT-buscar=Buscar"
+                       "&listaGpsCentros=&codigo=&plan=&listaGpsXY=&6578706f7274=1&nivelZoom=8&tipoCentro"
+                       "&titularidade=&nome=&listaGpsNomes=&rexime=")
 FILES = {"CT": "ct_kvmv-ahh4_2026-2027.csv", "VC": "vc_centros-docentes.csv", "AN": "an_da_centros_2024-2025.csv",
-         "CL": "cl_directorio-de-centros-docentes.csv", "MD": "md_centros_educativos.csv"}
+         "CL": "cl_directorio-de-centros-docentes.csv", "MD": "md_centros_educativos.csv",
+         "NC": "nc_centros-educativos-2026-2027.csv", "PV": "pv_dirgennouniv.csv",
+         "AR": "ar_ga_od_core_167.csv", "IB": "ib_directori-centres-educatius.csv", "CN": "cn_centros.csv",
+         **{f"GA{p}": f"ga_centros_provincia-{p}.csv" for p in GA_PROVINCES}}
 REGION_NAMES = {"CT": "Catalonia", "VC": "Comunitat Valenciana", "AN": "Andalucía", "CL": "Castilla y León",
-                "MD": "Comunidad de Madrid"}
-# Year each file describes (the school year it starts in).
-YEARS = {"CT": 2026, "VC": 2026, "AN": 2024, "CL": 2026, "MD": 2026}
+                "MD": "Comunidad de Madrid", "NC": "Comunidad Foral de Navarra", "PV": "Euskadi", "GA": "Galicia",
+                "AR": "Aragón", "IB": "Illes Balears", "CN": "Canarias"}
+# Year each file describes (the school year it starts in). NC, PV, GA, IB and CN are current directories downloaded
+# in the 2026/27 school year; Aragón's annual layer carries no date and is taken as current.
+YEARS = {"CT": 2026, "VC": 2026, "AN": 2024, "CL": 2026, "MD": 2026, "NC": 2026, "PV": 2026, "GA": 2026,
+         "AR": 2026, "IB": 2026, "CN": 2026}
 
 META = {
     "source": "es_regions",
     "country_iso3": "ESP",
-    "name": "Regional directories of non-university education centres (5 autonomous communities)",
+    "name": "Regional directories of non-university education centres (11 autonomous communities)",
     "publisher": ("Generalitat de Catalunya; Generalitat Valenciana; Junta de Andalucía; Junta de Castilla y León; "
-                  "Comunidad de Madrid (education departments)"),
+                  "Comunidad de Madrid; Gobierno de Navarra; Gobierno Vasco; Xunta de Galicia; Gobierno de Aragón; "
+                  "Govern de les Illes Balears; Gobierno de Canarias (education departments)"),
     "url": "https://analisi.transparenciacatalunya.cat/d/kvmv-ahh4",
-    "download_urls": [URLS[r] for r in ("CT", "VC", "AN", "CL", "MD")],
+    "download_urls": list(URLS.values()),
     "licence": ("Catalonia: 'See Terms of Use' (Generalitat open data terms); Comunitat Valenciana: CC BY; Andalucía: "
-                "CC BY 4.0; Castilla y León: CC BY 4.0 ES; Comunidad de Madrid: CC BY 4.0"),
+                "CC BY 4.0; Castilla y León: CC BY 4.0 ES; Comunidad de Madrid: CC BY 4.0; Navarra: CC BY 4.0; "
+                "Euskadi: CC BY 4.0; Galicia: CC BY-SA 4.0; Aragón: CC BY 4.0; Illes Balears: CC BY; "
+                "Canarias: CC BY 4.0"),
     "licence_url": None,
     "reference_year": 2026,
-    "coverage": "Catalonia, Comunitat Valenciana, Andalucía, Castilla y León and Comunidad de Madrid",
-    "notes": ("Partial coverage of Spain: only Catalonia (2026/27), Comunitat Valenciana (Nov 2026), Andalucía "
-              "(2024/25), Castilla y León (2026) and Comunidad de Madrid (May 2026); all other regions are missing. "
-              "Centres teaching primary, ESO, bachillerato, FP básica or grado medio, or special education; Catalonia "
-              "does not identify concertat schools, so its private schools are private_unspecified, and religious "
-              "ownership is marked only where the titularity field or the titular's tax ID shows it."),
+    "coverage": ("Catalonia, Comunitat Valenciana, Andalucía, Castilla y León, Comunidad de Madrid, Comunidad Foral de "
+                 "Navarra, Euskadi, Galicia, Aragón, Illes Balears and Canarias"),
+    "notes": ("Partial coverage of Spain: Catalonia (2026/27), Comunitat Valenciana (Nov 2026), Andalucía (2024/25), "
+              "Castilla y León (2026), Comunidad de Madrid (May 2026), Navarra (2026/27), Euskadi (Nov 2026), Galicia "
+              "(Dec 2026), Aragón (undated annual layer), Illes Balears (Nov 2026) and Canarias (Nov 2026). Missing: "
+              "Cantabria (excluded: non-commercial licence); Extremadura (no single file has both coordinates and "
+              "public/private status); Principado de Asturias (the open file has neither coordinates nor "
+              "titularity; the map service could not be reached); Castilla-La Mancha (only an HTML search engine, no "
+              "file); Región de Murcia (its only directory API, mapaescolar.murciaeduca.es, did not answer); La Rioja "
+              "(the IDErioja service could not be reached and dates from 2014); Ceuta and Melilla (the Ministry's "
+              "national registry export has no coordinates). Centres teaching primary, ESO, bachillerato, FP básica "
+              "or grado medio, or special education. Catalonia and Euskadi do not identify concertado schools, so "
+              "their private schools are private_unspecified; religious ownership is marked only where the "
+              "titularity field or the titular's tax ID shows it (Catalonia, Comunitat Valenciana, Madrid, Illes "
+              "Balears)."),
 }
 
 # Rough boxes per region (lon_min, lon_max, lat_min, lat_max).
 BBOX = {"CT": (0.1, 3.4, 40.4, 42.9), "VC": (-1.6, 0.6, 37.8, 40.85), "AN": (-7.6, -1.6, 35.9, 38.8),
-        "CL": (-7.1, -1.7, 40.0, 43.3), "MD": (-4.6, -3.0, 39.85, 41.2)}
+        "CL": (-7.1, -1.7, 40.0, 43.3), "MD": (-4.6, -3.0, 39.85, 41.2), "NC": (-2.6, -0.7, 41.85, 43.35),
+        "PV": (-3.5, -1.7, 42.4, 43.5), "GA": (-9.4, -6.7, 41.8, 43.8), "AR": (-2.2, 0.8, 39.8, 42.95),
+        "IB": (1.1, 4.4, 38.6, 40.15), "CN": (-18.2, -13.3, 27.6, 29.5)}
 
 # Catalonia study flags (column names in the Socrata CSV).
 CT_PRIMARY = ["epri"]
@@ -157,17 +199,109 @@ TYPES = {
         "CENTRO EDUCATIVO-TERAPÉUTICO": "unknown",
         "CENTRO DOCENTE EXTRANJERO EN ESPAÑA": "unknown",
     },
+    # Euskadi gives the acronym of the generic denomination (DGENRC), spelled out in the Department of Education's
+    # list of acronyms; CPIFP and IFP are not in that list (private integrated FP centre; public FP institute).
+    "PV": {
+        "CEIP": "primary",       # Colegio de Educación Infantil y Primaria
+        "CPEIP": "primary",      # Centro Privado de Educación Infantil y Primaria
+        "CPEP": "primary",       # Centro Privado de Educación Primaria
+        "IES": "secondary",      # Instituto de Educación Secundaria
+        "CPES": "secondary",     # Centro Privado de Educación Secundaria
+        "CIFP": "secondary",     # Centro Integrado de Formación Profesional
+        "CPIFP": "secondary",    # Centro Privado Integrado de Formación Profesional
+        "IFP": "secondary",      # Instituto de Formación Profesional
+        "IMFPB": "secondary",    # Instituto Municipal de Formación Profesional Básica
+        "CPFPB": "secondary",    # Centro Privado de Formación Profesional Básica
+        "CPI": "multiple",       # Centro Público Integral
+        "CPEIPS": "multiple",    # Centro Privado de Ed. Infantil, Primaria y Secundaria
+        "CPEPS": "multiple",     # Centro Privado de Educación Primaria y Secundaria
+        "CEE": "unknown",        # Colegio de Educación Especial
+        "CPEE": "unknown",       # Centro Privado de Educación Especial
+        "CPE": "unknown",        # Centro Privado Extranjero
+    },
+    # Galicia gives an acronym. CPR (centro privado) is the generic type of every private régimen-general centre, so
+    # its level is unknown and it is kept whole (it may include a few infant-only or adult-only private centres).
+    # The public FP-only centres (agroforestry, nautical-fishing and aquaculture schools) are kept like VC's.
+    "GA": {
+        "CEIP": "primary", "CEP": "primary", "CRA": "primary",
+        "IES": "secondary", "CIFP": "secondary",
+        "EFAG": "secondary",       # Escola Familiar Agraria (FP)
+        "CFEA": "secondary",       # Centro de Formación e Experimentación Agroforestal (FP)
+        "ESCO": "secondary",       # Escola Oficial Náutico-Pesqueira (FP)
+        "INSTITUTO": "secondary",  # Instituto Marítimo Pesqueiro do Atlántico (FP)
+        "IGAFA": "secondary",      # Instituto Galego de Formación en Acuicultura (FP)
+        "CPI": "multiple",
+        "CEE": "unknown", "CEEPR": "unknown", "CPREX": "unknown", "CPR": "unknown",
+    },
+    # Aragón: 'Centro Privado con varias Enseñanzas de Régimen General' does not say which stages, so level unknown.
+    "AR": {
+        "Colegio Público": "primary",
+        "Colegio de Educación Infantil y Primaria": "primary",
+        "Infantil y Primaria": "primary",
+        "Centro Privado de Educación Primaria": "primary",
+        "Instituto de Educación Secundaria (IES)": "secondary",
+        "Instituto de Educación Secundaria": "secondary",
+        "Sección de Instituto de Educación Secundaria": "secondary",
+        "Instituto de Formación Profesional": "secondary",
+        "Centro Público Integrado de Formación Profesional": "secondary",
+        "Centro Privado de Educación Secundaria": "secondary",
+        "Centro Privado de Formación Profesional Específica": "secondary",
+        "Centro Público Integrado": "multiple",
+        "Centro Integrado (Varias enseñanzas de Régimen General)": "multiple",
+        "Centro Privado con varias Enseñanzas de Régimen General": "unknown",
+        "Colegio Público de Educación Especial": "unknown",
+        "Centro Privado de Educación  Especial": "unknown",
+        "Centro Docente Privado Extranjero en España": "unknown",
+    },
+    # Canarias: acronym (DesEtapaCentro).
+    "CN": {
+        "CEIP": "primary", "CEP": "primary", "CPEIP": "primary",
+        "IES": "secondary", "CIFP": "secondary", "CIPFP": "secondary", "CPES": "secondary", "CPEIS": "secondary",
+        "CPFP": "secondary", "CPFPED": "secondary", "IFPA": "secondary", "IFPMP": "secondary",
+        "CEO": "multiple",         # Centro de Educación Obligatoria (infantil to ESO)
+        "CPEIPS": "multiple",
+        "CEE": "unknown", "CPEE": "unknown",
+        "CPDEM": "unknown", "CPDEP": "unknown",   # foreign private centres (mixed, pure)
+    },
 }
+
+# Illes Balears stage list (nomEtapa, comma-separated): kept stages by level. Adult-education centres and the
+# municipal infant schools are out of scope whatever stages they list. The private/public flag is esPublic; concierto
+# shows only in the type of a private centre, so the type is part of a private centre's raw value.
+IB_STAGES = {"primary": ["Educació primària"],
+             "secondary": ["Educació secundària obligatòria", "Batxillerat", "Formació professional de grau bàsic",
+                           "Grau mitjà", "Programes de qualificació professional inicial"],
+             "special": ["Educació especial: Educació bàsica", "Educació especial: transició a la vida adulta",
+                         "Educació especial: Educació infantil"]}
+IB_OUT_TYPES = ["Centre d'educació de persones adultes", "Centre privat d'educació de persones adultes",
+                "Escola infantil (entitats locals)"]
+
+# Navarra stage flags ('Sí'/'No'), by level. 'Formación Profesional - Especial' is not a kept stage: it marks the
+# FP specialisation courses (it is set for higher-only FP and art schools). Every other study flag is listed in the
+# drop detail. Private sports schools ('C. Pri. ED ...', enseñanzas deportivas) are flagged as FP grado medio and
+# are dropped by that name prefix.
+NC_STAGES = {"primary": ["Infantil 2º ciclo y Primaria (4-12 años)"],
+             "secondary": ["Educación Secundaria Obligatoria", "Bachillerato", "Formación Profesional - Básica",
+                           "Formación Profesional - Grado Medio"],
+             "special": ["Educación Especial"]}
+NC_OTHER = ["Primer Ciclo de Educación Infantil (0-3 años)", "Formación Profesional - Grado Superior",
+            "Formación Profesional - Especial", "Formación Personas Adultas", "Idiomas", "Música", "Danza",
+            "Escuela de Arte", "Enseñanzas Superiores de Diseño", "Euskera", "Pruebas de acceso"]
 
 
 def fetch(refresh: bool) -> None:
-    for r in ("CT", "VC", "AN", "CL", "MD"):
+    for r in URLS:
         common.fetch(URLS[r], raw_dir(META) / FILES[r], refresh=refresh,
-                     note=f"{REGION_NAMES[r]} directory of education centres")
+                     note=f"{REGION_NAMES[r[:2]]} directory of education centres")
 
 
 def utm30_to_lonlat(e: float, n: float) -> tuple[float, float]:
-    """ETRS89 / UTM zone 30N (EPSG:25830) -> (lon, lat) in degrees, Krüger series on GRS80."""
+    """ETRS89 / UTM zone 30N (EPSG:25830) -> (lon, lat) in degrees."""
+    return utm_to_lonlat(e, n, 30)
+
+
+def utm_to_lonlat(e: float, n: float, zone: int) -> tuple[float, float]:
+    """UTM north zone on GRS80 (ETRS89 EPSG:258zz; REGCAN95 zone 28N, EPSG:4083) -> (lon, lat), Krüger series."""
     a, f, k0 = 6378137.0, 1 / 298.257222101, 0.9996
     nn = f / (2 - f)
     big_a = a / (1 + nn) * (1 + nn ** 2 / 4 + nn ** 4 / 64)
@@ -178,7 +312,7 @@ def utm30_to_lonlat(e: float, n: float) -> tuple[float, float]:
     eta1 = eta - sum(b * math.cos(2 * j * xi) * math.sinh(2 * j * eta) for j, b in enumerate(beta, 1))
     chi = math.asin(math.sin(xi1) / math.cosh(eta1))
     lat = chi + sum(d * math.sin(2 * j * chi) for j, d in enumerate(delta, 1))
-    lon = math.radians(-3.0) + math.atan2(math.sinh(eta1), math.cos(xi1))
+    lon = math.radians(6.0 * zone - 183.0) + math.atan2(math.sinh(eta1), math.cos(xi1))
     return math.degrees(lon), math.degrees(lat)
 
 
@@ -250,9 +384,121 @@ def _castilla_leon(con, log: DropLog) -> None:
     _log_scope(con, log, "cl")
 
 
+def _utm_functions(con) -> None:
+    """SQL functions utm30_lon/lat (easting, northing) -> degrees."""
+    for z in (30,):
+        con.create_function(f"utm{z}_lon", functools.partial(lambda z, e, n: utm_to_lonlat(e, n, z)[0], z),
+                            [DOUBLE, DOUBLE], DOUBLE)
+        con.create_function(f"utm{z}_lat", functools.partial(lambda z, e, n: utm_to_lonlat(e, n, z)[1], z),
+                            [DOUBLE, DOUBLE], DOUBLE)
+
+
+def _navarra(con, log: DropLog) -> None:
+    con.execute(f"CREATE OR REPLACE TABLE nc_raw AS SELECT * FROM {_csv('NC')}")
+    cols = {r[0] for r in con.execute("DESCRIBE nc_raw").fetchall()}
+    flags = [c for cs in NC_STAGES.values() for c in cs] + NC_OTHER
+    need = {"Código", "Naturaleza", "Nombre corto", "Coordenada X (SITNA)", "Coordenada Y (SITNA)", *flags}
+    assert need <= cols, f"es_regions NC: missing columns {sorted(need - cols)}"
+    q = lambda c: '"' + c + '"'  # noqa: E731
+    has = lambda cs: "(" + " OR ".join(f"trim({q(c)}) = 'Sí'" for c in cs) + ")"  # noqa: E731
+    prim, sec, ee = has(NC_STAGES["primary"]), has(NC_STAGES["secondary"]), has(NC_STAGES["special"])
+    sports = "\"Nombre corto\" LIKE 'C. Pri. ED %'"
+    studies = "concat_ws('+', " + ", ".join(f"CASE WHEN trim({q(c)}) = 'Sí' THEN '{c}' END" for c in flags) + ")"
+    con.execute(f"""CREATE OR REPLACE TABLE nc AS SELECT 'NC:' || trim("Código") AS sid,
+            trim("Nombre corto") AS name, 'NC|' || trim(Naturaleza) AS raw,
+            CASE WHEN {prim} AND {sec} THEN 'multiple' WHEN {prim} THEN 'primary' WHEN {sec} THEN 'secondary'
+                 ELSE 'unknown' END AS level,
+            CASE WHEN ({prim} OR {sec} OR {ee}) AND NOT ({sports}) THEN 'keep' ELSE 'out' END AS kind,
+            CASE WHEN {sports} THEN 'private sports school (enseñanzas deportivas): ' ELSE '' END
+                || coalesce(nullif({studies}, ''), 'no studies listed') AS detail,
+            utm30_lat(try_cast("Coordenada X (SITNA)" AS DOUBLE), try_cast("Coordenada Y (SITNA)" AS DOUBLE)) AS lat,
+            utm30_lon(try_cast("Coordenada X (SITNA)" AS DOUBLE), try_cast("Coordenada Y (SITNA)" AS DOUBLE)) AS lon
+        FROM nc_raw""")
+    _log_scope(con, log, "nc")
+
+
+def _euskadi(con, log: DropLog) -> None:
+    con.execute(f"""CREATE OR REPLACE TABLE pv0 AS SELECT r.*, try_cast(r.COOR_X AS DOUBLE) AS ux,
+            try_cast(r.COOR_Y AS DOUBLE) AS uy FROM {_csv('PV', delim="';'", encoding="'latin-1'")} r""")
+    con.execute("""CREATE OR REPLACE TABLE pv AS SELECT 'PV:' || trim(r.CCEN) AS sid,
+            trim(trim(r.DGENRC) || ' ' || trim(r.NOM)) AS name,
+            'PV|' || trim(r.DTITUC) || '|DEPE=' || trim(r.DEPE) AS raw,
+            coalesce(t.level, 'unknown') AS level, CASE WHEN t.type IS NULL THEN 'out' ELSE 'keep' END AS kind,
+            coalesce(nullif(trim(r.DGENRC), ''), 'no type') || ' ' || trim(r.NOM) AS detail,
+            CASE WHEN r.ux > 0 AND r.uy > 0 THEN utm30_lat(r.ux, r.uy) END AS lat,
+            CASE WHEN r.ux > 0 AND r.uy > 0 THEN utm30_lon(r.ux, r.uy) END AS lon
+        FROM pv0 r LEFT JOIN types t ON t.region = 'PV' AND t.type = trim(r.DGENRC)""")
+    _log_scope(con, log, "pv")
+
+
+def _galicia(con, log: DropLog) -> None:
+    files = ", ".join(f"'{raw_dir(META) / FILES['GA' + p]}'" for p in GA_PROVINCES)
+    con.execute(f"""CREATE OR REPLACE TABLE ga0 AS SELECT r.*, try_cast(r.COORDENADA_X AS DOUBLE) AS cx,
+            try_cast(r.COORDENADA_Y AS DOUBLE) AS cy
+        FROM read_csv([{files}], header=true, all_varchar=true, delim=',') r""")
+    # The columns are labelled X and Y but hold latitude and longitude, in either order: latitude is the one inside
+    # Galicia's latitude band. Rows where neither is (placeholders 0/0 and -13.49/0) get no point.
+    con.execute("""CREATE OR REPLACE TABLE ga AS SELECT 'GA:' || trim(r."Código") AS sid, trim(r.Nome) AS name,
+            'GA|' || trim(r.TITULARIDADE) || '|concertado=' || trim(r.ENSINO_CONCERTADO) AS raw,
+            coalesce(t.level, 'unknown') AS level, CASE WHEN t.type IS NULL THEN 'out' ELSE 'keep' END AS kind,
+            trim(r."Tipo de centro") || ' ' || trim(r.Nome) AS detail,
+            CASE WHEN r.cx BETWEEN 41.5 AND 44 THEN r.cx WHEN r.cy BETWEEN 41.5 AND 44 THEN r.cy END AS lat,
+            CASE WHEN r.cx BETWEEN 41.5 AND 44 THEN r.cy WHEN r.cy BETWEEN 41.5 AND 44 THEN r.cx END AS lon
+        FROM ga0 r LEFT JOIN types t ON t.region = 'GA' AND t.type = trim(r."Tipo de centro")""")
+    _log_scope(con, log, "ga")
+
+
+def _aragon(con, log: DropLog) -> None:
+    # xcen/ycen are ETRS89 UTM 30N (srs 25830, or blank or 0 with values in the same range; the one row labelled
+    # 23030 has the publisher's own lon/lat computed as ETRS89 too). The file's longitud/latitud are not used: they
+    # equal this conversion except for one school that carries another centre's point.
+    con.execute(f"""CREATE OR REPLACE TABLE ar AS SELECT 'AR:' || trim(r.idcentrorc) AS sid,
+            trim(r.nombre_cen) AS name, 'AR|' || trim(r.naturaleza) AS raw,
+            coalesce(t.level, 'unknown') AS level, CASE WHEN t.type IS NULL THEN 'out' ELSE 'keep' END AS kind,
+            trim(r.tipo_centr) AS detail,
+            utm30_lat(try_cast(r.xcen AS DOUBLE), try_cast(r.ycen AS DOUBLE)) AS lat,
+            utm30_lon(try_cast(r.xcen AS DOUBLE), try_cast(r.ycen AS DOUBLE)) AS lon
+        FROM {_csv('AR', delim="','")} r
+        LEFT JOIN types t ON t.region = 'AR' AND t.type = trim(r.tipo_centr)""")
+    _log_scope(con, log, "ar")
+
+
+def _balears(con, log: DropLog) -> None:
+    # strict_mode=false: DuckDB's sniffer rejects this CKAN dump although every row has the 19 columns (checked
+    # against Python's csv reader: identical values).
+    con.execute(f"""CREATE OR REPLACE TABLE ib0 AS SELECT r.*,
+            list_transform(string_split(coalesce(r.nomEtapa, ''), ','), x -> trim(x)) AS stages
+        FROM {_csv('IB', delim="','", quote="'\"'", escape="'\"'", strict_mode='false')} r""")
+    has = lambda cs: "list_has_any(stages, [" + ", ".join("'" + c.replace("'", "''") + "'" for c in cs) + "])"  # noqa: E731
+    prim, sec, ee = has(IB_STAGES["primary"]), has(IB_STAGES["secondary"]), has(IB_STAGES["special"])
+    out_types = ", ".join("'" + t.replace("'", "''") + "'" for t in IB_OUT_TYPES)
+    con.execute(f"""CREATE OR REPLACE TABLE ib AS SELECT 'IB:' || trim(codiOficial) AS sid, trim(nom) AS name,
+            'IB|esPublic=' || trim(esPublic) || CASE WHEN trim(esPublic) = 'True' THEN ''
+                ELSE '|' || trim(tipusCentreNomCa) END
+                || CASE WHEN upper(trim(cif)) LIKE 'R%' THEN '|CIF R' ELSE '' END AS raw,
+            CASE WHEN {prim} AND {sec} THEN 'multiple' WHEN {prim} THEN 'primary' WHEN {sec} THEN 'secondary'
+                 ELSE 'unknown' END AS level,
+            CASE WHEN ({prim} OR {sec} OR {ee}) AND trim(tipusCentreNomCa) NOT IN ({out_types}) THEN 'keep'
+                 ELSE 'out' END AS kind,
+            trim(tipusCentreNomCa) || ': ' || coalesce(nullif(trim(nomEtapa), ''), 'no stages listed') AS detail,
+            try_cast(latitud AS DOUBLE) AS lat, try_cast(longitud AS DOUBLE) AS lon
+        FROM ib0""")
+    _log_scope(con, log, "ib")
+
+
+def _canarias(con, log: DropLog) -> None:
+    # Longitud/Latitud are WGS84 degrees (not REGCAN95 UTM), so no conversion is needed.
+    con.execute(f"""CREATE OR REPLACE TABLE cn AS SELECT 'CN:' || trim(r.Codigo) AS sid, trim(r.Denominacion) AS name,
+            'CN|' || trim(r.Naturaleza) || '|' || trim(r.Concierto) AS raw,
+            coalesce(t.level, 'unknown') AS level, CASE WHEN t.type IS NULL THEN 'out' ELSE 'keep' END AS kind,
+            trim(r.DescripcionEtapaCentro) AS detail,
+            try_cast(r.Latitud AS DOUBLE) AS lat, try_cast(r.Longitud AS DOUBLE) AS lon
+        FROM {_csv('CN', delim="','")} r
+        LEFT JOIN types t ON t.region = 'CN' AND t.type = trim(r.DesEtapaCentro)""")
+    _log_scope(con, log, "cn")
+
+
 def _madrid(con, log: DropLog) -> None:
-    con.create_function("utm30_lon", lambda e, n: utm30_to_lonlat(e, n)[0], [DOUBLE, DOUBLE], DOUBLE)
-    con.create_function("utm30_lat", lambda e, n: utm30_to_lonlat(e, n)[1], [DOUBLE, DOUBLE], DOUBLE)
     con.execute(f"""CREATE OR REPLACE TABLE md0 AS SELECT r.*, try_cast(r.UTM_X AS DOUBLE) AS ux,
             try_cast(r.UTM_Y AS DOUBLE) AS uy FROM {_csv('MD', delim="';'", encoding="'utf-8'")} r""")
     con.execute("""CREATE OR REPLACE TABLE md AS SELECT 'MD:' || trim(r.CODIGO) AS sid,
@@ -302,7 +548,9 @@ def build(log: DropLog) -> dict:
     src = META["source"]
     con = duckdb.connect()
     _types_table(con)
-    parts = {"CT": _catalonia, "VC": _valencia, "AN": _andalucia, "CL": _castilla_leon, "MD": _madrid}
+    _utm_functions(con)
+    parts = {"CT": _catalonia, "VC": _valencia, "AN": _andalucia, "CL": _castilla_leon, "MD": _madrid,
+             "NC": _navarra, "PV": _euskadi, "GA": _galicia, "AR": _aragon, "IB": _balears, "CN": _canarias}
     for region, fn in parts.items():
         fn(con, log)
     union = " UNION ALL ".join(f"SELECT '{r}' AS region, {YEARS[r]} AS year, sid, name, raw, level, lat, lon "

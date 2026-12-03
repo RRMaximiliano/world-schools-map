@@ -99,6 +99,38 @@ def write_points(con: duckdb.DuckDBPyConnection, table: str, meta: dict, log: Dr
     return {"n_schools": n, "n_bad_coordinates": len(bad), "n_repeated_ids": len(dups), "by_group": by, "by_mgmt_type": by_m}
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Type-only registers: full school lists with public/private status and a municipality, but no coordinates.
+# They add no schools. 03b_registers.py gives their type to OpenStreetMap schools in the same municipality whose
+# names match closely and uniquely. A type-only module sets META["kind"] = "type_only" and provides:
+#     fetch(refresh)                        downloads the register and the municipal boundaries it needs
+#     build(log) -> dict                    writes write_type_only(); returns its stats
+#     admin_codes(lat, lon) -> list         municipality code for each point (None outside), same codes as the register
+#     normalize(name) -> str                core of a school name for matching (generic words such as "school" removed)
+TYPE_ONLY_COLUMNS = ["source", "source_id", "country_iso3", "admin_code", "name", "level", "mgmt_type_raw",
+                     "mgmt_type", "year", "group"]
+
+
+def write_type_only(con: duckdb.DuckDBPyConnection, table: str, meta: dict, log: DropLog) -> dict:
+    """Validate and write a type-only register (no coordinates). Drops rows with no municipality or name."""
+    src = meta["source"]
+    con.execute("SET threads = 1")
+    cols = [r[0] for r in con.execute(f"DESCRIBE {table}").fetchall()]
+    missing = [c for c in TYPE_ONLY_COLUMNS if c not in cols]
+    assert not missing, f"{src}: missing columns {missing}"
+    for sid, in con.execute(f"SELECT source_id FROM {table} WHERE admin_code IS NULL OR name IS NULL OR trim(name) = '' ORDER BY 1").fetchall():
+        log.add(src, sid, "register_no_municipality_or_name", "")
+    con.execute(f"""CREATE OR REPLACE TABLE _ok AS SELECT * FROM {table}
+        WHERE admin_code IS NOT NULL AND name IS NOT NULL AND trim(name) <> ''
+        QUALIFY row_number() OVER (PARTITION BY source_id ORDER BY admin_code, name) = 1""")
+    out = out_path(src)
+    con.execute(f"""COPY (SELECT {', '.join('"group"' if c == 'group' else c for c in TYPE_ONLY_COLUMNS)} FROM _ok
+        ORDER BY source_id) TO '{out}' (FORMAT parquet, COMPRESSION zstd)""")
+    n = con.execute("SELECT count(*) FROM _ok").fetchone()[0]
+    by_m = dict(con.execute("SELECT mgmt_type, count(*) FROM _ok GROUP BY 1 ORDER BY 2 DESC").fetchall())
+    return {"n_schools": n, "by_mgmt_type": by_m, "n_municipalities": con.execute("SELECT count(DISTINCT admin_code) FROM _ok").fetchone()[0]}
+
+
 def modules():
     """All register modules in pipeline/registers, sorted by name."""
     here = Path(__file__).parent

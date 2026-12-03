@@ -37,3 +37,32 @@ AN|Público|público,public,public,Andalucía: public centre with public enrolme
 AN|Privado|concertado,private_government_dependent,private,Andalucía: private centre whose kept stages are all concertados
 AN|Privado|concertado+no concertado,private_government_dependent,private,Andalucía: private centre with concierto in some kept stages (typically not bachillerato); classed by its state-funded stages
 AN|Privado|no concertado,private_independent,private,Andalucía: private centre with no concierto in any kept stage
+NC|Público,public,public,Navarra: público
+NC|Concertado,private_government_dependent,private,Navarra: privado concertado (state-funded private; includes centres with concierto in some stages only)
+NC|Privado,private_independent,private,Navarra: privado (not concertado; the directory lists concertado centres separately)
+PV|DEPART. EDUCACIÓN|DEPE=11,public,public,Euskadi: public centre of the Department of Education
+PV|OTROS PÚBLICOS|DEPE=14,public,public,Euskadi: public centre of a municipality (dependencia 14: municipal FP básica institutes and music schools)
+PV|PRIVADA|DEPE=31,private_unspecified,private,Euskadi: private; the directory does not say which private centres are concertados (dependencia code 31 is undocumented)
+PV|PRIVADA|DEPE=32,private_unspecified,private,Euskadi: private; concierto status not given (undocumented dependencia code 32 groups the ikastolas and cooperatives by their names)
+PV|PRIVADA|DEPE=33,private_unspecified,private,Euskadi: private; concierto status not given (undocumented dependencia code 33 groups Catholic schools by their names but no titularity field or tax ID says so; not marked religious)
+PV|PRIVADA|DEPE=39,private_unspecified,private,Euskadi: private; concierto status not given (undocumented dependencia code 39: special-education associations)
+PV|PRIVADA|DEPE=3A,private_unspecified,private,Euskadi: private foreign school; concierto status not given (dependencia code 3A)
+GA|Pública|concertado=Non,public,public,Galicia: pública (Xunta or another public body)
+GA|Privada|concertado=Si,private_government_dependent,private,Galicia: privada with ensino concertado (state-funded private; concierto in at least one stage)
+GA|Privada|concertado=Non,private_independent,private,Galicia: privada without ensino concertado
+AR|Público,public,public,Aragón: público
+AR|Concertado,private_government_dependent,private,Aragón: privado concertado (state-funded private)
+AR|Privado,private_independent,private,Aragón: privado (not concertado; the layer lists concertado centres separately)
+CN|Público|Público,public,public,Canarias: público
+CN|Privado|Con niveles concertados,private_government_dependent,private,Canarias: privado with concierto in some or all stages (state-funded private)
+CN|Privado|Sin niveles concertados,private_independent,private,Canarias: privado with no concierto in any stage
+IB|esPublic=True,public,public,Illes Balears: públic
+IB|esPublic=False|Col·legi concertat,private_government_dependent,private,Illes Balears: col·legi concertat (state-funded private)
+IB|esPublic=False|Col·legi concertat|CIF R,private_government_dependent,religious,Illes Balears: col·legi concertat whose titular's tax ID starts with R (religious congregation or institution)
+IB|esPublic=False|Centre d'educació especial concertat,private_government_dependent,private,Illes Balears: concertat special-education centre (state-funded private)
+IB|esPublic=False|Centre d'educació especial concertat|CIF R,private_government_dependent,religious,Illes Balears: concertat special-education centre whose titular's tax ID starts with R
+IB|esPublic=False|Col·legi privat,private_independent,private,Illes Balears: col·legi privat (not concertat; the directory types concertat centres separately)
+IB|esPublic=False|Col·legi privat|CIF R,private_independent,religious,Illes Balears: col·legi privat (not concertat) whose titular's tax ID starts with R
+IB|esPublic=False|Centre privat de formació professional,private_independent,private,Illes Balears: private FP centre (not concertat)
+IB|esPublic=False|Centre privat d'educació especial,private_independent,private,Illes Balears: private special-education centre (not concertat)
+IB|esPublic=False|Centre docent estranger,private_independent,private,Illes Balears: foreign private school (not concertat)

@@ -107,65 +107,86 @@
       "meta": {
         "source": "es_regions",
         "country_iso3": "ESP",
-        "name": "Regional directories of non-university education centres (5 autonomous communities)",
-        "publisher": "Generalitat de Catalunya; Generalitat Valenciana; Junta de Andalucía; Junta de Castilla y León; Comunidad de Madrid (education departments)",
+        "name": "Regional directories of non-university education centres (11 autonomous communities)",
+        "publisher": "Generalitat de Catalunya; Generalitat Valenciana; Junta de Andalucía; Junta de Castilla y León; Comunidad de Madrid; Gobierno de Navarra; Gobierno Vasco; Xunta de Galicia; Gobierno de Aragón; Govern de les Illes Balears; Gobierno de Canarias (education departments)",
         "url": "https://analisi.transparenciacatalunya.cat/d/kvmv-ahh4",
         "download_urls": [
           "https://analisi.transparenciacatalunya.cat/resource/kvmv-ahh4.csv?$where=curs%3D%272026%2F2027%27&$limit=50000&$order=codi_centre",
           "https://dadesobertes.gva.es/dataset/68eb1d94-76d3-4305-8507-e1aab7717d0e/resource/1aa53c3a-4639-41aa-ac85-d58254c428c0/download/centros-docentes-de-la-comunitat-valenciana.csv",
           "https://www.juntadeandalucia.es/datosabiertos/portal/dataset/e039df22-4b82-4d0d-9884-0ab5952e24e4/resource/b5924e81-0b53-4418-9d93-b1f39ba1ef65/download/da_centros.csv",
           "https://analisis.datosabiertos.jcyl.es/api/explore/v2.1/catalog/datasets/directorio-de-centros-docentes/exports/csv?delimiter=%3B&lang=es",
-          "https://datos.comunidad.madrid/dataset/c750856d-3166-4dac-8e80-d1b824c968b5/resource/28d60557-1d73-4281-ab08-6cfd3b2f5f83/download/centros_educativos.csv"
+          "https://datos.comunidad.madrid/dataset/c750856d-3166-4dac-8e80-d1b824c968b5/resource/28d60557-1d73-4281-ab08-6cfd3b2f5f83/download/centros_educativos.csv",
+          "https://datosabiertos.navarra.es/dataset/37044915-b9fe-47f6-8e1e-f6bb9a3e1cc8/resource/68bf4158-9db6-4dc4-9e37-a45f0bf12fbd/download/centros-educativos-2026-2027.csv",
+          "https://opendata.euskadi.eus/contenidos/ds_localizaciones/centros_docentes_no_universit/es_euskadi/adjuntos/dirgennouniv.csv",
+          "https://opendata.aragon.es/GA_OD_Core/download?resource_id=167&formato=csv",
+          "https://intranet.caib.es/opendatacataleg/datastore/dump/cebbad85-6531-4e2d-a240-f88465f2070e",
+          "https://datos.canarias.es/catalogos/general/dataset/f6b15811-014b-46f7-a858-fe48b062ed05/resource/b5e08adf-841b-4ba5-a599-4339e772d792/download/centros.csv",
+          "https://www.edu.xunta.gal/centroseducativos/BuscaCentros.do?campoDeControl=S&centrarMapa=N&concello&provincia=15&d-148912-e=1&ensinoPrincipal=0&DIALOG-EVENT-buscar=Buscar&listaGpsCentros=&codigo=&plan=&listaGpsXY=&6578706f7274=1&nivelZoom=8&tipoCentro&titularidade=&nome=&listaGpsNomes=&rexime=",
+          "https://www.edu.xunta.gal/centroseducativos/BuscaCentros.do?campoDeControl=S&centrarMapa=N&concello&provincia=27&d-148912-e=1&ensinoPrincipal=0&DIALOG-EVENT-buscar=Buscar&listaGpsCentros=&codigo=&plan=&listaGpsXY=&6578706f7274=1&nivelZoom=8&tipoCentro&titularidade=&nome=&listaGpsNomes=&rexime=",
+          "https://www.edu.xunta.gal/centroseducativos/BuscaCentros.do?campoDeControl=S&centrarMapa=N&concello&provincia=32&d-148912-e=1&ensinoPrincipal=0&DIALOG-EVENT-buscar=Buscar&listaGpsCentros=&codigo=&plan=&listaGpsXY=&6578706f7274=1&nivelZoom=8&tipoCentro&titularidade=&nome=&listaGpsNomes=&rexime=",
+          "https://www.edu.xunta.gal/centroseducativos/BuscaCentros.do?campoDeControl=S&centrarMapa=N&concello&provincia=36&d-148912-e=1&ensinoPrincipal=0&DIALOG-EVENT-buscar=Buscar&listaGpsCentros=&codigo=&plan=&listaGpsXY=&6578706f7274=1&nivelZoom=8&tipoCentro&titularidade=&nome=&listaGpsNomes=&rexime="
         ],
-        "licence": "Catalonia: 'See Terms of Use' (Generalitat open data terms); Comunitat Valenciana: CC BY; Andalucía: CC BY 4.0; Castilla y León: CC BY 4.0 ES; Comunidad de Madrid: CC BY 4.0",
+        "licence": "Catalonia: 'See Terms of Use' (Generalitat open data terms); Comunitat Valenciana: CC BY; Andalucía: CC BY 4.0; Castilla y León: CC BY 4.0 ES; Comunidad de Madrid: CC BY 4.0; Navarra: CC BY 4.0; Euskadi: CC BY 4.0; Galicia: CC BY-SA 4.0; Aragón: CC BY 4.0; Illes Balears: CC BY; Canarias: CC BY 4.0",
         "licence_url": null,
         "reference_year": 2026,
-        "coverage": "Catalonia, Comunitat Valenciana, Andalucía, Castilla y León and Comunidad de Madrid",
-        "notes": "Partial coverage of Spain: only Catalonia (2026/27), Comunitat Valenciana (Nov 2026), Andalucía (2024/25), Castilla y León (2026) and Comunidad de Madrid (May 2026); all other regions are missing. Centres teaching primary, ESO, bachillerato, FP básica or grado medio, or special education; Catalonia does not identify concertat schools, so its private schools are private_unspecified, and religious ownership is marked only where the titularity field or the titular's tax ID shows it."
+        "coverage": "Catalonia, Comunitat Valenciana, Andalucía, Castilla y León, Comunidad de Madrid, Comunidad Foral de Navarra, Euskadi, Galicia, Aragón, Illes Balears and Canarias",
+        "notes": "Partial coverage of Spain: Catalonia (2026/27), Comunitat Valenciana (Nov 2026), Andalucía (2024/25), Castilla y León (2026), Comunidad de Madrid (May 2026), Navarra (2026/27), Euskadi (Nov 2026), Galicia (Dec 2026), Aragón (undated annual layer), Illes Balears (Nov 2026) and Canarias (Nov 2026). Missing: Cantabria (excluded: non-commercial licence); Extremadura (no single file has both coordinates and public/private status); Principado de Asturias (the open file has neither coordinates nor titularity; the map service could not be reached); Castilla-La Mancha (only an HTML search engine, no file); Región de Murcia (its only directory API, mapaescolar.murciaeduca.es, did not answer); La Rioja (the IDErioja service could not be reached and dates from 2014); Ceuta and Melilla (the Ministry's national registry export has no coordinates). Centres teaching primary, ESO, bachillerato, FP básica or grado medio, or special education. Catalonia and Euskadi do not identify concertado schools, so their private schools are private_unspecified; religious ownership is marked only where the titularity field or the titular's tax ID shows it (Catalonia, Comunitat Valenciana, Madrid, Illes Balears)."
       },
       "build": {
-        "n_schools": 12145,
-        "n_bad_coordinates": 30,
-        "n_repeated_ids": 0,
+        "n_schools": 16517,
+        "n_bad_coordinates": 40,
+        "n_repeated_ids": 2,
         "by_group": {
-          "public": 8838,
-          "private": 2771,
-          "religious": 536
+          "public": 12076,
+          "private": 3849,
+          "religious": 592
         },
         "by_mgmt_type": {
-          "public": 8838,
-          "private_government_dependent": 1663,
-          "private_unspecified": 876,
-          "private_independent": 768
+          "public": 12076,
+          "private_government_dependent": 2262,
+          "private_unspecified": 1186,
+          "private_independent": 993
         },
         "n_kept_before_checks_by_region": {
           "AN": 3641,
+          "AR": 559,
           "CL": 1142,
+          "CN": 952,
           "CT": 3295,
+          "GA": 1287,
+          "IB": 454,
           "MD": 2136,
+          "NC": 313,
+          "PV": 819,
           "VC": 1961
         },
         "by_region": {
           "AN": 3640,
+          "AR": 559,
           "CL": 1140,
+          "CN": 952,
           "CT": 3295,
+          "GA": 1281,
+          "IB": 454,
           "MD": 2109,
+          "NC": 311,
+          "PV": 815,
           "VC": 1961
         },
         "by_level": {
-          "primary": 5943,
-          "secondary": 3262,
-          "multiple": 2432,
-          "unknown": 508
+          "primary": 8124,
+          "secondary": 4418,
+          "multiple": 2971,
+          "unknown": 1004
         }
       },
       "retrieved": "2026-12-03",
       "n_osm_schools_in_country": 20816,
-      "n_osm_matched": 9370,
+      "n_osm_matched": 12612,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 3289,
-        "n_agree": 3262,
-        "share_agree": 0.9918
+        "n_osm_typed_and_matched": 4218,
+        "n_agree": 4185,
+        "share_agree": 0.9922
       }
     },
     "in_udise": {
@@ -206,6 +227,45 @@
         "n_osm_typed_and_matched": 2184,
         "n_agree": 2007,
         "share_agree": 0.919
+      }
+    },
+    "it_mim": {
+      "meta": {
+        "source": "it_mim",
+        "kind": "type_only",
+        "country_iso3": "ITA",
+        "name": "Anagrafe scuole statali and Anagrafe scuole paritarie 2026/27",
+        "publisher": "Ministero dell'Istruzione e del Merito (MIM), Portale Unico dei Dati della Scuola",
+        "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+        "download_urls": [
+          "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFESTAT20262720260901.csv",
+          "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFEPAR20262720260901.csv",
+          "https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.xlsx",
+          "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip"
+        ],
+        "licence": "IODL 2.0 (MIM registers); ISTAT comune list and boundaries: CC BY 4.0 (ISTAT legal notes)",
+        "licence_url": "https://www.dati.gov.it/iodl/2.0/",
+        "reference_year": 2026,
+        "notes": "State and paritarie primary and secondary school sites for 2026/27, without coordinates: they give a type to OpenStreetMap schools whose comune and name match uniquely. Valle d'Aosta and the provinces of Trento and Bolzano are not in the registers. Paritarie are coded private_unspecified: most at these levels are privately run, many by religious bodies, but the register has no managing-body field. Infant schools, head-office codes, CPIA, adult evening courses, prison and hospital sections are dropped."
+      },
+      "build": {
+        "n_schools": 29895,
+        "by_mgmt_type": {
+          "public": 26440,
+          "private_unspecified": 3455
+        },
+        "n_municipalities": 6299
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 24271,
+      "n_osm_matched": 0,
+      "n_osm_typed": 1847,
+      "n_osm_ambiguous": 577,
+      "n_osm_with_municipality": 24249,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 291,
+        "n_agree": 291,
+        "share_agree": 1.0
       }
     },
     "jp_mlit": {
@@ -462,10 +522,11 @@
     }
   },
   "n_osm": 1419681,
-  "n_osm_matched": 266536,
-  "n_register": 1883567,
+  "n_osm_matched": 269778,
+  "n_register": 1887939,
   "n_register_type_from_osm": 944,
-  "n_combined": 3036712,
+  "n_osm_typed_by_type_only_register": 1847,
+  "n_combined": 3037842,
   "register_countries": [
     "CHL",
     "DEU",

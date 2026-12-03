@@ -33,8 +33,9 @@ tools/. The data files keep their sources' licences:
   site/data/countries.geojson) are shared under CC BY-SA 3.0 IGO.
 - Official school registers keep their publishers' terms, listed per register
   in SOURCES.md: NCES (public domain), GRID3 Nigeria, SEP Mexico and MLIT Japan
-  (CC BY 4.0), Spanish regional directories (CC BY or CC BY 4.0, Catalonia under
-  its open-data terms), jedeschule.de Germany (Länder terms, mostly Datenlizenz
+  (CC BY 4.0), Spanish regional directories (CC BY or CC BY 4.0, Galicia CC BY-SA
+  4.0, Catalonia under its open-data terms), Italy's MIM registers (IODL 2.0)
+  with ISTAT boundaries (CC BY 4.0), jedeschule.de Germany (Länder terms, mostly Datenlizenz
   Deutschland), India Data Portal copy of UDISE+ (ODC-BY), data.go.kr Korea
   (free use), and MINEDUC Chile and MINEDU Peru (no licence stated; used with
   attribution). Their records appear in site/data/schools_points.pmtiles,

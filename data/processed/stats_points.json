@@ -1,15 +1,15 @@
 {
-  "n_points": 3036712,
+  "n_points": 3037842,
   "by_category": {
-    "public": 1649467,
-    "private": 500242,
-    "religious": 44364,
-    "community_ngo": 5208,
-    "unknown": 837431
+    "public": 1653260,
+    "private": 501448,
+    "religious": 44370,
+    "community_ngo": 5202,
+    "unknown": 833562
   },
   "zoom": [
     8,
     9
   ],
-  "pmtiles_bytes": 155673592
+  "pmtiles_bytes": 155754840
 }

@@ -42,8 +42,8 @@ def main() -> None:
     reg_log, match_log = DropLog("registers", compress=True), DropLog("matching", compress=True)
     stats: dict = {"match_rule": {"near_m": MATCH_NEAR_M, "far_m": MATCH_FAR_M, "name_similarity": MATCH_NAME},
                    "sources": {}}
-    metas = []
-    for m in modules():
+    metas, type_only = [], []
+    for m in modules():   # point registers add schools; type-only registers (no coordinates) only add types
         meta = m.META
         print(f"== register {meta['source']} ({meta['country_iso3']})", flush=True)
         m.fetch(a.refresh)
@@ -51,7 +51,10 @@ def main() -> None:
         retrieved = sorted({v.get("retrieved_utc", "")[:10] for k, v in
                             ((k, manifest_entry(k)) for k in _manifest_keys(meta["source"])) if v})
         stats["sources"][meta["source"]] = {"meta": meta, "build": st, "retrieved": retrieved[-1] if retrieved else ""}
-        metas.append(meta)
+        if meta.get("kind") == "type_only":
+            type_only.append(m)
+        else:
+            metas.append(meta)
         print(f"   {st['n_schools']:,} schools", flush=True)
 
     con = duckdb.connect()
@@ -108,11 +111,17 @@ def main() -> None:
         QUALIFY row_number() OVER (PARTITION BY m.reg_source, m.reg_id ORDER BY m.dist_m, o.source_id) = 1""")
     for src, rid, mt, oid in con.execute("SELECT reg_source, reg_id, mgmt_type, osm_id FROM fill ORDER BY 1, 2").fetchall():
         match_log.add(src, rid, "register_type_from_osm_flag", f"register type unknown; took {mt} from {oid}")
+    assign = assign_types_from_type_only(con, type_only, stats, match_log)
+    con.register("assign_df", assign)
+    con.execute("CREATE TABLE assign AS SELECT * FROM assign_df")
     con.execute(f"""COPY (
         SELECT source, source_id, country_iso3, lat, lon, level, mgmt_type_raw, mgmt_type, year, osm_group, name
         FROM (
-          SELECT source, source_id, country_iso3, lat, lon, level, mgmt_type_raw, mgmt_type, year, osm_group, name
-          FROM osm WHERE source_id NOT IN (SELECT osm_id FROM matched)
+          SELECT o.source, o.source_id, o.country_iso3, o.lat, o.lon, o.level,
+                 coalesce(a.mgmt_type_raw, o.mgmt_type_raw) AS mgmt_type_raw, coalesce(a.mgmt_type, o.mgmt_type) AS mgmt_type,
+                 o.year, coalesce(a.osm_group, o.osm_group) AS osm_group, o.name
+          FROM osm o LEFT JOIN assign a ON a.source_id = o.source_id
+          WHERE o.source_id NOT IN (SELECT osm_id FROM matched)
           UNION ALL
           SELECT r.source, r.source_id, r.country_iso3, r.lat, r.lon, r.level,
                  CASE WHEN f.reg_id IS NULL THEN r.mgmt_type_raw ELSE r.mgmt_type_raw || ' | type from OSM operator:type=' || f.osm_raw END,
@@ -124,6 +133,7 @@ def main() -> None:
     stats["n_osm_matched"] = q("SELECT count(*) FROM matched")
     stats["n_register"] = q("SELECT count(*) FROM reg")
     stats["n_register_type_from_osm"] = q("SELECT count(*) FROM fill")
+    stats["n_osm_typed_by_type_only_register"] = q("SELECT count(*) FROM assign")
     stats["n_combined"] = stats["n_osm"] - stats["n_osm_matched"] + stats["n_register"]
     stats["register_countries"] = reg_countries
     write_json(stats, PROCESSED / "stats_registers.json")
@@ -133,6 +143,60 @@ def main() -> None:
     for src, s in stats["sources"].items():
         print(f"  {src}: {s['build']['n_schools']:,} register schools; {s['n_osm_matched']:,} of "
               f"{s['n_osm_schools_in_country']:,} OSM schools matched; agreement {s.get('osm_tag_agreement')}")
+
+
+def assign_types_from_type_only(con, mods, stats, log) -> dict:
+    """Give OpenStreetMap schools the type of a coordinate-free register school in the same municipality.
+
+    A match needs the same municipality and the same normalised name, and the (municipality, name) key must occur
+    exactly once among the register schools and once among the OpenStreetMap schools left after point-register
+    matching. Ambiguous keys never match. Returns columns for a DuckDB table: source_id, mgmt_type, osm_group,
+    mgmt_type_raw.
+    """
+    import numpy as np
+    out = {"source_id": [], "mgmt_type": [], "osm_group": [], "mgmt_type_raw": []}
+    for m in mods:
+        meta, src = m.META, m.META["source"]
+        o = con.execute("""SELECT source_id, lat, lon, coalesce(name, '') AS name, mgmt_type, mgmt_type_raw FROM osm
+            WHERE country_iso3 = ? AND source_id NOT IN (SELECT osm_id FROM matched) ORDER BY source_id""",
+                        [meta["country_iso3"]]).fetchall()
+        r = con.execute(f"""SELECT source_id, admin_code, name, mgmt_type, "group", mgmt_type_raw FROM '{out_path(src)}'
+            ORDER BY source_id""").fetchall()
+        codes = m.admin_codes(np.array([x[1] for x in o], dtype=float), np.array([x[2] for x in o], dtype=float)) if o else []
+        okey, rkey = {}, {}
+        for x, c in zip(o, codes):
+            k = (c, m.normalize(x[3])) if c else None
+            if k and k[1]:
+                okey.setdefault(k, []).append(x)
+        for x in r:
+            k = (x[1], m.normalize(x[2]))
+            if k[1]:
+                rkey.setdefault(k, []).append(x)
+        n_typed = n_agree = n_ambiguous = 0
+        n = 0
+        for k in sorted(set(okey) & set(rkey)):
+            os_, rs = okey[k], rkey[k]
+            if len(os_) != 1 or len(rs) != 1:
+                n_ambiguous += len(os_)
+                continue
+            ox, rx = os_[0], rs[0]
+            if ox[4] != "unknown":
+                n_typed += 1
+                n_agree += (ox[4] == "public") == (rx[3] == "public")
+            out["source_id"].append(ox[0]); out["mgmt_type"].append(rx[3]); out["osm_group"].append(rx[4])
+            out["mgmt_type_raw"].append(f"{ox[5] or ''} | type from {src}:{rx[5]}".strip(" |"))
+            log.add(src, ox[0], "osm_type_from_register", f"{rx[0]} '{rx[2]}' in {k[0]}; osm type {ox[4]}; register type {rx[3]}")
+            n += 1
+        s = stats["sources"][src]
+        s.update({"n_osm_schools_in_country": len(o), "n_osm_matched": 0, "n_osm_typed": n,
+                  "n_osm_ambiguous": n_ambiguous,
+                  "n_osm_with_municipality": sum(1 for c in codes if c)})
+        if n_typed:
+            s["osm_tag_agreement"] = {"n_osm_typed_and_matched": n_typed, "n_agree": n_agree,
+                                      "share_agree": round(n_agree / n_typed, 4)}
+        print(f"  {src}: typed {n:,} of {len(o):,} OSM schools; {n_ambiguous:,} ambiguous", flush=True)
+    return {"source_id": np.array(out["source_id"], dtype=object), "mgmt_type": np.array(out["mgmt_type"], dtype=object),
+            "osm_group": np.array(out["osm_group"], dtype=object), "mgmt_type_raw": np.array(out["mgmt_type_raw"], dtype=object)}
 
 
 def _manifest_keys(source: str):

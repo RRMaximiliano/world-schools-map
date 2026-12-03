@@ -38,7 +38,7 @@ def main() -> None:
     r = read_json(PROCESSED / "stats_registers.json")
     assert r["n_osm"] == s["n_schools_deduplicated"], "combine step read a different OSM table"
     assert drops("matching")["osm_matched_to_register"] == r["n_osm_matched"], "match log differs from stats"
-    n_reg_files = sum(v["build"]["n_schools"] for v in r["sources"].values())
+    n_reg_files = sum(v["build"]["n_schools"] for v in r["sources"].values() if v["meta"].get("kind") != "type_only")
     assert n_reg_files == r["n_register"], "register rows differ from the per-source builds"
     combined = duckdb.sql(f"SELECT count(*), count(DISTINCT (source, source_id)) FROM '{PROCESSED / 'schools.parquet'}'").fetchone()
     assert combined[0] == combined[1] == r["n_combined"] == r["n_osm"] - r["n_osm_matched"] + r["n_register"], "combined rows do not reconcile"

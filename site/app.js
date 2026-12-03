@@ -414,6 +414,12 @@ function sourceText(iso) {
   const r = COVBYISO[iso], reg = r && r.reg;
   if (reg && reg.status === "integrated") {
     const src = Object.values(SOURCES).find((x) => x.country_iso3 === iso);
+    if (src && src.type_only) {
+      const ag = src.agreement != null ? ` Where those schools already had an OpenStreetMap type tag, it agreed with the register for ${pct(100 * src.agreement, 0)} of ${fmt(src.agreement_n)}.` : "";
+      return `${esc(reg.register_name)} (${esc(reg.publisher)}, ${esc(reg.licence)}) lists schools with public or private status but no coordinates, so it adds no schools. ` +
+        `${fmt(src.osm_typed)} OpenStreetMap schools took its type because their name matched one register school in the same municipality, and no other.${ag} ` +
+        `In all, ${pct(100 * r.pct, 0)} of the ${fmt(r.n)} schools on the map here have a known type.`;
+    }
     const agreeTxt = src && src.agreement != null ? ` Where an OpenStreetMap school carried a type tag, it agreed with the register on public or non-state for ${pct(100 * src.agreement, 0)} of ${fmt(src.agreement_n)} matched schools.` : "";
     const part = reg.coverage ? ` The register covers ${esc(reg.coverage)} only; elsewhere in the country, schools come from OpenStreetMap.` : "";
     return `${fmt(r.n_register)} schools and their public or private status come from ${esc(reg.register_name)} (${esc(reg.publisher)}, ${esc(reg.licence)}).${part} ` +
@@ -441,7 +447,7 @@ function renderCoverage() {
   $("#cov-table tbody").innerHTML = rows.map((r) => `<tr data-iso="${esc(r.iso)}" tabindex="0">` +
     `<th scope="row">${esc(r.name)}</th><td>${r.n ? fmt(r.n) : "0"}</td><td>${r.per100k != null ? r.per100k.toFixed(1) : ""}</td>` +
     `<td class="pct"><span class="mini" aria-hidden="true"><i style="inline-size:${r.pct ? Math.max(1, 100 * r.pct) : 0}%"></i></span>${r.pct != null ? pct(100 * r.pct, 0) : ""}</td>` +
-    `<td class="src src-${r.src}">${SRC_LAB[r.src]}${r.reg && r.reg.coverage ? `<span class="cov-part">${esc(r.reg.coverage)} only</span>` : ""}</td><td>${r.prm_y || ""}</td></tr>`).join("") ||
+    `<td class="src src-${r.src}">${SRC_LAB[r.src]}${r.reg && r.reg.coverage ? `<span class="cov-part">${esc(r.reg.coverage)} only</span>` : ""}${r.reg && r.reg.type_only ? `<span class="cov-part">types existing schools; no coordinates</span>` : ""}</td><td>${r.prm_y || ""}</td></tr>`).join("") ||
     `<tr><td colspan="6" class="empty">No country matches.</td></tr>`;
   document.querySelectorAll("#cov-table th[data-sort]").forEach((th) =>
     th.setAttribute("aria-sort", th.dataset.sort === k ? (d < 0 ? "descending" : "ascending") : "none"));
@@ -610,7 +616,7 @@ function fillAbout() {
   set("near", rg.match_rule.near_m); set("far", rg.match_rule.far_m); set("matched", fmt(rg.n_osm_matched)); set("nreg", fmt(rg.n_register));
   $("#reg-table tbody").innerHTML = m.sources.filter((x) => x.kind === "register").map((x) =>
     `<tr><td>${esc(NAMES[x.country_iso3] || x.country_iso3)}</td><td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a></td>` +
-    `<td>${esc(x.version)}</td><td>${fmt(x.rows)}</td><td>${x.agreement != null ? `${pct(100 * x.agreement, 0)} of ${fmt(x.agreement_n)}` : "no typed matches"}</td></tr>`).join("");
+    `<td>${esc(x.version)}</td><td>${fmt(x.rows)}${x.type_only ? `, types ${fmt(x.osm_typed)} OSM schools` : ""}</td><td>${x.agreement != null ? `${pct(100 * x.agreement, 0)} of ${fmt(x.agreement_n)}` : "no typed matches"}</td></tr>`).join("");
   $("#src-list").innerHTML = m.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>, ${esc(x.publisher)}` +
     `${x.version ? `, ${esc(x.version)}` : ""}${x.retrieved ? `, retrieved ${esc(x.retrieved)}` : ""}. ${esc(x.licence)}.` +
     `${x.rows ? ` ${fmt(x.rows)} schools used.` : ""}</li>`).join("");

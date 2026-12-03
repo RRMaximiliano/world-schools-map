@@ -136,18 +136,18 @@
         0,
         3
       ],
-      "n_cells": 10997,
-      "n_schools": 3036712,
-      "n_cells_with_known_type": 6061,
-      "n_cells_with_5plus_known": 4316,
+      "n_cells": 10998,
+      "n_schools": 3037842,
+      "n_cells_with_known_type": 6070,
+      "n_cells_with_5plus_known": 4336,
       "median_schools_per_cell": 30.0,
       "max_schools_per_cell": 16234,
       "cells_by_top_type": {
-        "public": 5656,
-        "private": 255,
+        "public": 5667,
+        "private": 253,
         "religious": 104,
         "community_ngo": 46,
-        "no_known_type": 4936
+        "no_known_type": 4928
       }
     },
     "025": {
@@ -156,27 +156,27 @@
         4,
         8
       ],
-      "n_cells": 81350,
-      "n_schools": 3036712,
-      "n_cells_with_known_type": 40824,
-      "n_cells_with_5plus_known": 24208,
+      "n_cells": 81357,
+      "n_schools": 3037842,
+      "n_cells_with_known_type": 41119,
+      "n_cells_with_5plus_known": 24389,
       "median_schools_per_cell": 6.0,
       "max_schools_per_cell": 4864,
       "cells_by_top_type": {
-        "public": 38370,
-        "private": 1468,
-        "religious": 658,
+        "public": 38669,
+        "private": 1466,
+        "religious": 656,
         "community_ngo": 328,
-        "no_known_type": 40526
+        "no_known_type": 40238
       }
     }
   },
   "points": {
-    "public": 1649467,
-    "private": 500242,
-    "religious": 44364,
-    "community_ngo": 5208,
-    "unknown": 837431
+    "public": 1653260,
+    "private": 501448,
+    "religious": 44370,
+    "community_ngo": 5202,
+    "unknown": 833562
   },
   "by_region": [
     {
@@ -205,11 +205,11 @@
     },
     {
       "region": "Europe & Central Asia",
-      "n_schools": 385118,
-      "n_known": 144769,
+      "n_schools": 386248,
+      "n_known": 149768,
       "population": 932653375,
-      "schools_per_100k": 41.3,
-      "share_known": 0.376
+      "schools_per_100k": 41.4,
+      "share_known": 0.388
     },
     {
       "region": "Sub-Saharan Africa",
@@ -238,9 +238,9 @@
   ],
   "registers": {
     "n_osm": 1419681,
-    "n_osm_matched": 266536,
-    "n_register": 1883567,
-    "n_combined": 3036712,
+    "n_osm_matched": 269778,
+    "n_register": 1887939,
+    "n_combined": 3037842,
     "match_rule": {
       "near_m": 75,
       "far_m": 400,
@@ -309,7 +309,10 @@
       "osm_in_country": 12513,
       "agreement": 0.958,
       "agreement_n": 143,
-      "coverage": null
+      "coverage": null,
+      "type_only": false,
+      "osm_typed": null,
+      "osm_ambiguous": null
     },
     {
       "kind": "register",
@@ -328,26 +331,32 @@
       "osm_in_country": 34966,
       "agreement": 0.9757,
       "agreement_n": 2266,
-      "coverage": null
+      "coverage": null,
+      "type_only": false,
+      "osm_typed": null,
+      "osm_ambiguous": null
     },
     {
       "kind": "register",
       "source": "es_regions",
       "country_iso3": "ESP",
-      "name": "Regional directories of non-university education centres (5 autonomous communities)",
-      "publisher": "Generalitat de Catalunya; Generalitat Valenciana; Junta de Andalucía; Junta de Castilla y León; Comunidad de Madrid (education departments)",
+      "name": "Regional directories of non-university education centres (11 autonomous communities)",
+      "publisher": "Generalitat de Catalunya; Generalitat Valenciana; Junta de Andalucía; Junta de Castilla y León; Comunidad de Madrid; Gobierno de Navarra; Gobierno Vasco; Xunta de Galicia; Gobierno de Aragón; Govern de les Illes Balears; Gobierno de Canarias (education departments)",
       "url": "https://analisi.transparenciacatalunya.cat/d/kvmv-ahh4",
-      "licence": "Catalonia: 'See Terms of Use' (Generalitat open data terms); Comunitat Valenciana: CC BY; Andalucía: CC BY 4.0; Castilla y León: CC BY 4.0 ES; Comunidad de Madrid: CC BY 4.0",
+      "licence": "Catalonia: 'See Terms of Use' (Generalitat open data terms); Comunitat Valenciana: CC BY; Andalucía: CC BY 4.0; Castilla y León: CC BY 4.0 ES; Comunidad de Madrid: CC BY 4.0; Navarra: CC BY 4.0; Euskadi: CC BY 4.0; Galicia: CC BY-SA 4.0; Aragón: CC BY 4.0; Illes Balears: CC BY; Canarias: CC BY 4.0",
       "licence_url": null,
       "version": "2026",
       "retrieved": "2026-12-03",
-      "rows": 12145,
-      "notes": "Partial coverage of Spain: only Catalonia (2026/27), Comunitat Valenciana (Nov 2026), Andalucía (2024/25), Castilla y León (2026) and Comunidad de Madrid (May 2026); all other regions are missing. Centres teaching primary, ESO, bachillerato, FP básica or grado medio, or special education; Catalonia does not identify concertat schools, so its private schools are private_unspecified, and religious ownership is marked only where the titularity field or the titular's tax ID shows it.",
-      "osm_matched": 9370,
+      "rows": 16517,
+      "notes": "Partial coverage of Spain: Catalonia (2026/27), Comunitat Valenciana (Nov 2026), Andalucía (2024/25), Castilla y León (2026), Comunidad de Madrid (May 2026), Navarra (2026/27), Euskadi (Nov 2026), Galicia (Dec 2026), Aragón (undated annual layer), Illes Balears (Nov 2026) and Canarias (Nov 2026). Missing: Cantabria (excluded: non-commercial licence); Extremadura (no single file has both coordinates and public/private status); Principado de Asturias (the open file has neither coordinates nor titularity; the map service could not be reached); Castilla-La Mancha (only an HTML search engine, no file); Región de Murcia (its only directory API, mapaescolar.murciaeduca.es, did not answer); La Rioja (the IDErioja service could not be reached and dates from 2014); Ceuta and Melilla (the Ministry's national registry export has no coordinates). Centres teaching primary, ESO, bachillerato, FP básica or grado medio, or special education. Catalonia and Euskadi do not identify concertado schools, so their private schools are private_unspecified; religious ownership is marked only where the titularity field or the titular's tax ID shows it (Catalonia, Comunitat Valenciana, Madrid, Illes Balears).",
+      "osm_matched": 12612,
       "osm_in_country": 20816,
-      "agreement": 0.9918,
-      "agreement_n": 3289,
-      "coverage": "Catalonia, Comunitat Valenciana, Andalucía, Castilla y León and Comunidad de Madrid"
+      "agreement": 0.9922,
+      "agreement_n": 4218,
+      "coverage": "Catalonia, Comunitat Valenciana, Andalucía, Castilla y León, Comunidad de Madrid, Comunidad Foral de Navarra, Euskadi, Galicia, Aragón, Illes Balears and Canarias",
+      "type_only": false,
+      "osm_typed": null,
+      "osm_ambiguous": null
     },
     {
       "kind": "register",
@@ -366,7 +375,32 @@
       "osm_in_country": 37215,
       "agreement": 0.919,
       "agreement_n": 2184,
-      "coverage": null
+      "coverage": null,
+      "type_only": false,
+      "osm_typed": null,
+      "osm_ambiguous": null
+    },
+    {
+      "kind": "register",
+      "source": "it_mim",
+      "country_iso3": "ITA",
+      "name": "Anagrafe scuole statali and Anagrafe scuole paritarie 2026/27",
+      "publisher": "Ministero dell'Istruzione e del Merito (MIM), Portale Unico dei Dati della Scuola",
+      "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+      "licence": "IODL 2.0 (MIM registers); ISTAT comune list and boundaries: CC BY 4.0 (ISTAT legal notes)",
+      "licence_url": "https://www.dati.gov.it/iodl/2.0/",
+      "version": "2026",
+      "retrieved": "2026-12-03",
+      "rows": 29895,
+      "notes": "State and paritarie primary and secondary school sites for 2026/27, without coordinates: they give a type to OpenStreetMap schools whose comune and name match uniquely. Valle d'Aosta and the provinces of Trento and Bolzano are not in the registers. Paritarie are coded private_unspecified: most at these levels are privately run, many by religious bodies, but the register has no managing-body field. Infant schools, head-office codes, CPIA, adult evening courses, prison and hospital sections are dropped.",
+      "osm_matched": 0,
+      "osm_in_country": 24271,
+      "agreement": 1.0,
+      "agreement_n": 291,
+      "coverage": null,
+      "type_only": true,
+      "osm_typed": 1847,
+      "osm_ambiguous": 577
     },
     {
       "kind": "register",
@@ -385,7 +419,10 @@
       "osm_in_country": 43690,
       "agreement": 0.9895,
       "agreement_n": 2475,
-      "coverage": null
+      "coverage": null,
+      "type_only": false,
+      "osm_typed": null,
+      "osm_ambiguous": null
     },
     {
       "kind": "register",
@@ -404,7 +441,10 @@
       "osm_in_country": 13173,
       "agreement": 0.9863,
       "agreement_n": 73,
-      "coverage": null
+      "coverage": null,
+      "type_only": false,
+      "osm_typed": null,
+      "osm_ambiguous": null
     },
     {
       "kind": "register",
@@ -423,7 +463,10 @@
       "osm_in_country": 39625,
       "agreement": 0.9778,
       "agreement_n": 856,
-      "coverage": null
+      "coverage": null,
+      "type_only": false,
+      "osm_typed": null,
+      "osm_ambiguous": null
     },
     {
       "kind": "register",
@@ -442,7 +485,10 @@
       "osm_in_country": 3712,
       "agreement": 0.8252,
       "agreement_n": 103,
-      "coverage": null
+      "coverage": null,
+      "type_only": false,
+      "osm_typed": null,
+      "osm_ambiguous": null
     },
     {
       "kind": "register",
@@ -461,7 +507,10 @@
       "osm_in_country": 46773,
       "agreement": 0.7493,
       "agreement_n": 766,
-      "coverage": null
+      "coverage": null,
+      "type_only": false,
+      "osm_typed": null,
+      "osm_ambiguous": null
     },
     {
       "kind": "register",
@@ -480,7 +529,10 @@
       "osm_in_country": 140917,
       "agreement": 0.9795,
       "agreement_n": 17141,
-      "coverage": null
+      "coverage": null,
+      "type_only": false,
+      "osm_typed": null,
+      "osm_ambiguous": null
     }
   ]
 }

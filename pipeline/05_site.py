@@ -39,6 +39,8 @@ def coverage(recs, vals, osm, pop, integrated: dict) -> dict:
     for iso, meta in integrated.items():   # registers in the pipeline override the checked status
         reg[iso] = {**reg.get(iso, {}), "status": "integrated", "register_name": meta["name"], "publisher": meta["publisher"],
                     "register_url": meta["url"], "licence": meta["licence"]}
+        if meta.get("kind") == "type_only":
+            reg[iso]["type_only"] = True
         if meta.get("coverage"):   # a register that covers only part of the country, e.g. some Spanish regions
             reg[iso]["coverage"] = meta["coverage"]
     names = {}
@@ -90,7 +92,8 @@ def source_list(sr: dict) -> list[dict]:
                     "retrieved": v.get("retrieved", ""), "rows": v["build"]["n_schools"], "notes": m.get("notes", ""),
                     "osm_matched": v["n_osm_matched"], "osm_in_country": v["n_osm_schools_in_country"],
                     "agreement": ag.get("share_agree"), "agreement_n": ag.get("n_osm_typed_and_matched"),
-                    "coverage": m.get("coverage")})
+                    "coverage": m.get("coverage"), "type_only": m.get("kind") == "type_only",
+                    "osm_typed": v.get("n_osm_typed"), "osm_ambiguous": v.get("n_osm_ambiguous")})
     return out
 
 
@@ -108,8 +111,11 @@ def write_sources_md(sources: list[dict]) -> None:
     for s in sources:
         if s["kind"] == "register":
             ag = f"{100 * s['agreement']:.0f}% of {s['agreement_n']:,}" if s.get("agreement") is not None else ""
+            used = (f"{s['rows']:,} listed; types only, no coordinates" if s.get("type_only") else f"{s['rows']:,}")
+            matched = (f"{s['osm_typed']:,} of {s['osm_in_country']:,} typed by name" if s.get("type_only")
+                       else f"{s['osm_matched']:,} of {s['osm_in_country']:,}")
             L.append(f"| {s['country_iso3']} | [{s['name']}]({s['url']}) | {s['publisher']} | {s['version']} | {s['retrieved']} | "
-                     f"{s['licence']} | {s['rows']:,} | {s['osm_matched']:,} of {s['osm_in_country']:,} | {ag} |")
+                     f"{s['licence']} | {used} | {matched} | {ag} |")
     L += ["", "Register notes:", ""] + [f"- **{s['country_iso3']}**: {s['notes']}" for s in sources if s["kind"] == "register" and s.get("notes")]
     L += ["", "## History", "", "| Date | Change |", "|---|---|"] + [f"| {h['date']} | {h['change']} |" for h in hist]
     (ROOT / "SOURCES.md").write_text("\n".join(L) + "\n", encoding="utf-8")
