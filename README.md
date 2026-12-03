@@ -48,6 +48,10 @@ labels and controls. Both come from Google Fonts under the SIL Open Font Licence
   any jump of 20 points or more, and the mapped OpenStreetMap schools by operator type with tag coverage and density.
 - Clicking a school (zoom 8 and closer) pins a tooltip with a link to the feature on openstreetmap.org.
 - The URL keeps the view, options, map position and open country, so a copied link reopens the same map.
+- The globe button under the zoom controls flies back to the world view. "Reset the map", at the foot of the
+  sidebar, also restores every option and closes the country summary.
+- If the school tiles fail to load, most often because the local server has stopped, the page says so instead of
+  showing an empty map.
 - The legend sits in the sidebar under the controls. On screens narrower than 47.5rem (760px), the controls become a
   bottom sheet and the legend becomes a small collapsible card on the map.
 

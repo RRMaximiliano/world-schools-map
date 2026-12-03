@@ -493,6 +493,7 @@ function wire() {
   $("#pdef").addEventListener("change", (e) => { S.pdef = e.target.value; apply(); });
   $("#minknown").addEventListener("change", (e) => { S.minknown = +e.target.value; apply(); });
   $("#about-btn").addEventListener("click", () => $("#about").showModal());
+  $("#reset-btn").addEventListener("click", () => resetView(true));
   $("#sheet-toggle").addEventListener("click", () => setSheet($("#panel").classList.contains("collapsed")));
   $("#cities").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b || !map) return;
@@ -539,6 +540,38 @@ function fillAbout() {
   $("#b-cov").innerHTML = `<b>${pct(100 * s.share_known_type)}</b> of the ${fmt(s.n_schools_deduplicated)} mapped schools have a known operator type, in the OpenStreetMap snapshot of ${m.built_from.osm_snapshot}.`;
 }
 
+/* ---------- reset and data errors ---------- */
+const WORLD = () => ({ center: [5, 20], zoom: narrow() ? 0.6 : 1.35 });
+// Back to the world view; with all = true, also restore every option and close the country summary.
+function resetView(all) {
+  hideTip();
+  if (all) { Object.assign(S, DEFAULTS); q.value = ""; closeCard(); apply(); }
+  map.flyTo({ ...WORLD(), duration: 1200 });
+}
+class HomeControl {
+  onAdd() {
+    const div = document.createElement("div");
+    div.className = "maplibregl-ctrl maplibregl-ctrl-group";
+    div.innerHTML = `<button type="button" class="home-btn" aria-label="Back to the world view" title="Back to the world view">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2.2 2 2.2 12 0 14M10 3c-2.2 2-2.2 12 0 14"/></svg></button>`;
+    div.querySelector("button").addEventListener("click", () => resetView(false));
+    return div;
+  }
+  onRemove() {}
+}
+// School data comes from the PMTiles files next to the page. If they fail (most often: the local server has
+// stopped), say so instead of showing an empty map.
+let dataErrorShown = false;
+function onMapError(e) {
+  if (dataErrorShown || !e.sourceId || !["grid", "points"].includes(e.sourceId)) return;
+  dataErrorShown = true;
+  const st = $("#status");
+  st.innerHTML = `The school data did not load, so the map shows no schools. If you are running the site on your own
+    computer, start the server again with <code>uv run python pipeline/serve.py</code> and reload the page.`;
+  st.hidden = false;
+}
+
 /* ---------- map ---------- */
 function hatch() {
   const n = 8, d = new Uint8Array(n * n * 4);
@@ -574,12 +607,13 @@ async function init() {
     if (!BYISO[p.iso]) { BYISO[p.iso] = p; NAMES[p.iso] = p.name; }
     A3NAME[p.a3] = p.name;
   });
-  const start = fromHash.view || { center: [5, 20], zoom: narrow() ? 0.6 : 1.35 };
+  const start = fromHash.view || WORLD();
   map = new maplibregl.Map({ container: "map", style, ...start, minZoom: 0.4, maxZoom: 14,
     attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false });
   map.touchZoomRotate.disableRotation();
   if (!narrow()) map.setPadding({ left: Math.round($("#panel").getBoundingClientRect().right), top: 0, right: 0, bottom: 0 });
   window.wsm = { map, S, apply, openCard };  // for tools/screenshot.mjs and console debugging
+  map.addControl(new HomeControl(), "bottom-right");
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
   map.on("load", () => {
     const layers = map.getStyle().layers;
@@ -621,6 +655,7 @@ async function init() {
     map.on("movestart", () => hideTip());
     map.on("moveend", writeHash);
     map.on("click", onClick);
+    map.on("error", onMapError);
     let band = -1;
     map.on("zoomend", () => { const b = map.getZoom() >= PTS_ZOOM ? 1 : 0; if (b !== band) { band = b; legend(); } });
     fillAbout();

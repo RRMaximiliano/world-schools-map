@@ -13,6 +13,7 @@
 </head>
 <body>
 <div id="map" role="application" aria-label="World map of schools"></div>
+<p id="status" class="status" role="alert" hidden></p>
 
 <aside id="panel" aria-label="Map controls">
   <div class="sheet-head">
@@ -110,7 +111,10 @@
 
     <footer>
       <p class="note">Click any country for its numbers.</p>
-      <button id="about-btn" class="link">About, definitions and caveats</button>
+      <div class="footer-links">
+        <button id="about-btn" class="link">About, definitions and caveats</button>
+        <button id="reset-btn" class="link">Reset the map</button>
+      </div>
     </footer>
   </div>
 </aside>

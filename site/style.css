@@ -183,6 +183,19 @@ select {
 footer { display: grid; gap: var(--space-1); border-block-start: 1px solid var(--color-rule); margin-block-start: var(--space-5); padding-block-start: var(--space-3); }
 .link { font: 500 var(--text-ui) var(--font-mono); color: var(--color-link); background: none; border: 0; padding: var(--space-1) 0; cursor: pointer; text-align: start; justify-self: start; }
 
+.footer-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-5); }
+
+/* data-load error, centred over the map */
+.status {
+  position: absolute; z-index: 4; inset-block-start: var(--space-3); inset-inline-start: 50%; translate: -50% 0;
+  max-inline-size: min(34rem, calc(100% - 2rem)); margin: 0; padding: var(--space-3) var(--space-4);
+  font: 400 var(--text-small)/1.45 var(--font-serif); color: var(--color-text);
+  background: var(--color-bg-surface); border: 1px solid var(--color-text-warn); border-inline-start-width: 4px;
+  border-radius: var(--radius); box-shadow: var(--shadow-raised);
+}
+.status[hidden] { display: none; }
+.home-btn { display: grid; place-items: center; color: #333; }
+
 /* ---------- key: a section of the sidebar, under the controls it explains ---------- */
 .legend-card { border-block-start: 1px solid var(--color-rule); margin-block-start: var(--space-5); padding-block-start: var(--space-3); }
 /* On narrow screens the sidebar is a collapsed sheet, so app.js moves the key onto the map as a small card. */
