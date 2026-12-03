@@ -187,7 +187,7 @@ OpenStreetMap schools with no match stay on the map, labelled OpenStreetMap only
 it agreed with the register on public against non-state for 92% to 99% of schools in eight countries, 83% in Nigeria
 and 75% in Peru.
 
-The map now holds 3,032,144 schools, 72% with a known public or private type.
+The map now holds 3,068,640 schools, 72% with a known public or private type.
 
 ## Common schema
 

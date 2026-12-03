@@ -12,6 +12,107 @@
     }
   },
   "sources": {
+    "au_states": {
+      "meta": {
+        "source": "au_states",
+        "country_iso3": "AUS",
+        "name": "Australian state school locations (Victoria, Queensland and Tasmania)",
+        "publisher": "Education departments of Victoria, Queensland and Tasmania; Land Tasmania (the LIST)",
+        "url": "https://discover.data.vic.gov.au/dataset/school-locations-2026",
+        "download_urls": [
+          "https://content.vic.gov.au/DE-School-Locations%20-2026",
+          "https://publicdata.au/d/qld-school-details/v/2022-09-12/data.csv",
+          "https://services.thelist.tas.gov.au/arcgis/rest/services/Public/Education/MapServer/5/query?where=1%3D1&outFields=OBJECTID%2CSITE_NAME%2CTYPE%2CADDRESS&returnGeometry=true&outSR=4326&orderByFields=OBJECTID&f=json",
+          "https://services.thelist.tas.gov.au/arcgis/rest/services/Public/Education/MapServer/10/query?where=1%3D1&outFields=OBJECTID%2CSITE_NAME%2CSTATUS%2CCLOSED_FOR%2CADDRESS&returnGeometry=true&outSR=4326&orderByFields=OBJECTID&f=json",
+          "https://services.thelist.tas.gov.au/arcgis/rest/services/Public/Education/MapServer/11/query?where=1%3D1&outFields=OBJECTID%2CSITE_NAME%2CSTATUS%2CCLOSED_FOR%2CADDRESS&returnGeometry=true&outSR=4326&orderByFields=OBJECTID&f=json"
+        ],
+        "licence": "Victoria and Queensland: CC BY 4.0; Tasmania: Not stated",
+        "licence_url": null,
+        "reference_year": 2026,
+        "coverage": "Victoria, Queensland and Tasmania",
+        "notes": "Victoria 2026 and Queensland 2022 (the National Digital/publicdata.au dated republication of the Queensland Department of Education's open data) and Tasmania (the LIST Education service, 2026 snapshot). ACARA's national profile and location files are subject to the My School non-commercial educational-use terms. In Queensland, four non-state entries have no Catholic/Independent detail. The Tasmanian non-government layers report daily closure status and sector but no school levels. The service and layer copyright fields leave the licence unstated."
+      },
+      "build": {
+        "n_schools": 4374,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 1,
+        "by_group": {
+          "public": 3033,
+          "religious": 846,
+          "private": 495
+        },
+        "by_mgmt_type": {
+          "public": 3033,
+          "private_government_dependent": 1341
+        },
+        "by_state": {
+          "QLD": 1765,
+          "TAS": 297,
+          "VIC": 2312
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 10380,
+      "n_osm_matched": 4241,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 2969,
+        "n_agree": 2962,
+        "share_agree": 0.9976
+      }
+    },
+    "ca_provinces": {
+      "meta": {
+        "source": "ca_provinces",
+        "country_iso3": "CAN",
+        "name": "Provincial school locations (British Columbia, Ontario and Québec)",
+        "publisher": "BC, Ontario and Québec education ministries; Esri Canada (Ontario public geocoding)",
+        "url": "https://www.donneesquebec.ca/recherche/dataset/localisation-des-etablissements-d-enseignement-du-reseau-scolaire-au-quebec",
+        "download_urls": [
+          "https://catalogue.data.gov.bc.ca/dataset/95da1091-7e8c-4aa6-9c1b-5ab159ea7b42/resource/5832eff2-3380-435e-911b-5ada41c1d30b/download/bc_k12_schools_2026_databc_07_update.csv",
+          "https://www.donneesquebec.ca/recherche/dataset/2d3b5cf8-b347-49c7-ad3b-bd6a9c15e443/resource/9d7ad61f-be5c-4ebf-9433-f8168fabc8ed/download/pps_public_ecole.geojson",
+          "https://www.donneesquebec.ca/recherche/dataset/2d3b5cf8-b347-49c7-ad3b-bd6a9c15e443/resource/365bd2f1-b5ac-42b6-a41a-1e01e198ab69/download/pps_prive_installation.geojson",
+          "https://www.donneesquebec.ca/recherche/dataset/2d3b5cf8-b347-49c7-ad3b-bd6a9c15e443/resource/819dd537-484d-455f-85dd-af2c9cb5777d/download/pps_gouvernemental.geojson",
+          "https://data.ontario.ca/dataset/07586958-ffd4-4293-aec0-3b32e0f7de7b/resource/b0fef8bb-8b07-4962-8192-bbf899195cd5/download/private_school_location_list_en_2.xlsx",
+          "https://services1.arcgis.com/B6yKvIZqzuOr0jBR/arcgis/rest/services/ON_Publicly_Funded_Schools/FeatureServer/27/query?where=1%3D1&outFields=ObjectID%2CAddr_type%2CStatus%2CUSER_Board_Type%2CUSER_School_Number%2CUSER_School_Name%2CUSER_School_Level%2CUSER_School_Type%2CUSER_School_Special_Conditions&returnGeometry=true&outSR=4326&orderByFields=ObjectID&resultOffset=0&resultRecordCount=2000&f=json",
+          "https://services1.arcgis.com/B6yKvIZqzuOr0jBR/arcgis/rest/services/ON_Publicly_Funded_Schools/FeatureServer/27/query?where=1%3D1&outFields=ObjectID%2CAddr_type%2CStatus%2CUSER_Board_Type%2CUSER_School_Number%2CUSER_School_Name%2CUSER_School_Level%2CUSER_School_Type%2CUSER_School_Special_Conditions&returnGeometry=true&outSR=4326&orderByFields=ObjectID&resultOffset=2000&resultRecordCount=2000&f=json",
+          "https://services1.arcgis.com/B6yKvIZqzuOr0jBR/arcgis/rest/services/ON_Publicly_Funded_Schools/FeatureServer/27/query?where=1%3D1&outFields=ObjectID%2CAddr_type%2CStatus%2CUSER_Board_Type%2CUSER_School_Number%2CUSER_School_Name%2CUSER_School_Level%2CUSER_School_Type%2CUSER_School_Special_Conditions&returnGeometry=true&outSR=4326&orderByFields=ObjectID&resultOffset=4000&resultRecordCount=2000&f=json"
+        ],
+        "licence": "Open Government Licence – British Columbia and Ontario; Québec CC BY 4.0",
+        "licence_url": null,
+        "reference_year": 2026,
+        "coverage": "British Columbia, Ontario and Québec",
+        "notes": "BC 2025/26, Québec November 2026, and Ontario private 2025/26 and publicly funded March 2023. Ontario public points are Esri Canada's open republication of Ontario's directory. English and French Catholic separate boards are part of the publicly administered system. Québec and BC location files do not identify individual private school funding."
+      },
+      "build": {
+        "n_schools": 11796,
+        "n_bad_coordinates": 48,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 9666,
+          "private": 2085,
+          "unknown": 45
+        },
+        "by_mgmt_type": {
+          "public": 9666,
+          "private_independent": 1476,
+          "private_unspecified": 609,
+          "unknown": 45
+        },
+        "by_province": {
+          "BC": 1772,
+          "ON": 6299,
+          "QC": 3725
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 15196,
+      "n_osm_matched": 9192,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 5545,
+        "n_agree": 5537,
+        "share_agree": 0.9986
+      }
+    },
     "cl_mineduc": {
       "meta": {
         "source": "cl_mineduc",
@@ -48,6 +149,45 @@
         "n_osm_typed_and_matched": 144,
         "n_agree": 138,
         "share_agree": 0.9583
+      }
+    },
+    "co_dane": {
+      "meta": {
+        "source": "co_dane",
+        "country_iso3": "COL",
+        "name": "SISE active educational sites, October 2026",
+        "publisher": "Departamento Administrativo Nacional de Estadística (DANE)",
+        "url": "https://geoportal.dane.gov.co/servicios/descarga-y-metadatos/datos-geoestadisticos/?cod=116",
+        "download_urls": [
+          "https://geoportal.dane.gov.co/descargas/sedes-sise/CSV_sedesSISE.zip"
+        ],
+        "licence": "CC BY 4.0",
+        "licence_url": "https://geoportal.dane.gov.co/acerca-del-geoportal/licencia-y-condiciones-de-uso/",
+        "reference_year": 2026,
+        "notes": "One row per active site code. Keeps primary and secondary sites and flags records with no recorded level. SISE includes schools located by local education secretariats and the 0/0 sentinel for sites without coordinates. The management fields do not specify private funding."
+      },
+      "build": {
+        "n_schools": 40339,
+        "n_bad_coordinates": 12657,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 33459,
+          "private": 6856,
+          "community": 21,
+          "religious": 3
+        },
+        "by_mgmt_type": {
+          "public": 33459,
+          "private_unspecified": 6880
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 34838,
+      "n_osm_matched": 22792,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 18462,
+        "n_agree": 17947,
+        "share_agree": 0.9721
       }
     },
     "de_jedeschule": {
@@ -490,6 +630,44 @@
         "share_agree": 0.7503
       }
     },
+    "rw_rsa": {
+      "meta": {
+        "source": "rw_rsa",
+        "country_iso3": "RWA",
+        "name": "Musanze District school inventory",
+        "publisher": "Rwanda Space Agency, from Musanze District",
+        "url": "https://infrastructure.space.gov.rw/server/rest/services/Schools_data/MapServer",
+        "download_urls": [
+          "https://infrastructure.space.gov.rw/server/rest/services/Schools_data/MapServer/0/query?where=1%3D1&outFields=objectid%2Cschool_code%2Cschool_name%2Cschool_status%2Cschool_owner%2Cschool_category%2Cprimary_%2Clower_secondary%2Cupper_secondary%2Csecondary%2Ctvet%2Cttc%2Clatitude%2Clongitude&returnGeometry=false&orderByFields=objectid&f=json"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2022,
+        "coverage": "Musanze District",
+        "notes": "District coverage only. The published ArcGIS layer uses WGS84 attributes and provides school sector and proprietor, with no operational-status field. Government-aided records listing a government proprietor are ambiguous. The sector Private is distinct from Government-aided in the Ministry's school census."
+      },
+      "build": {
+        "n_schools": 149,
+        "n_bad_coordinates": 9,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "religious": 86,
+          "public": 35,
+          "private": 20,
+          "community": 7,
+          "unknown": 1
+        },
+        "by_mgmt_type": {
+          "private_government_dependent": 73,
+          "private_independent": 40,
+          "public": 35,
+          "unknown": 1
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 556,
+      "n_osm_matched": 28
+    },
     "us_nces": {
       "meta": {
         "source": "us_nces",
@@ -530,18 +708,58 @@
         "n_agree": 17225,
         "share_agree": 0.9793
       }
+    },
+    "za_dbe": {
+      "meta": {
+        "source": "za_dbe",
+        "country_iso3": "ZAF",
+        "name": "National EMIS school masterlist, Q3 2025",
+        "publisher": "South Africa Department of Basic Education",
+        "url": "https://www.education.gov.za/Programmes/EMIS/EMISDownloads.aspx",
+        "download_urls": [
+          "https://www.education.gov.za/LinkClick.aspx?fileticket=cF64WfdfGD0%3d&tabid=466&portalid=0&mid=14616&forcedownload=true"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2025,
+        "notes": "The National workbook includes the special-needs centres also published as a separate download. Independent is the DBE sector label and does not distinguish subsidised from unaided schools. Corrects reversed Eastern Cape coordinates and decimal-point loss in the Northern Cape, Western Cape and Limpopo, using province bounds."
+      },
+      "build": {
+        "n_schools": 25175,
+        "n_bad_coordinates": 299,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 22632,
+          "private": 2543
+        },
+        "by_mgmt_type": {
+          "public": 22632,
+          "private_unspecified": 2543
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 10860,
+      "n_osm_matched": 9084,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 3404,
+        "n_agree": 3399,
+        "share_agree": 0.9985
+      }
     }
   },
   "n_osm": 1419681,
-  "n_osm_matched": 278331,
-  "n_osm_matched_tier2": 8845,
-  "n_register": 1890794,
-  "n_register_type_from_osm": 961,
+  "n_osm_matched": 323668,
+  "n_osm_matched_tier2": 10380,
+  "n_register": 1972627,
+  "n_register_type_from_osm": 971,
   "n_osm_typed_by_type_only_register": 5807,
-  "n_osm_only_in_register_countries": 107119,
-  "n_combined": 3032144,
+  "n_osm_only_in_register_countries": 120941,
+  "n_combined": 3068640,
   "register_countries": [
+    "AUS",
+    "CAN",
     "CHL",
+    "COL",
     "DEU",
     "ESP",
     "IND",
@@ -550,6 +768,8 @@
     "MEX",
     "NGA",
     "PER",
-    "USA"
+    "RWA",
+    "USA",
+    "ZAF"
   ]
 }
