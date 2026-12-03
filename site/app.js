@@ -112,6 +112,13 @@ const sw = (c, label, style = "") => `<div class="row"><i style="background:${c}
 const dotRow = (c, label) => `<div class="row"><i class="dot" style="background:${c}"></i><span>${label}</span></div>`;
 const typeCount = (i) => (META ? ` <span class="n">(${fmt(META.points[TYPE_KEY[i]])})</span>` : "");
 function schoolsLegend(z) {
+  // In the Schools view on a wide screen the type list in the sidebar is the key, so only a caption goes here.
+  const listIsKey = S.view === "schools" && !$("#legend-card").classList.contains("floating");
+  const credit = `© OpenStreetMap contributors, ODbL. Dot-map design after Tristan Hotham's <i>Faith on the map</i>.`;
+  if (listIsKey) {
+    return `<p class="cap">${z >= PTS_ZOOM ? "Each dot is one mapped school, coloured as in the list above."
+      : `Each dot is a 0.25° square, sized by the number of mapped schools. Zoom past level ${PTS_ZOOM} to see every school.`} ${credit}</p>`;
+  }
   if (z >= PTS_ZOOM) {
     const cats = ptsCats() || [0, 1, 2, 3, 4];
     return `<div class="lt">Each dot is one mapped school</div>` + cats.map((i) => dotRow(TYPE_COL[i], TYPE_LAB[i] + typeCount(i))).join("");
@@ -457,7 +464,7 @@ function seg(id, key) {
 function setSheet(open) {
   $("#panel").classList.toggle("collapsed", !open);
   $("#sheet-toggle").setAttribute("aria-expanded", String(open));
-  $("#sheet-toggle").textContent = open ? "Hide options" : "Show options";
+  $("#sheet-toggle").textContent = open ? "Close" : "Options";
 }
 // The legend lives in the sidebar under the controls; on narrow screens the sidebar is a collapsed sheet, so the
 // legend moves onto the map as a small collapsible card instead.
@@ -467,6 +474,7 @@ function placeLegend() {
   else if (!floating && lc.classList.contains("floating")) {
     $("#sheet-body").insertBefore(lc, $("#sheet-body footer")); lc.classList.remove("floating"); lc.open = true;
   }
+  if (map) legend();
 }
 function wire() {
   const tabs = [...document.querySelectorAll(".tabs button")];
@@ -499,8 +507,12 @@ function wire() {
     if (e.key !== "Escape" || $("#about").open || document.activeElement === q) return;
     if (tip.classList.contains("pinned")) hideTip(); else closeCard();
   });
-  // Chip swatches take their colours from the map palette above.
-  document.querySelectorAll("[data-type]").forEach((i) => { i.style.background = i.dataset.type === "nonstate" ? NONSTATE_COL : TYPE_COL[+i.dataset.type]; });
+  // List swatches take their colours from the map palette above.
+  const swatch = { all: SEL.n.col, nonstate: NONSTATE_COL };
+  document.querySelectorAll("[data-type]").forEach((i) => { i.style.background = swatch[i.dataset.type] || TYPE_COL[+i.dataset.type]; });
+  document.querySelectorAll(".sw-mix").forEach((i) => {
+    i.style.background = `conic-gradient(${TYPE_COL[0]} 0 50%, ${TYPE_COL[1]} 0 70%, ${TYPE_COL[2]} 0 85%, ${TYPE_COL[3]} 0)`;
+  });
   if (narrow()) setSheet(false);
   placeLegend();
   matchMedia("(max-width: 47.5rem)").addEventListener("change", placeLegend);
@@ -508,7 +520,9 @@ function wire() {
 
 /* ---------- About panel numbers come from the build, never typed in ---------- */
 function fillAbout() {
-  const m = META, s = m.schools;
+  const m = META, s = m.schools, pts = m.points;
+  const counts = { ...pts, all: s.n_schools_deduplicated, nonstate: pts.private + pts.religious + pts.community_ngo };
+  document.querySelectorAll("[data-count]").forEach((el) => { el.textContent = fmt(counts[el.dataset.count]); });
   const set = (k, v) => document.querySelectorAll(`[data-m="${k}"]`).forEach((el) => (el.textContent = v));
   set("known", pct(100 * s.share_known_type)); set("n", fmt(s.n_schools_deduplicated));
   set("radius", s.dedup_radius_m); set("dups", fmt(s.n_duplicates_within_osm));

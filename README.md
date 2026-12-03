@@ -37,6 +37,9 @@ A UIS "year" is the calendar year in which the school year ends.
 
 ## Using the map
 
+The page is set in Newsreader, an editorial serif with optical sizes, for everything read, and DM Mono for numbers,
+labels and controls. Both come from Google Fonts under the SIL Open Font Licence.
+
 - Three views: **Schools** (dot map), **Enrolment** (UIS private share of enrolment by country) and **Tagged share**
   (private share, tag coverage and density of OpenStreetMap schools by grid square).
 - Search finds any country or one of the 7,342 Natural Earth populated places. Picking a country zooms to it and opens

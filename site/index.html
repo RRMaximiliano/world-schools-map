@@ -7,7 +7,8 @@
 <meta name="description" content="Private enrolment shares by country (UNESCO UIS) and OpenStreetMap school locations by management type, with tag coverage shown.">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=DM+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,38 +26,39 @@
         role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
       <ul id="q-list" role="listbox" aria-label="Matching places" hidden></ul>
     </div>
-    <div class="tabs" role="tablist" aria-label="View">
-      <button role="tab" id="tab-schools" aria-selected="true" aria-controls="ctl-schools" data-view="schools">Schools<span>as dots</span></button>
-      <button role="tab" id="tab-enrol" aria-selected="false" aria-controls="ctl-enrol" data-view="enrol">Enrolment<span>by country</span></button>
-      <button role="tab" id="tab-share" aria-selected="false" aria-controls="ctl-share" data-view="share">Tagged share<span>by square</span></button>
-    </div>
-    <button id="sheet-toggle" class="sheet-toggle" aria-expanded="false" aria-controls="sheet-body">Show options</button>
+    <nav class="tabs" role="tablist" aria-label="View">
+      <button role="tab" id="tab-schools" aria-selected="true" aria-controls="ctl-schools" data-view="schools">Schools</button>
+      <button role="tab" id="tab-enrol" aria-selected="false" aria-controls="ctl-enrol" data-view="enrol">Enrolment</button>
+      <button role="tab" id="tab-share" aria-selected="false" aria-controls="ctl-share" data-view="share">Tagged share</button>
+    </nav>
+    <button id="sheet-toggle" class="sheet-toggle" aria-expanded="false" aria-controls="sheet-body">Options</button>
   </div>
 
   <div id="sheet-body" class="sheet-body">
     <section id="ctl-schools" class="ctl" role="tabpanel" aria-labelledby="tab-schools">
-      <p class="estimand">This view shows every school mapped in OpenStreetMap. Each dot is a 0.25° square. Its colour is the most common <em>tagged</em> operator type among the square's schools, and its size is the number of schools mapped there.</p>
+      <p class="lede">The map shows every school mapped in OpenStreetMap. Each dot is a 0.25° square, coloured by the most common tagged operator among its schools and sized by how many are mapped there.</p>
       <div class="group">
-        <div class="field" id="dsel-label">Schools shown</div>
-        <div class="chips types" id="dsel" role="group" aria-labelledby="dsel-label">
-          <button data-v="top" aria-pressed="true">Most common type</button><button data-v="n" aria-pressed="false">All schools</button>
-          <button data-v="pub" aria-pressed="false"><i data-type="0"></i>Public</button><button data-v="priv" aria-pressed="false"><i data-type="nonstate"></i>All non-state</button>
-          <button data-v="privn" aria-pressed="false"><i data-type="1"></i>Private</button><button data-v="rel" aria-pressed="false"><i data-type="2"></i>Religious</button>
-          <button data-v="com" aria-pressed="false"><i data-type="3"></i>Community or NGO</button><button data-v="unk" aria-pressed="false"><i data-type="4"></i>Type unknown</button>
+        <div class="field" id="dsel-label">Show</div>
+        <div class="typelist" id="dsel" role="group" aria-labelledby="dsel-label">
+          <button data-v="top" aria-pressed="true"><i class="sw sw-mix" aria-hidden="true"></i><span class="lab">Most common type in each square</span></button>
+          <button data-v="n" aria-pressed="false"><i class="sw" data-type="all" aria-hidden="true"></i><span class="lab">All schools</span><span class="num" data-count="all"></span></button>
+          <button data-v="pub" aria-pressed="false"><i class="sw" data-type="0" aria-hidden="true"></i><span class="lab">Public</span><span class="num" data-count="public"></span></button>
+          <button data-v="priv" aria-pressed="false"><i class="sw" data-type="nonstate" aria-hidden="true"></i><span class="lab">Non-state</span><span class="num" data-count="nonstate"></span></button>
+          <button data-v="privn" aria-pressed="false" class="sub-row"><i class="sw" data-type="1" aria-hidden="true"></i><span class="lab">Private</span><span class="num" data-count="private"></span></button>
+          <button data-v="rel" aria-pressed="false" class="sub-row"><i class="sw" data-type="2" aria-hidden="true"></i><span class="lab">Religious operator</span><span class="num" data-count="religious"></span></button>
+          <button data-v="com" aria-pressed="false" class="sub-row"><i class="sw" data-type="3" aria-hidden="true"></i><span class="lab">Community or NGO</span><span class="num" data-count="community_ngo"></span></button>
+          <button data-v="unk" aria-pressed="false"><i class="sw" data-type="4" aria-hidden="true"></i><span class="lab">No type tagged</span><span class="num" data-count="unknown"></span></button>
         </div>
-        <label class="check" id="showunk-row"><input type="checkbox" id="showunk" checked> Show squares where no school has a tagged type</label>
+        <label class="check" id="showunk-row"><input type="checkbox" id="showunk" checked> Include squares where no school has a tagged type</label>
       </div>
-      <div class="group">
-        <div class="field" id="try-label">See individual schools in</div>
-        <div class="chips" id="cities" role="group" aria-labelledby="try-label">
-          <button data-city="2.35,48.86">Paris</button><button data-city="36.82,-1.29">Nairobi</button><button data-city="121.0,14.6">Manila</button>
-          <button data-city="-74.08,4.65">Bogotá</button><button data-city="3.38,6.52">Lagos</button><button data-city="77.21,28.61">Delhi</button>
-        </div>
-      </div>
+      <p class="cities" id="cities">See every school in
+        <button data-city="2.35,48.86">Paris</button>, <button data-city="36.82,-1.29">Nairobi</button>,
+        <button data-city="121.0,14.6">Manila</button>, <button data-city="-74.08,4.65">Bogotá</button>,
+        <button data-city="3.38,6.52">Lagos</button> or <button data-city="77.21,28.61">Delhi</button>.</p>
     </section>
 
     <section id="ctl-enrol" class="ctl" role="tabpanel" aria-labelledby="tab-enrol" hidden>
-      <p class="estimand">This view shows the share of <em>students</em> enrolled in private institutions in each country. Each country shows its latest year reported to the UNESCO Institute for Statistics.</p>
+      <p class="lede">The map shows the share of students enrolled in private institutions in each country, in the latest year the country reported to the UNESCO Institute for Statistics.</p>
       <div class="group">
         <div class="field" id="level-label">Level</div>
         <div class="seg" id="level" role="group" aria-labelledby="level-label">
@@ -80,7 +82,7 @@
     </section>
 
     <section id="ctl-share" class="ctl" role="tabpanel" aria-labelledby="tab-share" hidden>
-      <p class="estimand">This view counts OpenStreetMap schools in grid squares. The private share is the share of <em>mapped schools with a tagged type</em>. It is not a share of students or of all schools.</p>
+      <p class="lede">The map counts OpenStreetMap schools in grid squares. Its private share is a share of mapped schools with a tagged type. It is not a share of students or of all schools.</p>
       <div class="group">
         <div class="field" id="bmode-label">Colour by</div>
         <div class="seg" id="bmode" role="group" aria-labelledby="bmode-label">
@@ -102,7 +104,7 @@
     </section>
 
     <details id="legend-card" class="legend-card" open>
-      <summary>Legend</summary>
+      <summary>Key</summary>
       <div id="legend" aria-live="polite"></div>
     </details>
 
