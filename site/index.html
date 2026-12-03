@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Schools on the Map</title>
+<title>Schools on the map</title>
 <meta name="description" content="Private enrolment shares by country (UNESCO UIS) and OpenStreetMap school locations by management type, with tag coverage shown.">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,17 +20,17 @@
   </header>
 
   <div class="tabs tabs3" role="tablist" aria-label="View">
-    <button role="tab" id="tab-schools" aria-selected="true" data-view="schools">Schools<span>1.4M mapped</span></button>
+    <button role="tab" id="tab-schools" aria-selected="true" data-view="schools">Schools<span>1.4 million mapped</span></button>
     <button role="tab" id="tab-enrol" aria-selected="false" data-view="enrol">Enrolment<span>by country</span></button>
     <button role="tab" id="tab-share" aria-selected="false" data-view="share">Private share<span>and coverage</span></button>
   </div>
 
   <section id="ctl-schools" class="ctl">
-    <p class="estimand"><b>Shows:</b> every school mapped in OpenStreetMap. Each dot is a 0.25° square, coloured by the most common <em>tagged</em> operator type among its schools and sized by how many schools are mapped there.</p>
+    <p class="estimand">This view shows every school mapped in OpenStreetMap. Each dot is a 0.25° square. Its colour is the most common <em>tagged</em> operator type among the square's schools, and its size is the number of schools mapped there.</p>
     <div class="field">Schools</div>
     <div class="chips types" id="dsel">
       <button data-v="top" class="on">Most common type</button><button data-v="n">All schools</button>
-      <button data-v="pub"><i style="background:#3b5ba9"></i>Public</button><button data-v="priv"><i style="background:#8e2a6b"></i>Non-state, all</button>
+      <button data-v="pub"><i style="background:#3b5ba9"></i>Public</button><button data-v="priv"><i style="background:#8e2a6b"></i>All non-state</button>
       <button data-v="privn"><i style="background:#c8364f"></i>Private</button><button data-v="rel"><i style="background:#e39b1b"></i>Religious</button>
       <button data-v="com"><i style="background:#2e8b57"></i>Community or NGO</button><button data-v="unk"><i style="background:#a89e8e"></i>Type unknown</button>
     </div>
@@ -38,7 +38,7 @@
   </section>
 
   <section id="ctl-enrol" class="ctl" hidden>
-    <p class="estimand"><b>Shows:</b> the share of <em>students</em> enrolled in private institutions, by country, in the latest year each country reported (UNESCO UIS).</p>
+    <p class="estimand">This view shows the share of <em>students</em> enrolled in private institutions in each country. Each country shows its latest year reported to the UNESCO Institute for Statistics.</p>
     <label class="field">Level
       <div class="seg" id="level">
         <button data-v="pre">Pre-primary</button><button data-v="prm" class="on">Primary</button><button data-v="sec">Secondary</button>
@@ -46,7 +46,7 @@
     </label>
     <label class="field">Colour by
       <div class="seg" id="amode">
-        <button data-v="value" class="on">Private share</button><button data-v="year">Year of data</button>
+        <button data-v="value" class="on">Private enrolment</button><button data-v="year">Year of data</button>
       </div>
     </label>
     <label class="field">Oldest year shown
@@ -59,7 +59,7 @@
   </section>
 
   <section id="ctl-share" class="ctl" hidden>
-    <p class="estimand"><b>Shows:</b> OpenStreetMap schools counted in grid squares. The private share is a share of <em>mapped schools whose type is tagged</em>, not of students and not of all schools.</p>
+    <p class="estimand">This view counts OpenStreetMap schools in grid squares. The private share is the share of <em>mapped schools with a tagged type</em>. It is not a share of students or of all schools.</p>
     <label class="field">Colour by
       <div class="seg seg3" id="bmode">
         <button data-v="share" class="on">Private share</button><button data-v="coverage">Tag coverage</button><button data-v="count">Density</button>
@@ -107,43 +107,42 @@
   <form method="dialog"><button class="close" aria-label="Close">×</button></form>
   <h2 id="about-h">About this map</h2>
 
-  <h3>Two layers, two different quantities</h3>
-  <p><b>Students, by country</b> shows the percentage of enrolled students who attend a private institution, at one level of education, in the latest school year the country reported to the UNESCO Institute for Statistics (UIS indicators ETOIP.02.PR, ETOIP.1.PR and ETOIP.2T3.PR). It is a share of <em>students</em>.</p>
-  <p><b>Mapped schools</b> shows OpenStreetMap features tagged <code>amenity=school</code>, counted in 1° squares at world view and 0.25° squares when zoomed in. Its private share is: schools whose <code>operator:type</code> tag puts them under a non-state operator, divided by schools whose <code>operator:type</code> is tagged at all. It is a share of <em>mapped and tagged schools</em>. Small private schools often enrol fewer students than public ones, so this share and the enrolment share can differ even where mapping were complete. Do not read one as the other.</p>
+  <h3>Three views, three quantities</h3>
+  <p><b>Schools</b> shows OpenStreetMap features tagged <code>amenity=school</code>. Each dot is a 0.25° square with at least one mapped school. The colour is the most common tagged operator type among the square's schools. Ties go to public, then private, then religious, then community. The size is the number of mapped schools. Grey dots are squares where no school has an <code>operator:type</code> tag, and most squares are grey. From zoom 8 the map draws each school as its own dot. The dots show where schools are mapped and tagged. They do not show where all schools are, and they do not show a private share.</p>
+  <p><b>Enrolment</b> shows the percentage of enrolled students who attend a private institution, at one level of education. Each country shows the latest school year it reported to the UNESCO Institute for Statistics, in the UIS indicators ETOIP.02.PR, ETOIP.1.PR and ETOIP.2T3.PR. It is a share of students.</p>
+  <p><b>Private share</b> counts the same OpenStreetMap schools in 1° squares at world view and 0.25° squares when zoomed in. Its private share divides the schools with a non-state <code>operator:type</code> by the schools with any <code>operator:type</code>. It is a share of mapped and tagged schools. Private schools often enrol fewer students than public ones, so this share would differ from the Enrolment share even if OpenStreetMap were complete. Do not read one as the other.</p>
 
-  <p><b>Schools.</b> The dot map follows the places-of-worship figure in Tristan Hotham's <i>Faith on the map</i>: each dot is a 0.25° square with at least one mapped school, coloured by the most common tagged operator type among its schools (ties go to public, then private, religious, community) and sized by the number of mapped schools. Grey dots are squares where no school carries an <code>operator:type</code> tag; they are most squares. From zoom 8, every mapped school is drawn individually. The dots show where schools have been mapped and tagged, not where schools are or what share is private.</p>
-
-  <h3>What “private” means here</h3>
-  <p>The target classification is the UIS/OECD one, which goes by who controls and manages a school, not who pays for it: <b>public</b> (controlled by a public authority), <b>government-dependent private</b> (privately managed, mostly publicly funded) and <b>independent private</b>. A school run by a church, a community, a charity or a company is private in this sense even when the state pays for it.</p>
-  <p>Neither layer can make the three-way split everywhere. UIS publishes the private total only, so Layer A combines government-dependent and independent private. In OpenStreetMap, <code>operator:type=private</code>, <code>religious</code>, <code>community</code>, <code>ngo</code> and similar values cannot be split either, except India's <code>private_aided</code> (government-dependent) and <code>private_unaided</code> (independent), which together cover <span data-m="split"></span> schools. The full crosswalk from each tag value is in <code>pipeline/crosswalks/osm_operator_type.csv</code>. Untagged schools are shown as unknown and are never imputed.</p>
+  <h3>What "private" means here</h3>
+  <p>The map uses the UIS and OECD classification, which asks who controls and manages a school, not who pays for it. A public school is controlled by a public authority. A government-dependent private school is privately managed and mostly publicly funded. An independent private school is privately managed and mostly privately funded. A school run by a church, a community, a charity or a company is private in this sense even when the state pays for it.</p>
+  <p>Neither source can split private schools into government-dependent and independent everywhere. UIS publishes only the private total, so the Enrolment view combines both kinds. OpenStreetMap values such as <code>private</code>, <code>religious</code>, <code>community</code> and <code>ngo</code> cannot be split either. The exceptions are India's <code>private_aided</code> schools, which are government-dependent, and <code>private_unaided</code> schools, which are independent. Together they cover <span data-m="split"></span> schools. The file <code>pipeline/crosswalks/osm_operator_type.csv</code> maps every tag value to a class. Untagged schools stay unknown, and the map never guesses their type.</p>
 
   <h3>Country notes</h3>
   <ul>
-    <li><b>Netherlands.</b> Most schools are privately governed (often denominational) but fully publicly funded under the constitution's freedom of education. UIS puts the private share of primary enrolment at <span data-c="NLD:prm"></span>, but the previous value, for 2022, was 0.3%: the 2024 figure follows a change in how the Netherlands reports these schools, not a change in schooling. The map flags this jump.</li>
-    <li><b>Chile.</b> Most pupils attend privately run, publicly subsidised schools (<i>particular subvencionado</i>) funded by per-pupil vouchers: government-dependent private. UIS puts the private share of primary enrolment at <span data-c="CHL:prm"></span>.</li>
-    <li><b>Australia and Ireland.</b> Both have large Catholic systems, classified differently. Australia's Catholic and independent schools are reported as private, with substantial public funding (private share of secondary enrolment: <span data-c="AUS:sec"></span>). In Ireland nearly all primary schools are state-funded and church-patroned, and they are reported as public (private share of primary enrolment: <span data-c="IRL:prm"></span>).</li>
-    <li><b>United Kingdom.</b> The private share has risen steadily since 2012 (secondary: <span data-c="GBR:sec"></span>) because England's academies, state-funded and free to attend, are reported as government-dependent private.</li>
-    <li><b>Lagos and Pakistan.</b> Official statistics undercount unregistered low-fee private schools. The 2010–11 census of private schools in Lagos State (for the ESSPIN programme) found most of them unapproved and missing from government lists, and the LEAPS surveys in rural Punjab documented fast growth of low-fee private schools. Layer A's figures for Nigeria and Pakistan are probably too low.</li>
+    <li><b>Netherlands.</b> Most schools are privately governed, often by a religious foundation, and fully publicly funded under the constitution's freedom of education. UIS puts the private share of primary enrolment at <span data-c="NLD:prm"></span>. The previous value, for 2022, was 0.3%. The jump follows a change in how the Netherlands reports these schools, not a change in schooling, and the map flags it.</li>
+    <li><b>Chile.</b> Most pupils attend privately run schools funded by per-pupil vouchers, the <i>particular subvencionado</i> schools. These are government-dependent private schools. UIS puts the private share of primary enrolment at <span data-c="CHL:prm"></span>.</li>
+    <li><b>Australia and Ireland.</b> Both countries have large Catholic school systems, and they report them differently. Australia reports its Catholic and independent schools as private, although governments pay much of their costs. UIS puts Australia's private share of secondary enrolment at <span data-c="AUS:sec"></span>. In Ireland nearly all primary schools are state-funded and church-patroned, and Ireland reports them as public. UIS puts Ireland's private share of primary enrolment at <span data-c="IRL:prm"></span>.</li>
+    <li><b>United Kingdom.</b> The private share has risen in every reported year since 2012. England reports its academies as government-dependent private, although they are state-funded and free to attend. UIS puts the private share of secondary enrolment at <span data-c="GBR:sec"></span>.</li>
+    <li><b>Lagos and Pakistan.</b> Official statistics undercount unregistered low-fee private schools. The census of private schools in Lagos State in 2010 and 2011, run for the ESSPIN programme, found that most were unapproved and missing from government lists. The LEAPS surveys in rural Punjab recorded fast growth in low-fee private schools. The Enrolment figures for Nigeria and Pakistan are probably too low.</li>
   </ul>
-  <p>The general point: Layer A follows each country's own reporting, so similar arrangements can be classified differently across countries, and a reclassification can move a figure by tens of points.</p>
+  <p>The Enrolment view follows each country's own reporting. Similar school systems can therefore carry different classifications, and one reclassification can move a figure by tens of points.</p>
 
   <h3>Years differ across countries</h3>
-  <p>Layer A uses each country's latest reported year, so the map is not a snapshot of one year. The year is in every tooltip, the “Year of data” view colours countries by it, and “Oldest year shown” greys out older values. <span id="about-years"></span> A UIS “year” is the calendar year in which the school year ends.</p>
+  <p>The Enrolment view uses each country's latest reported year, so it is not a snapshot of a single year. Every tooltip gives the year. The "Year of data" option colours countries by year, and the "Oldest year shown" option greys out older values. <span id="about-years"></span> A UIS year is the calendar year in which the school year ends.</p>
 
   <h3>OpenStreetMap shows where people have mapped</h3>
-  <p>As with Hotham's map of places of worship, OpenStreetMap records where volunteers and imports have mapped schools, not where schools are. Mapped schools per 100,000 people (World Bank population):</p>
-  <table id="density"><thead><tr><th>Region</th><th>Mapped schools</th><th>Per 100k people</th><th>Type tagged</th></tr></thead><tbody></tbody></table>
-  <p>Only <span data-m="known"></span> of the <span data-m="n"></span> mapped schools carry a usable <code>operator:type</code>. Tagging is very uneven: national imports have tagged most schools in some countries (France, the Philippines) and almost none in others (China, Peru). The <b>Tag coverage</b> view shows this directly. Where coverage is low, the tagged schools may be a selective sample. For example, one mapper or one import might tag only private schools.</p>
-  <p>Within OpenStreetMap, a school mapped twice (as a point and as an outline) is counted once when the two have the same name within <span data-m="radius"></span> m. <span data-m="dups"></span> such duplicates were removed. Unnamed duplicates remain.</p>
+  <p>OpenStreetMap records where volunteers and imports have mapped schools, not where all schools are. Hotham makes the same point about places of worship. The table gives mapped schools per 100,000 people, using World Bank population figures.</p>
+  <table id="density"><thead><tr><th>Region</th><th>Mapped schools</th><th>Per 100,000 people</th><th>Type tagged</th></tr></thead><tbody></tbody></table>
+  <p>Only <span data-m="known"></span> of the <span data-m="n"></span> mapped schools have a usable <code>operator:type</code> tag. National imports have tagged most schools in France and the Philippines and almost none in China and Peru. The Tag coverage option in the Private share view maps this. Where few schools are tagged, the tagged ones may be a selective sample. One mapper or one import might tag only private schools, for example.</p>
+  <p>A school mapped twice, once as a point and once as an outline, counts once when both have the same name and lie within <span data-m="radius"></span> m of each other. The pipeline removed <span data-m="dups"></span> such duplicates. Duplicates without a name remain.</p>
 
   <h3>Sources and licences</h3>
   <ul class="small">
-    <li>UNESCO Institute for Statistics, Data API, release <span data-m="uis"></span>. CC BY-SA 3.0 IGO. The World Bank's republication (WDI SE.PRE/PRM/SEC.PRIV.ZS, CC BY 4.0) was used as a cross-check and population (SP.POP.TOTL) for densities.</li>
-    <li>School locations © OpenStreetMap contributors, ODbL 1.0, planet of <span data-m="osm"></span>, via the QLever SPARQL endpoint (University of Freiburg). The grid is a derived database under the ODbL.</li>
-    <li>Boundaries: Natural Earth (public domain), which draws de facto boundaries. Their depiction implies no position on any dispute.</li>
-    <li>Base map: OpenFreeMap, © OpenMapTiles, data © OpenStreetMap contributors.</li>
-    <li>UNICEF/ITU Giga school locations are not included: their API requires a registered key.</li>
-    <li>Inspired by Tristan Hotham's <a href="https://maps.tristanhotham.com/religion-map/" target="_blank" rel="noopener">Faith on the map</a> (<a href="https://github.com/Tristan-Hotham/religion-map" target="_blank" rel="noopener">code</a>, MIT). No code was copied. The dot map of quarter-degree squares coloured by the most common tagged category and sized by count, the per-capita mapping density and the caveats-first approach follow his design.</li>
+    <li>UNESCO Institute for Statistics Data API, release <span data-m="uis"></span>, licensed CC BY-SA 3.0 IGO. The World Bank's copy of the same series, WDI SE.PRE.PRIV.ZS, SE.PRM.PRIV.ZS and SE.SEC.PRIV.ZS under CC BY 4.0, is a cross-check. World Bank population, SP.POP.TOTL, gives the densities.</li>
+    <li>School locations © OpenStreetMap contributors under the ODbL 1.0, from the planet file of <span data-m="osm"></span>, queried through the QLever SPARQL endpoint of the University of Freiburg. The grid is a derived database under the ODbL.</li>
+    <li>Country boundaries come from Natural Earth, which is in the public domain and draws de facto boundaries. The map takes no position on any dispute.</li>
+    <li>The street map comes from OpenFreeMap, © OpenMapTiles, with data © OpenStreetMap contributors.</li>
+    <li>The map leaves out the UNICEF and ITU Giga school locations because their API requires a registered key.</li>
+    <li>The design follows Tristan Hotham's <a href="https://maps.tristanhotham.com/religion-map/" target="_blank" rel="noopener">Faith on the map</a>, whose <a href="https://github.com/Tristan-Hotham/religion-map" target="_blank" rel="noopener">code</a> is MIT-licensed. This map copies none of his code. It borrows the dot map of 0.25° squares coloured by the most common tagged category and sized by count, the mapping density per 100,000 people, and the caveats panel.</li>
   </ul>
 </dialog>
 

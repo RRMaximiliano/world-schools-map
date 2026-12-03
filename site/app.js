@@ -35,7 +35,7 @@ const RAMP_A = ["#f2f8d0", "#c7e9b4", "#7fcdbb", "#41b6c4", "#1d91c0", "#225ea8"
 const RAMP_B = ["#fde7ef", "#fbc2d4", "#f78fb3", "#ec5f9a", "#cf2c84", "#a10f6f", "#6a0560"];
 const YEAR_BRK = [2010, 2015, 2020, 2022];
 const RAMP_YEAR = ["#c2492f", "#ec9a54", "#f3d77a", "#a5d48e", "#2f8f5b"];
-const YEAR_LAB = ["before 2010", "2010–2014", "2015–2019", "2020–2021", "2022 or later"];
+const YEAR_LAB = ["before 2010", "2010 to 2014", "2015 to 2019", "2020 to 2021", "2022 or later"];
 const BRK_COV = [5, 25, 50, 75];
 const RAMP_COV = ["#d9d1c3", "#cfe3df", "#8ec5bc", "#3f9a8f", "#0d5f58"];
 const BRK_DEN = [1, 5, 20, 50, 200, 1000];
@@ -44,7 +44,7 @@ const NODATA = "#d9d5cd", OLD = "#ebe8e2", NOTYPE = "#c4beb3", FEW = "#e7e3db";
 
 const $ = (s) => document.querySelector(s);
 const fmt = (n) => Number(n).toLocaleString("en-GB");
-const pct = (x, d = 1) => (x == null ? "–" : `${Number(x).toFixed(d)}%`);
+const pct = (x, d = 1) => (x == null ? "no data" : `${Number(x).toFixed(d)}%`);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let META = null, COUNTRIES = null, NAMES = {}, map;
 
@@ -116,10 +116,10 @@ function schoolsLegend(z) {
     ? `<div class="lt">Most common tagged type in the square</div>` +
       [0, 1, 2, 3].map((i) => dotRow(TYPE_COL[i], TYPE_LAB[i] + typeCount(i))).join("") +
       (S.showunk ? dotRow(TYPE_COL[4], "No school has a tagged type" + typeCount(4)) : "")
-    : `<div class="lt">${SEL[S.dsel].lab}</div>` + dotRow(SEL[S.dsel].col, "Squares with at least one");
-  return h + `<p class="cap">Each dot is a quarter-degree square, sized by the number of mapped schools; counts in
-    brackets are schools. Zoom past level ${PTS_ZOOM} to see every school. © OpenStreetMap contributors (ODbL).
-    Dot-map design after T. Hotham, <i>Faith on the map</i>.</p>`;
+    : `<div class="lt">${SEL[S.dsel].lab}</div>` + dotRow(SEL[S.dsel].col, "A 0.25° square with at least one such school");
+  return h + `<p class="cap">Each dot is a 0.25° square, sized by the number of mapped schools. Counts in brackets
+    are schools. Zoom past level ${PTS_ZOOM} to see every school. © OpenStreetMap contributors, ODbL. Dot-map design
+    after Tristan Hotham's <i>Faith on the map</i>.</p>`;
 }
 function legend() {
   const z = map ? map.getZoom() : 0;
@@ -130,15 +130,15 @@ function legend() {
       ? `<div class="lt">Year of the latest ${LEVEL[S.level]} value</div>` + RAMP_YEAR.map((c, i) => sw(c, YEAR_LAB[i])).reverse().join("")
       : ramp(RAMP_A, ["0", ...BRK_PCT, "100%"], `Students in private institutions, ${LEVEL[S.level]} (%)`);
     h += sw(NODATA, "No UIS value") + (S.minyear ? sw(OLD, `Latest value older than ${S.minyear}`) : "") +
-      sw("repeating-linear-gradient(45deg,#333 0 1.5px,transparent 1.5px 5px)", "Latest value ≥20 points from the previous one (likely reclassification)");
+      sw("repeating-linear-gradient(45deg,#333 0 1.5px,transparent 1.5px 5px)", "Latest value 20 or more points away from the previous one, probably a reclassification");
     if (S.dots) h += `<div style="margin-top:10px">${schoolsLegend(z)}</div>`;
   } else {
     if (S.bmode === "share") {
       const what = S.pdef === "priv" ? "non-state operator" : "operator:type = private";
-      h = ramp(RAMP_B, ["0", ...BRK_PCT, "100%"], `Mapped schools with a ${what}, % of schools with known type`) +
+      h = ramp(RAMP_B, ["0", ...BRK_PCT, "100%"], `Schools with a ${what}, as a % of mapped schools with a known type`) +
         sw(FEW, `Fewer than ${S.minknown} schools of known type`) + sw(NOTYPE, "No school has a known type");
     } else if (S.bmode === "coverage") {
-      h = ramp(RAMP_COV, ["0", ...BRK_COV, "100%"], "Tag coverage: mapped schools with a known operator type (%)");
+      h = ramp(RAMP_COV, ["0", ...BRK_COV, "100%"], "Share of mapped schools with a known operator type (%)");
     } else {
       h = ramp(RAMP_DEN, ["", ...BRK_DEN.map(fmt), ""], "Mapped schools per 1,000 km²",
         `<span class="note">Squares are 1° at world view, 0.25° when zoomed in.</span>`);
@@ -172,7 +172,7 @@ function apply() {
   $("#showunk-row").hidden = S.dsel !== "top";
   if (META) {
     const L = META.layer_a[S.level], b = L.drawn_latest_year_bins;
-    $("#a-years").innerHTML = `Latest year varies by country: <b>${L.drawn_latest_year_min}–${L.drawn_latest_year_max}</b>, median ${L.drawn_latest_year_median}. ` +
+    $("#a-years").innerHTML = `The latest year varies by country, from <b>${L.drawn_latest_year_min} to ${L.drawn_latest_year_max}</b>, with a median of ${L.drawn_latest_year_median}. ` +
       `${b["2020+"] || 0} of ${L.n_units_drawn_on_map} countries and territories have a value for 2020 or later.`;
   }
   legend();
@@ -191,7 +191,7 @@ function place(e) {
   tip.style.left = `${Math.max(8, x)}px`; tip.style.top = `${Math.max(8, y)}px`;
 }
 function flagText(f) {
-  return { UIS_EST: " (UIS estimate)", NAT_EST: " (national estimate)", NIL: " (nil)", NA: " (not applicable: no private sector reported)" }[f] || "";
+  return { UIS_EST: ", UIS estimate", NAT_EST: ", national estimate", NIL: ", reported as nil", NA: ", not applicable because no private sector is reported" }[f] || "";
 }
 function aTip(p) {
   let h = `<b class="t">${esc(p.name)}</b><div class="note">Students in private institutions</div>`;
@@ -200,11 +200,11 @@ function aTip(p) {
     h += row(LEVEL[lv][0].toUpperCase() + LEVEL[lv].slice(1), v == null ? "no data" : `${pct(v)} in ${p[`${lv}_y`]}${flagText(p[`${lv}_f`])}`, lv === S.level);
   }
   const pv = p[`${S.level}_pv`];
-  if (pv != null) h += `<div class="warn">Previous value: ${pct(pv)} in ${p[`${S.level}_py`]}. A jump this large usually reflects a change in how schools are classified, not in schooling.</div>`;
-  if (p[`${S.level}_y`] != null && p[`${S.level}_y`] < S.minyear) h += `<div class="warn">Older than the year filter.</div>`;
+  if (pv != null) h += `<div class="warn">The previous value was ${pct(pv)} in ${p[`${S.level}_py`]}. A jump this large usually comes from a change in how schools are classified, not a change in schooling.</div>`;
+  if (p[`${S.level}_y`] != null && p[`${S.level}_y`] < S.minyear) h += `<div class="warn">This value is older than the year filter.</div>`;
   if (p.osm_n != null) {
     h += `<hr><div class="note">OpenStreetMap</div>` + row("Mapped schools", fmt(p.osm_n)) +
-      row("Per 100,000 people", p.osm_per100k != null ? p.osm_per100k.toFixed(1) : "–") +
+      row("Per 100,000 people", p.osm_per100k != null ? p.osm_per100k.toFixed(1) : "no data") +
       row("Known operator type", `${fmt(p.osm_known)} (${pct(100 * p.osm_known / p.osm_n, 0)})`);
   }
   return h;
@@ -212,7 +212,7 @@ function aTip(p) {
 function cellName(p) {
   const d = p.res === "1" ? 1 : 0.25;
   const la = (v) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? "N" : "S"}`, lo = (v) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? "E" : "W"}`;
-  return `${la(p.y * d)}–${la((p.y + 1) * d)}, ${lo(p.x * d)}–${lo((p.x + 1) * d)}`;
+  return `${la(p.y * d)} to ${la((p.y + 1) * d)}, ${lo(p.x * d)} to ${lo((p.x + 1) * d)}`;
 }
 function cellTip(p) {
   const g = (k) => p[k] || 0, k = p.known, cur = (key) => S.dsel === key;
@@ -222,7 +222,7 @@ function cellTip(p) {
     row(lab(0, "Public"), fmt(g("pub")), cur("pub")) + row(lab(1, "Private"), fmt(g("privn")), cur("privn")) +
     row(lab(2, "Religious operator"), fmt(g("rel")), cur("rel")) + row(lab(3, "Community or NGO"), fmt(g("com")), cur("com")) +
     row(lab(4, "Type unknown"), fmt(p.n - k), cur("unk"));
-  h += k > 0 ? `<div class="note" style="margin-top:4px">Most common tagged type: <b>${TYPE_LAB[p.top]}</b>${k < 5 ? ` (only ${k} tagged)` : ""}</div>`
+  h += k > 0 ? `<div class="note" style="margin-top:4px">Most common tagged type: <b>${TYPE_LAB[p.top]}</b>.${k < 5 ? ` Only ${k} ${k === 1 ? "school here is" : "schools here are"} tagged.` : ""}</div>`
     : `<div class="warn">No school here has an operator type tag.</div>`;
   return h;
 }
@@ -329,8 +329,8 @@ function fillAbout() {
   $("#density tbody").innerHTML = m.by_region.map((r) => `<tr><td>${r.region}</td><td>${fmt(r.n_schools)}</td><td>${r.schools_per_100k.toFixed(1)}</td><td>${pct(100 * r.share_known, 0)}</td></tr>`).join("");
   const L = m.layer_a;
   $("#about-years").textContent = ["pre", "prm", "sec"].map((k) =>
-    `${L[k].name}: ${L[k].n_units_drawn_on_map} countries and territories, latest years ${L[k].drawn_latest_year_min}–${L[k].drawn_latest_year_max} (median ${L[k].drawn_latest_year_median})`).join("; ") + ".";
-  $("#b-cov").innerHTML = `Operator type known for <b>${pct(100 * s.share_known_type)}</b> of ${fmt(s.n_schools_deduplicated)} mapped schools (OpenStreetMap, ${m.built_from.osm_snapshot}).`;
+    `${L[k].name} has values for ${L[k].n_units_drawn_on_map} countries and territories, with latest years from ${L[k].drawn_latest_year_min} to ${L[k].drawn_latest_year_max} and a median of ${L[k].drawn_latest_year_median}.`).join(" ");
+  $("#b-cov").innerHTML = `<b>${pct(100 * s.share_known_type)}</b> of the ${fmt(s.n_schools_deduplicated)} mapped schools have a known operator type, in the OpenStreetMap snapshot of ${m.built_from.osm_snapshot}.`;
 }
 
 /* ---------- map ---------- */
