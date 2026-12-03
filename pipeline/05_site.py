@@ -3,7 +3,9 @@
 Inputs  data/interim/layer_a.json, data/processed/osm_by_country.csv, data/processed/stats_*.json,
         data/raw/naturalearth/ne_50m_admin_0_countries.zip, data/raw/manifest.json
         data/raw/naturalearth/ne_10m_populated_places_simple.zip
-Outputs site/data/countries.geojson, site/data/meta.json, site/data/places.json, data/processed/summary.json
+        pipeline/sources/registry_status.csv
+Outputs site/data/countries.geojson, site/data/meta.json, site/data/places.json, site/data/coverage.json,
+        data/processed/summary.json
 
 countries.geojson carries, per Natural Earth unit: UIS values by level (v, y, flags), OSM school counts by type
 (osm_n, osm_known, osm_pub, osm_privn, osm_rel, osm_com, osm_priv), mapping density, population, and `bb`, the
@@ -18,7 +20,7 @@ import json
 
 import shapely
 
-from common import INTERIM, PROCESSED, RAW, SITE_DATA, manifest_entry, read_json, write_json
+from common import INTERIM, PROCESSED, RAW, ROOT, SITE_DATA, manifest_entry, read_json, write_json
 from geo import load_ne
 
 
@@ -26,6 +28,36 @@ def rnd(coords, nd=3):
     if isinstance(coords[0], (int, float)):
         return [round(coords[0], nd), round(coords[1], nd)]
     return [rnd(c, nd) for c in coords]
+
+
+def coverage(recs, vals, osm, pop) -> dict:
+    """Per-country coverage table for the page: mapped schools, tag coverage, UIS years, register status."""
+    reg = {}
+    with open(ROOT / "pipeline" / "sources" / "registry_status.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            reg[r["iso3"]] = {k: v for k, v in r.items() if v and k != "iso3"}
+    names = {}
+    for r in recs:
+        names.setdefault(r["iso3"], r["NAME_LONG"] or r["NAME"])
+    rows = []
+    for iso in sorted(set(names) | {k for k in osm if k}):
+        o, v = osm.get(iso), vals.get(iso, {})
+        row = {"iso": iso, "name": names.get(iso, iso)}
+        if o:
+            n, k = int(o["n"]), int(o["known"])
+            row |= {"n": n, "known": k, "priv": int(o["priv"])}
+            if o["schools_per_100k"]:
+                row["per100k"] = float(o["schools_per_100k"])
+        for lv in ("pre", "prm", "sec"):
+            if lv in v:
+                row[f"{lv}_y"] = v[lv]["y"]
+        if iso in pop:
+            row["region"] = pop[iso]["wb_region"]
+        if iso in reg:
+            row["reg"] = reg[iso]
+        if "n" in row or any(f"{lv}_y" in row for lv in ("pre", "prm", "sec")):
+            rows.append(row)
+    return {"rows": rows}
 
 
 def main() -> None:
@@ -76,6 +108,8 @@ def main() -> None:
           round(float(col["latitude"][i]), 3), int(col["pop_max"][i] or 0)] for i in range(len(col["name"]))),
         key=lambda r: (-r[5], r[0], r[2]))
     write_json(places, SITE_DATA / "places.json", indent=None)
+
+    write_json(coverage(recs, vals, osm, pop), SITE_DATA / "coverage.json", indent=None)
 
     sa, ss, sg = (read_json(PROCESSED / f"stats_{k}.json") for k in ("layer_a", "schools", "grid"))
     meta = {

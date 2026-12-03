@@ -112,6 +112,7 @@
     <footer>
       <p class="note">Click any country for its numbers.</p>
       <div class="footer-links">
+        <button id="coverage-btn" class="link">Coverage by country</button>
         <button id="about-btn" class="link">About, definitions and caveats</button>
         <button id="reset-btn" class="link">Reset the map</button>
       </div>
@@ -122,6 +123,40 @@
 <aside id="card" class="card" aria-labelledby="card-title"></aside>
 
 <div id="tip" role="tooltip" hidden></div>
+
+<dialog id="coverage" class="wide" aria-labelledby="coverage-h">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="coverage-h">Coverage by country</h2>
+  <p class="intro">Where the map knows whether a school is public or private, and where it does not. Every mapped school appears on the map. Its colour depends on whether OpenStreetMap tags its operator, or, where we have added one, on an official school register.</p>
+  <div class="cov-summary" id="cov-summary"></div>
+  <div class="cov-tools">
+    <label class="sr-only" for="cov-q">Filter countries</label>
+    <input id="cov-q" type="search" placeholder="Filter countries" autocomplete="off">
+    <label class="sr-only" for="cov-src">Source of public or private status</label>
+    <select id="cov-src">
+      <option value="">Every source status</option>
+      <option value="integrated">Official register added</option>
+      <option value="available">Official register found, not yet added</option>
+      <option value="partial">Register with gaps</option>
+      <option value="none">No open register found</option>
+      <option value="unchecked">Not yet checked</option>
+    </select>
+  </div>
+  <div class="cov-scroll">
+    <table id="cov-table">
+      <thead><tr>
+        <th scope="col" data-sort="name" aria-sort="none"><button type="button">Country</button></th>
+        <th scope="col" data-sort="n" aria-sort="descending"><button type="button">Mapped schools</button></th>
+        <th scope="col" data-sort="per100k" aria-sort="none"><button type="button">Per 100,000 people</button></th>
+        <th scope="col" data-sort="pct" aria-sort="none"><button type="button">Type tagged</button></th>
+        <th scope="col" data-sort="src" aria-sort="none"><button type="button">Official register</button></th>
+        <th scope="col" data-sort="prm_y" aria-sort="none"><button type="button">Enrolment year</button></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note">Type tagged is the share of mapped schools whose OpenStreetMap entry says who runs them. Enrolment year is the latest primary-level year reported to the UNESCO Institute for Statistics. Click a country to see it on the map. The register checks are listed in <code>pipeline/sources/registry_status.csv</code>.</p>
+</dialog>
 
 <dialog id="about" aria-labelledby="about-h">
   <form method="dialog"><button class="close" aria-label="Close">×</button></form>

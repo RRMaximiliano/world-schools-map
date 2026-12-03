@@ -50,7 +50,7 @@ const $ = (s) => document.querySelector(s);
 const fmt = (n) => Number(n).toLocaleString("en-GB");
 const pct = (x, d = 1) => (x == null ? "no data" : `${Number(x).toFixed(d)}%`);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-let META = null, BYISO = {}, NAMES = {}, A3NAME = {}, PLACES = [], map, selected = null;
+let META = null, BYISO = {}, NAMES = {}, A3NAME = {}, PLACES = [], COVERAGE = [], COVBYISO = {}, map, selected = null;
 
 function step(input, colors, breaks) {
   const e = ["step", input, colors[0]];
@@ -371,6 +371,7 @@ function renderCard(iso) {
     `<button class="close" type="button" aria-label="Close the country summary">×</button></div>` +
     `<section><h3>Students in private institutions</h3>${bars(p)}${jumps}<p class="note">UNESCO Institute for Statistics, latest reported year for each level.</p></section>` +
     `<section><h3>Schools mapped in OpenStreetMap</h3>${osm}<p class="note">A share of mapped schools, not of students.</p></section>` +
+    `<section><h3>Source of public or private status</h3><p class="note">${sourceText(iso)}</p></section>` +
     `<button class="primary" type="button" data-zoom="${esc(iso)}">Zoom to ${esc(p.name)}</button>`;
 }
 function openCard(iso) {
@@ -400,6 +401,64 @@ function fitPadding() {
   const left = Math.round($("#panel").getBoundingClientRect().right) + 24;
   const right = card.classList.contains("open") ? Math.round(innerWidth - card.getBoundingClientRect().left) + 24 : 48;
   return { top: 48, bottom: 48, left, right };
+}
+
+/* ---------- coverage by country ---------- */
+const SRC_LAB = { integrated: "Added", available: "Found, not yet added", partial: "Found, with gaps", none: "None found", unchecked: "Not yet checked" };
+function sourceText(iso) {
+  const r = COVBYISO[iso], reg = r && r.reg;
+  const osmPart = r && r.n ? `OpenStreetMap tags cover ${pct(100 * r.pct, 0)} of the ${fmt(r.n)} mapped schools.` : "No schools are mapped in OpenStreetMap.";
+  if (!reg) return `${osmPart} No official register has been checked yet.`;
+  const name = reg.register_name ? esc(reg.register_name) : "an official register";
+  const lead = { integrated: `The map also uses ${name}.`, available: `${name} is available but not yet added.`,
+    partial: `${name} exists but has gaps: ${esc(reg.notes || "see the coverage table")}`, none: "No open official register with coordinates and public or private status was found." }[reg.status] || "";
+  return `${osmPart} ${lead}`;
+}
+const covSort = { key: "n", dir: -1 };
+function renderCoverage() {
+  const t = norm($("#cov-q").value), src = $("#cov-src").value;
+  const rows = COVERAGE.filter((r) => (!t || norm(r.name).includes(t)) && (!src || r.src === src));
+  const k = covSort.key, d = covSort.dir;
+  rows.sort((a, b) => {
+    const x = a[k], y = b[k];
+    if (x == null && y == null) return a.name.localeCompare(b.name);
+    if (x == null) return 1;
+    if (y == null) return -1;
+    return (typeof x === "string" ? x.localeCompare(y) : x - y) * d || a.name.localeCompare(b.name);
+  });
+  $("#cov-table tbody").innerHTML = rows.map((r) => `<tr data-iso="${esc(r.iso)}" tabindex="0">` +
+    `<th scope="row">${esc(r.name)}</th><td>${r.n ? fmt(r.n) : "0"}</td><td>${r.per100k != null ? r.per100k.toFixed(1) : ""}</td>` +
+    `<td class="pct"><span class="mini" aria-hidden="true"><i style="inline-size:${r.pct ? Math.max(1, 100 * r.pct) : 0}%"></i></span>${r.pct != null ? pct(100 * r.pct, 0) : ""}</td>` +
+    `<td class="src src-${r.src}">${SRC_LAB[r.src]}</td><td>${r.prm_y || ""}</td></tr>`).join("") ||
+    `<tr><td colspan="6" class="empty">No country matches.</td></tr>`;
+  document.querySelectorAll("#cov-table th[data-sort]").forEach((th) =>
+    th.setAttribute("aria-sort", th.dataset.sort === k ? (d < 0 ? "descending" : "ascending") : "none"));
+}
+function coverageSummary() {
+  const withN = COVERAGE.filter((r) => r.n >= 100), half = withN.filter((r) => r.pct >= 0.5).length;
+  const s = META.schools, counts = { integrated: 0, available: 0, partial: 0, none: 0 };
+  COVERAGE.forEach((r) => { if (r.src in counts) counts[r.src]++; });
+  const checked = counts.integrated + counts.available + counts.partial + counts.none;
+  $("#cov-summary").innerHTML =
+    `<div><b>${fmt(s.n_schools_deduplicated)}</b><span>schools mapped in ${fmt(COVERAGE.filter((r) => r.n).length)} countries and territories</span></div>` +
+    `<div><b>${pct(100 * s.share_known_type, 0)}</b><span>of them have a tagged public or private type</span></div>` +
+    `<div><b>${half} of ${withN.length}</b><span>countries with 100 or more mapped schools have at least half tagged</span></div>` +
+    `<div><b>${checked ? `${counts.integrated} added` : "None yet"}</b><span>${checked ? `official registers; ${counts.available} more found, ${checked} countries checked` : "official registers added; checks are under way"}</span></div>`;
+}
+function wireCoverage() {
+  $("#coverage-btn").addEventListener("click", () => { renderCoverage(); $("#coverage").showModal(); });
+  $("#cov-q").addEventListener("input", renderCoverage);
+  $("#cov-src").addEventListener("change", renderCoverage);
+  $("#cov-table thead").addEventListener("click", (e) => {
+    const th = e.target.closest("th[data-sort]"); if (!th) return;
+    const k = th.dataset.sort;
+    covSort.dir = covSort.key === k ? -covSort.dir : (k === "name" || k === "src" ? 1 : -1);
+    covSort.key = k;
+    renderCoverage();
+  });
+  const go = (tr) => { if (!tr || !BYISO[tr.dataset.iso]) return; $("#coverage").close(); openCard(tr.dataset.iso); zoomTo(tr.dataset.iso); };
+  $("#cov-table tbody").addEventListener("click", (e) => go(e.target.closest("tr[data-iso]")));
+  $("#cov-table tbody").addEventListener("keydown", (e) => { if (e.key === "Enter") go(e.target.closest("tr[data-iso]")); });
 }
 
 /* ---------- search: countries and Natural Earth populated places ---------- */
@@ -505,7 +564,7 @@ function wire() {
     const z = e.target.closest("[data-zoom]"); if (z) zoomTo(z.dataset.zoom);
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape" || $("#about").open || document.activeElement === q) return;
+    if (e.key !== "Escape" || $("#about").open || $("#coverage").open || document.activeElement === q) return;
     if (tip.classList.contains("pinned")) hideTip(); else closeCard();
   });
   // List swatches take their colours from the map palette above.
@@ -598,10 +657,12 @@ async function init() {
   syncControls();
   const protocol = new pmtiles.Protocol();
   maplibregl.addProtocol("pmtiles", protocol.tile);
-  const [style, meta, countries, places] = await Promise.all([
+  const [style, meta, countries, places, coverage] = await Promise.all([
     baseStyle(), fetch("data/meta.json").then((r) => r.json()), fetch("data/countries.geojson").then((r) => r.json()),
-    fetch("data/places.json").then((r) => r.json())]);
+    fetch("data/places.json").then((r) => r.json()), fetch("data/coverage.json").then((r) => r.json())]);
   META = meta; PLACES = places;
+  COVERAGE = coverage.rows.map((r) => ({ ...r, pct: r.n ? r.known / r.n : null, src: r.reg ? r.reg.status : "unchecked" }));
+  COVERAGE.forEach((r) => { COVBYISO[r.iso] = r; });
   countries.features.forEach((f) => {
     const p = f.properties;
     if (!BYISO[p.iso]) { BYISO[p.iso] = p; NAMES[p.iso] = p.name; }
@@ -659,6 +720,7 @@ async function init() {
     let band = -1;
     map.on("zoomend", () => { const b = map.getZoom() >= PTS_ZOOM ? 1 : 0; if (b !== band) { band = b; legend(); } });
     fillAbout();
+    coverageSummary();
     apply();
     if (fromHash.country) openCard(fromHash.country);
     document.body.dataset.ready = "1";
@@ -666,4 +728,5 @@ async function init() {
 }
 wire();
 wireSearch();
+wireCoverage();
 init();
