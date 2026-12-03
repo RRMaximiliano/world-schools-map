@@ -32,6 +32,9 @@ from registers import modules, out_path
 MATCH_NEAR_M = 75
 MATCH_FAR_M = 400
 MATCH_NAME = 0.88
+# Tier 2, for OpenStreetMap schools tier 1 leaves unmatched: probable duplicates. Chosen on 2026-12-03 by checking
+# agreement with OpenStreetMap type tags (97.2% for 250 m / 0.80, 97.8% for 600 m / 0.92, 93% for unnamed within 100 m).
+TIER2 = {"near_m": 250, "near_name": 0.80, "far_m": 600, "far_name": 0.92, "unnamed_m": 100}
 
 
 def main() -> None:
@@ -40,7 +43,7 @@ def main() -> None:
     a = ap.parse_args()
 
     reg_log, match_log = DropLog("registers", compress=True), DropLog("matching", compress=True)
-    stats: dict = {"match_rule": {"near_m": MATCH_NEAR_M, "far_m": MATCH_FAR_M, "name_similarity": MATCH_NAME},
+    stats: dict = {"match_rule": {"near_m": MATCH_NEAR_M, "far_m": MATCH_FAR_M, "name_similarity": MATCH_NAME, "tier2": TIER2},
                    "sources": {}}
     metas, type_only = [], []
     for m in modules():   # point registers add schools; type-only registers (no coordinates) only add types
@@ -78,15 +81,23 @@ def main() -> None:
                rn.mgmt_type AS reg_mgmt, o.iso,
                2 * 6371008.8 * asin(sqrt(pow(sin(radians(rn.lat - o.lat) / 2), 2) +
                    cos(radians(o.lat)) * cos(radians(rn.lat)) * pow(sin(radians(rn.lon - o.lon) / 2), 2))) AS dist_m,
-               CASE WHEN o.nn IS NULL OR rn.nn IS NULL THEN 0 ELSE jaro_winkler_similarity(o.nn, rn.nn) END AS sim
+               CASE WHEN o.nn IS NULL OR rn.nn IS NULL THEN 0 ELSE jaro_winkler_similarity(o.nn, rn.nn) END AS sim,
+               o.nn IS NULL AS osm_unnamed
         FROM o JOIN rn ON o.iso = rn.iso AND o.gy = rn.jy AND o.gx = rn.jx""")
-    con.execute(f"""CREATE TABLE matched AS SELECT * FROM pairs
+    t2 = TIER2
+    con.execute(f"""CREATE TABLE matched AS SELECT *,
+            CASE WHEN dist_m <= {MATCH_NEAR_M} OR (dist_m <= {MATCH_FAR_M} AND sim >= {MATCH_NAME}) THEN 1 ELSE 2 END AS tier
+        FROM pairs
         WHERE dist_m <= {MATCH_NEAR_M} OR (dist_m <= {MATCH_FAR_M} AND sim >= {MATCH_NAME})
-        QUALIFY row_number() OVER (PARTITION BY osm_id ORDER BY (sim >= {MATCH_NAME}) DESC, dist_m, sim DESC, reg_id) = 1""")
-    for oid, rid, d, sim, om, rm in con.execute(
-            "SELECT osm_id, reg_id, dist_m, sim, osm_mgmt, reg_mgmt FROM matched ORDER BY osm_id").fetchall():
+           OR (dist_m <= {t2['near_m']} AND sim >= {t2['near_name']}) OR (dist_m <= {t2['far_m']} AND sim >= {t2['far_name']})
+           OR (dist_m <= {t2['unnamed_m']} AND osm_unnamed)
+        QUALIFY row_number() OVER (PARTITION BY osm_id ORDER BY
+            (dist_m <= {MATCH_NEAR_M} OR (dist_m <= {MATCH_FAR_M} AND sim >= {MATCH_NAME})) DESC,
+            (sim >= {MATCH_NAME}) DESC, dist_m, sim DESC, reg_id) = 1""")
+    for oid, rid, d, sim, om, rm, tier in con.execute(
+            "SELECT osm_id, reg_id, dist_m, sim, osm_mgmt, reg_mgmt, tier FROM matched ORDER BY osm_id").fetchall():
         match_log.add("osm", oid, "osm_matched_to_register",
-                      f"{rid}; {d:.0f} m; name similarity {sim:.2f}; osm type {om}; register type {rm}")
+                      f"tier {tier}; {rid}; {d:.0f} m; name similarity {sim:.2f}; osm type {om}; register type {rm}")
 
     # Agreement between OSM tags and the register, public against non-state, where OSM had a type.
     agree = con.execute("""SELECT reg_source, count(*) AS n_typed,
@@ -112,28 +123,36 @@ def main() -> None:
     for src, rid, mt, oid in con.execute("SELECT reg_source, reg_id, mgmt_type, osm_id FROM fill ORDER BY 1, 2").fetchall():
         match_log.add(src, rid, "register_type_from_osm_flag", f"register type unknown; took {mt} from {oid}")
     assign = assign_types_from_type_only(con, type_only, stats, match_log)
+    # Countries with a point register covering the whole country: their unmatched OpenStreetMap schools are marked
+    # osm_only (not in the official register). Registers with a META "coverage" note cover only part of a country.
+    national = sorted({me["country_iso3"] for me in metas if not me.get("coverage")})
+    con.execute("CREATE TABLE national_reg AS SELECT unnest(?::VARCHAR[]) AS iso", [national])
     con.register("assign_df", assign)
     con.execute("CREATE TABLE assign AS SELECT * FROM assign_df")
     con.execute(f"""COPY (
-        SELECT source, source_id, country_iso3, lat, lon, level, mgmt_type_raw, mgmt_type, year, osm_group, name
+        SELECT source, source_id, country_iso3, lat, lon, level, mgmt_type_raw, mgmt_type, year, osm_group, name, osm_only
         FROM (
           SELECT o.source, o.source_id, o.country_iso3, o.lat, o.lon, o.level,
                  coalesce(a.mgmt_type_raw, o.mgmt_type_raw) AS mgmt_type_raw, coalesce(a.mgmt_type, o.mgmt_type) AS mgmt_type,
-                 o.year, coalesce(a.osm_group, o.osm_group) AS osm_group, o.name
+                 o.year, coalesce(a.osm_group, o.osm_group) AS osm_group, o.name,
+                 o.country_iso3 IN (SELECT iso FROM national_reg) AS osm_only
           FROM osm o LEFT JOIN assign a ON a.source_id = o.source_id
           WHERE o.source_id NOT IN (SELECT osm_id FROM matched)
           UNION ALL
           SELECT r.source, r.source_id, r.country_iso3, r.lat, r.lon, r.level,
                  CASE WHEN f.reg_id IS NULL THEN r.mgmt_type_raw ELSE r.mgmt_type_raw || ' | type from OSM operator:type=' || f.osm_raw END,
-                 coalesce(f.mgmt_type, r.mgmt_type), r.year, coalesce(f.osm_group, r."group") AS osm_group, r.name
+                 coalesce(f.mgmt_type, r.mgmt_type), r.year, coalesce(f.osm_group, r."group") AS osm_group, r.name,
+                 false AS osm_only
           FROM reg r LEFT JOIN fill f ON f.reg_source = r.source AND f.reg_id = r.source_id)
         ORDER BY source, source_id) TO '{PROCESSED / 'schools.parquet'}' (FORMAT parquet, COMPRESSION zstd)""")
     q = lambda sql: con.execute(sql).fetchone()[0]  # noqa: E731
     stats["n_osm"] = q("SELECT count(*) FROM osm")
     stats["n_osm_matched"] = q("SELECT count(*) FROM matched")
+    stats["n_osm_matched_tier2"] = q("SELECT count(*) FROM matched WHERE tier = 2")
     stats["n_register"] = q("SELECT count(*) FROM reg")
     stats["n_register_type_from_osm"] = q("SELECT count(*) FROM fill")
     stats["n_osm_typed_by_type_only_register"] = q("SELECT count(*) FROM assign")
+    stats["n_osm_only_in_register_countries"] = q(f"SELECT count(*) FROM '{PROCESSED / 'schools.parquet'}' WHERE osm_only")
     stats["n_combined"] = stats["n_osm"] - stats["n_osm_matched"] + stats["n_register"]
     stats["register_countries"] = reg_countries
     write_json(stats, PROCESSED / "stats_registers.json")
@@ -163,32 +182,45 @@ def assign_types_from_type_only(con, mods, stats, log) -> dict:
         r = con.execute(f"""SELECT source_id, admin_code, name, mgmt_type, "group", mgmt_type_raw FROM '{out_path(src)}'
             ORDER BY source_id""").fetchall()
         codes = m.admin_codes(np.array([x[1] for x in o], dtype=float), np.array([x[2] for x in o], dtype=float)) if o else []
-        okey, rkey = {}, {}
-        for x, c in zip(o, codes):
-            k = (c, m.normalize(x[3])) if c else None
-            if k and k[1]:
-                okey.setdefault(k, []).append(x)
-        for x in r:
-            k = (x[1], m.normalize(x[2]))
-            if k[1]:
-                rkey.setdefault(k, []).append(x)
+        # Pass 1 uses the module's normalize(); pass 2, if the module has normalize_loose(), retries the schools still
+        # unmatched with a looser key. Each pass needs the key to be unique on both sides.
+        keyfuns = [("full", m.normalize)] + ([("loose", m.normalize_loose)] if hasattr(m, "normalize_loose") else [])
         n_typed = n_agree = n_ambiguous = 0
         n = 0
-        for k in sorted(set(okey) & set(rkey)):
-            os_, rs = okey[k], rkey[k]
-            if len(os_) != 1 or len(rs) != 1:
-                n_ambiguous += len(os_)
-                continue
-            ox, rx = os_[0], rs[0]
-            if ox[4] != "unknown":
-                n_typed += 1
-                n_agree += (ox[4] == "public") == (rx[3] == "public")
-            out["source_id"].append(ox[0]); out["mgmt_type"].append(rx[3]); out["osm_group"].append(rx[4])
-            out["mgmt_type_raw"].append(f"{ox[5] or ''} | type from {src}:{rx[5]}".strip(" |"))
-            log.add(src, ox[0], "osm_type_from_register", f"{rx[0]} '{rx[2]}' in {k[0]}; osm type {ox[4]}; register type {rx[3]}")
-            n += 1
+        done_o, done_r = set(), set()
+        by_pass = {}
+        for pname, kf in keyfuns:
+            okey, rkey = {}, {}
+            for x, c in zip(o, codes):
+                if x[0] in done_o or not c:
+                    continue
+                k = (c, kf(x[3]))
+                if k[1]:
+                    okey.setdefault(k, []).append(x)
+            for x in r:
+                if x[0] in done_r:
+                    continue
+                k = (x[1], kf(x[2]))
+                if k[1]:
+                    rkey.setdefault(k, []).append(x)
+            for k in sorted(set(okey) & set(rkey)):
+                os_, rs = okey[k], rkey[k]
+                if len(os_) != 1 or len(rs) != 1:
+                    if pname == keyfuns[-1][0]:
+                        n_ambiguous += len(os_)
+                    continue
+                ox, rx = os_[0], rs[0]
+                done_o.add(ox[0]); done_r.add(rx[0])
+                if ox[4] != "unknown":
+                    n_typed += 1
+                    n_agree += (ox[4] == "public") == (rx[3] == "public")
+                out["source_id"].append(ox[0]); out["mgmt_type"].append(rx[3]); out["osm_group"].append(rx[4])
+                out["mgmt_type_raw"].append(f"{ox[5] or ''} | type from {src}:{rx[5]}".strip(" |"))
+                log.add(src, ox[0], "osm_type_from_register", f"{pname} name key; {rx[0]} '{rx[2]}' in {k[0]}; osm type {ox[4]}; register type {rx[3]}")
+                n += 1
+                by_pass[pname] = by_pass.get(pname, 0) + 1
         s = stats["sources"][src]
-        s.update({"n_osm_schools_in_country": len(o), "n_osm_matched": 0, "n_osm_typed": n,
+        s.update({"n_osm_schools_in_country": len(o), "n_osm_matched": 0, "n_osm_typed": n, "n_osm_typed_by_pass": by_pass,
                   "n_osm_ambiguous": n_ambiguous,
                   "n_osm_with_municipality": sum(1 for c in codes if c)})
         if n_typed:

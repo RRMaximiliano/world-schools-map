@@ -2,7 +2,14 @@
   "match_rule": {
     "near_m": 75,
     "far_m": 400,
-    "name_similarity": 0.88
+    "name_similarity": 0.88,
+    "tier2": {
+      "near_m": 250,
+      "near_name": 0.8,
+      "far_m": 600,
+      "far_name": 0.92,
+      "unnamed_m": 100
+    }
   },
   "sources": {
     "cl_mineduc": {
@@ -21,26 +28,26 @@
         "notes": "Functioning establishments (ESTADO_ESTAB = 1) as of 30 April 2026, minus those whose only enrolled teaching code is parvularia; about 1,200 functioning establishments without enrolment have no teaching codes and are kept with level unknown (some are kindergartens). Coordinates are approximate (referencial), and básica (grades 1-8) is coded primary."
       },
       "build": {
-        "n_schools": 11640,
-        "n_bad_coordinates": 38,
+        "n_schools": 10475,
+        "n_bad_coordinates": 0,
         "n_repeated_ids": 0,
         "by_group": {
-          "private": 6585,
-          "public": 5055
+          "private": 5672,
+          "public": 4803
         },
         "by_mgmt_type": {
-          "private_government_dependent": 5386,
-          "public": 5055,
-          "private_independent": 1199
+          "private_government_dependent": 5160,
+          "public": 4803,
+          "private_independent": 512
         }
       },
       "retrieved": "2026-12-03",
       "n_osm_schools_in_country": 12513,
-      "n_osm_matched": 9699,
+      "n_osm_matched": 9838,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 143,
-        "n_agree": 137,
-        "share_agree": 0.958
+        "n_osm_typed_and_matched": 144,
+        "n_agree": 138,
+        "share_agree": 0.9583
       }
     },
     "de_jedeschule": {
@@ -96,11 +103,11 @@
       },
       "retrieved": "2026-12-03",
       "n_osm_schools_in_country": 34966,
-      "n_osm_matched": 26735,
+      "n_osm_matched": 27770,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 2266,
-        "n_agree": 2211,
-        "share_agree": 0.9757
+        "n_osm_typed_and_matched": 2365,
+        "n_agree": 2307,
+        "share_agree": 0.9755
       }
     },
     "es_regions": {
@@ -182,11 +189,11 @@
       },
       "retrieved": "2026-12-03",
       "n_osm_schools_in_country": 20816,
-      "n_osm_matched": 12612,
+      "n_osm_matched": 12866,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 4218,
-        "n_agree": 4185,
-        "share_agree": 0.9922
+        "n_osm_typed_and_matched": 4268,
+        "n_agree": 4232,
+        "share_agree": 0.9916
       }
     },
     "in_udise": {
@@ -222,11 +229,11 @@
       },
       "retrieved": "2026-12-03",
       "n_osm_schools_in_country": 37215,
-      "n_osm_matched": 18528,
+      "n_osm_matched": 19555,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 2184,
-        "n_agree": 2007,
-        "share_agree": 0.919
+        "n_osm_typed_and_matched": 2264,
+        "n_agree": 2083,
+        "share_agree": 0.9201
       }
     },
     "it_mim": {
@@ -259,13 +266,17 @@
       "retrieved": "2026-12-03",
       "n_osm_schools_in_country": 24271,
       "n_osm_matched": 0,
-      "n_osm_typed": 1847,
-      "n_osm_ambiguous": 577,
+      "n_osm_typed": 5807,
+      "n_osm_typed_by_pass": {
+        "full": 1847,
+        "loose": 3960
+      },
+      "n_osm_ambiguous": 2167,
       "n_osm_with_municipality": 24249,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 291,
-        "n_agree": 291,
-        "share_agree": 1.0
+        "n_osm_typed_and_matched": 736,
+        "n_agree": 734,
+        "share_agree": 0.9973
       }
     },
     "jp_mlit": {
@@ -298,11 +309,11 @@
       },
       "retrieved": "2026-12-03",
       "n_osm_schools_in_country": 43690,
-      "n_osm_matched": 36227,
+      "n_osm_matched": 37178,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 2475,
-        "n_agree": 2449,
-        "share_agree": 0.9895
+        "n_osm_typed_and_matched": 2530,
+        "n_agree": 2504,
+        "share_agree": 0.9897
       }
     },
     "kr_moe": {
@@ -336,7 +347,7 @@
       },
       "retrieved": "2026-12-03",
       "n_osm_schools_in_country": 13173,
-      "n_osm_matched": 11588,
+      "n_osm_matched": 11870,
       "osm_tag_agreement": {
         "n_osm_typed_and_matched": 73,
         "n_agree": 72,
@@ -362,32 +373,32 @@
         "notes": "Active CCTs of type ESCUELA at primaria, secundaria, media superior and CAM (special education), collapsed to one point per building (INMUEBLE_CV_INMUEBLE) and control; USAER support units, preescolar/inicial-only buildings, superior, job training and offices are dropped, and private schools stay private_unspecified because the SUBSIDIO subcontrol is not used."
       },
       "build": {
-        "n_schools": 139700,
-        "n_bad_coordinates": 748,
+        "n_schools": 143720,
+        "n_bad_coordinates": 752,
         "n_repeated_ids": 0,
         "by_group": {
-          "public": 122692,
-          "private": 17008
+          "public": 125379,
+          "private": 18341
         },
         "by_mgmt_type": {
-          "public": 122692,
-          "private_unspecified": 17008
+          "public": 125379,
+          "private_unspecified": 18341
         },
         "n_cct_rows": 602673,
         "by_level": {
-          "primary": 78608,
-          "secondary": 50323,
-          "multiple": 9250,
-          "unknown": 1519
+          "primary": 78529,
+          "secondary": 54344,
+          "multiple": 9329,
+          "unknown": 1518
         }
       },
       "retrieved": "2026-12-03",
       "n_osm_schools_in_country": 39625,
-      "n_osm_matched": 26121,
+      "n_osm_matched": 27219,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 856,
-        "n_agree": 837,
-        "share_agree": 0.9778
+        "n_osm_typed_and_matched": 872,
+        "n_agree": 853,
+        "share_agree": 0.9782
       }
     },
     "ng_grid3": {
@@ -424,11 +435,11 @@
       },
       "retrieved": "2026-12-03",
       "n_osm_schools_in_country": 3712,
-      "n_osm_matched": 1825,
+      "n_osm_matched": 1961,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 103,
-        "n_agree": 85,
-        "share_agree": 0.8252
+        "n_osm_typed_and_matched": 107,
+        "n_agree": 88,
+        "share_agree": 0.8224
       }
     },
     "pe_escale": {
@@ -472,11 +483,11 @@
       },
       "retrieved": "2026-12-03",
       "n_osm_schools_in_country": 46773,
-      "n_osm_matched": 39912,
+      "n_osm_matched": 40035,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 766,
-        "n_agree": 574,
-        "share_agree": 0.7493
+        "n_osm_typed_and_matched": 769,
+        "n_agree": 577,
+        "share_agree": 0.7503
       }
     },
     "us_nces": {
@@ -513,20 +524,22 @@
       },
       "retrieved": "2026-12-03",
       "n_osm_schools_in_country": 140917,
-      "n_osm_matched": 86531,
+      "n_osm_matched": 90039,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 17141,
-        "n_agree": 16789,
-        "share_agree": 0.9795
+        "n_osm_typed_and_matched": 17589,
+        "n_agree": 17225,
+        "share_agree": 0.9793
       }
     }
   },
   "n_osm": 1419681,
-  "n_osm_matched": 269778,
-  "n_register": 1887939,
-  "n_register_type_from_osm": 944,
-  "n_osm_typed_by_type_only_register": 1847,
-  "n_combined": 3037842,
+  "n_osm_matched": 278331,
+  "n_osm_matched_tier2": 8845,
+  "n_register": 1890794,
+  "n_register_type_from_osm": 961,
+  "n_osm_typed_by_type_only_register": 5807,
+  "n_osm_only_in_register_countries": 107119,
+  "n_combined": 3032144,
   "register_countries": [
     "CHL",
     "DEU",

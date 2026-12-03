@@ -103,10 +103,15 @@ def build(log: DropLog) -> dict:
     for sid, in con.execute(f"SELECT sid FROM s WHERE {parv_only} ORDER BY sid::INTEGER").fetchall():
         log.add(src, sid, "register_out_of_scope", "parvularia only (ENS code 10)")
     con.execute(f"CREATE OR REPLACE TABLE s AS SELECT * FROM s WHERE NOT ({parv_only})")
+    # Functioning but with no teaching codes. Those reporting no enrolment this year (MATRICULA <> 1) teach no
+    # students, so they are dropped (decision 2026-12-03, DECISIONS.md); any with enrolment are kept, level unknown.
     for sid, mat, name in con.execute("SELECT sid, matricula, name FROM s WHERE len(ens) = 0 "
                                       "ORDER BY sid::INTEGER").fetchall():
-        log.add(src, sid, "register_no_enrolment_flag", f"MATRICULA={mat}; no teaching codes; kept with level "
-                                                         f"unknown; {name}")
+        if mat == "1":
+            log.add(src, sid, "register_no_teaching_codes_flag", f"MATRICULA={mat}; kept with level unknown; {name}")
+        else:
+            log.add(src, sid, "register_no_enrolment", f"MATRICULA={mat}; no teaching codes; {name}")
+    con.execute("CREATE OR REPLACE TABLE s AS SELECT * FROM s WHERE NOT (len(ens) = 0 AND matricula IS DISTINCT FROM '1')")
 
     # Coordinates outside Chile (missing or (0, 0) points are left to write_points).
     lon0, lon1, lat0, lat1 = BBOX

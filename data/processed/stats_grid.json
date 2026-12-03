@@ -7,17 +7,17 @@
         3
       ],
       "n_cells": 10998,
-      "n_schools": 3037842,
-      "n_cells_with_known_type": 6070,
-      "n_cells_with_5plus_known": 4336,
-      "median_schools_per_cell": 30.0,
-      "max_schools_per_cell": 16234,
+      "n_schools": 3032144,
+      "n_cells_with_known_type": 6073,
+      "n_cells_with_5plus_known": 4341,
+      "median_schools_per_cell": 29.5,
+      "max_schools_per_cell": 16232,
       "cells_by_top_type": {
-        "public": 5667,
-        "private": 253,
+        "public": 5672,
+        "private": 251,
         "religious": 104,
         "community_ngo": 46,
-        "no_known_type": 4928
+        "no_known_type": 4925
       }
     },
     "025": {
@@ -26,71 +26,71 @@
         4,
         8
       ],
-      "n_cells": 81357,
-      "n_schools": 3037842,
-      "n_cells_with_known_type": 41119,
-      "n_cells_with_5plus_known": 24389,
+      "n_cells": 81356,
+      "n_schools": 3032144,
+      "n_cells_with_known_type": 41191,
+      "n_cells_with_5plus_known": 24523,
       "median_schools_per_cell": 6.0,
-      "max_schools_per_cell": 4864,
+      "max_schools_per_cell": 4819,
       "cells_by_top_type": {
-        "public": 38669,
-        "private": 1466,
-        "religious": 656,
+        "public": 38751,
+        "private": 1457,
+        "religious": 655,
         "community_ngo": 328,
-        "no_known_type": 40238
+        "no_known_type": 40165
       }
     }
   },
   "tippecanoe": "tippecanoe v2.79.0",
-  "pmtiles_bytes": 17387965,
+  "pmtiles_bytes": 17764558,
   "by_wb_region": [
     {
       "region": "South Asia",
-      "n_schools": 1429972,
-      "n_known": 1381661,
+      "n_schools": 1428945,
+      "n_known": 1381581,
       "population": 1692252900,
-      "schools_per_100k": 84.5,
-      "share_known": 0.966
+      "schools_per_100k": 84.4,
+      "share_known": 0.967
     },
     {
       "region": "Latin America & Caribbean",
-      "n_schools": 401422,
-      "n_known": 271984,
+      "n_schools": 402917,
+      "n_known": 274819,
       "population": 666592570,
-      "schools_per_100k": 60.2,
-      "share_known": 0.678
+      "schools_per_100k": 60.4,
+      "share_known": 0.682
     },
     {
       "region": "North America",
-      "n_schools": 191885,
-      "n_known": 131874,
+      "n_schools": 188377,
+      "n_known": 131426,
       "population": 383501065,
-      "schools_per_100k": 50.0,
-      "share_known": 0.687
+      "schools_per_100k": 49.1,
+      "share_known": 0.698
     },
     {
       "region": "Europe & Central Asia",
-      "n_schools": 386248,
-      "n_known": 149768,
+      "n_schools": 384959,
+      "n_known": 153132,
       "population": 932653375,
-      "schools_per_100k": 41.4,
-      "share_known": 0.388
+      "schools_per_100k": 41.3,
+      "share_known": 0.398
     },
     {
       "region": "Sub-Saharan Africa",
-      "n_schools": 256424,
-      "n_known": 152325,
+      "n_schools": 256288,
+      "n_known": 152321,
       "population": 1321654217,
       "schools_per_100k": 19.4,
       "share_known": 0.594
     },
     {
       "region": "East Asia & Pacific",
-      "n_schools": 290251,
-      "n_known": 114484,
+      "n_schools": 289018,
+      "n_known": 114429,
       "population": 2367527180,
-      "schools_per_100k": 12.3,
-      "share_known": 0.394
+      "schools_per_100k": 12.2,
+      "share_known": 0.396
     },
     {
       "region": "Middle East, North Africa, Afghanistan & Pakistan",

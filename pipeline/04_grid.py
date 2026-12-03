@@ -11,6 +11,8 @@ without its denominator.
   privn    private, narrow: operator:type values in the 'private' group only (secular private and for-profit)
   rel      religious operator
   com      community or NGO/non-profit operator
+  xo, xou  OpenStreetMap schools in a country with a national register that matched no register school
+           (all, and those of unknown type), so the page can hide them
   iso      country of most schools in the cell (ties: alphabetical)
   km2      cell area in square kilometres (spherical Earth), for density per 1,000 km^2
   y, x     cell indices; res = '1' or '025'
@@ -58,7 +60,9 @@ def main() -> None:
         count(*) FILTER (mgmt_type LIKE 'private%') AS priv,
         count(*) FILTER (osm_group = 'private') AS privn,
         count(*) FILTER (osm_group = 'religious') AS rel,
-        count(*) FILTER (osm_group IN ('community', 'ngo_nonprofit')) AS com"""
+        count(*) FILTER (osm_group IN ('community', 'ngo_nonprofit')) AS com,
+        count(*) FILTER (osm_only) AS xo,
+        count(*) FILTER (osm_only AND mgmt_type = 'unknown') AS xou"""
     stats = {"resolutions": {}}
     tops = {name: [0] * 5 for name, *_ in RES}
     ndjson = INTERIM / "grid.ndjson"

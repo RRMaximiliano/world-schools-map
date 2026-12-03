@@ -136,10 +136,13 @@ def build(log: DropLog) -> dict:
     con.execute(f"""CREATE TABLE svc AS SELECT *,
             CASE WHEN estatus IS DISTINCT FROM 'ACTIVO' THEN 'inactive'
                  WHEN c_tipo = 'ESCUELA' AND n2 IN ({', '.join(f"'{k}'" for k in CORE)}) THEN 'core'
+                 -- Upper-secondary campus records (decision 2026-12-03, DECISIONS.md): kept as school sites; where
+                 -- they share a building with an ESCUELA of the same control they collapse into it.
+                 WHEN c_tipo = 'PLANTEL (MEDIA SUPERIOR)' THEN 'core'
                  WHEN c_tipo = 'ESCUELA' AND n2 IN ({', '.join(f"'{k}'" for k in PRE)}) THEN 'pre'
                  ELSE 'out' END AS kind,
             CASE n2 {core_case} ELSE 99 END AS prio,
-            CASE n2 {lvl_case} ELSE NULL END AS lvl,
+            CASE WHEN c_tipo = 'PLANTEL (MEDIA SUPERIOR)' THEN 'secondary' ELSE CASE n2 {lvl_case} ELSE NULL END END AS lvl,
             CASE WHEN inmueble IS NOT NULL THEN 'inm:' || inmueble ELSE 'cct:' || cct END
                 || '|' || coalesce(control, '') AS site
         FROM cct""")

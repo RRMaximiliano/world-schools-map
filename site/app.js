@@ -10,7 +10,7 @@
 const BASE_STYLE = "https://tiles.openfreemap.org/styles/positron";
 const DETAIL_ZOOM = 5;   // street-map detail comes in from here; below it, plain land and sea as in Hotham's figure
 const PTS_ZOOM = 8;      // individual schools from here
-const DEFAULTS = { view: "schools", dsel: "top", showunk: true, level: "prm", amode: "value", minyear: 0, dots: false,
+const DEFAULTS = { view: "schools", dsel: "top", showunk: true, osmonly: true, level: "prm", amode: "value", minyear: 0, dots: false,
   bmode: "share", pdef: "priv", minknown: 5 };
 const S = { ...DEFAULTS };
 const LEVEL = { pre: "pre-primary", prm: "primary", sec: "secondary" };
@@ -59,9 +59,11 @@ function step(input, colors, breaks) {
 }
 
 /* ---------- dot map expressions ---------- */
+// xo / xou: OpenStreetMap schools in register countries that matched no register school (all / of unknown type).
+const XO = ["coalesce", ["get", "xo"], 0], XOU = ["coalesce", ["get", "xou"], 0];
 function selValue() {
-  if (S.dsel === "top") return ["get", "n"];
-  if (S.dsel === "unk") return ["-", ["get", "n"], ["get", "known"]];
+  if (S.dsel === "top" || S.dsel === "n") return S.osmonly ? ["get", "n"] : ["-", ["get", "n"], XO];
+  if (S.dsel === "unk") return ["-", ["-", ["get", "n"], ["get", "known"]], S.osmonly ? 0 : XOU];
   return ["coalesce", ["get", SEL[S.dsel].prop], 0];
 }
 // Dot radius grows with the square root of the count (area proportional to count) and with zoom.
@@ -86,7 +88,8 @@ function ptsCats() {
 }
 function ptsFilter() {
   const cats = ptsCats();
-  return cats ? ["in", ["get", "c"], ["literal", cats]] : ["has", "c"];
+  const f = cats ? ["in", ["get", "c"], ["literal", cats]] : ["has", "c"];
+  return S.osmonly || S.view === "share" ? f : ["all", f, ["!", ["has", "x"]]];
 }
 
 /* ---------- enrolment and share expressions ---------- */
@@ -165,7 +168,7 @@ function syncControls() {
     $(id).querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === String(S[key]))));
   }
   $("#minyear").value = String(S.minyear); $("#pdef").value = S.pdef; $("#minknown").value = String(S.minknown);
-  $("#showunk").checked = S.showunk; $("#dots").checked = S.dots;
+  $("#showunk").checked = S.showunk; $("#dots").checked = S.dots; $("#osmonly").checked = S.osmonly;
   for (const k of ["schools", "enrol", "share"]) {
     $(`#ctl-${k}`).hidden = S.view !== k;
     $(`#tab-${k}`).setAttribute("aria-selected", String(S.view === k));
@@ -201,7 +204,7 @@ function apply() {
 }
 
 /* ---------- URL state: #v=…&t=…&m=zoom/lat/lng&c=ISO ---------- */
-const HASH = { v: "view", t: "dsel", u: "showunk", lv: "level", am: "amode", my: "minyear", d: "dots", bm: "bmode", pd: "pdef", mk: "minknown" };
+const HASH = { v: "view", t: "dsel", u: "showunk", xo: "osmonly", lv: "level", am: "amode", my: "minyear", d: "dots", bm: "bmode", pd: "pdef", mk: "minknown" };
 const ALLOWED = { view: ["schools", "enrol", "share"], dsel: Object.keys(SEL), level: Object.keys(LEVEL), amode: ["value", "year"],
   minyear: [0, 2015, 2020], bmode: ["share", "coverage", "count"], pdef: ["priv", "privn"], minknown: [1, 5, 20] };
 function readHash() {
@@ -302,7 +305,8 @@ function ptTip(p, pinned) {
     return head + row("Register value", p.op ? `<code>${esc(p.op)}</code>` : "none") + lv +
       `<div class="note">From ${esc(src.name)}${src.publisher ? `, ${esc(src.publisher)}` : ""}.</div>`;
   }
-  return head + row("operator:type", p.op ? `<code>${esc(p.op)}</code>` : "not tagged") + lv +
+  const xo = p.x ? `<p class="warn">OpenStreetMap only: no school in this country's official register matched it. It may be a school the register lacks, or a kindergarten, college or closed school mapped as a school.</p>` : "";
+  return head + row("operator:type", p.op ? `<code>${esc(p.op)}</code>` : "not tagged") + lv + xo +
     (pinned ? `<div class="note"><a href="https://www.openstreetmap.org/${esc(p.id)}" target="_blank" rel="noopener">Open ${esc(p.id)} in OpenStreetMap</a></div>`
       : `<div class="note">From OpenStreetMap. Click for a link to the entry.</div>`);
 }
@@ -566,6 +570,7 @@ function wire() {
   });
   seg("#dsel", "dsel"); seg("#level", "level"); seg("#amode", "amode"); seg("#bmode", "bmode");
   $("#showunk").addEventListener("change", (e) => { S.showunk = e.target.checked; apply(); });
+  $("#osmonly").addEventListener("change", (e) => { S.osmonly = e.target.checked; apply(); });
   $("#dots").addEventListener("change", (e) => { S.dots = e.target.checked; apply(); });
   $("#minyear").addEventListener("change", (e) => { S.minyear = +e.target.value; apply(); });
   $("#pdef").addEventListener("change", (e) => { S.pdef = e.target.value; apply(); });
