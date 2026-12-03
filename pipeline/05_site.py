@@ -70,6 +70,7 @@ def main() -> None:
                                          "share_private_among_known_broad", "share_private_among_known_narrow",
                                          "by_osm_group", "by_mgmt_type", "dedup_radius_m", "n_no_country")},
         "grid": sg["resolutions"],
+        "points": read_json(PROCESSED / "stats_points.json")["by_category"],
         "by_region": sg["by_wb_region"],
     }
     write_json(meta, SITE_DATA / "meta.json")

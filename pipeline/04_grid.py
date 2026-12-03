@@ -14,9 +14,13 @@ without its denominator.
   iso      country of most schools in the cell (ties: alphabetical)
   km2      cell area in square kilometres (spherical Earth), for density per 1,000 km^2
   y, x     cell indices; res = '1' or '025'
+  top      most common known type: 0 public, 1 private (secular/for-profit), 2 religious, 3 community or NGO;
+           4 when no school in the cell has a known type. Ties go to the earlier category in that order.
 
-The 0.25-degree cells are also written as centre points at zoom 0-3 (geometry type Point), so the page can draw every
-square with mapped schools at world view, as Hotham's places-of-worship layer does.
+The 0.25-degree cells are also written as centre points at zoom 0-7 (geometry type Point) for the dot map: one dot per
+square, coloured by `top` and sized by the number of schools. This follows the places-of-worship figure in Tristan
+Hotham's "Faith on the map" (https://maps.tristanhotham.com/religion-map/, MIT-licensed code), which colours each
+quarter-degree square by its most common tagged religion and sizes it by the number of places.
 
 Outputs site/data/schools_grid.pmtiles   (via tippecanoe)
         data/processed/grid_025.csv, grid_1.csv
@@ -40,7 +44,9 @@ RES = [  # (name, degrees, minzoom, maxzoom)
     ("025", 0.25, 4, 8),
 ]
 MAXZOOM = 8
-OVERLAY_RES = "025"  # also written as centre points at zoom 0-3 for the schools overlay (Hotham-style dots)
+OVERLAY_RES = "025"  # also written as centre points at zoom 0-7 for the dot map
+DOT_MAXZOOM = 7      # individual schools take over from zoom 8 (04b_points.py)
+TOP_KEYS = ["pub", "privn", "rel", "com"]  # order also breaks ties
 
 
 def main() -> None:
@@ -54,6 +60,7 @@ def main() -> None:
         count(*) FILTER (osm_group = 'religious') AS rel,
         count(*) FILTER (osm_group IN ('community', 'ngo_nonprofit')) AS com"""
     stats = {"resolutions": {}}
+    tops = {name: [0] * 5 for name, *_ in RES}
     ndjson = INTERIM / "grid.ndjson"
     with open(ndjson, "w", encoding="utf-8") as f:
         for name, deg, zmin, zmax in RES:
@@ -76,22 +83,26 @@ def main() -> None:
                     continue
                 # Cell area on a sphere (km^2), so the page can show density comparably across latitudes and resolutions.
                 km2 = 6371.0088 ** 2 * math.radians(deg) * abs(math.sin(math.radians(n_)) - math.sin(math.radians(s_)))
+                counts = [p[k] or 0 for k in TOP_KEYS]
+                top = counts.index(max(counts)) if p["known"] else 4
                 p = {k: v for k, v in p.items() if v not in (0, None)} | {"n": p["n"], "known": p["known"], "res": name,
-                                                                           "y": y, "x": x, "km2": round(km2, 1)}
+                                                                           "y": y, "x": x, "km2": round(km2, 1), "top": top}
+                tops[name][top] += 1
                 feat = {"type": "Feature", "tippecanoe": {"minzoom": zmin, "maxzoom": zmax}, "properties": p,
                         "geometry": {"type": "Polygon", "coordinates": [[[w, s_], [e, s_], [e, n_], [w, n_], [w, s_]]]}}
                 f.write(json.dumps(feat, separators=(",", ":")) + "\n")
                 if name == OVERLAY_RES:
-                    # The same 0.25-degree cell as a centre point for zoom 0-3, so the world view can show every square
-                    # with mapped schools as a dot of at least one pixel (a 0.25-degree polygon is sub-pixel there).
-                    pt = {"type": "Feature", "tippecanoe": {"minzoom": 0, "maxzoom": zmin - 1}, "properties": p,
+                    # The same 0.25-degree cell as a centre point for the dot map (zoom 0-7).
+                    pt = {"type": "Feature", "tippecanoe": {"minzoom": 0, "maxzoom": DOT_MAXZOOM}, "properties": p,
                           "geometry": {"type": "Point", "coordinates": [round((w + e) / 2, 4), round((s_ + n_) / 2, 4)]}}
                     f.write(json.dumps(pt, separators=(",", ":")) + "\n")
             st = con.execute("""SELECT count(*), sum(n), count(*) FILTER (known > 0), count(*) FILTER (known >= 5),
                 median(n), max(n) FROM g""").fetchone()
             stats["resolutions"][name] = {"degrees": deg, "zoom": [zmin, zmax], "n_cells": st[0], "n_schools": int(st[1]),
                                           "n_cells_with_known_type": st[2], "n_cells_with_5plus_known": st[3],
-                                          "median_schools_per_cell": st[4], "max_schools_per_cell": st[5]}
+                                          "median_schools_per_cell": st[4], "max_schools_per_cell": st[5],
+                                          "cells_by_top_type": dict(zip(["public", "private", "religious",
+                                                                         "community_ngo", "no_known_type"], tops[name]))}
 
     tc = shutil.which("tippecanoe")
     if not tc:

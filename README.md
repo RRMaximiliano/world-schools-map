@@ -3,8 +3,9 @@
 An interactive world map of public and private schooling, as far as open data allow. It is a static site with
 no server, built with MapLibre GL JS and PMTiles from a reproducible Python and DuckDB pipeline.
 
-![Layer A: private share of primary enrolment, with the mapped-schools overlay](docs/screenshot_layer_a.png)
-![Individual schools in Nairobi, coloured by operator type](docs/screenshot_schools_nairobi.png)
+![Schools: one dot per quarter-degree square, coloured by the most common tagged type](docs/screenshot_schools.png)
+![Layer A: private share of primary enrolment](docs/screenshot_layer_a.png)
+![Individual schools in Paris, coloured by operator type](docs/screenshot_schools_paris.png)
 ![Layer B: OpenStreetMap schools, private share among schools with a known operator type](docs/screenshot_layer_b.png)
 ![Layer B: tag coverage, the share of mapped schools with a known operator type](docs/screenshot_coverage.png)
 
@@ -17,11 +18,14 @@ The two layers measure different things. The page labels each one, so neither ca
 | **A. Students, by country** | Share of enrolled **students** attending private institutions, by level (pre-primary, primary, secondary), in each country's **latest reported year** | Country or territory | UNESCO Institute for Statistics (UIS) `ETOIP.02.PR`, `ETOIP.1.PR`, `ETOIP.2T3.PR` |
 | **B. Mapped schools, gridded** | Among **mapped schools whose operator type is tagged**, the share run by a non-state operator; plus tag coverage (share tagged) and density (schools per 1,000 km²) | 1° squares (zoom 0–3), 0.25° squares (zoom 4+) | OpenStreetMap `amenity=school` via QLever |
 
-**Mapped schools overlay.** As on Hotham's map, the country layer carries an overlay of mapped schools. At world view
-each dot is a 0.25° square with at least one school of the chosen kind, darker with more schools: all, public,
-non-state, private, religious, community/NGO, or type unknown. From zoom 8, every one of the 1,419,681 schools is a
-dot coloured by its `operator:type`. Hovering shows the name, the raw tag and the level, and clicking opens the
-feature on openstreetmap.org. The overlay shows counts, not shares.
+**Schools dot map (the opening view).** Modelled on the places-of-worship figure in Tristan Hotham's *Faith on the
+map*. Each dot is a 0.25° square with at least one mapped school. It is coloured by the most common *tagged* operator
+type among its schools: public, private, religious, or community/NGO, with ties going to the earlier type in that
+order. It is sized by the number of mapped schools. Grey dots are squares where no school has an `operator:type` tag;
+that is 52,511 of 76,722 squares. Buttons show one type at a time, sized by that type's count. From zoom 8, all
+1,419,681 schools are drawn individually. Hovering shows the name, the raw tag and the level, and clicking opens the
+feature on openstreetmap.org. Below zoom 5 the background is plain land and sea; the street map takes over from zoom 5.
+The dots show where schools are mapped and tagged, not shares.
 
 Layer A is a share of students. Layer B is a share of mapped and tagged schools. Private schools are often
 smaller than public ones, so the two would differ even if OpenStreetMap were complete, and it is far from complete.
@@ -160,7 +164,7 @@ GIAS establishment types.
 | OpenFreeMap "positron" base map | Page background | © OpenMapTiles, data © OpenStreetMap contributors. Loaded at runtime; the page falls back to a plain background if it is unreachable. |
 | MapLibre GL JS 4.7.1, PMTiles 3.2.1 (unpkg) | Front end | BSD-3-Clause |
 | UNICEF/ITU **Giga** school locations | **Not used** | The API (`uni-ooi-giga-maps-service.azurewebsites.net/api/v1/schools_location/...`) answers `401 Access denied. Token is missing.` without a registered key. Giga says its 2.1 million locations come from about 50 government bodies, OSM and its own AI model, so terms probably vary by country. Using it needs a key and a per-country licence check. |
-| Tristan Hotham, *Faith on the map* ([site](https://maps.tristanhotham.com/religion-map/), [code](https://github.com/Tristan-Hotham/religion-map), [paper](https://doi.org/10.5281/zenodo.23842991)) | Inspiration | His code is MIT. No code was copied. Borrowed ideas: QLever for the global OSM pull, the quarter-degree grid, mapping density per 100,000 people, and an up-front caveats panel. |
+| Tristan Hotham, *Faith on the map* ([site](https://maps.tristanhotham.com/religion-map/), [code](https://github.com/Tristan-Hotham/religion-map), [paper](https://doi.org/10.5281/zenodo.23842991)) | Inspiration | His code is MIT. No code was copied. Borrowed ideas: QLever for the global OSM pull, the dot map (quarter-degree squares coloured by the most common tagged category and sized by count), mapping density per 100,000 people, and an up-front caveats panel. Credited in the page legend, the About panel, `site/app.js` and `pipeline/04_grid.py`. |
 
 This repository's own code has no licence yet. That decision is the owner's.
 

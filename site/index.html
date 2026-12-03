@@ -6,6 +6,8 @@
 <title>Schools on the Map</title>
 <meta name="description" content="Private enrolment shares by country (UNESCO UIS) and OpenStreetMap school locations by management type, with tag coverage shown.">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,12 +19,25 @@
     <p class="sub">Public and private schooling around the world, as far as the data allow.</p>
   </header>
 
-  <div class="tabs" role="tablist" aria-label="Layer">
-    <button role="tab" id="tab-a" aria-selected="true" data-layer="a">Students<span>by country</span></button>
-    <button role="tab" id="tab-b" aria-selected="false" data-layer="b">Mapped schools<span>public vs private, OpenStreetMap</span></button>
+  <div class="tabs tabs3" role="tablist" aria-label="View">
+    <button role="tab" id="tab-schools" aria-selected="true" data-view="schools">Schools<span>1.4M mapped</span></button>
+    <button role="tab" id="tab-enrol" aria-selected="false" data-view="enrol">Enrolment<span>by country</span></button>
+    <button role="tab" id="tab-share" aria-selected="false" data-view="share">Private share<span>and coverage</span></button>
   </div>
 
-  <section id="ctl-a" class="ctl">
+  <section id="ctl-schools" class="ctl">
+    <p class="estimand"><b>Shows:</b> every school mapped in OpenStreetMap. Each dot is a 0.25° square, coloured by the most common <em>tagged</em> operator type among its schools and sized by how many schools are mapped there.</p>
+    <div class="field">Schools</div>
+    <div class="chips types" id="dsel">
+      <button data-v="top" class="on">Most common type</button><button data-v="n">All schools</button>
+      <button data-v="pub"><i style="background:#3b5ba9"></i>Public</button><button data-v="priv"><i style="background:#8e2a6b"></i>Non-state, all</button>
+      <button data-v="privn"><i style="background:#c8364f"></i>Private</button><button data-v="rel"><i style="background:#e39b1b"></i>Religious</button>
+      <button data-v="com"><i style="background:#2e8b57"></i>Community or NGO</button><button data-v="unk"><i style="background:#a89e8e"></i>Type unknown</button>
+    </div>
+    <label class="check" id="showunk-row"><input type="checkbox" id="showunk" checked> Show squares where no school has a tagged type</label>
+  </section>
+
+  <section id="ctl-enrol" class="ctl" hidden>
     <p class="estimand"><b>Shows:</b> the share of <em>students</em> enrolled in private institutions, by country, in the latest year each country reported (UNESCO UIS).</p>
     <label class="field">Level
       <div class="seg" id="level">
@@ -40,23 +55,11 @@
       </select>
     </label>
     <p class="note" id="a-years"></p>
-    <div class="overlay">
-      <label class="check"><input type="checkbox" id="dots" checked> Show mapped schools (OpenStreetMap)</label>
-      <select id="dsel" aria-label="Which mapped schools">
-        <option value="n">All schools</option>
-        <option value="pub">Public</option>
-        <option value="priv">Non-state operator (private, religious, community, NGO)</option>
-        <option value="privn">Private (operator:type = private)</option>
-        <option value="rel">Religious operator</option>
-        <option value="com">Community or NGO operator</option>
-        <option value="unk">Operator type unknown</option>
-      </select>
-      <p class="note">Each dot is a 0.25° square with at least one school of this kind, darker where there are more. Zoom in past level 8 to see every school.</p>
-    </div>
+    <label class="check"><input type="checkbox" id="dots"> Draw the school dots on top</label>
   </section>
 
-  <section id="ctl-b" class="ctl" hidden>
-    <p class="estimand"><b>Shows:</b> OpenStreetMap schools (<code>amenity=school</code>) counted in grid squares. The private share is a share of <em>mapped schools whose type is tagged</em>, not of students and not of all schools.</p>
+  <section id="ctl-share" class="ctl" hidden>
+    <p class="estimand"><b>Shows:</b> OpenStreetMap schools counted in grid squares. The private share is a share of <em>mapped schools whose type is tagged</em>, not of students and not of all schools.</p>
     <label class="field">Colour by
       <div class="seg seg3" id="bmode">
         <button data-v="share" class="on">Private share</button><button data-v="coverage">Tag coverage</button><button data-v="count">Density</button>
@@ -88,8 +91,8 @@
     </div>
     <div class="field">See individual schools in</div>
     <div class="chips" id="cities">
-      <button data-c="2.35,48.86">Paris</button><button data-c="36.82,-1.29">Nairobi</button><button data-c="121.0,14.6">Manila</button>
-      <button data-c="-74.08,4.65">Bogotá</button><button data-c="3.38,6.52">Lagos</button><button data-c="77.21,28.61">Delhi</button>
+      <button data-city="2.35,48.86">Paris</button><button data-city="36.82,-1.29">Nairobi</button><button data-city="121.0,14.6">Manila</button>
+      <button data-city="-74.08,4.65">Bogotá</button><button data-city="3.38,6.52">Lagos</button><button data-city="77.21,28.61">Delhi</button>
     </div>
   </div>
 
@@ -108,7 +111,7 @@
   <p><b>Students, by country</b> shows the percentage of enrolled students who attend a private institution, at one level of education, in the latest school year the country reported to the UNESCO Institute for Statistics (UIS indicators ETOIP.02.PR, ETOIP.1.PR and ETOIP.2T3.PR). It is a share of <em>students</em>.</p>
   <p><b>Mapped schools</b> shows OpenStreetMap features tagged <code>amenity=school</code>, counted in 1° squares at world view and 0.25° squares when zoomed in. Its private share is: schools whose <code>operator:type</code> tag puts them under a non-state operator, divided by schools whose <code>operator:type</code> is tagged at all. It is a share of <em>mapped and tagged schools</em>. Small private schools often enrol fewer students than public ones, so this share and the enrolment share can differ even where mapping were complete. Do not read one as the other.</p>
 
-  <p><b>Mapped schools on the country map.</b> The dots drawn over the country colours follow Hotham's places-of-worship layer: each is a 0.25° square containing at least one mapped school of the chosen kind, darker where there are more. From zoom 8, every mapped school is drawn individually and coloured by its <code>operator:type</code> tag. Grey dots are schools without one. The dots show counts of mapped schools, not shares, and they show where volunteers and imports have mapped and tagged schools at least as much as where schools are.</p>
+  <p><b>Schools.</b> The dot map follows the places-of-worship figure in Tristan Hotham's <i>Faith on the map</i>: each dot is a 0.25° square with at least one mapped school, coloured by the most common tagged operator type among its schools (ties go to public, then private, religious, community) and sized by the number of mapped schools. Grey dots are squares where no school carries an <code>operator:type</code> tag; they are most squares. From zoom 8, every mapped school is drawn individually. The dots show where schools have been mapped and tagged, not where schools are or what share is private.</p>
 
   <h3>What “private” means here</h3>
   <p>The target classification is the UIS/OECD one, which goes by who controls and manages a school, not who pays for it: <b>public</b> (controlled by a public authority), <b>government-dependent private</b> (privately managed, mostly publicly funded) and <b>independent private</b>. A school run by a church, a community, a charity or a company is private in this sense even when the state pays for it.</p>
@@ -140,7 +143,7 @@
     <li>Boundaries: Natural Earth (public domain), which draws de facto boundaries. Their depiction implies no position on any dispute.</li>
     <li>Base map: OpenFreeMap, © OpenMapTiles, data © OpenStreetMap contributors.</li>
     <li>UNICEF/ITU Giga school locations are not included: their API requires a registered key.</li>
-    <li>Inspired by Tristan Hotham's <a href="https://maps.tristanhotham.com/religion-map/" target="_blank" rel="noopener">Faith on the map</a> (<a href="https://github.com/Tristan-Hotham/religion-map" target="_blank" rel="noopener">code</a>, MIT). No code was copied. The quarter-degree grid, the per-capita mapping density and the caveats-first approach follow his design.</li>
+    <li>Inspired by Tristan Hotham's <a href="https://maps.tristanhotham.com/religion-map/" target="_blank" rel="noopener">Faith on the map</a> (<a href="https://github.com/Tristan-Hotham/religion-map" target="_blank" rel="noopener">code</a>, MIT). No code was copied. The dot map of quarter-degree squares coloured by the most common tagged category and sized by count, the per-capita mapping density and the caveats-first approach follow his design.</li>
   </ul>
 </dialog>
 

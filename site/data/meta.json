@@ -141,7 +141,14 @@
       "n_cells_with_known_type": 5123,
       "n_cells_with_5plus_known": 3079,
       "median_schools_per_cell": 25.0,
-      "max_schools_per_cell": 9371
+      "max_schools_per_cell": 9371,
+      "cells_by_top_type": {
+        "public": 4661,
+        "private": 292,
+        "religious": 114,
+        "community_ngo": 56,
+        "no_known_type": 5779
+      }
     },
     "025": {
       "degrees": 0.25,
@@ -154,8 +161,22 @@
       "n_cells_with_known_type": 24211,
       "n_cells_with_5plus_known": 10393,
       "median_schools_per_cell": 5.0,
-      "max_schools_per_cell": 3673
+      "max_schools_per_cell": 3673,
+      "cells_by_top_type": {
+        "public": 21924,
+        "private": 1294,
+        "religious": 621,
+        "community_ngo": 372,
+        "no_known_type": 52511
+      }
     }
+  },
+  "points": {
+    "public": 291338,
+    "private": 50682,
+    "religious": 8056,
+    "community_ngo": 5386,
+    "unknown": 1064219
   },
   "by_region": [
     {
