@@ -1,0 +1,7 @@
+value,mgmt_type,group,note
+1,public,public,Ministry of Education (MŠMT) — state school
+2,public,public,Municipality or union of municipalities (obec / svazek obcí)
+3,public,public,Other ministry (Interior / Defence / Justice) — state school
+7,public,public,Region (kraj) — public regional school
+5,private_government_dependent,private,Private founder (soukromý zřizovatel); registered Czech private schools receive state per-pupil grants under Act 306/1999 Sb.
+6,private_government_dependent,religious,Church or religious body (církev / náboženská společnost); 100% state-funded under the Czech Education Act

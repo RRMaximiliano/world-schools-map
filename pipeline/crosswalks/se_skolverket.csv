@@ -1,0 +1,8 @@
+value,mgmt_type,group,note
+Kommunal,public,public,Municipal school (kommunal huvudman)
+Kommunalförbund,public,public,Inter-municipal federation school (kommunalförbund)
+Region,public,public,Regional council school (Region)
+Specialskola,public,public,State national special school (SPSM)
+Sameskolan,public,public,State Sámi school (Sameskolstyrelsen)
+Fristående,private_government_dependent,private,Independent voucher-funded school (fristående skola, 100% publicly funded via skolpeng)
+Fristående|KONFESSIONELL,private_government_dependent,religious,Confessional independent voucher-funded school (fristående skola med konfessionell inriktning)

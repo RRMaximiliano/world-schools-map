@@ -1,0 +1,6 @@
+value,mgmt_type,group,note
+municipality,public,public,Finnish municipality or joint municipal authority (kunta / kaupunki / stad / kommun)
+state_or_university,public,public,Finnish state school (OPH/Valteri/state care) or public university teacher-training school (harjoittelukoulu)
+private_association_or_foundation,private_government_dependent,private,Authorised private school provider (association ry/rf, foundation sr or non-profit company oy/ab; state-funded under Basic Education Act)
+private_religious,private_government_dependent,religious,Authorised Christian/Adventist private school provider (state-funded under Basic Education Act)
+(no provider in Vipunen),unknown,unknown,Upper-secondary lukio or school not present in Vipunen basic-education provider API

@@ -1,0 +1,63 @@
+value,mgmt_type,group,note
+ENG|Community school,public,public,England LA-maintained community school
+ENG|Community special school,public,public,England LA-maintained community special school
+ENG|Foundation school,public,public,England LA-maintained foundation school
+ENG|Foundation special school,public,public,England LA-maintained foundation special school
+ENG|Voluntary controlled school,public,public,England LA-maintained voluntary controlled school
+ENG|Pupil referral unit,public,public,England LA-maintained pupil referral unit
+ENG|Voluntary aided school,public,public,England LA-maintained voluntary aided school without recorded religious character
+ENG|Voluntary aided school|religious,public,religious,England LA-maintained voluntary aided school with recorded religious character or diocese
+ENG|Academy converter,private_government_dependent,private,England state-funded academy run by an academy trust
+ENG|Academy converter|religious,private_government_dependent,religious,England state-funded academy with religious character or diocese
+ENG|Academy sponsor led,private_government_dependent,private,England state-funded sponsor-led academy run by an academy trust
+ENG|Academy sponsor led|religious,private_government_dependent,religious,England state-funded sponsor-led academy with religious character or diocese
+ENG|Academy special converter,private_government_dependent,private,England state-funded special academy converter
+ENG|Academy special converter|religious,private_government_dependent,religious,England state-funded special academy converter with religious character or diocese
+ENG|Academy special sponsor led,private_government_dependent,private,England state-funded special academy sponsor led
+ENG|Academy special sponsor led|religious,private_government_dependent,religious,England state-funded special academy sponsor led with religious character or diocese
+ENG|Academy alternative provision converter,private_government_dependent,private,England state-funded AP academy converter
+ENG|Academy alternative provision converter|religious,private_government_dependent,religious,England state-funded AP academy converter with religious character or diocese
+ENG|Academy alternative provision sponsor led,private_government_dependent,private,England state-funded AP academy sponsor led
+ENG|Academy alternative provision sponsor led|religious,private_government_dependent,religious,England state-funded AP academy sponsor led with religious character or diocese
+ENG|Academy 16-19 converter,private_government_dependent,private,England state-funded 16-19 academy converter
+ENG|Academy 16-19 converter|religious,private_government_dependent,religious,England state-funded 16-19 academy converter with religious character or diocese
+ENG|Academy 16 to 19 sponsor led,private_government_dependent,private,England state-funded 16-19 sponsor-led academy
+ENG|Academy 16 to 19 sponsor led|religious,private_government_dependent,religious,England state-funded 16-19 sponsor-led academy with religious character or diocese
+ENG|Academy secure 16 to 19,private_government_dependent,private,England state-funded secure 16-19 academy
+ENG|Free schools,private_government_dependent,private,England state-funded free school run by a trust
+ENG|Free schools|religious,private_government_dependent,religious,England state-funded free school with religious character or diocese
+ENG|Free schools special,private_government_dependent,private,England state-funded special free school
+ENG|Free schools special|religious,private_government_dependent,religious,England state-funded special free school with religious character or diocese
+ENG|Free schools alternative provision,private_government_dependent,private,England state-funded AP free school
+ENG|Free schools alternative provision|religious,private_government_dependent,religious,England state-funded AP free school with religious character or diocese
+ENG|Free schools 16 to 19,private_government_dependent,private,England state-funded 16-19 free school
+ENG|Free schools 16 to 19|religious,private_government_dependent,religious,England state-funded 16-19 free school with religious character or diocese
+ENG|University technical college,private_government_dependent,private,England state-funded university technical college (trust-run)
+ENG|University technical college|religious,private_government_dependent,religious,England state-funded university technical college with religious character or diocese
+ENG|Studio schools,private_government_dependent,private,England state-funded studio school (trust-run)
+ENG|Studio schools|religious,private_government_dependent,religious,England state-funded studio school with religious character or diocese
+ENG|City technology college,private_government_dependent,private,England state-funded city technology college (trust-run)
+ENG|City technology college|religious,private_government_dependent,religious,England state-funded city technology college with religious character
+ENG|Non-maintained special school,private_government_dependent,private,England non-maintained special school (charitable/trust-run, publicly funded)
+ENG|Non-maintained special school|religious,private_government_dependent,religious,England non-maintained special school with religious character
+ENG|Other independent school,private_independent,private,England independent fee-paying school
+ENG|Other independent school|religious,private_independent,religious,England independent fee-paying school with religious character
+ENG|Other independent special school,private_independent,private,England independent special school
+ENG|Other independent special school|religious,private_independent,religious,England independent special school with religious character
+SCT|Local Authority,public,public,Scotland local-authority managed school (incl. denominational state schools under the 1918 Act)
+SCT|Grant Aided,private_government_dependent,private,Scotland grant-aided school (independently governed board funded directly by Scottish Government)
+WLS|Community,public,public,Wales LA-maintained community school
+WLS|Voluntary controlled,public,public,Wales LA-maintained voluntary controlled school
+WLS|Foundation,public,public,Wales LA-maintained foundation school
+WLS|Not Applicable,public,public,Wales LA-maintained special school (governance listed as Not Applicable)
+WLS|PRU,public,public,Wales LA-maintained pupil referral unit
+WLS|Voluntary aided,public,public,Wales LA-maintained voluntary aided school without recorded religious character
+WLS|Voluntary aided|religious,public,religious,Wales LA-maintained voluntary aided school with recorded religious character
+WLS|Independent,private_independent,private,Wales independent fee-paying school
+NIR|Controlled,public,public,Northern Ireland Education Authority controlled school
+NIR|Controlled Integrated,public,public,Northern Ireland Education Authority controlled integrated school
+NIR|Roman Catholic Maintained,public,religious,Northern Ireland Catholic maintained grant-aided school
+NIR|Other Maintained,public,public,Northern Ireland other maintained school (mainly Irish-medium)
+NIR|Grant Maintained Integrated,public,public,Northern Ireland grant-maintained integrated school
+NIR|Voluntary|grammar,private_government_dependent,private,Northern Ireland voluntary grammar school (state grant-aided, independent board of governors)
+NIR|Voluntary|preparatory,private_independent,private,Northern Ireland fee-paying preparatory department of a voluntary grammar school

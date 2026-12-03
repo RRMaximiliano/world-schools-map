@@ -1,0 +1,16 @@
+value,mgmt_type,group,note
+Primary|Catholic,public,public,State-funded Irish National School (Catholic patron; reported as public per UIS/OECD)
+Primary|Church Of Ireland,public,public,State-funded Irish National School (Church of Ireland patron; reported as public)
+Primary|Multi Denominational,public,public,State-funded Irish National School (multi-denominational patron; reported as public)
+Primary|Inter Denominational,public,public,State-funded Irish National School (inter-denominational patron; reported as public)
+Primary|Presbyterian,public,public,State-funded Irish National School (Presbyterian patron; reported as public)
+Primary|Muslim,public,public,State-funded Irish National School (Muslim patron; reported as public)
+Primary|Methodist,public,public,State-funded Irish National School (Methodist patron; reported as public)
+Primary|Jewish,public,public,State-funded Irish National School (Jewish patron; reported as public)
+Primary|Quaker,public,public,State-funded Irish National School (Quaker patron; reported as public)
+PostPrimary|Vocational|N,public,public,Education and Training Board (ETB) public vocational secondary school
+PostPrimary|Community|N,public,public,State-funded public community school (Free Education Scheme)
+PostPrimary|Comprehensive|N,public,public,State-funded public comprehensive school (Free Education Scheme)
+PostPrimary|Secondary|N,public,public,Voluntary secondary school in the Free Education Scheme (state-funded; reported as public)
+PostPrimary|Secondary|Y|religious,private_government_dependent,religious,Fee-paying voluntary secondary school with religious ethos (state pays teacher salaries)
+PostPrimary|Secondary|Y|secular,private_government_dependent,private,Fee-paying voluntary secondary school with multi-/inter-denominational or other ethos (state pays teacher salaries)

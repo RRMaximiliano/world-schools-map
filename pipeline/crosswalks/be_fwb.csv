@@ -1,0 +1,9 @@
+value,mgmt_type,group,note
+WBE,public,public,Wallonie-Bruxelles Enseignement (official network organised by the French Community)
+Subventionné communal,public,public,Official subsidised municipal school (réseau officiel subventionné communal)
+Subventionné provincial,public,public,Official subsidised provincial school (réseau officiel subventionné provincial)
+COCOF,public,public,Official subsidised school run by the Commission communautaire française (Brussels)
+Organisme public autre,public,public,Other public-body school
+Libre confessionnel,private_government_dependent,religious,Subsidised free confessional school (predominantly Catholic; privately governed and state-funded)
+Libre non confessionnel,private_government_dependent,private,Subsidised free non-confessional school (privately governed and state-funded)
+Indéterminé,unknown,unknown,Network undetermined in FASE
