@@ -1,6 +1,6 @@
 # Schools on the map
 
-Live site: https://rrmaximiliano.github.io/world-schools-map/
+Live site: https://www.rrmaximiliano.com/world-schools-map/
 
 An interactive world map of public and private schooling, as far as open data allow. It is a static site with
 no server, built with MapLibre GL JS and PMTiles from a reproducible Python and DuckDB pipeline.
