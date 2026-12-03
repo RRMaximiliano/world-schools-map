@@ -1,0 +1,14 @@
+value,mgmt_type,group,note
+Federal|Não Informado|conveniada=Não,public,public,"Dependência administrativa Federal: run by the federal government (federal institutes, military and university schools)"
+Estadual|Não Informado|conveniada=Não,public,public,Dependência administrativa Estadual: run by a state education secretariat
+Municipal|Não Informado|conveniada=Não,public,public,Dependência administrativa Municipal: run by a municipality
+Privada|Particular|conveniada=Não,private_unspecified,private,"Private school, categoria Particular (for-profit owner); funding not recorded"
+Privada|Particular|conveniada=Sim,private_unspecified,private,"Private school, categoria Particular, with an agreement (convênio) with a public authority; the share of public funding is not recorded"
+Privada|Não Informado|conveniada=Não,private_unspecified,private,"Private school, private category not reported"
+Privada|Não Informado|conveniada=Sim,private_unspecified,private,"Private school, private category not reported, with a public agreement (convênio)"
+Privada|Confessional|conveniada=Não,private_unspecified,religious,"Private school, categoria Confessional (run by a religious body)"
+Privada|Confessional|conveniada=Sim,private_unspecified,religious,"Private school, categoria Confessional (run by a religious body), with a public agreement (convênio)"
+Privada|Comunitária|conveniada=Não,private_unspecified,community,"Private school, categoria Comunitária (run by a community group, cooperative or association)"
+Privada|Comunitária|conveniada=Sim,private_unspecified,community,"Private school, categoria Comunitária, with a public agreement (convênio); share of public funding not recorded"
+Privada|Filantrópica|conveniada=Não,private_unspecified,community,"Private school, categoria Filantrópica (non-profit charity)"
+Privada|Filantrópica|conveniada=Sim,private_unspecified,community,"Private school, categoria Filantrópica (non-profit charity, many special-education schools), with a public agreement (convênio); share of public funding not recorded"

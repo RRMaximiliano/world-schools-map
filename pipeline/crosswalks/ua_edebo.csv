@@ -1,0 +1,5 @@
+value,mgmt_type,group,note
+Комунальна,public,public,"Communal ownership: owned and run by a local council (hromada, raion or oblast council or Kyiv city)"
+Державна,public,public,"State ownership: run by a central government body (ministry or state agency)"
+Приватна,private_unspecified,private,"Private ownership; the register has no funding or operator-kind field (religious or community operators cannot be identified)"
+Корпоративна,private_unspecified,private,"Corporate ownership (owned by a company or other corporate body); privately run, funding not recorded"

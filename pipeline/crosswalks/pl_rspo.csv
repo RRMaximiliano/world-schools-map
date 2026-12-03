@@ -1,0 +1,58 @@
+value,mgmt_type,group,note
+niepubliczna|Fundacje,private_unspecified,community,Niepubliczna school run by foundation; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna|Izba rzemieślnicza,private_unspecified,private,Niepubliczna school run by izba rzemieślnicza; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna|Organizacje Społeczne inne niż wymienione,private_unspecified,community,Niepubliczna school run by other social organisation; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna|Organizacje Wyznaniowe,private_unspecified,religious,Niepubliczna school run by religious organisation; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna|Organizacje Związkowe,private_unspecified,community,Niepubliczna school run by trade union; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna|Osoba Fizyczna - Pracodawca,private_unspecified,private,Niepubliczna school run by osoba fizyczna - pracodawca; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna|Osoba fizyczna,private_unspecified,private,Niepubliczna school run by osoba fizyczna; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna|Przedsiębiorstwa Osób Fizycznych,private_unspecified,private,Niepubliczna school run by przedsiębiorstwa osób fizycznych; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna|Przedsiębiorstwo Państwowe,private_unspecified,private,Niepubliczna school run by przedsiębiorstwo państwowe; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna|Samorząd Gospodarczy i Zawodowy,private_unspecified,private,Niepubliczna school run by samorząd gospodarczy i zawodowy; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna|Samorządowa osoba prawna,public,public,"Run by local-government legal person (public authority); listed as niepubliczna, classed public because a public authority runs it"
+niepubliczna|Spółdzielnia,private_unspecified,community,Niepubliczna school run by cooperative; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna|Spółki Handlowe,private_unspecified,private,Niepubliczna school run by spółki handlowe; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna|Stowarzyszenia,private_unspecified,community,Niepubliczna school run by association; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna|Uczelnia Niepubliczna,private_unspecified,private,Niepubliczna school run by uczelnia niepubliczna; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna|Uczelnia Publiczna,public,public,"Run by public university (public authority, RULES.md); listed as niepubliczna, classed public because a public authority runs it"
+niepubliczna szkoła artystyczna bez uprawnień publicznej szkoły artystycznej|Fundacje,private_unspecified,community,Niepubliczna szkoła artystyczna bez uprawnień publicznej szkoły artystycznej school run by foundation; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna szkoła artystyczna bez uprawnień publicznej szkoły artystycznej|Organizacje Wyznaniowe,private_unspecified,religious,Niepubliczna szkoła artystyczna bez uprawnień publicznej szkoły artystycznej school run by religious organisation; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna szkoła artystyczna bez uprawnień publicznej szkoły artystycznej|Osoba fizyczna,private_unspecified,private,Niepubliczna szkoła artystyczna bez uprawnień publicznej szkoły artystycznej school run by osoba fizyczna; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna szkoła artystyczna bez uprawnień publicznej szkoły artystycznej|Przedsiębiorstwo Państwowe,private_unspecified,private,Niepubliczna szkoła artystyczna bez uprawnień publicznej szkoły artystycznej school run by przedsiębiorstwo państwowe; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna szkoła artystyczna bez uprawnień publicznej szkoły artystycznej|Spółki Handlowe,private_unspecified,private,Niepubliczna szkoła artystyczna bez uprawnień publicznej szkoły artystycznej school run by spółki handlowe; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna szkoła artystyczna bez uprawnień publicznej szkoły artystycznej|Stowarzyszenia,private_unspecified,community,Niepubliczna szkoła artystyczna bez uprawnień publicznej szkoły artystycznej school run by association; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna szkoła artystyczna bez uprawnień publicznej szkoły artystycznej|Uczelnia Niepubliczna,private_unspecified,private,Niepubliczna szkoła artystyczna bez uprawnień publicznej szkoły artystycznej school run by uczelnia niepubliczna; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna szkoła artystyczna o uprawnieniach publicznej szkoły artystycznej|Fundacje,private_unspecified,community,Niepubliczna szkoła artystyczna o uprawnieniach publicznej szkoły artystycznej school run by foundation; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna szkoła artystyczna o uprawnieniach publicznej szkoły artystycznej|Organizacje Społeczne inne niż wymienione,private_unspecified,community,Niepubliczna szkoła artystyczna o uprawnieniach publicznej szkoły artystycznej school run by other social organisation; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna szkoła artystyczna o uprawnieniach publicznej szkoły artystycznej|Organizacje Wyznaniowe,private_unspecified,religious,Niepubliczna szkoła artystyczna o uprawnieniach publicznej szkoły artystycznej school run by religious organisation; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna szkoła artystyczna o uprawnieniach publicznej szkoły artystycznej|Osoba fizyczna,private_unspecified,private,Niepubliczna szkoła artystyczna o uprawnieniach publicznej szkoły artystycznej school run by osoba fizyczna; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna szkoła artystyczna o uprawnieniach publicznej szkoły artystycznej|Przedsiębiorstwa Osób Fizycznych,private_unspecified,private,Niepubliczna szkoła artystyczna o uprawnieniach publicznej szkoły artystycznej school run by przedsiębiorstwa osób fizycznych; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna szkoła artystyczna o uprawnieniach publicznej szkoły artystycznej|Przedsiębiorstwo Państwowe,private_unspecified,private,Niepubliczna szkoła artystyczna o uprawnieniach publicznej szkoły artystycznej school run by przedsiębiorstwo państwowe; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna szkoła artystyczna o uprawnieniach publicznej szkoły artystycznej|Spółki Handlowe,private_unspecified,private,Niepubliczna szkoła artystyczna o uprawnieniach publicznej szkoły artystycznej school run by spółki handlowe; non-public schools get the per-pupil subsidy but the funding share is not recorded
+niepubliczna szkoła artystyczna o uprawnieniach publicznej szkoły artystycznej|Stowarzyszenia,private_unspecified,community,Niepubliczna szkoła artystyczna o uprawnieniach publicznej szkoły artystycznej school run by association; non-public schools get the per-pupil subsidy but the funding share is not recorded
+publiczna|Fundacje,private_government_dependent,community,"Public school (szkoła publiczna) run by a non-state body (foundation): publicly funded per pupil, follows public-school rules"
+publiczna|Gmina,public,public,Run by municipality (gmina)
+publiczna|Izba rzemieślnicza,private_government_dependent,private,"Public school (szkoła publiczna) run by a non-state body (izba rzemieślnicza): publicly funded per pupil, follows public-school rules"
+publiczna|Miasto na prawach powiatu,public,public,Run by city with powiat rights
+publiczna|Minister ds. gospodarki morskiej i żeglugi śródlądowej,public,public,Run by central government ministry
+publiczna|Minister ds. kultury i dziedzictwa narodowego,public,public,Run by central government ministry
+publiczna|Minister ds. obrony,public,public,Run by central government ministry
+publiczna|Minister ds. oświaty i wychowania,public,public,Run by central government ministry
+publiczna|Minister ds. rolnictwa i rozwoju wsi,public,public,Run by central government ministry
+publiczna|Minister ds. sprawiedliwości,public,public,Run by central government ministry
+publiczna|Minister ds. wewnętrznych i administracji,public,public,Run by central government ministry
+publiczna|Minister ds. środowiska,public,public,Run by central government ministry
+publiczna|Organizacje Społeczne inne niż wymienione,private_government_dependent,community,"Public school (szkoła publiczna) run by a non-state body (other social organisation): publicly funded per pupil, follows public-school rules"
+publiczna|Organizacje Wyznaniowe,private_government_dependent,religious,"Public school (szkoła publiczna) run by a non-state body (religious organisation): publicly funded per pupil, follows public-school rules"
+publiczna|Osoba Fizyczna - Pracodawca,private_government_dependent,private,"Public school (szkoła publiczna) run by a non-state body (osoba fizyczna - pracodawca): publicly funded per pupil, follows public-school rules"
+publiczna|Osoba fizyczna,private_government_dependent,private,"Public school (szkoła publiczna) run by a non-state body (osoba fizyczna): publicly funded per pupil, follows public-school rules"
+publiczna|Powiat ziemski,public,public,Run by powiat (county)
+publiczna|Przedsiębiorstwa Osób Fizycznych,private_government_dependent,private,"Public school (szkoła publiczna) run by a non-state body (przedsiębiorstwa osób fizycznych): publicly funded per pupil, follows public-school rules"
+publiczna|Samorząd Gospodarczy i Zawodowy,private_government_dependent,private,"Public school (szkoła publiczna) run by a non-state body (samorząd gospodarczy i zawodowy): publicly funded per pupil, follows public-school rules"
+publiczna|Samorząd województwa,public,public,Run by voivodeship self-government
+publiczna|Samorządowa osoba prawna,public,public,Run by local-government legal person (public authority)
+publiczna|Spółdzielnia,private_government_dependent,community,"Public school (szkoła publiczna) run by a non-state body (cooperative): publicly funded per pupil, follows public-school rules"
+publiczna|Spółki Handlowe,private_government_dependent,private,"Public school (szkoła publiczna) run by a non-state body (spółki handlowe): publicly funded per pupil, follows public-school rules"
+publiczna|Stowarzyszenia,private_government_dependent,community,"Public school (szkoła publiczna) run by a non-state body (association): publicly funded per pupil, follows public-school rules"
+publiczna|Uczelnia Niepubliczna,private_government_dependent,private,"Public school (szkoła publiczna) run by a non-state body (uczelnia niepubliczna): publicly funded per pupil, follows public-school rules"
+publiczna|Uczelnia Publiczna,public,public,"Run by public university (public authority, RULES.md)"
