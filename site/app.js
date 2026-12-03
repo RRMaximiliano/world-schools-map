@@ -443,7 +443,7 @@ function coverageSummary() {
     `<div><b>${fmt(s.n_schools_deduplicated)}</b><span>schools mapped in ${fmt(COVERAGE.filter((r) => r.n).length)} countries and territories</span></div>` +
     `<div><b>${pct(100 * s.share_known_type, 0)}</b><span>of them have a tagged public or private type</span></div>` +
     `<div><b>${half} of ${withN.length}</b><span>countries with 100 or more mapped schools have at least half tagged</span></div>` +
-    `<div><b>${checked ? `${counts.integrated} added` : "None yet"}</b><span>${checked ? `official registers; ${counts.available} more found, ${checked} countries checked` : "official registers added; checks are under way"}</span></div>`;
+    `<div><b>${counts.available} of ${checked}</b><span>countries checked have an open official register ready to add. ${counts.integrated ? `${counts.integrated} added so far.` : "None added yet."}</span></div>`;
 }
 function wireCoverage() {
   $("#coverage-btn").addEventListener("click", () => { renderCoverage(); $("#coverage").showModal(); });

@@ -50,6 +50,9 @@ labels and controls. Both come from Google Fonts under the SIL Open Font Licence
   any jump of 20 points or more, and the mapped OpenStreetMap schools by operator type with tag coverage and density.
 - Clicking a school (zoom 8 and closer) pins a tooltip with a link to the feature on openstreetmap.org.
 - The URL keeps the view, options, map position and open country, so a copied link reopens the same map.
+- "Coverage by country", at the foot of the sidebar, lists every country with its mapped schools, the share with a
+  tagged type, the status of an official school register and the latest enrolment year. The register checks are in
+  `pipeline/sources/registry_status.csv`, explained in `pipeline/sources/AUDIT_2026-12.md`.
 - The globe button under the zoom controls flies back to the world view. "Reset the map", at the foot of the
   sidebar, also restores every option and closes the country summary.
 - If the school tiles fail to load, most often because the local server has stopped, the page says so instead of
