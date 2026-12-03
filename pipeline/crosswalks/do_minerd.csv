@@ -1,0 +1,7 @@
+value,mgmt_type,group,note
+PÚBLICO,public,public,Public-sector plant
+PRIVADO,private_unspecified,private,Private sector with funding unknown
+SEMIOFICIAL,unknown,unknown,Semiofficial management and funding split not established by roster
+PRIVADO|PÚBLICO,unknown,unknown,Mixed sectors at a shared physical plant
+PÚBLICO|SEMIOFICIAL,unknown,unknown,Mixed sectors at a shared physical plant
+PRIVADO|SEMIOFICIAL,unknown,unknown,Mixed sectors at a shared physical plant

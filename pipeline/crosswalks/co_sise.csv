@@ -1,0 +1,7 @@
+value,mgmt_type,group,note
+OFICIAL|OFICIAL,public,public,Official sector and official legal nature
+OFICIAL|RÉGIMEN ESPECIAL,public,public,Official sector with special regime
+NO OFICIAL|ORGANIZACIÓN CON FINES DE LUCRO,private_unspecified,private,For-profit legal nature with funding unknown
+NO OFICIAL|PERSONA NATURAL,private_unspecified,private,Privately operated by an individual with funding unknown
+NO OFICIAL|ORGANIZACIÓN SOLIDARIA SIN FINES DE LUCRO,private_unspecified,community,Solidarity-sector nonprofit with funding unknown
+NO OFICIAL|COMUNIDAD RELIGIOSA,private_unspecified,religious,Religious operator with funding unknown

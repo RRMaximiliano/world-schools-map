@@ -1,0 +1,4 @@
+value,mgmt_type,group,note
+1,public,public,Fiscal under the SEIE map's binary classification
+0,private_unspecified,private,Privada under the SEIE map's binary classification
+0|1,unknown,unknown,Shared site with both sector codes

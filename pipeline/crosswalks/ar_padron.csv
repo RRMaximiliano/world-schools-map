@@ -1,0 +1,4 @@
+value,mgmt_type,group,note
+Estatal,public,public,State-managed
+Privado,private_unspecified,private,Private management with funding unknown
+Social/cooperativa,private_unspecified,community,Social or cooperative management with funding unknown

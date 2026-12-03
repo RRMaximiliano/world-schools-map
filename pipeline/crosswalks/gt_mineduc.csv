@@ -1,0 +1,5 @@
+value,mgmt_type,group,note
+OFICIAL,public,public,Government-managed
+MUNICIPAL,public,public,Municipally managed
+PRIVADO,private_unspecified,private,Private management with funding unknown
+COOPERATIVA,private_government_dependent,community,Cooperative schools with state and municipal subsidies under Decree 17-95

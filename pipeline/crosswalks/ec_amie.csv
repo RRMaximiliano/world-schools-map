@@ -1,0 +1,5 @@
+value,mgmt_type,group,note
+FISCAL,public,public,National government-managed
+MUNICIPAL,public,public,Municipal government-managed
+FISCOMISIONAL,private_government_dependent,private,Privately managed and publicly funded; this layer has no religious operator field
+PARTICULAR,private_unspecified,private,Privately managed with funding unknown

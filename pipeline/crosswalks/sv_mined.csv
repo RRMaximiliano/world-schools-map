@@ -1,0 +1,13 @@
+value,mgmt_type,group,note
+CENTRO EDUCATIVO OFICIAL|PÚBLICO|,public,public,Official school
+CENTRO INTEGRACIÓN|PÚBLICO|,public,public,Public integration centre with a qualifying grade offer
+CONAPINA|PÚBLICO|,public,public,Public child protection body with a qualifying grade offer
+CUARTEL|PÚBLICO|,public,public,Public armed forces school with a qualifying grade offer
+MUNICIPAL|PÚBLICO|,public,public,Public municipal management
+MUNICIPAL|PRIVADO|,unknown,unknown,Municipal classification conflicts with private sector
+PENAL|PÚBLICO|,public,public,Public school with a qualifying regular grade offer
+PRIVADO_SIN SUBVENCIÓN|PRIVADO|,private_independent,private,Private school without subsidy
+PRIVADO_SIN SUBVENCIÓN|PÚBLICO|Si,unknown,unknown,No-subsidy classification conflicts with reported subsidy
+PRIVADO_CON SUBVENCIÓN|PÚBLICO|Si,private_government_dependent,private,Privately classified subsidized school
+CATÓLICO_CON SUBVENCIÓN|PÚBLICO|Si,private_government_dependent,religious,Catholic institution with public subsidy
+CATÓLICO_SIN SUBVENCIÓN|PRIVADO|,private_independent,religious,Catholic institution without subsidy
