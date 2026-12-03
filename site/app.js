@@ -121,9 +121,8 @@ function schoolsLegend(z) {
       [0, 1, 2, 3].map((i) => dotRow(TYPE_COL[i], TYPE_LAB[i] + typeCount(i))).join("") +
       (S.showunk ? dotRow(TYPE_COL[4], "No school has a tagged type" + typeCount(4)) : "")
     : `<div class="lt">${SEL[S.dsel].lab}</div>` + dotRow(SEL[S.dsel].col, "A 0.25° square with at least one such school");
-  return h + `<p class="cap">Dot size is the number of mapped schools in the square. Counts in brackets are schools.
-    Zoom past level ${PTS_ZOOM} to see every school. © OpenStreetMap contributors, ODbL. Dot-map design after
-    Tristan Hotham's <i>Faith on the map</i>.</p>`;
+  return h + `<p class="cap">Counts in brackets are schools. Zoom past level ${PTS_ZOOM} to see every school.
+    © OpenStreetMap contributors, ODbL. Dot-map design after Tristan Hotham's <i>Faith on the map</i>.</p>`;
 }
 function legend() {
   const z = map ? map.getZoom() : 0;
@@ -460,6 +459,15 @@ function setSheet(open) {
   $("#sheet-toggle").setAttribute("aria-expanded", String(open));
   $("#sheet-toggle").textContent = open ? "Hide options" : "Show options";
 }
+// The legend lives in the sidebar under the controls; on narrow screens the sidebar is a collapsed sheet, so the
+// legend moves onto the map as a small collapsible card instead.
+function placeLegend() {
+  const lc = $("#legend-card"), floating = narrow();
+  if (floating && !lc.classList.contains("floating")) { document.body.appendChild(lc); lc.classList.add("floating"); lc.open = false; }
+  else if (!floating && lc.classList.contains("floating")) {
+    $("#sheet-body").insertBefore(lc, $("#sheet-body footer")); lc.classList.remove("floating"); lc.open = true;
+  }
+}
 function wire() {
   const tabs = [...document.querySelectorAll(".tabs button")];
   tabs.forEach((b, i) => {
@@ -493,7 +501,9 @@ function wire() {
   });
   // Chip swatches take their colours from the map palette above.
   document.querySelectorAll("[data-type]").forEach((i) => { i.style.background = i.dataset.type === "nonstate" ? NONSTATE_COL : TYPE_COL[+i.dataset.type]; });
-  if (narrow()) { setSheet(false); $("#legend-card").open = false; }
+  if (narrow()) setSheet(false);
+  placeLegend();
+  matchMedia("(max-width: 47.5rem)").addEventListener("change", placeLegend);
 }
 
 /* ---------- About panel numbers come from the build, never typed in ---------- */
