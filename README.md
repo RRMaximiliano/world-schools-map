@@ -3,7 +3,8 @@
 An interactive world map of public and private schooling, as far as open data allow. It is a static site with
 no server, built with MapLibre GL JS and PMTiles from a reproducible Python and DuckDB pipeline.
 
-![Layer A: private share of primary enrolment](docs/screenshot_layer_a.png)
+![Layer A: private share of primary enrolment, with the mapped-schools overlay](docs/screenshot_layer_a.png)
+![Individual schools in Nairobi, coloured by operator type](docs/screenshot_schools_nairobi.png)
 ![Layer B: OpenStreetMap schools, private share among schools with a known operator type](docs/screenshot_layer_b.png)
 ![Layer B: tag coverage, the share of mapped schools with a known operator type](docs/screenshot_coverage.png)
 
@@ -15,6 +16,12 @@ The two layers measure different things. The page labels each one, so neither ca
 |---|---|---|---|
 | **A. Students, by country** | Share of enrolled **students** attending private institutions, by level (pre-primary, primary, secondary), in each country's **latest reported year** | Country or territory | UNESCO Institute for Statistics (UIS) `ETOIP.02.PR`, `ETOIP.1.PR`, `ETOIP.2T3.PR` |
 | **B. Mapped schools, gridded** | Among **mapped schools whose operator type is tagged**, the share run by a non-state operator; plus tag coverage (share tagged) and density (schools per 1,000 km²) | 1° squares (zoom 0–3), 0.25° squares (zoom 4+) | OpenStreetMap `amenity=school` via QLever |
+
+**Mapped schools overlay.** As on Hotham's map, the country layer carries an overlay of mapped schools. At world view
+each dot is a 0.25° square with at least one school of the chosen kind, darker with more schools: all, public,
+non-state, private, religious, community/NGO, or type unknown. From zoom 8, every one of the 1,419,681 schools is a
+dot coloured by its `operator:type`. Hovering shows the name, the raw tag and the level, and clicking opens the
+feature on openstreetmap.org. The overlay shows counts, not shares.
 
 Layer A is a share of students. Layer B is a share of mapped and tagged schools. Private schools are often
 smaller than public ones, so the two would differ even if OpenStreetMap were complete, and it is far from complete.
@@ -76,9 +83,9 @@ uv run python pipeline/run_all.py --refresh  # re-download every source first (n
 uv run python pipeline/serve.py              # http://127.0.0.1:8000 (serves byte ranges, which PMTiles needs)
 ```
 
-A full run from cached raw files takes about 30 seconds. With `--refresh` it adds about two minutes of downloads.
+A full run from cached raw files takes about a minute. With `--refresh` it adds about two minutes of downloads.
 `python -m http.server` will not work, because it ignores HTTP Range requests.
-`site/` is a self-contained static site; any static host that supports Range requests can serve it.
+`site/` is a self-contained static site; any static host that supports Range requests can serve it. `site/data/schools_points.pmtiles` is about 77 MB, too large for git, so run the pipeline (or `04b_points.py`) before serving or deploying.
 
 Screenshot: `node tools/screenshot.mjs http://127.0.0.1:8000/ out.png 1440 860`
 
@@ -90,6 +97,7 @@ Screenshot: `node tools/screenshot.mjs http://127.0.0.1:8000/ out.png 1440 860`
 | `02_countries.py` | Layer A: latest UIS value per country and level, with year, UIS flags and jump flag; World Bank cross-check | `data/processed/private_enrolment_latest.csv`, `private_enrolment_all_years.csv`, `stats_layer_a.json` |
 | `03_schools.py` | Layer B points: parse, reconcile, crosswalk, assign country (Natural Earth 1:10m), deduplicate within OSM | `data/processed/schools.parquet` (git-ignored, 40 MB), `stats_schools.json`, `operator_type_values.csv` |
 | `04_grid.py` | 1° and 0.25° grids, PMTiles, OSM coverage by country | `site/data/schools_grid.pmtiles`, `data/processed/grid_*.csv`, `osm_by_country.csv` |
+| `04b_points.py` | Every school as a point (category, name, raw `operator:type`, level, OSM ID) for zoom 8 and closer | `site/data/schools_points.pmtiles` (about 77 MB, git-ignored), `stats_points.json` |
 | `05_site.py` | Country GeoJSON (Natural Earth 1:50m) with Layer A values and OSM coverage, plus `meta.json` | `site/data/countries.geojson`, `site/data/meta.json`, `data/processed/summary.json` |
 | `06_checks.py` | Asserts that every count reconciles with the drop logs and the site data | (fails loudly) |
 

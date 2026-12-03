@@ -40,6 +40,10 @@ def main() -> None:
     for res, r in g["resolutions"].items():
         assert r["n_schools"] == s["n_schools_deduplicated"], f"grid {res} total differs"
     ok.append("grid totals equal the deduplicated school count at both resolutions")
+    pts = read_json(PROCESSED / "stats_points.json")
+    assert pts["n_points"] == s["n_schools_deduplicated"], "point tiles do not hold every school"
+    assert pts["by_category"]["public"] == s["by_mgmt_type"]["public"], "public count differs between points and stats"
+    ok.append(f"point tiles hold all {pts['n_points']:,} schools")
     known = sum(v for k, v in s["by_mgmt_type"].items() if k != "unknown")
     assert known == s["n_known_type"]
     a = read_json(PROCESSED / "stats_layer_a.json")

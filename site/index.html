@@ -19,7 +19,7 @@
 
   <div class="tabs" role="tablist" aria-label="Layer">
     <button role="tab" id="tab-a" aria-selected="true" data-layer="a">Students<span>by country</span></button>
-    <button role="tab" id="tab-b" aria-selected="false" data-layer="b">Mapped schools<span>OpenStreetMap grid</span></button>
+    <button role="tab" id="tab-b" aria-selected="false" data-layer="b">Mapped schools<span>public vs private, OpenStreetMap</span></button>
   </div>
 
   <section id="ctl-a" class="ctl">
@@ -40,6 +40,19 @@
       </select>
     </label>
     <p class="note" id="a-years"></p>
+    <div class="overlay">
+      <label class="check"><input type="checkbox" id="dots" checked> Show mapped schools (OpenStreetMap)</label>
+      <select id="dsel" aria-label="Which mapped schools">
+        <option value="n">All schools</option>
+        <option value="pub">Public</option>
+        <option value="priv">Non-state operator (private, religious, community, NGO)</option>
+        <option value="privn">Private (operator:type = private)</option>
+        <option value="rel">Religious operator</option>
+        <option value="com">Community or NGO operator</option>
+        <option value="unk">Operator type unknown</option>
+      </select>
+      <p class="note">Each dot is a 0.25° square with at least one school of this kind, darker where there are more. Zoom in past level 8 to see every school.</p>
+    </div>
   </section>
 
   <section id="ctl-b" class="ctl" hidden>
@@ -67,6 +80,19 @@
 
   <div id="legend" aria-live="polite"></div>
 
+  <div class="zoomto">
+    <div class="field">Zoom to</div>
+    <div class="chips" id="regions">
+      <button data-b="-180,-58,180,78">World</button><button data-b="-25,34,45,71">Europe</button><button data-b="-20,-36,52,38">Africa</button>
+      <button data-b="-170,-56,-30,72">Americas</button><button data-b="60,5,98,37">South Asia</button><button data-b="95,-11,150,50">East Asia</button><button data-b="110,-48,180,0">Oceania</button>
+    </div>
+    <div class="field">See individual schools in</div>
+    <div class="chips" id="cities">
+      <button data-c="2.35,48.86">Paris</button><button data-c="36.82,-1.29">Nairobi</button><button data-c="121.0,14.6">Manila</button>
+      <button data-c="-74.08,4.65">Bogotá</button><button data-c="3.38,6.52">Lagos</button><button data-c="77.21,28.61">Delhi</button>
+    </div>
+  </div>
+
   <footer>
     <button id="about-btn" class="link">About, definitions and caveats</button>
   </footer>
@@ -81,6 +107,8 @@
   <h3>Two layers, two different quantities</h3>
   <p><b>Students, by country</b> shows the percentage of enrolled students who attend a private institution, at one level of education, in the latest school year the country reported to the UNESCO Institute for Statistics (UIS indicators ETOIP.02.PR, ETOIP.1.PR and ETOIP.2T3.PR). It is a share of <em>students</em>.</p>
   <p><b>Mapped schools</b> shows OpenStreetMap features tagged <code>amenity=school</code>, counted in 1° squares at world view and 0.25° squares when zoomed in. Its private share is: schools whose <code>operator:type</code> tag puts them under a non-state operator, divided by schools whose <code>operator:type</code> is tagged at all. It is a share of <em>mapped and tagged schools</em>. Small private schools often enrol fewer students than public ones, so this share and the enrolment share can differ even where mapping were complete. Do not read one as the other.</p>
+
+  <p><b>Mapped schools on the country map.</b> The dots drawn over the country colours follow Hotham's places-of-worship layer: each is a 0.25° square containing at least one mapped school of the chosen kind, darker where there are more. From zoom 8, every mapped school is drawn individually and coloured by its <code>operator:type</code> tag. Grey dots are schools without one. The dots show counts of mapped schools, not shares, and they show where volunteers and imports have mapped and tagged schools at least as much as where schools are.</p>
 
   <h3>What “private” means here</h3>
   <p>The target classification is the UIS/OECD one, which goes by who controls and manages a school, not who pays for it: <b>public</b> (controlled by a public authority), <b>government-dependent private</b> (privately managed, mostly publicly funded) and <b>independent private</b>. A school run by a church, a community, a charity or a company is private in this sense even when the state pays for it.</p>

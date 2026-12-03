@@ -2,7 +2,8 @@
 "use strict";
 
 const BASE_STYLE = "https://tiles.openfreemap.org/styles/positron";
-const S = { layer: "a", level: "prm", amode: "value", minyear: 0, bmode: "share", pdef: "priv", minknown: 5 };
+const S = { layer: "a", level: "prm", amode: "value", minyear: 0, bmode: "share", pdef: "priv", minknown: 5, dots: true, dsel: "n" };
+const PTS_ZOOM = 8;  // individual schools from this zoom
 const LEVEL = { pre: "pre-primary", prm: "primary", sec: "secondary" };
 
 // Layer A (students): blue-green. Layer B (mapped schools): magenta. Different hues on purpose.
@@ -17,6 +18,14 @@ const RAMP_COV = ["#d9d1c3", "#cfe3df", "#8ec5bc", "#3f9a8f", "#0d5f58"];
 const BRK_DEN = [1, 5, 20, 50, 200, 1000];
 const RAMP_DEN = ["#fff6d5", "#fde39a", "#fbbf5c", "#f2913a", "#d9622b", "#a63a1f", "#6b1f12"];
 const NODATA = "#d9d5cd", OLD = "#ebe8e2", NOTYPE = "#c4beb3", FEW = "#e7e3db";
+// Mapped-schools overlay (Hotham-style): one colour per selection, darker where a square has more schools.
+const DOT_COL = { n: "#1f1d2b", pub: "#1f5fa8", priv: "#b3175e", privn: "#b3175e", rel: "#c27c00", com: "#23805a", unk: "#5f5a53" };
+const DSEL_LAB = { n: "schools", pub: "public schools", priv: "schools with a non-state operator", privn: "private schools",
+  rel: "schools with a religious operator", com: "community or NGO schools", unk: "schools of unknown type" };
+// Individual schools: c = 0 public, 1 private, 2 religious, 3 community/NGO, 4 unknown.
+const CAT_COL = ["#1f5fa8", "#d1206f", "#e09500", "#23805a", "#9a948b"];
+const CAT_LAB = ["Public", "Private", "Religious operator", "Community or NGO", "Type unknown"];
+const DSEL_CATS = { n: null, pub: [0], priv: [1, 2, 3], privn: [1], rel: [2], com: [3], unk: [4] };
 
 const $ = (s) => document.querySelector(s);
 const fmt = (n) => Number(n).toLocaleString("en-GB");
@@ -41,6 +50,18 @@ function bColor() {
   if (S.bmode === "coverage") return step(["*", 100, ["/", known, n]], RAMP_COV, BRK_COV);
   const share = ["*", 100, ["/", ["coalesce", ["get", S.pdef], 0], ["max", known, 1]]];
   return ["case", ["==", known, 0], NOTYPE, ["<", known, S.minknown], FEW, step(share, RAMP_B, BRK_PCT)];
+}
+
+function dotValue() {
+  return S.dsel === "unk" ? ["-", ["get", "n"], ["get", "known"]] : ["coalesce", ["get", S.dsel], 0];
+}
+// Opacity rises with the log of the count, as in Hotham's places-of-worship layer.
+function dotOpacity() {
+  return ["+", 0.14, ["*", 0.84, ["min", 1, ["/", ["ln", ["+", 1, dotValue()]], Math.log(S.dsel === "n" ? 300 : 80)]]]];
+}
+function ptsFilter() {
+  const cats = DSEL_CATS[S.layer === "a" ? S.dsel : "n"];
+  return cats ? ["in", ["get", "c"], ["literal", cats]] : ["has", "c"];
 }
 
 /* ---------- legend ---------- */
@@ -70,6 +91,19 @@ function legend() {
     h = ramp(RAMP_DEN, ["", ...BRK_DEN.map(fmt), ""], "Mapped schools per 1,000 km²",
       `<span class="note">Squares are 1° at world view, 0.25° when zoomed in.</span>`);
   }
+  const z = map ? map.getZoom() : 0;
+  if (S.layer === "a" && S.dots && z < PTS_ZOOM) {
+    const c = DOT_COL[S.dsel];
+    h += `<div class="lt" style="margin-top:10px">Mapped ${DSEL_LAB[S.dsel]} per 0.25° square</div>` +
+      `<div class="row"><i style="background:${c};opacity:.2"></i>a few <i style="background:${c};opacity:.55;margin-left:8px"></i>some <i style="background:${c};margin-left:8px"></i>many</div>`;
+  }
+  if ((S.layer === "b" || S.dots) && z >= PTS_ZOOM) {
+    const show = DSEL_CATS[S.layer === "a" ? S.dsel : "n"] || [0, 1, 2, 3, 4];
+    h += `<div class="lt" style="margin-top:10px">Each dot is one mapped school</div>` +
+      show.map((i) => `<div class="row"><i class="dot" style="background:${CAT_COL[i]}"></i>${CAT_LAB[i]}</div>`).join("");
+  } else if (S.layer === "b" || S.dots) {
+    h += `<div class="note" style="margin-top:6px">Zoom in past level ${PTS_ZOOM} (or pick a city below) to see each school.</div>`;
+  }
   $("#legend").innerHTML = h;
 }
 
@@ -79,6 +113,16 @@ function apply() {
   const a = S.layer === "a";
   for (const id of ["a-fill", "a-hatch", "a-line"]) map.setLayoutProperty(id, "visibility", a ? "visible" : "none");
   for (const id of ["b-fill", "b-line", "borders"]) map.setLayoutProperty(id, "visibility", a ? "none" : "visible");
+  for (const id of ["o-dots", "o-sq"]) map.setLayoutProperty(id, "visibility", a && S.dots ? "visible" : "none");
+  map.setLayoutProperty("pts", "visibility", !a || S.dots ? "visible" : "none");
+  for (const id of ["o-dots", "o-sq"]) map.setFilter(id, ["all", ["==", ["get", "res"], "025"], [">", dotValue(), 0],
+    ["==", ["geometry-type"], id === "o-dots" ? "Point" : "Polygon"]]);
+  map.setPaintProperty("o-dots", "circle-color", DOT_COL[S.dsel]);
+  map.setPaintProperty("o-dots", "circle-opacity", dotOpacity());
+  map.setPaintProperty("o-sq", "fill-color", DOT_COL[S.dsel]);
+  map.setPaintProperty("o-sq", "fill-opacity", dotOpacity());
+  map.setFilter("pts", ptsFilter());
+  $("#dsel").disabled = !S.dots;
   map.setPaintProperty("a-fill", "fill-color", aColor());
   map.setFilter("a-hatch", ["all", ["has", `${S.level}_pv`], [">=", ["get", `${S.level}_y`], S.minyear]]);
   map.setPaintProperty("b-fill", "fill-color", bColor());
@@ -149,6 +193,28 @@ function bTip(p) {
   else if (k / n < 0.25) h += `<div class="warn">Most mapped schools here have no operator type, so the share describes the few that do.</div>`;
   return h;
 }
+function esc(t) { return String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+const LV = { pre_primary: "pre-primary", primary: "primary", secondary: "secondary", multiple: "several levels" };
+function ptTip(p) {
+  return `<b class="t">${p.nm ? esc(p.nm) : "<i>No name</i>"}</b>` +
+    `<div class="row-cat"><i class="dot" style="background:${CAT_COL[p.c]}"></i>${CAT_LAB[p.c]}</div>` +
+    row("operator:type", p.op ? `<code>${esc(p.op)}</code>` : "not tagged") +
+    (p.lv ? row("Level", LV[p.lv] || p.lv) : "") +
+    row("OpenStreetMap", esc(p.id)) + `<div class="note">Click to open in OpenStreetMap.</div>`;
+}
+function cellTip(p) {
+  const g = (k) => p[k] || 0, k = p.known;
+  return `<hr><div class="note">Mapped schools in this 0.25° square (OpenStreetMap)</div>` + row("All", fmt(p.n), S.dsel === "n") +
+    row("Public", fmt(g("pub")), S.dsel === "pub") + row("Non-state operator", fmt(g("priv")), S.dsel === "priv") +
+    row("&nbsp;&nbsp;private", fmt(g("privn")), S.dsel === "privn") + row("&nbsp;&nbsp;religious", fmt(g("rel")), S.dsel === "rel") +
+    row("&nbsp;&nbsp;community or NGO", fmt(g("com")), S.dsel === "com") + row("Type unknown", fmt(p.n - k), S.dsel === "unk");
+}
+// The overlay dot under the cursor: the 0.25-degree cell that contains the pointer, found among nearby rendered dots.
+function overlayCell(e) {
+  const y = Math.floor(e.lngLat.lat * 4), x = Math.floor(e.lngLat.wrap().lng * 4), b = 6;
+  const fs = map.queryRenderedFeatures([[e.point.x - b, e.point.y - b], [e.point.x + b, e.point.y + b]], { layers: ["o-dots", "o-sq"] });
+  return fs.find((f) => f.properties.y === y && f.properties.x === x);
+}
 function setHover(f) {
   if (!map.getLayer("hover-a")) return;
   map.setFilter("hover-a", ["==", ["get", "iso"], f && S.layer === "a" ? f.properties.iso : ""]);
@@ -156,12 +222,25 @@ function setHover(f) {
   map.setFilter("hover-b", p ? ["all", ["==", ["get", "y"], p.y], ["==", ["get", "x"], p.x], ["==", ["get", "res"], p.res]] : ["==", ["get", "y"], -9999]);
 }
 function onMove(e) {
+  const b = 5;
+  const pt = map.getLayoutProperty("pts", "visibility") !== "none" && map.getZoom() >= PTS_ZOOM &&
+    map.queryRenderedFeatures([[e.point.x - b, e.point.y - b], [e.point.x + b, e.point.y + b]], { layers: ["pts"] })[0];
+  if (pt) {
+    map.getCanvas().style.cursor = "pointer";
+    tip.innerHTML = ptTip(pt.properties); tip.hidden = false; place(e); setHover(null); return;
+  }
   const layer = S.layer === "a" ? "a-fill" : "b-fill";
   const f = map.queryRenderedFeatures(e.point, { layers: [layer] })[0];
   if (!f) { tip.hidden = true; setHover(null); map.getCanvas().style.cursor = ""; return; }
   map.getCanvas().style.cursor = "default";
-  tip.innerHTML = S.layer === "a" ? aTip(f.properties) : bTip(f.properties);
-  tip.hidden = false; place(e); setHover(f);
+  let h = S.layer === "a" ? aTip(f.properties) : bTip(f.properties);
+  if (S.layer === "a" && S.dots && map.getZoom() < PTS_ZOOM) { const c = overlayCell(e); if (c) h += cellTip(c.properties); }
+  tip.innerHTML = h; tip.hidden = false; place(e); setHover(f);
+}
+function onClick(e) {
+  if (map.getZoom() < PTS_ZOOM || map.getLayoutProperty("pts", "visibility") === "none") return;
+  const b = 5, pt = map.queryRenderedFeatures([[e.point.x - b, e.point.y - b], [e.point.x + b, e.point.y + b]], { layers: ["pts"] })[0];
+  if (pt) window.open(`https://www.openstreetmap.org/${pt.properties.id}`, "_blank", "noopener");
 }
 
 /* ---------- controls ---------- */
@@ -180,6 +259,17 @@ function wire() {
   $("#pdef").addEventListener("change", (e) => { S.pdef = e.target.value; apply(); });
   $("#minknown").addEventListener("change", (e) => { S.minknown = +e.target.value; apply(); });
   $("#about-btn").addEventListener("click", () => $("#about").showModal());
+  $("#dots").addEventListener("change", (e) => { S.dots = e.target.checked; apply(); });
+  $("#dsel").addEventListener("change", (e) => { S.dsel = e.target.value; apply(); });
+  $("#regions").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b || !map) return;
+    const [w, s_, ea, n] = b.dataset.b.split(",").map(Number);
+    map.fitBounds([[w, s_], [ea, n]], { duration: 900 });
+  });
+  $("#cities").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b || !map) return;
+    map.flyTo({ center: b.dataset.c.split(",").map(Number), zoom: 11, duration: 1800 });
+  });
 }
 
 /* ---------- About panel numbers come from the build, never typed in ---------- */
@@ -241,17 +331,35 @@ async function init() {
     map.addSource("grid", { type: "vector", url: "pmtiles://" + new URL("data/schools_grid.pmtiles", location.href).href,
       attribution: 'Schools © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)' });
     const add = (l) => map.addLayer(l, firstSymbol);
-    add({ id: "a-fill", type: "fill", source: "countries", paint: { "fill-color": aColor(), "fill-opacity": 0.9 } });
+    add({ id: "a-fill", type: "fill", source: "countries",
+      paint: { "fill-color": aColor(), "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0.9, 9, 0.4] } });
     add({ id: "a-hatch", type: "fill", source: "countries", paint: { "fill-pattern": "hatch", "fill-opacity": 0.6 } });
     add({ id: "a-line", type: "line", source: "countries", paint: { "line-color": "#ffffff", "line-width": 0.5 } });
-    add({ id: "b-fill", type: "fill", source: "grid", "source-layer": "grid", paint: { "fill-color": bColor(), "fill-opacity": 0.88 } });
+    map.addSource("points", { type: "vector", url: "pmtiles://" + new URL("data/schools_points.pmtiles", location.href).href,
+      attribution: 'Schools © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)' });
+    add({ id: "b-fill", type: "fill", source: "grid", "source-layer": "grid", filter: ["==", ["geometry-type"], "Polygon"],
+      paint: { "fill-color": bColor(), "fill-opacity": ["interpolate", ["linear"], ["zoom"], 7, 0.88, 9, 0.3] } });
     add({ id: "b-line", type: "line", source: "grid", "source-layer": "grid", minzoom: 6, paint: { "line-color": "#ffffff", "line-width": 0.4, "line-opacity": 0.7 } });
     add({ id: "borders", type: "line", source: "countries", paint: { "line-color": "#6d6a64", "line-width": 0.6, "line-opacity": 0.7 } });
+    // Mapped-schools overlay: cell-centre dots at zoom 0-3, 0.25-degree squares at 4-7, individual schools from 8.
+    add({ id: "o-dots", type: "circle", source: "grid", "source-layer": "grid", maxzoom: 4,
+      paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 0.9, 2, 1.6, 4, 2.6], "circle-color": DOT_COL.n,
+        "circle-opacity": dotOpacity(), "circle-stroke-width": 0 } });
+    add({ id: "o-sq", type: "fill", source: "grid", "source-layer": "grid", minzoom: 4, maxzoom: PTS_ZOOM,
+      paint: { "fill-color": DOT_COL.n, "fill-opacity": dotOpacity() } });
+    add({ id: "pts", type: "circle", source: "points", "source-layer": "schools", minzoom: PTS_ZOOM,
+      layout: { "circle-sort-key": ["case", ["==", ["get", "c"], 4], 0, 1] },
+      paint: { "circle-color": ["match", ["get", "c"], 0, CAT_COL[0], 1, CAT_COL[1], 2, CAT_COL[2], 3, CAT_COL[3], CAT_COL[4]],
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 1.8, 11, 3.2, 14, 5.5],
+        "circle-stroke-color": "#ffffff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 9, 0, 11, 0.8] } });
     add({ id: "hover-a", type: "line", source: "countries", filter: ["==", ["get", "iso"], ""], paint: { "line-color": "#111", "line-width": 1.6 } });
     add({ id: "hover-b", type: "line", source: "grid", "source-layer": "grid", filter: ["==", ["get", "y"], -9999], paint: { "line-color": "#111", "line-width": 1.6 } });
     map.on("mousemove", onMove);
     map.on("mouseout", () => { tip.hidden = true; setHover(null); });
     map.on("movestart", () => (tip.hidden = true));
+    map.on("click", onClick);
+    let wasPts = false;
+    map.on("zoomend", () => { const p = map.getZoom() >= PTS_ZOOM; if (p !== wasPts) { wasPts = p; legend(); } });
     fillAbout();
     apply();
     document.body.dataset.ready = "1";

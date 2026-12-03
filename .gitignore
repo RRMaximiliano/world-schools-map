@@ -7,3 +7,5 @@ __pycache__/
 .DS_Store
 # Large derived point file (ODbL); rebuilt by pipeline/03_schools.py
 data/processed/schools.parquet
+# Individual school points (ODbL, ~80 MB); rebuilt by pipeline/04b_points.py
+site/data/schools_points.pmtiles

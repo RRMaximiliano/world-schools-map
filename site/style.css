@@ -57,6 +57,16 @@ button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); o
 .note { font-size: 12px; color: var(--muted); margin: 2px 0 8px; }
 .note b { color: var(--fg); font-weight: 600; }
 
+.overlay { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 10px; }
+.check { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; margin-bottom: 4px; cursor: pointer; }
+.check input { accent-color: var(--fg); width: 15px; height: 15px; margin: 0; }
+.overlay select { margin-bottom: 4px; }
+.zoomto { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+.zoomto .field { margin-bottom: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+.chips button { font: 500 12px var(--sans); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--fg); cursor: pointer; }
+.chips button:hover { border-color: var(--fg); }
+#legend .dot { width: 10px; height: 10px; border-radius: 50%; border: 0; }
 #legend { border-top: 1px solid var(--line); padding-top: 10px; }
 #legend .lt { font-size: 12px; font-weight: 600; margin-bottom: 6px; }
 #legend .row { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 3px 0; font-variant-numeric: tabular-nums; }
@@ -77,6 +87,8 @@ footer { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; 
 #tip .r span:first-child { color: var(--muted); }
 #tip .cur { font-weight: 600; }
 #tip .warn { margin-top: 5px; color: #a35200; font-size: 12px; }
+#tip .row-cat { display: flex; align-items: center; gap: 6px; margin: 2px 0 4px; font-weight: 600; }
+#tip .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 #tip hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
 
 dialog {

@@ -15,6 +15,9 @@ without its denominator.
   km2      cell area in square kilometres (spherical Earth), for density per 1,000 km^2
   y, x     cell indices; res = '1' or '025'
 
+The 0.25-degree cells are also written as centre points at zoom 0-3 (geometry type Point), so the page can draw every
+square with mapped schools at world view, as Hotham's places-of-worship layer does.
+
 Outputs site/data/schools_grid.pmtiles   (via tippecanoe)
         data/processed/grid_025.csv, grid_1.csv
         data/processed/osm_by_country.csv
@@ -37,6 +40,7 @@ RES = [  # (name, degrees, minzoom, maxzoom)
     ("025", 0.25, 4, 8),
 ]
 MAXZOOM = 8
+OVERLAY_RES = "025"  # also written as centre points at zoom 0-3 for the schools overlay (Hotham-style dots)
 
 
 def main() -> None:
@@ -77,6 +81,12 @@ def main() -> None:
                 feat = {"type": "Feature", "tippecanoe": {"minzoom": zmin, "maxzoom": zmax}, "properties": p,
                         "geometry": {"type": "Polygon", "coordinates": [[[w, s_], [e, s_], [e, n_], [w, n_], [w, s_]]]}}
                 f.write(json.dumps(feat, separators=(",", ":")) + "\n")
+                if name == OVERLAY_RES:
+                    # The same 0.25-degree cell as a centre point for zoom 0-3, so the world view can show every square
+                    # with mapped schools as a dot of at least one pixel (a 0.25-degree polygon is sub-pixel there).
+                    pt = {"type": "Feature", "tippecanoe": {"minzoom": 0, "maxzoom": zmin - 1}, "properties": p,
+                          "geometry": {"type": "Point", "coordinates": [round((w + e) / 2, 4), round((s_ + n_) / 2, 4)]}}
+                    f.write(json.dumps(pt, separators=(",", ":")) + "\n")
             st = con.execute("""SELECT count(*), sum(n), count(*) FILTER (known > 0), count(*) FILTER (known >= 5),
                 median(n), max(n) FROM g""").fetchone()
             stats["resolutions"][name] = {"degrees": deg, "zoom": [zmin, zmax], "n_cells": st[0], "n_schools": int(st[1]),
@@ -88,7 +98,7 @@ def main() -> None:
         raise SystemExit("tippecanoe not found: install it (brew install tippecanoe) and rerun this step")
     out = SITE_DATA / "schools_grid.pmtiles"
     cmd = [tc, "-o", str(out), "--force", "-l", "grid", "-Z0", f"-z{MAXZOOM}", "--no-feature-limit",
-           "--no-tile-size-limit", "--no-tiny-polygon-reduction", "--no-simplification-of-shared-nodes",
+           "--no-tile-size-limit", "-r1", "--no-tiny-polygon-reduction", "--no-simplification-of-shared-nodes",
            "--detect-shared-borders", "-n", "OSM schools grid", "-A",
            "© OpenStreetMap contributors (ODbL)", "--quiet", str(ndjson)]
     subprocess.run(cmd, check=True)
