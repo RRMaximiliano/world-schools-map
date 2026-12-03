@@ -1,0 +1,44 @@
+# Deploy site/ to GitHub Pages.
+# site/data/schools_points.pmtiles (about 74 MB) is not in git. It lives as an asset on the GitHub Release tagged
+# "data-latest"; this workflow downloads it into site/data/ before uploading the site.
+# To publish new data: rebuild locally, then
+#   gh release upload data-latest site/data/schools_points.pmtiles --clobber
+# and either push to main or run this workflow by hand.
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the individual-school tiles from the data-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download data-latest --repo "$GITHUB_REPOSITORY" --pattern schools_points.pmtiles --dir site/data --clobber
+          ls -l site/data
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

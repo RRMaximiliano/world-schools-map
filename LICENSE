@@ -1,0 +1,35 @@
+MIT License
+
+Copyright (c) 2026 Rony Rodrigo Maximiliano Rodriguez Ramirez
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+This licence covers the code in pipeline/, site/ (HTML, CSS and JavaScript) and
+tools/. The data files keep their sources' licences:
+- Files derived from OpenStreetMap (data/processed/grid_*.csv,
+  data/processed/osm_by_country.csv, data/processed/operator_type_values.csv,
+  site/data/schools_grid.pmtiles, site/data/schools_points.pmtiles and the
+  OpenStreetMap counts in site/data/countries.geojson) are made available under
+  the Open Database Licence 1.0, (c) OpenStreetMap contributors.
+- Files derived from the UNESCO Institute for Statistics
+  (data/processed/private_enrolment_*.csv and the enrolment values in
+  site/data/countries.geojson) are shared under CC BY-SA 3.0 IGO.
+- World Bank population figures are used under CC BY 4.0.
+- Natural Earth boundaries and populated places are in the public domain.

@@ -1,5 +1,7 @@
 # Schools on the map
 
+Live site: https://rrmaximiliano.github.io/world-schools-map/
+
 An interactive world map of public and private schooling, as far as open data allow. It is a static site with
 no server, built with MapLibre GL JS and PMTiles from a reproducible Python and DuckDB pipeline.
 
@@ -114,6 +116,17 @@ A full run from cached raw files takes about a minute. With `--refresh` it adds 
 
 Screenshot: `node tools/screenshot.mjs http://127.0.0.1:8000/ out.png 1440 860`
 
+## Publishing
+
+GitHub Pages hosts the site through `.github/workflows/pages.yml`, which deploys `site/` on every push to `main`.
+`site/data/schools_points.pmtiles` (about 74 MB) stays out of git. It is an asset on the GitHub Release tagged
+`data-latest`, and the workflow downloads it before deploying. After rebuilding the data:
+
+```sh
+gh release upload data-latest site/data/schools_points.pmtiles --clobber
+git add -A && git commit -m "New data build" && git push   # or: gh workflow run pages.yml
+```
+
 ## Pipeline
 
 | Step | Does | Main outputs |
@@ -187,7 +200,7 @@ GIAS establishment types.
 | UNICEF/ITU **Giga** school locations | **Not used** | The API (`uni-ooi-giga-maps-service.azurewebsites.net/api/v1/schools_location/...`) answers `401 Access denied. Token is missing.` without a registered key. Giga says its 2.1 million locations come from about 50 government bodies, OSM and its own AI model, so terms probably vary by country. Using it needs a key and a per-country licence check. |
 | Tristan Hotham, *Faith on the map* ([site](https://maps.tristanhotham.com/religion-map/), [code](https://github.com/Tristan-Hotham/religion-map), [paper](https://doi.org/10.5281/zenodo.23842991)) | Inspiration | His code is MIT. No code was copied. Borrowed ideas: QLever for the global OSM pull, the dot map (quarter-degree squares coloured by the most common tagged category and sized by count), mapping density per 100,000 people, and an up-front caveats panel. Credited in the page legend, the About panel, `site/app.js` and `pipeline/04_grid.py`. |
 
-This repository's own code has no licence yet. That decision is the owner's.
+The code is MIT-licensed (see `LICENSE`). The data files keep their sources' licences, listed in `LICENSE` and above.
 
 ## Known limitations
 
