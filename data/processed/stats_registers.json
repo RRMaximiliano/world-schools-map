@@ -12,6 +12,83 @@
     }
   },
   "sources": {
+    "ar_padron": {
+      "meta": {
+        "source": "ar_padron",
+        "country_iso3": "ARG",
+        "name": "Padrón Oficial de Establecimientos Educativos with Georef coordinates",
+        "publisher": "Secretaría de Educación and Georef, Argentina",
+        "url": "https://www.datos.gob.ar/es/dataset/educacion-padron-oficial-establecimientos-educativos",
+        "download_urls": [
+          "https://www.argentina.gob.ar/sites/default/files/2026.09.07_padron_oficial_establecimientos_educativos_die.xlsx",
+          "https://apis.datos.gob.ar/georef/api/v2.0/establecimientos-educativos.csv"
+        ],
+        "licence": "CC BY 4.0 (Padrón); Not stated (Georef extract)",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2026,
+        "notes": "The September 2026 register supplies active offers and management. Georef's live bulk export supplies approximate Mapa Educativo Nacional coordinates by nine-digit CUE-anexo. Distinct registered annexes are separate sites."
+      },
+      "build": {
+        "n_schools": 35710,
+        "n_bad_coordinates": 1291,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 28016,
+          "private": 7636,
+          "community": 58
+        },
+        "by_mgmt_type": {
+          "public": 28016,
+          "private_unspecified": 7694
+        },
+        "n_register_rows": 64495
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 27247,
+      "n_osm_matched": 22092,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 14295,
+        "n_agree": 14096,
+        "share_agree": 0.9861
+      }
+    },
+    "at_stat": {
+      "meta": {
+        "source": "at_stat",
+        "country_iso3": "AUT",
+        "name": "Schulen in Österreich 2024/25 (Statistik Austria Schulatlas WFS)",
+        "publisher": "Statistik Austria",
+        "url": "https://www.statistik.at/atlas/schulen/",
+        "download_urls": [
+          "https://www.statistik.at/gs-open/ATLAS_SCHULE_OPEN/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=ATLAS_SCHULE_OPEN:SCHULEN_2024_25&outputFormat=application/json&srsName=EPSG:4326"
+        ],
+        "licence": "CC BY 4.0 (Statistik Austria Open Government Data)",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2024,
+        "notes": "All general, vocational and special schools in Austria for school year 2024/25 with WGS84 coordinates and public/private maintainer (ERHALTER). Nursing/healthcare schools (GKS) and federal sports academies (LMS) are dropped. Private schools are mapped to private_unspecified because ERHALTER does not separate publicly subsidised confessional schools from unsubsidised private schools."
+      },
+      "build": {
+        "n_schools": 5614,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 4957,
+          "private": 657
+        },
+        "by_mgmt_type": {
+          "public": 4957,
+          "private_unspecified": 657
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 5392,
+      "n_osm_matched": 4770,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 136,
+        "n_agree": 134,
+        "share_agree": 0.9853
+      }
+    },
     "au_states": {
       "meta": {
         "source": "au_states",
@@ -58,6 +135,131 @@
         "n_osm_typed_and_matched": 2969,
         "n_agree": 2962,
         "share_agree": 0.9976
+      }
+    },
+    "be_fwb": {
+      "meta": {
+        "source": "be_fwb",
+        "country_iso3": "BEL",
+        "name": "FASE — Fichier signalétique des établissements d'enseignement de la Fédération Wallonie-Bruxelles",
+        "publisher": "Administration générale de l'Enseignement (AGE), Fédération Wallonie-Bruxelles (via ODWB)",
+        "url": "https://www.odwb.be/explore/dataset/fwb-age-fichier-signaletique-des-etablissements-d-enseignement-de-la-federation-/information/",
+        "download_urls": [
+          "https://www.odwb.be/api/explore/v2.1/catalog/datasets/fwb-age-fichier-signaletique-des-etablissements-d-enseignement-de-la-federation-/exports/csv?delimiter=%3B"
+        ],
+        "licence": "CC BY 4.0 (ODWB / Fédération Wallonie-Bruxelles)",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2026,
+        "coverage": "Fédération Wallonie-Bruxelles (Wallonia and French-speaking Brussels)",
+        "notes": "Partial coverage of Belgium: covers all subsidised and Community primary, secondary, CEFA and special school sites (implantations) of the Fédération Wallonie-Bruxelles. Flanders' open POI WFS has coordinates but lacks an onderwijsnet (public/free) field, and its institutional API requires registration; the German-speaking Community has no open geocoded file. Subsidised free schools (Libre confessionnel / non confessionnel) are mapped to private_government_dependent."
+      },
+      "build": {
+        "n_schools": 3925,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 2339,
+          "religious": 1515,
+          "private": 71
+        },
+        "by_mgmt_type": {
+          "public": 2339,
+          "private_government_dependent": 1586
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 7338,
+      "n_osm_matched": 2802,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 116,
+        "n_agree": 116,
+        "share_agree": 1.0
+      }
+    },
+    "bo_seie": {
+      "meta": {
+        "source": "bo_seie",
+        "country_iso3": "BOL",
+        "name": "SEIE Mapa de Unidades Educativas de Bolivia",
+        "publisher": "Ministerio de Educación, Bolivia",
+        "url": "https://seie.minedu.gob.bo/reportes/mapas_unidades_educativas/",
+        "download_urls": [
+          "https://seie.minedu.gob.bo/geoserver/minedu/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=minedu%3Avw_unidad_geo2&outputFormat=application%2Fjson&srsName=EPSG%3A4326"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2025,
+        "notes": "The SEIE regular-education map labels depend 1 Fiscal and 0 Privada. Its WFS does not distinguish convenio or comunitaria from the displayed binary categories. The map reports gestión 2025 and the WFS does not expose a vintage or closure field. Use COD_LE for school buildings."
+      },
+      "build": {
+        "n_schools": 13853,
+        "n_bad_coordinates": 58,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 13256,
+          "private": 568,
+          "unknown": 29
+        },
+        "by_mgmt_type": {
+          "public": 13256,
+          "private_unspecified": 568,
+          "unknown": 29
+        },
+        "n_register_units": 16109
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 9592,
+      "n_osm_matched": 7631,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 1779,
+        "n_agree": 1755,
+        "share_agree": 0.9865
+      }
+    },
+    "br_inep": {
+      "meta": {
+        "source": "br_inep",
+        "country_iso3": "BRA",
+        "name": "Catálogo de Escolas (INEP), Base dos Dados table br_bd_diretorios_brasil.escola",
+        "publisher": "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (INEP); copy by Base dos Dados",
+        "url": "https://basedosdados.org/dataset/33b49786-fb5f-496f-bb7c-9811c985af8e",
+        "download_urls": [
+          "https://storage.googleapis.com/basedosdados-public/one-click-download/br_bd_diretorios_brasil/escola/escola.csv.gz"
+        ],
+        "licence": "Not stated (INEP Catálogo de Escolas; Base dos Dados terms leave rights with the source)",
+        "licence_url": "https://basedosdados.org/terms",
+        "reference_year": 2023,
+        "notes": "Third-party copy: Base dos Dados' extract of INEP's Catálogo de Escolas (file of 8 July 2024, Censo Escolar 2023), because INEP publishes school coordinates only in a dashboard. Operating schools offering Ensino Fundamental, Ensino Médio or Educação Profissional; about a quarter of all schools have no coordinates and are dropped. Private schools are private_unspecified, including those with a public agreement (conveniada)."
+      },
+      "build": {
+        "n_schools": 110224,
+        "n_bad_coordinates": 25172,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 88767,
+          "private": 18360,
+          "community": 2881,
+          "religious": 216
+        },
+        "by_mgmt_type": {
+          "public": 88767,
+          "private_unspecified": 21457
+        },
+        "n_register_rows": 218117,
+        "n_in_scope": 135396,
+        "by_level": {
+          "primary": 82168,
+          "multiple": 18861,
+          "secondary": 9195
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 64029,
+      "n_osm_matched": 47577,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 17562,
+        "n_agree": 17458,
+        "share_agree": 0.9941
       }
     },
     "ca_provinces": {
@@ -190,6 +392,89 @@
         "share_agree": 0.9721
       }
     },
+    "cr_mep": {
+      "meta": {
+        "source": "cr_mep",
+        "country_iso3": "CRI",
+        "name": "Nómina de Centros Educativos 2026 and SIGMEP school locations",
+        "publisher": "Ministerio de Educación Pública, Costa Rica",
+        "url": "https://mep.go.cr/acerca-del-mep/analisis-estadistico/estadisticas-educativas",
+        "download_urls": [
+          "https://www.mep.go.cr/sites/default/files/2026-10/CENomina2026.xlsx",
+          "https://services1.arcgis.com/aWQmxJWy7lM2Qqmo/arcgis/rest/services/CE_Publicos_CR/FeatureServer/0/query?f=json&where=1%3D1&outFields=FID%2CCODSABER%2CESTADO&outSR=4326&orderByFields=FID&resultRecordCount=1000&resultOffset=0",
+          "https://services1.arcgis.com/aWQmxJWy7lM2Qqmo/arcgis/rest/services/CE_Publicos_CR/FeatureServer/0/query?f=json&where=1%3D1&outFields=FID%2CCODSABER%2CESTADO&outSR=4326&orderByFields=FID&resultRecordCount=1000&resultOffset=1000",
+          "https://services1.arcgis.com/aWQmxJWy7lM2Qqmo/arcgis/rest/services/CE_Publicos_CR/FeatureServer/0/query?f=json&where=1%3D1&outFields=FID%2CCODSABER%2CESTADO&outSR=4326&orderByFields=FID&resultRecordCount=1000&resultOffset=2000",
+          "https://services1.arcgis.com/aWQmxJWy7lM2Qqmo/arcgis/rest/services/CE_Publicos_CR/FeatureServer/0/query?f=json&where=1%3D1&outFields=FID%2CCODSABER%2CESTADO&outSR=4326&orderByFields=FID&resultRecordCount=1000&resultOffset=3000",
+          "https://services1.arcgis.com/aWQmxJWy7lM2Qqmo/arcgis/rest/services/CE_Publicos_CR/FeatureServer/0/query?f=json&where=1%3D1&outFields=FID%2CCODSABER%2CESTADO&outSR=4326&orderByFields=FID&resultRecordCount=1000&resultOffset=4000",
+          "https://services1.arcgis.com/aWQmxJWy7lM2Qqmo/arcgis/rest/services/CE_Publicos_CR/FeatureServer/1/query?f=json&where=1%3D1&outFields=FID%2CCODSABER%2CESTADO&outSR=4326&orderByFields=FID&resultRecordCount=1000&resultOffset=0"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2026,
+        "notes": "The October 2026 SIGMEP public and private point layers supply WGS84 coordinates. The 2026 SABER roster supplies sector and grade coverage. Keep primary, secondary (including technical), and special education. Exclude adult-only centres and preschools."
+      },
+      "build": {
+        "n_schools": 4682,
+        "n_bad_coordinates": 5,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 4246,
+          "private": 436
+        },
+        "by_mgmt_type": {
+          "public": 4246,
+          "private_unspecified": 436
+        },
+        "n_roster_rows": 5286
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 4409,
+      "n_osm_matched": 3802,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 2023,
+        "n_agree": 1996,
+        "share_agree": 0.9867
+      }
+    },
+    "cz_msmt": {
+      "meta": {
+        "source": "cz_msmt",
+        "country_iso3": "CZE",
+        "name": "Rejstřík škol a školských zařízení (MŠMT, snapshot 2026-12-03) + ČÚZK RÚIAN coordinates",
+        "publisher": "Ministry of Education, Youth and Sports (MŠMT); Czech Office for Surveying, Mapping and Cadastre (ČÚZK)",
+        "url": "https://data.gov.cz/datov%C3%A1-sada?iri=https%3A%2F%2Fdata.gov.cz%2Fzdroj%2Fdatov%C3%A9-sady%2F00022985%2F238593691",
+        "download_urls": [
+          "https://lkod-ftp.msmt.gov.cz/00022985/88a7c12b-6084-4e47-8b50-46097c6e683f/RSSZ-cela-CR.jsonld",
+          "https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/Prohlizeci_sluzba_nad_daty_RUIAN/MapServer/1/query"
+        ],
+        "licence": "CC BY 4.0 (MŠMT Open Data and ČÚZK RÚIAN)",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2026,
+        "notes": "All registered primary/lower-secondary (B00 Základní škola, grades 1-9, coded primary), secondary (C00 Střední škola) and conservatory (D00) teaching sites in Czechia, geocoded via exact kodRUIAN lookup against ČÚZK RÚIAN AdresniMisto (WGS84). Kindergartens (A00), tertiary VOŠ (E00), after-school art/music schools, clubs, dormitories and canteens are dropped. Registered private (5) and church (6) schools receive state per-pupil funding and are mapped to private_government_dependent."
+      },
+      "build": {
+        "n_schools": 8050,
+        "n_bad_coordinates": 81,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 6831,
+          "private": 1077,
+          "religious": 142
+        },
+        "by_mgmt_type": {
+          "public": 6831,
+          "private_government_dependent": 1219
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 4681,
+      "n_osm_matched": 4097,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 152,
+        "n_agree": 150,
+        "share_agree": 0.9868
+      }
+    },
     "de_jedeschule": {
       "meta": {
         "source": "de_jedeschule",
@@ -248,6 +533,93 @@
         "n_osm_typed_and_matched": 2365,
         "n_agree": 2307,
         "share_agree": 0.9755
+      }
+    },
+    "do_minerd": {
+      "meta": {
+        "source": "do_minerd",
+        "country_iso3": "DOM",
+        "name": "Relación de Centros Educativos 2024–2025",
+        "publisher": "Ministerio de Educación de la República Dominicana (MINERD)",
+        "url": "https://www.ministeriodeeducacion.gob.do/transparencia/conjunto-de-datos-abiertos/1-centros-educativos/listados",
+        "download_urls": [
+          "https://www.ministeriodeeducacion.gob.do/transparencia/file/descarga?fileNombre=RELACI%C3%93N+DE+CENTROS+EDUCATIVOS+2024-2025.csv&fileExt=csv&fileName=8xl-relacion-de-centros-educativos-2024-2025csv.csv&category=conjunto-de-datos-abiertos&subcategory=1-centros-educativos",
+          "https://apps.minerd.gob.do/Maps/MapsWebServices/PlantaFisicaWS.asmx/getPlantasFisicasByFilter"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2025,
+        "notes": "Undocumented endpoint: https://apps.minerd.gob.do/Maps/MapsWebServices/PlantaFisicaWS.asmx/getPlantasFisicasByFilter (POST by regional code, or district code in regions 10 and 15). Join to the active 2024–2025 roster on Planta Física. Keep regular primary and secondary services and collapse to the plant. Plant codes with conflicting point coordinates are omitted."
+      },
+      "build": {
+        "n_schools": 8546,
+        "n_bad_coordinates": 42,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 6052,
+          "private": 2397,
+          "unknown": 97
+        },
+        "by_mgmt_type": {
+          "public": 6052,
+          "private_unspecified": 2397,
+          "unknown": 97
+        },
+        "n_roster_services": 24070
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 1763,
+      "n_osm_matched": 1482,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 107,
+        "n_agree": 99,
+        "share_agree": 0.9252
+      }
+    },
+    "ec_amie": {
+      "meta": {
+        "source": "ec_amie",
+        "country_iso3": "ECU",
+        "name": "Instituciones educativas AMIE georreferenciadas, octubre de 2021",
+        "publisher": "Ministerio de Educación, published by Gestión de Riesgos, Ecuador",
+        "url": "https://sgrportal.gestionderiesgos.gob.ec/server/rest/services/institucion_educativa_enterprise/MapServer/info/iteminfo",
+        "download_urls": [
+          "https://sgrportal.gestionderiesgos.gob.ec/server/rest/services/institucion_educativa_enterprise/MapServer/0/query?f=json&where=1%3D1&outFields=objectid%2Ccod_amie%2Cnom_instit%2Cnom_sosten%2Ctipo_educa%2Csub_tipo_d&outSR=4326&orderByFields=objectid&resultRecordCount=2000&resultOffset=0",
+          "https://sgrportal.gestionderiesgos.gob.ec/server/rest/services/institucion_educativa_enterprise/MapServer/0/query?f=json&where=1%3D1&outFields=objectid%2Ccod_amie%2Cnom_instit%2Cnom_sosten%2Ctipo_educa%2Csub_tipo_d&outSR=4326&orderByFields=objectid&resultRecordCount=2000&resultOffset=2000",
+          "https://sgrportal.gestionderiesgos.gob.ec/server/rest/services/institucion_educativa_enterprise/MapServer/0/query?f=json&where=1%3D1&outFields=objectid%2Ccod_amie%2Cnom_instit%2Cnom_sosten%2Ctipo_educa%2Csub_tipo_d&outSR=4326&orderByFields=objectid&resultRecordCount=2000&resultOffset=4000",
+          "https://sgrportal.gestionderiesgos.gob.ec/server/rest/services/institucion_educativa_enterprise/MapServer/0/query?f=json&where=1%3D1&outFields=objectid%2Ccod_amie%2Cnom_instit%2Cnom_sosten%2Ctipo_educa%2Csub_tipo_d&outSR=4326&orderByFields=objectid&resultRecordCount=2000&resultOffset=6000",
+          "https://sgrportal.gestionderiesgos.gob.ec/server/rest/services/institucion_educativa_enterprise/MapServer/0/query?f=json&where=1%3D1&outFields=objectid%2Ccod_amie%2Cnom_instit%2Cnom_sosten%2Ctipo_educa%2Csub_tipo_d&outSR=4326&orderByFields=objectid&resultRecordCount=2000&resultOffset=8000",
+          "https://sgrportal.gestionderiesgos.gob.ec/server/rest/services/institucion_educativa_enterprise/MapServer/0/query?f=json&where=1%3D1&outFields=objectid%2Ccod_amie%2Cnom_instit%2Cnom_sosten%2Ctipo_educa%2Csub_tipo_d&outSR=4326&orderByFields=objectid&resultRecordCount=2000&resultOffset=10000",
+          "https://sgrportal.gestionderiesgos.gob.ec/server/rest/services/institucion_educativa_enterprise/MapServer/0/query?f=json&where=1%3D1&outFields=objectid%2Ccod_amie%2Cnom_instit%2Cnom_sosten%2Ctipo_educa%2Csub_tipo_d&outSR=4326&orderByFields=objectid&resultRecordCount=2000&resultOffset=12000",
+          "https://sgrportal.gestionderiesgos.gob.ec/server/rest/services/institucion_educativa_enterprise/MapServer/0/query?f=json&where=1%3D1&outFields=objectid%2Ccod_amie%2Cnom_instit%2Cnom_sosten%2Ctipo_educa%2Csub_tipo_d&outSR=4326&orderByFields=objectid&resultRecordCount=2000&resultOffset=14000"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2021,
+        "notes": "2021 MINEDUC points, matched to scope using the institution type in the official denomination under LOEI Reglamento Art. 39 (MINEDUC-MINEDUC-2020-00038-A). Ambiguous denominations and adult or unfinished schooling are excluded. The layer has no operator affiliation or closure field."
+      },
+      "build": {
+        "n_schools": 12057,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 9921,
+          "private": 2136
+        },
+        "by_mgmt_type": {
+          "public": 9921,
+          "private_unspecified": 1747,
+          "private_government_dependent": 389
+        },
+        "n_register_institutions": 15301
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 9588,
+      "n_osm_matched": 6071,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 616,
+        "n_agree": 473,
+        "share_agree": 0.7679
       }
     },
     "es_regions": {
@@ -334,6 +706,287 @@
         "n_osm_typed_and_matched": 4268,
         "n_agree": 4232,
         "share_agree": 0.9916
+      }
+    },
+    "fi_stat": {
+      "meta": {
+        "source": "fi_stat",
+        "country_iso3": "FIN",
+        "name": "Educational Institutions 2025 (Statistics Finland WFS) + Vipunen Basic-Education Providers",
+        "publisher": "Statistics Finland (Tilastokeskus); Finnish National Agency for Education (OPH / Vipunen)",
+        "url": "https://geo.stat.fi/geoserver/oppilaitokset/wfs",
+        "download_urls": [
+          "https://geo.stat.fi/geoserver/oppilaitokset/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=oppilaitokset:oppilaitokset&outputFormat=application/json",
+          "https://api.vipunen.fi/api/resources/perusopetus_oppilaat_lukuvuosi_oppilaitos/data?limit=5000&offset=0",
+          "https://api.vipunen.fi/api/resources/perusopetus_oppilaat_lukuvuosi_oppilaitos/data?limit=5000&offset=5000",
+          "https://api.vipunen.fi/api/resources/perusopetus_oppilaat_lukuvuosi_oppilaitos/data?limit=5000&offset=10000"
+        ],
+        "licence": "CC BY 4.0 (Statistics Finland and OPH Vipunen)",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2025,
+        "notes": "2,501 comprehensive, special, upper-secondary (lukio) and combined schools in Finland from Statistics Finland's 2025 WFS (ETRS-TM35FIN EPSG:3067 converted to WGS84), joined to Vipunen's basic-education provider API for 2,135 schools. Stand-alone lukiot (329) and 37 unlinked schools lack a provider record in Vipunen's basic-education API and remain management unknown."
+      },
+      "build": {
+        "n_schools": 2346,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 1930,
+          "unknown": 350,
+          "private": 52,
+          "religious": 14
+        },
+        "by_mgmt_type": {
+          "public": 1930,
+          "unknown": 350,
+          "private_government_dependent": 66
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 3386,
+      "n_osm_matched": 2281,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 263,
+        "n_agree": 261,
+        "share_agree": 0.9924
+      }
+    },
+    "fr_annuaire": {
+      "meta": {
+        "source": "fr_annuaire",
+        "country_iso3": "FRA",
+        "name": "Annuaire de l'éducation (snapshot 2026-12-03)",
+        "publisher": "Direction du numérique pour l'éducation (DNE), Ministère de l'Éducation nationale",
+        "url": "https://data.education.gouv.fr/explore/dataset/fr-en-annuaire-education/",
+        "download_urls": [
+          "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-annuaire-education/exports/csv?delimiter=%3B"
+        ],
+        "licence": "Licence Ouverte v2.0 (Etalab)",
+        "licence_url": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
+        "reference_year": 2026,
+        "notes": "Open primary, secondary, vocational (incl. MFR and EREA) and médico-social special-education establishments in Metropolitan France and the five DROMs. Pre-primary-only maternelles, post-secondary-only STS/CPGE units, administrative/CIO offices and overseas collectivities (COMs, separate ISO-3 codes) are dropped. Splits privé sous contrat (private_government_dependent) from hors contrat (private_independent); religious affiliation is not recorded."
+      },
+      "build": {
+        "n_schools": 53146,
+        "n_bad_coordinates": 31,
+        "n_repeated_ids": 65,
+        "by_group": {
+          "public": 40982,
+          "private": 12160,
+          "unknown": 4
+        },
+        "by_mgmt_type": {
+          "public": 40982,
+          "private_government_dependent": 8839,
+          "private_independent": 3259,
+          "private_unspecified": 62,
+          "unknown": 4
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 66430,
+      "n_osm_matched": 55146,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 48712,
+        "n_agree": 48214,
+        "share_agree": 0.9898
+      }
+    },
+    "gb_uk": {
+      "meta": {
+        "source": "gb_uk",
+        "country_iso3": "GBR",
+        "name": "UK school registers: England GIAS, Scotland School Roll, Wales Address List/DataMapWales, NI School Locations",
+        "publisher": "Department for Education (England); Scottish Government; Welsh Government; Department of Education (Northern Ireland)",
+        "url": "https://get-information-schools.service.gov.uk/",
+        "download_urls": [
+          "https://ea-edubase-api-prod.azurewebsites.net/edubase/downloads/public/edubasealldata20261203.csv",
+          "https://www.gov.wales/sites/default/files/publications/2026-10/address-list-schools-values.ods",
+          "https://datamap.gov.wales/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode:maintained_schools_wg&outputFormat=application/json&srsName=EPSG:4326",
+          "https://maps.gov.scot/server/rest/services/ScotGov/UtilityGovernmental/MapServer/0/query?where=1%3D1&outFields=seedcode,schooltype,centretype,schoolname,denomination,latitude,longitude&returnGeometry=false&orderByFields=seedcode&resultRecordCount=1000&f=json&resultOffset=0",
+          "https://maps.gov.scot/server/rest/services/ScotGov/UtilityGovernmental/MapServer/0/query?where=1%3D1&outFields=seedcode,schooltype,centretype,schoolname,denomination,latitude,longitude&returnGeometry=false&orderByFields=seedcode&resultRecordCount=1000&f=json&resultOffset=1000",
+          "https://maps.gov.scot/server/rest/services/ScotGov/UtilityGovernmental/MapServer/0/query?where=1%3D1&outFields=seedcode,schooltype,centretype,schoolname,denomination,latitude,longitude&returnGeometry=false&orderByFields=seedcode&resultRecordCount=1000&f=json&resultOffset=2000",
+          "https://admin.opendatani.gov.uk/dataset/39cd6af4-8fed-4ac9-9620-577a2190bb34/resource/d0947faf-5d84-4ce4-80dd-ce4fa0e1c0d5/download/locate-a-school-open-data-feb-2016.csv"
+        ],
+        "licence": "Open Government Licence v3.0 (OGL v3.0)",
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "reference_year": 2026,
+        "notes": "Combines all four UK nations. England GIAS (2026-12-03, BNG EPSG:27700 converted to WGS84): academies, free schools, CTCs and non-maintained special schools are private_government_dependent (group religious when religious character or diocese is recorded); maintained schools are public (voluntary aided get group religious when religious character/diocese is recorded); independent schools are private_independent. Scotland (2,483 publicly funded schools from SpatialData.gov.scot; ~90 independent schools omitted as the gov.scot list is behind a WAF and has no coordinates). Wales (Oct 2026 ODS + DataMapWales WFS + GIAS fallback; 34 independent schools and 8 PRUs lack coordinates). Northern Ireland (Open Data NI Feb 2016 snapshot, year=2016)."
+      },
+      "build": {
+        "n_schools": 29081,
+        "n_bad_coordinates": 141,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 11798,
+          "private": 10878,
+          "religious": 6405
+        },
+        "by_mgmt_type": {
+          "public": 14334,
+          "private_government_dependent": 12241,
+          "private_independent": 2506
+        },
+        "by_nation": {
+          "ENG": 24077,
+          "NIR": 1058,
+          "SCT": 2449,
+          "WLS": 1497
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 30865,
+      "n_osm_matched": 28379,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 20023,
+        "n_agree": 19225,
+        "share_agree": 0.9601
+      }
+    },
+    "gr_mm": {
+      "meta": {
+        "source": "gr_mm",
+        "country_iso3": "GRC",
+        "name": "Registry of School Units (Μητρώο Μονάδων ΠΣΔ / MySchool)",
+        "publisher": "Greek School Network (ΠΣΔ) / Ministry of Education, Religious Affairs and Sports",
+        "url": "https://mm.sch.gr/",
+        "download_urls": [
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=1",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=2",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=3",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=4",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=5",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=6",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=7",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=8",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=9",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=10",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=11",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=12",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=13",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=14",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=15",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=16",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=17",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=18",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=19",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=20",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=21",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=22",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=23",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=24",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=25",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=26",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=27",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=28",
+          "http://mm.sch.gr/api/units?category=1&state=1&pagesize=500&page=29"
+        ],
+        "licence": "CC BY 4.0 (Greek Open Government Data / Greek School Network)",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2026,
+        "notes": "All active primary, secondary, vocational and special-education school units in Greece from the official mm.sch.gr MySchool REST API (29 pages). Kindergartens (ΝΗΠΙΑΓΩΓΕΙΟ), post-secondary institutes (ΣΑΕΚ/ΙΕΚ), Second Chance adult schools, shared lab centres and Greek schools abroad are dropped. Private schools in Greece are wholly fee-paying (private_independent)."
+      },
+      "build": {
+        "n_schools": 8103,
+        "n_bad_coordinates": 37,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 7714,
+          "private": 389
+        },
+        "by_mgmt_type": {
+          "public": 7714,
+          "private_independent": 389
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 5556,
+      "n_osm_matched": 4684,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 81,
+        "n_agree": 79,
+        "share_agree": 0.9753
+      }
+    },
+    "gt_mineduc": {
+      "meta": {
+        "source": "gt_mineduc",
+        "country_iso3": "GTM",
+        "name": "Información de Establecimientos Educativos con Ubicación (2022)",
+        "publisher": "Ministerio de Educación, Guatemala",
+        "url": "https://datosabiertos.mineduc.gob.gt/dataset/informacion-de-establecimientos-educativos-del-2013-al-2022",
+        "download_urls": [
+          "https://datosabiertos.mineduc.gob.gt/dataset/6daf991d-59fc-4f2c-a64c-35759ee6cba0/resource/7a77d360-80a7-4ce7-a0b9-9432c3cf27d3/download/establecimientos_2021-2022.xlsx"
+        ],
+        "licence": "CC0 1.0",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "reference_year": 2022,
+        "coverage": "public schools with coordinates",
+        "notes": "Final preliminary 2022 workbook. The portal's CSV is missing fields on some rows that are complete in the workbook. Use PRIMARIA, BASICO and DIVERSIFICADO. Collapse official codes when name, sector, municipal code and point match exactly. Coordinate coverage is particularly sparse for private schools. The download host may require adding its missing DigiCert intermediate to the client's certificate bundle."
+      },
+      "build": {
+        "n_schools": 13904,
+        "n_bad_coordinates": 18578,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 13548,
+          "community": 355,
+          "private": 1
+        },
+        "by_mgmt_type": {
+          "public": 13548,
+          "private_government_dependent": 355,
+          "private_unspecified": 1
+        },
+        "n_register_rows_2022": 50505
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 1227,
+      "n_osm_matched": 504,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 21,
+        "n_agree": 21,
+        "share_agree": 1.0
+      }
+    },
+    "ie_de": {
+      "meta": {
+        "source": "ie_de",
+        "country_iso3": "IRL",
+        "name": "Department of Education Primary (POD) and Post-Primary (P-POD) School Locations 2023/24",
+        "publisher": "Department of Education, Ireland (hosted via Esri Ireland ArcGIS FeatureServer)",
+        "url": "https://www.gov.ie/en/collection/10427c-data-on-individual-schools/",
+        "download_urls": [
+          "https://services6.arcgis.com/MmUrOQU5v1he9gfS/arcgis/rest/services/MainstreamPrimarySchoolsIreland/FeatureServer/0/query?where=1%3D1&outFields=Roll_Number,Official_Name,School_Latitude,School_Longitude,Ethos_Description,Academic_Year__Enrolment_&returnGeometry=false&orderByFields=Roll_Number&resultRecordCount=2000&f=json&resultOffset=0",
+          "https://services6.arcgis.com/MmUrOQU5v1he9gfS/arcgis/rest/services/MainstreamPrimarySchoolsIreland/FeatureServer/0/query?where=1%3D1&outFields=Roll_Number,Official_Name,School_Latitude,School_Longitude,Ethos_Description,Academic_Year__Enrolment_&returnGeometry=false&orderByFields=Roll_Number&resultRecordCount=2000&f=json&resultOffset=2000",
+          "https://services6.arcgis.com/MmUrOQU5v1he9gfS/arcgis/rest/services/Post_Primary_Schools_Ireland/FeatureServer/6/query?where=1%3D1&outFields=Roll_Number,Official_School_Name,School_Latitude,School_Longitude,Post_Primary_School_Type,Fee_Paying_School__Y_N_,Ethos_Religion,Academic_Year&returnGeometry=false&orderByFields=Roll_Number&resultRecordCount=2000&f=json"
+        ],
+        "licence": "CC BY 4.0 (Irish Government Open Data / Department of Education, via Esri Ireland)",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2023,
+        "notes": "Third-party ArcGIS host (Esri_Ireland_Content) of the official Department of Education 2023/24 POD (primary + special) and P-POD (post-primary) aided school censuses. State-funded church-patroned National Schools and Free Education Scheme post-primary schools are mapped to public; the 50 fee-paying post-primary schools are mapped to private_government_dependent. About 30 wholly private (non-aided) primary schools are outside the Department's aided list."
+      },
+      "build": {
+        "n_schools": 3811,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 3761,
+          "religious": 46,
+          "private": 4
+        },
+        "by_mgmt_type": {
+          "public": 3761,
+          "private_government_dependent": 50
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 3601,
+      "n_osm_matched": 3200,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 298,
+        "n_agree": 60,
+        "share_agree": 0.2013
       }
     },
     "in_udise": {
@@ -582,6 +1235,86 @@
         "share_agree": 0.8224
       }
     },
+    "nl_duo": {
+      "meta": {
+        "source": "nl_duo",
+        "country_iso3": "NLD",
+        "name": "DUO Open Onderwijsdata school branches (BO, SO, VO) and RIO onderwijslocaties",
+        "publisher": "Dienst Uitvoering Onderwijs (DUO), Ministry of Education, Culture and Science",
+        "url": "https://onderwijsdata.duo.nl/",
+        "download_urls": [
+          "https://onderwijsdata.duo.nl/dataset/786f12ea-6224-42fd-ab72-de4d7d879535/resource/dcc9c9a5-6d01-410b-967f-810557588ba4/download/vestigingenbo.csv",
+          "https://onderwijsdata.duo.nl/dataset/033ab279-8e6f-44a2-8455-6ad42147762f/resource/8f0f1639-712d-4adb-bb59-cabd43730dc8/download/vestigingenso.csv",
+          "https://onderwijsdata.duo.nl/dataset/c8e6ffdd-cc2b-44ee-880f-0ff03f72e868/resource/5187f8d5-ff9c-4284-8e06-4311f0354956/download/vestigingenvo.csv",
+          "https://onderwijsdata.duo.nl/dataset/c416acd1-e083-4ec6-9203-3b20f98fe143/resource/a7e3f323-6e46-4dca-a834-369d9d520aa8/download/onderwijslocaties.csv",
+          "https://onderwijsdata.duo.nl/dataset/c416acd1-e083-4ec6-9203-3b20f98fe143/resource/c18ec7dd-aa4e-4b51-997c-782955f1aa38/download/relaties_onderwijslocatiegebruiken_vestigingserkenningen.csv"
+        ],
+        "licence": "CC BY 4.0 (Creative Commons Attribution)",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2026,
+        "notes": "All state-funded primary (BO), special (SO/SBAO/VSO) and secondary (VO) school branches in the Netherlands, joined to DUO RIO onderwijslocaties for WGS84 coordinates. Bijzonder onderwijs schools (privately governed foundations receiving 100% state funding under Art. 23) are mapped to private_government_dependent (group religious for confessional denominations, private otherwise). Unsubsidised B3 private schools (~100) are not in DUO's funded branch files."
+      },
+      "build": {
+        "n_schools": 8562,
+        "n_bad_coordinates": 54,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "religious": 4128,
+          "public": 2514,
+          "private": 1920
+        },
+        "by_mgmt_type": {
+          "private_government_dependent": 6048,
+          "public": 2514
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 9588,
+      "n_osm_matched": 8000,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 219,
+        "n_agree": 167,
+        "share_agree": 0.7626
+      }
+    },
+    "no_nsr": {
+      "meta": {
+        "source": "no_nsr",
+        "country_iso3": "NOR",
+        "name": "Nasjonalt skoleregister (NSR) — Grunnskoler og videregående skoler (Geonorge WFS)",
+        "publisher": "Utdanningsdirektoratet (via Geonorge / Kartverket)",
+        "url": "https://nsr.udir.no/",
+        "download_urls": [
+          "https://wfs.geonorge.no/skwms1/wfs.grunnskoler_vgs?service=WFS&version=2.0.0&request=GetFeature&typeNames=app:Grunnskole",
+          "https://wfs.geonorge.no/skwms1/wfs.grunnskoler_vgs?service=WFS&version=2.0.0&request=GetFeature&typeNames=app:Videreg%C3%A5endeSkole"
+        ],
+        "licence": "NLOD 2.0 (Norwegian Licence for Open Government Data)",
+        "licence_url": "https://data.norge.no/nlod/en/2.0",
+        "reference_year": 2026,
+        "notes": "Operating primary, lower-secondary (grunnskole) and upper-secondary (videregående skole) schools from NSR via the official Geonorge WFS. Private schools in Norway are approved under the Private Schools Act (privatskolelova) with ~85% state funding and are mapped to private_government_dependent."
+      },
+      "build": {
+        "n_schools": 3178,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 2795,
+          "private": 383
+        },
+        "by_mgmt_type": {
+          "public": 2795,
+          "private_government_dependent": 383
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 3638,
+      "n_osm_matched": 3208,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 3012,
+        "n_agree": 3005,
+        "share_agree": 0.9977
+      }
+    },
     "pe_escale": {
       "meta": {
         "source": "pe_escale",
@@ -630,6 +1363,55 @@
         "share_agree": 0.7503
       }
     },
+    "pl_rspo": {
+      "meta": {
+        "source": "pl_rspo",
+        "country_iso3": "POL",
+        "name": "Wykaz szkół i placówek oświatowych (SIO, 30.09.2025) with RSPO map coordinates",
+        "publisher": "Ministerstwo Edukacji Narodowej (dane.gov.pl dataset 839; RSPO, Rejestr Szkół i Placówek Oświatowych)",
+        "url": "https://dane.gov.pl/pl/dataset/839,wykaz-szkol-i-placowek-oswiatowych",
+        "download_urls": [
+          "https://api.dane.gov.pl/media/resources/20260216/Wykaz_szk%C3%B3%C5%82_i_plac%C3%B3wek_o%C5%9Bwiatowych_30.09.2025_.xlsx",
+          "https://rspo.gov.pl/api/Institution/Geotag"
+        ],
+        "licence": "CC BY 4.0 (dane.gov.pl bulk file); RSPO map coordinates: Not stated",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2025,
+        "notes": "Primary and secondary schools from the SIO list of 30 September 2025, with coordinates joined on the RSPO number. Undocumented endpoint: POST https://rspo.gov.pl/api/Institution/Geotag?PageOffset=<n>&PageSize=2000&OrderBy=Rspo&IsDescending=false with body {} (the RSPO website's map; no login; about 29 requests, one second apart). Schools in one complex at the same point are collapsed to one site. Non-public schools are private_unspecified: they get the per-pupil subsidy, but the file has no funding share."
+      },
+      "build": {
+        "n_schools": 18020,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 14312,
+          "community": 1982,
+          "private": 1493,
+          "religious": 233
+        },
+        "by_mgmt_type": {
+          "public": 14312,
+          "private_unspecified": 3001,
+          "private_government_dependent": 707
+        },
+        "n_bulk_rows": 55741,
+        "n_schools_in_scope": 21916,
+        "n_geotag_records": 56111,
+        "by_level": {
+          "primary": 12976,
+          "secondary": 4114,
+          "multiple": 930
+        }
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 18412,
+      "n_osm_matched": 15854,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 2549,
+        "n_agree": 2486,
+        "share_agree": 0.9753
+      }
+    },
     "rw_rsa": {
       "meta": {
         "source": "rw_rsa",
@@ -667,6 +1449,199 @@
       "retrieved": "2026-12-03",
       "n_osm_schools_in_country": 556,
       "n_osm_matched": 28
+    },
+    "se_skolverket": {
+      "meta": {
+        "source": "se_skolverket",
+        "kind": "type_only",
+        "country_iso3": "SWE",
+        "name": "Skolverket Skolenhetsregistret (Planned Educations API v4) + SCB municipal boundaries",
+        "publisher": "Statens skolverk; municipal boundaries from Statistiska centralbyrån (SCB)",
+        "url": "https://www.skolverket.se/skolutveckling/anordna-och-administrera-utbildning/administrera-utbildning/skolenhetsregistret",
+        "download_urls": [
+          "https://www.scb.se/contentassets/3443fea3fa6640f7a57ea15d9a372d33/shape_svenska_260225.zip",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=0",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=1",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=2",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=3",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=4",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=5",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=6",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=7",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=8",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=9",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=10",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=11",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=12",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=13",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=14",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=15",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=16",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=17",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=18",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=19",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=20",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=21",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=22",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=23",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=24",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=25",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=26",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=27",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=28",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=29",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=30",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=31",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=32",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=33",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=34",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=35",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=36",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=37",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=38",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=39",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=40",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=41",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=42",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=43",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=44",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=45",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=46",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=47",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=48",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=49",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=50",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=51",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=52",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=53",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=54",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=55",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=56",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=57",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=58",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=59",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=60",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=61",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=62",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=63",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=64",
+          "https://api.skolverket.se/planned-educations/v4/school-units?size=100&page=65"
+        ],
+        "licence": "Skolverket open data (free reuse with attribution); SCB Digitala gränser: CC0 1.0",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "reference_year": 2026,
+        "notes": "Type-only register of all active primary, secondary and special school units in Sweden from Skolverket Planned Educations v4 (list endpoint lacks coordinates; individual coordinates sit on 6,573 per-unit URLs). Matches OpenStreetMap schools by SCB 4-digit municipality code and normalised name. Fristående (voucher-funded) schools are mapped to private_government_dependent (religious when schoolOrientation is KONFESSIONELL)."
+      },
+      "build": {
+        "n_schools": 6556,
+        "by_mgmt_type": {
+          "public": 5231,
+          "private_government_dependent": 1325
+        },
+        "n_municipalities": 290
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 5186,
+      "n_osm_matched": 0,
+      "n_osm_typed": 1975,
+      "n_osm_typed_by_pass": {
+        "full": 1975
+      },
+      "n_osm_ambiguous": 158,
+      "n_osm_with_municipality": 4880,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 437,
+        "n_agree": 436,
+        "share_agree": 0.9977
+      }
+    },
+    "sv_mined": {
+      "meta": {
+        "source": "sv_mined",
+        "country_iso3": "SLV",
+        "name": "CE 5K 2025, Centros Escolares",
+        "publisher": "Gobierno de El Salvador, dashboard linked by Recursos de Educación",
+        "url": "https://sites.google.com/goes.gob.sv/bd-educacion-sv",
+        "download_urls": [
+          "https://services3.arcgis.com/bKEnJBoC9duIedgY/arcgis/rest/services/CE_5K_2025/FeatureServer/0/query?f=json&where=1%3D1&outFields=FID%2CC%C3%93DIGO_CE%2CC%C3%93D_CE%2CNOMBRE_CE%2CTIPO_DE_SE%2CSECTOR%2CCLASIFICAC%2CSUBVENCION%2CDESCRIPCIO%2CGRADOS%2CMATR__INIC%2CMATR__BAS_%2CMATR__BA_1%2CMATR__BA_2%2CMATR__MEDI%2CTURNO%2CMODALIDAD&outSR=4326&orderByFields=FID&resultRecordCount=1000&resultOffset=0",
+          "https://services3.arcgis.com/bKEnJBoC9duIedgY/arcgis/rest/services/CE_5K_2025/FeatureServer/0/query?f=json&where=1%3D1&outFields=FID%2CC%C3%93DIGO_CE%2CC%C3%93D_CE%2CNOMBRE_CE%2CTIPO_DE_SE%2CSECTOR%2CCLASIFICAC%2CSUBVENCION%2CDESCRIPCIO%2CGRADOS%2CMATR__INIC%2CMATR__BAS_%2CMATR__BA_1%2CMATR__BA_2%2CMATR__MEDI%2CTURNO%2CMODALIDAD&outSR=4326&orderByFields=FID&resultRecordCount=1000&resultOffset=1000",
+          "https://services3.arcgis.com/bKEnJBoC9duIedgY/arcgis/rest/services/CE_5K_2025/FeatureServer/0/query?f=json&where=1%3D1&outFields=FID%2CC%C3%93DIGO_CE%2CC%C3%93D_CE%2CNOMBRE_CE%2CTIPO_DE_SE%2CSECTOR%2CCLASIFICAC%2CSUBVENCION%2CDESCRIPCIO%2CGRADOS%2CMATR__INIC%2CMATR__BAS_%2CMATR__BA_1%2CMATR__BA_2%2CMATR__MEDI%2CTURNO%2CMODALIDAD&outSR=4326&orderByFields=FID&resultRecordCount=1000&resultOffset=2000",
+          "https://services3.arcgis.com/bKEnJBoC9duIedgY/arcgis/rest/services/CE_5K_2025/FeatureServer/0/query?f=json&where=1%3D1&outFields=FID%2CC%C3%93DIGO_CE%2CC%C3%93D_CE%2CNOMBRE_CE%2CTIPO_DE_SE%2CSECTOR%2CCLASIFICAC%2CSUBVENCION%2CDESCRIPCIO%2CGRADOS%2CMATR__INIC%2CMATR__BAS_%2CMATR__BA_1%2CMATR__BA_2%2CMATR__MEDI%2CTURNO%2CMODALIDAD&outSR=4326&orderByFields=FID&resultRecordCount=1000&resultOffset=3000",
+          "https://services3.arcgis.com/bKEnJBoC9duIedgY/arcgis/rest/services/CE_5K_2025/FeatureServer/0/query?f=json&where=1%3D1&outFields=FID%2CC%C3%93DIGO_CE%2CC%C3%93D_CE%2CNOMBRE_CE%2CTIPO_DE_SE%2CSECTOR%2CCLASIFICAC%2CSUBVENCION%2CDESCRIPCIO%2CGRADOS%2CMATR__INIC%2CMATR__BAS_%2CMATR__BA_1%2CMATR__BA_2%2CMATR__MEDI%2CTURNO%2CMODALIDAD&outSR=4326&orderByFields=FID&resultRecordCount=1000&resultOffset=4000",
+          "https://services3.arcgis.com/bKEnJBoC9duIedgY/arcgis/rest/services/CE_5K_2025/FeatureServer/0/query?f=json&where=1%3D1&outFields=FID%2CC%C3%93DIGO_CE%2CC%C3%93D_CE%2CNOMBRE_CE%2CTIPO_DE_SE%2CSECTOR%2CCLASIFICAC%2CSUBVENCION%2CDESCRIPCIO%2CGRADOS%2CMATR__INIC%2CMATR__BAS_%2CMATR__BA_1%2CMATR__BA_2%2CMATR__MEDI%2CTURNO%2CMODALIDAD&outSR=4326&orderByFields=FID&resultRecordCount=1000&resultOffset=5000"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2025,
+        "notes": "Use the national school layer published through the Centros Escolares dashboard. Exclude flexible education sites, family circles, early-childhood centres and pre-primary-only grade offers. Keep known private school records whose grade levels are blank and flag their level as unknown. Funding and operator type come from CLASIFICAC, cross-checked against SECTOR and SUBVENCION."
+      },
+      "build": {
+        "n_schools": 5148,
+        "n_bad_coordinates": 23,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 4646,
+          "private": 323,
+          "religious": 175,
+          "unknown": 4
+        },
+        "by_mgmt_type": {
+          "public": 4646,
+          "private_independent": 323,
+          "private_government_dependent": 175,
+          "unknown": 4
+        },
+        "n_register_sites": 5581
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 1180,
+      "n_osm_matched": 935,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 237,
+        "n_agree": 216,
+        "share_agree": 0.9114
+      }
+    },
+    "ua_edebo": {
+      "meta": {
+        "source": "ua_edebo",
+        "kind": "type_only",
+        "country_iso3": "UKR",
+        "name": "Register of educational entities: general secondary education institutions (EDEBO open data)",
+        "publisher": "Ministry of Education and Science of Ukraine; State Enterprise Inforesurs (EDEBO)",
+        "url": "https://registry.edbo.gov.ua/opendata/",
+        "download_urls": [
+          "https://registry.edbo.gov.ua/api/opendata/institutions?ut=3&rg=<region>&exp=json",
+          "https://data.humdata.org/dataset/d23f529f-31e4-4021-a65b-13987e5cfb42/resource/51ca7001-908b-4f57-be58-e85e10c6d3c4/download/ukr_admin_boundaries.gdb.zip"
+        ],
+        "licence": "Not stated (EDEBO open data); boundaries: CC BY-IGO (OCHA COD-AB Ukraine)",
+        "licence_url": null,
+        "reference_year": 2026,
+        "notes": "Operating general secondary schools, without coordinates: they give a type to OpenStreetMap schools whose hromada and name match uniquely. Crimea and Sevastopol are not served. Suspended, liquidated and reorganised schools, evening schools and inter-school training workshops are dropped. Private and corporate schools are private_unspecified (no funding or operator field)."
+      },
+      "build": {
+        "n_schools": 13845,
+        "by_mgmt_type": {
+          "public": 13187,
+          "private_unspecified": 658
+        },
+        "n_municipalities": 1425,
+        "n_register_records": 17326
+      },
+      "retrieved": "2026-12-03",
+      "n_osm_schools_in_country": 13059,
+      "n_osm_matched": 0,
+      "n_osm_typed": 3097,
+      "n_osm_typed_by_pass": {
+        "full": 3097
+      },
+      "n_osm_ambiguous": 207,
+      "n_osm_with_municipality": 13023,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 132,
+        "n_agree": 109,
+        "share_agree": 0.8258
+      }
     },
     "us_nces": {
       "meta": {
@@ -748,27 +1723,46 @@
     }
   },
   "n_osm": 1419681,
-  "n_osm_matched": 323668,
-  "n_osm_matched_tier2": 10380,
-  "n_register": 1972627,
-  "n_register_type_from_osm": 971,
-  "n_osm_typed_by_type_only_register": 5807,
-  "n_osm_only_in_register_countries": 120941,
-  "n_combined": 3068640,
+  "n_osm_matched": 546183,
+  "n_osm_matched_tier2": 17356,
+  "n_register": 2320587,
+  "n_register_type_from_osm": 1017,
+  "n_osm_typed_by_type_only_register": 10879,
+  "n_osm_only_in_register_countries": 171089,
+  "n_combined": 3194085,
   "register_countries": [
+    "ARG",
     "AUS",
+    "AUT",
+    "BEL",
+    "BOL",
+    "BRA",
     "CAN",
     "CHL",
     "COL",
+    "CRI",
+    "CZE",
     "DEU",
+    "DOM",
+    "ECU",
     "ESP",
+    "FIN",
+    "FRA",
+    "GBR",
+    "GRC",
+    "GTM",
     "IND",
+    "IRL",
     "JPN",
     "KOR",
     "MEX",
     "NGA",
+    "NLD",
+    "NOR",
     "PER",
+    "POL",
     "RWA",
+    "SLV",
     "USA",
     "ZAF"
   ]

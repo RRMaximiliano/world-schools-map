@@ -81,9 +81,36 @@ def manifest_entry(rel: str) -> dict:
     return _load_manifest().get(rel, {})
 
 
+def _ca_bundle(intermediate_url: str) -> str:
+    """A CA bundle of certifi's roots plus one intermediate certificate a server fails to send.
+
+    Verification stays on: the intermediate must itself chain to a root certifi trusts. The intermediate is fetched
+    from its issuer's published URL (the server certificate's Authority Information Access field) and cached.
+    """
+    import ssl
+    import certifi
+    d = RAW / "_certs"
+    d.mkdir(parents=True, exist_ok=True)
+    der = d / intermediate_url.rsplit("/", 1)[-1]
+    if not der.exists():
+        r = requests.get(intermediate_url, headers={"User-Agent": USER_AGENT}, timeout=60)
+        r.raise_for_status()
+        der.write_bytes(r.content)
+        record(der, intermediate_url, "TLS intermediate certificate a source server does not send")
+    raw = der.read_bytes()
+    pem = raw.decode() if raw.startswith(b"-----BEGIN") else ssl.DER_cert_to_PEM_cert(raw)
+    bundle = der.with_suffix(".bundle.pem")
+    bundle.write_text(Path(certifi.where()).read_text(encoding="utf-8") + "\n" + pem, encoding="utf-8")
+    return str(bundle)
+
+
 def fetch(url: str, dest: Path, *, refresh: bool = False, method: str = "GET", data: dict | None = None,
-          headers: dict | None = None, timeout: int = 1800, tries: int = 4, note: str = "") -> Path:
-    """Download url to dest unless a cached copy exists. Writes atomically, records in the manifest."""
+          headers: dict | None = None, timeout: int = 1800, tries: int = 4, note: str = "",
+          extra_ca: str | None = None) -> Path:
+    """Download url to dest unless a cached copy exists. Writes atomically, records in the manifest.
+
+    extra_ca: URL of an intermediate certificate the server does not send (an incomplete chain); see _ca_bundle().
+    """
     if dest.exists() and not refresh:
         print(f"  cached  {dest.relative_to(ROOT)}")
         return dest
@@ -93,7 +120,8 @@ def fetch(url: str, dest: Path, *, refresh: bool = False, method: str = "GET", d
     for attempt in range(1, tries + 1):
         try:
             print(f"  fetch   {url[:110]}{'...' if len(url) > 110 else ''}")
-            with requests.request(method, url, data=data, headers=h, stream=True, timeout=timeout) as r:
+            verify = _ca_bundle(extra_ca) if extra_ca else True
+            with requests.request(method, url, data=data, headers=h, stream=True, timeout=timeout, verify=verify) as r:
                 r.raise_for_status()
                 with open(tmp, "wb") as f:
                     for chunk in r.iter_content(1 << 20):

@@ -22,6 +22,10 @@ META = {
     "licence": "CC0 1.0",
     "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "reference_year": 2022,
+    # Partial coverage (decision 2026-12-03, DECISIONS.md): nearly every point is a public school, because private
+    # schools mostly lack coordinates in the workbook, so unmatched OpenStreetMap schools are not labelled "not in
+    # the register".
+    "coverage": "public schools with coordinates",
     "notes": "Final preliminary 2022 workbook. The portal's CSV is missing fields on some rows that are complete "
              "in the workbook. Use PRIMARIA, BASICO and DIVERSIFICADO. Collapse official codes when "
              "name, sector, municipal code and point match exactly. Coordinate coverage is particularly sparse "
@@ -33,7 +37,9 @@ LEVELS = {"PRIMARIA": "primary", "BASICO": "secondary", "DIVERSIFICADO": "second
 
 
 def fetch(refresh: bool) -> None:
-    fetch_file(URL, raw_dir(META) / FILE, refresh=refresh)
+    # The host sends only its leaf certificate; common.fetch adds DigiCert's published intermediate (verification on).
+    fetch_file(URL, raw_dir(META) / FILE, refresh=refresh,
+               extra_ca="http://cacerts.digicert.com/DigiCertG5TLSRSA4096SHA3842021CA1-1.crt")
 
 
 def build(log: DropLog) -> dict:
