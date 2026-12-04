@@ -150,6 +150,11 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
   subtype is used. Mali, type-only, agrees for 79% of 1,299.
   DR Congo (27% of 263): 189 of the 192 disagreements are schools OpenStreetMap tags with a religious operator;
   they are conventionné schools, run by churches under agreement with the state, which the ministry counts as public.
+  Checked against UIS shares: Mauritius (44% private at primary) counts its aided Catholic schools as private, as the
+  register does; DR Congo (11%) and Kenya (16%) count church-run schools as public, as the registers do. Zambia is
+  unclear: UIS reports 3.2% private (2013), which suggests community schools are counted as public or left out, but
+  the rules class community-run schools as non-state, so the register's community subtype stays community. Change:
+  `pipeline/crosswalks/zm_grid3.csv`.
 
 - **Europe (2026-12-03).** France: overseas collectivities with their own country codes are dropped; schools under
   contract are government-dependent private, outside contract independent. United Kingdom: academies and free schools
