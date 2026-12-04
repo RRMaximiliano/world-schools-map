@@ -1,0 +1,32 @@
+value,mgmt_type,group,note
+Public,public,public,Provincial or territorial government school (KP NMDs and Gilgit-Baltistan)
+OtherPublic,public,public,Other public-sector school in Gilgit-Baltistan
+Federal Govt.,public,public,Federal Government Educational Institution (FGEI) in Punjab
+Army,public,public,Army-run school
+P.A.F,public,public,Pakistan Air Force school
+Police,public,public,Police department school
+Pakistan Railways,public,public,Pakistan Railways school
+WAPDA,public,public,Water and Power Development Authority school
+Local Bodies/ District/ City Govt.,public,public,Local or district government school
+Divisional Public School (DPS),public,public,Divisional government-chaired public school
+Special Education Public,public,public,Provincial Special Education Department school
+Workers Welfare Board/ Labour Department,public,public,Public Workers Welfare Board school
+Bhatta Schools (Punjab Labour Department),public,public,Punjab Labour Department school for brick-kiln children
+Lahore Development Authority (LDA),public,public,Public development authority school
+Pak Bait-ul-Mal,public,public,Federal statutory welfare body school
+Overseas Pakistanis Foundation (OPF),public,public,Federal statutory foundation school
+Social Welfare,public,public,Provincial Social Welfare Department school
+University School,unknown,unknown,University-affiliated school (public vs private university not distinguished)
+Punjab Education Foundation (PEF),private_government_dependent,private,Private partner school publicly funded by the Punjab Education Foundation
+National Education Foundation (NEF),private_government_dependent,private,Public-private partnership school funded by the National Education Foundation
+Evening Schools (Private Public Partnership),private_government_dependent,private,Public-private partnership evening school
+PRSP,private_government_dependent,community,Punjab Rural Support Programme public-private partnership school
+Private Registered,private_independent,private,Registered fee-paying private school in Punjab
+Private Un-Registered,private_independent,private,Unregistered private school in Punjab
+Private,private_unspecified,private,Private school in Gilgit-Baltistan (funding split not recorded)
+Special Education Private,private_unspecified,private,Private special-education school
+Missionary,private_unspecified,religious,Missionary or church-run private school
+NGO,private_unspecified,community,NGO-operated school
+Trust,private_unspecified,community,Charitable or community trust school
+Fauji Foundation,private_independent,community,Fauji Foundation charitable welfare school
+Other,unknown,unknown,Other or unspecified sector in Punjab non-SED census
