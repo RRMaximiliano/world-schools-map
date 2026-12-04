@@ -57,7 +57,7 @@ META = {
     "licence": "Not stated (official ministry public open-data portal: 'Portal public de date deschise')",
     "licence_url": None,
     "reference_year": 2026,
-    "coverage": "Government-controlled Moldova (excludes de facto Transnistria)",
+    "coverage": "Moldova outside Transnistria",
     "notes": ("Undocumented endpoint: POST https://sime.md/ords/wwv_flow.ajax calling Oracle APEX public "
               "application processes GET_INSTITUTIONS_MAP (page 88, WGS84 coordinates), GET_INST_DATA (page 2, "
               "P2_STUDY_YEAR=2026, queried for each of the 6 active P2_FOUNDER_ID values to obtain true founder "

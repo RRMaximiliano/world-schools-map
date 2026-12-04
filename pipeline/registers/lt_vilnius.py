@@ -35,7 +35,7 @@ META = {
     "licence": "Not stated on service item (official municipal open GIS portal)",
     "licence_url": None,
     "reference_year": 2025,
-    "coverage": "Vilnius City Municipality public schools only",
+    "coverage": "public schools in Vilnius",
     "notes": ("Municipal general education school sites in Vilnius City Municipality with WGS84 coordinates. "
               "National Lithuanian open-data portal (data.gov.lt / get.data.gov.lt) returned HTTP 500 at check "
               "time and AIKOS requires login; this module provides verified municipal coverage for the capital."),

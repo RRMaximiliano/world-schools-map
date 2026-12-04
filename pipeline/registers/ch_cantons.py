@@ -87,7 +87,7 @@ META = {
     "licence": "opendata.swiss terms_open (BE, GE, ZH) and terms_by / CC BY equivalent (BL, BS, JU)",
     "licence_url": "https://opendata.swiss/en/terms-of-use",
     "reference_year": 2026,
-    "coverage": "6 of 26 cantons (BE, BL, BS, GE, JU, ZH; public schools only except BL)",
+    "coverage": "the cantons of Bern, Basel-Landschaft, Basel-Stadt, Geneva, Jura and Zürich (public schools, and private schools in Basel-Landschaft)",
     "notes": ("Partial coverage of Switzerland: combines open georeferenced cantonal school layers for Bern "
               "(public Volksschulen), Basel-Landschaft (public primary/lower-secondary and private schools), "
               "Basel-Stadt (public schools in Basel, Riehen and Bettingen), Genève (public primary, lower/upper "

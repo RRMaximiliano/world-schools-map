@@ -57,7 +57,7 @@ META = {
     "licence": "Modellicentie voor gratis hergebruik v1.0 (Flemish Open Data)",
     "licence_url": "https://www.vlaanderen.be/digitaal-vlaanderen/onze-oplossingen/open-data/voorwaarden-voor-het-hergebruik-van-overheidsinformatie/modellicentie-gratis-hergebruik",
     "reference_year": 2026,
-    "coverage": "Flemish Community (Flanders and Dutch-speaking schools in Brussels)",
+    "coverage": "the Flemish Community (Flanders and Dutch-speaking schools in Brussels)",
     "notes": ("Partial coverage of Belgium: covers active primary, secondary, vocational and special-education school "
               "sites of the Flemish Community (complements be_fwb). Coordinates from Digitaal Vlaanderen's POI WFS "
               "(projected EPSG:31370; ~340 rows stored in EPSG:3812 detected by range and reprojected with EPSG:3812) "

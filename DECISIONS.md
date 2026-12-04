@@ -56,6 +56,20 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 
 ## Scope and classification by country
 
+- **Rest of Europe and the Caucasus (2026-12-03).** Belgium now has both large communities: Flanders' free subsidised
+  schools are government-dependent private, split into religious and other by their umbrella body, which agrees with
+  Belgium's UIS private share (54% at primary). About 333 Flemish points stored in the wrong Belgian projection are
+  reprojected and flagged. Switzerland: six cantons publish open school layers, public schools only except
+  Basel-Landschaft. Denmark: only Copenhagen and Randers publish open files with ownership; the national register sits
+  behind an anti-bot check, which is not circumvented. Moldova's register marks about 49 public schools as non-public in
+  one field, so ownership is read from the founder instead; Transnistria is not covered. Estonian and Slovak private
+  and church schools are government-dependent (per-pupil state funding by law). Portugal, Slovakia, Bulgaria, Croatia,
+  Serbia, North Macedonia, Latvia, Luxembourg, Georgia and Azerbaijan are type-only by municipality, district or
+  county. Their boundaries come from geoBoundaries or national services, not Eurostat's, whose municipal boundaries
+  are licensed for non-commercial use only. Portugal uses the national CAOP boundaries because geoBoundaries' Portugal
+  layer is shifted about 2 km. In Georgia, Batumi, Kutaisi, Rustavi and Poti have no polygon of their own, so they are
+  matched within the municipality that contains them. Hungary is not added: its open copy is non-commercial.
+
 - **Honduras (2026-12-03).** SIPLIE, the Secretaría de Educación's infrastructure planning register, has no
   management field and nothing says it lists only public schools; some names suggest private bilingual schools. Its
   schools have type unknown. Change: `pipeline/crosswalks/hn_se.csv`, if the Secretaría confirms SIPLIE is public only.

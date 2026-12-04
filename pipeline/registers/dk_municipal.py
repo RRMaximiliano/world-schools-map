@@ -43,7 +43,7 @@ META = {
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "reference_year": 2025,
-    "coverage": "2 of 98 municipalities (København public schools only; Randers public and private schools)",
+    "coverage": "Copenhagen (public schools) and Randers",
     "notes": ("Partial point register combining the two Open Data DK CC-BY-4.0 municipal school datasets with "
               "explicit ownership/management attributes (København k101:skoler WFS and Randers skoler_randers.kml). "
               "Denmark's national STIL register is gated by security-check.stil.dk anti-bot validation and its "

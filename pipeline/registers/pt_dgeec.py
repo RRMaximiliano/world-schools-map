@@ -61,7 +61,7 @@ META = {
     "licence": "Not stated (official ministry open data portal); boundaries: CC BY 4.0",
     "licence_url": "https://dados.gov.pt/pt/datasets/carta-administrativa-oficial-de-portugal-caop2025-continente/",
     "reference_year": 2025,
-    "coverage": "Continental Portugal (excludes Azores and Madeira)",
+    "coverage": "mainland Portugal",
     "notes": ("Type-only register of all active primary, basic and secondary (general and vocational) schools in "
               "Continental Portugal from DGEEC InfoEscolas 2025, joined to official DGT CAOP 2025 municipal "
               "boundaries (278 Continental municípios). Private schools are identified via DadosPorUO "
