@@ -32,13 +32,15 @@ META = {
     "notes": ("GISCO's 9 April 2026 snapshot of the Ministry RCD, excluding the eleven regions in es_regions. "
               "Check the RCD centre code and IGN regional geography. Use only facility types that establish school "
               "scope: GISCO mislabels many secondary institutes as tertiary and assigns school levels to language "
-              "and music academies. Privately run facilities are kept private even when GISCO labels them PUBLIC."),
+              "and music academies. GISCO PUBLIC on a private facility generally denotes concertado, verified "
+              "against the national RCD by centre code. Two conflicting codes take the explicit RCD contract status."),
 }
 
 BBOX = (-7.6, 0.4, 35.2, 43.9)
 CENTRE = re.compile(r"ES_(\d{2})\d{6}")
-# Facility type is the RCD's structured category. A sample join by centre code
-# to es_rcd verifies core categories and the GISCO misclassification of concertados.
+RCD_CONTRACT_EXCEPTIONS = {"ES_13001728": "RCD NO CONCERTADO", "ES_16010315": "RCD CONCERTADO"}
+# Facility type is the RCD's structured category. A join by centre code to
+# es_rcd verifies the core categories and GISCO's coding of concertados.
 SCHOOL_TYPES = {
     "COLEGIO DE EDUCACIÓN INFANTIL Y PRIMARIA": {"1"},
     "COLEGIO DE EDUCACIÓN PRIMARIA": {"1"},
@@ -101,6 +103,8 @@ def _exclude(row, boundaries):
 
 def _management(row, raw):
     kind = row["facility_type"]
+    if (contract := RCD_CONTRACT_EXCEPTIONS.get(row["id"])):
+        return f"{raw}|{contract}"
     if kind.startswith("CENTRO PRIVADO CONCERTADO "):
         return f"{raw}|CONCERTADO"
     if kind.startswith("CENTRO PRIVADO "):
