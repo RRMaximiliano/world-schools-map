@@ -49,7 +49,7 @@ META = {
                 "through to downstream users); geoBoundaries CHN ADM2: PDDL 1.0"),
     "licence_url": LICENCE_URL,
     "reference_year": 2026,
-    "coverage": "Yichang prefecture-level city, Hubei",
+    "coverage": "Yichang (Hubei)",
     "notes": ("Source: 宜昌市公共数据开放平台 (dataset 1001319, updated 2026-11-03), downloaded 2026-12-04. The "
               "reference year denotes the catalogue version. Matches OpenStreetMap schools by prefecture and name. "
               "Kindergartens and one higher-education vocational college (三峡旅游职业技术学院) are dropped; "

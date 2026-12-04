@@ -39,7 +39,7 @@ META = {
                 "through to downstream users)"),
     "licence_url": PAGE,
     "reference_year": 2025,
-    "coverage": "Ninghai County, Ningbo (Zhejiang), primary provision confirmed by the provincial register",
+    "coverage": "primary schools in Ninghai County (Zhejiang)",
     "notes": ("Source: 浙江省数据开放平台, downloaded 2026-12-04. The JSON export has school coordinates and "
               "identification codes. School codes are joined to Zhejiang's 2024 register within Ninghai County to "
               "verify coverage and obtain management. Coordinates are rounded and read as WGS84."),

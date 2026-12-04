@@ -83,6 +83,11 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
   Hangzhou's campus list has coordinates in GCJ-02, the offset datum Chinese law requires for published maps; they are
   converted to WGS84 (median 38 m from matching OpenStreetMap schools, against 521 m unconverted). Rural collective and
   local-enterprise schools are left unknown. Portals that require login or an application are not used.
+  Later additions: Wenzhou's place-name points are kept only where the provincial register confirms the school;
+  Changzhou, Heze and Yichang are type-only within their prefecture; Ninghai's primary schools are points. Zhuji's
+  file is excluded because its identifiers are commercial map POI IDs (AMap), and Cixi's because 61 of 130 schools
+  share one placeholder point. Guangdong and Shenzhen publish full school lists but only behind login and
+  real-name verification, so they are not used.
 - **Second round in Africa and Asia (2026-12-03).** Uganda's 2004 national inventory is reprojected from Arc 1960 (the
   datum shift checked against the file's own coordinates). Sierra Leone's census portal marks government support, not
   management, so its schools are type unknown. Ghana, Niger, Burkina Faso, Bangladesh and the Philippines are
