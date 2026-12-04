@@ -28,6 +28,11 @@ AREAS = {
     "Maluku": (125.4, 135.2, -8.5, -2.1),
     "Maluku Utara": (123.9, 129.5, -2.6, 3.0),
 }
+# The Riau–Jambi RBI packet also reaches across both neighboring province boundaries.
+RBI_BORDER_DISTRICTS = {
+    "dharmasraya", "lima puluh koto", "lima puluh kota", "pasaman", "sijunjung",
+    "padang lawas", "padang lawas utara",
+}
 META = {
     "source": "id_djps",
     "country_iso3": "IDN",
@@ -43,7 +48,8 @@ META = {
     "notes": (f"Undocumented endpoint: {URL}, the public DJPS map's GeoJSON snapshot. "
               "PHTC records identify existing MI, MTs and MA schools selected for rehabilitation. "
               "Negeri/Swasta reports sector, with no operator or private funding details. "
-              "Java, the BIG gazetteer's full Java envelope, and provinces covered by RBI are excluded."),
+              "Java, the BIG gazetteer's full Java envelope, provinces covered by RBI and districts "
+              "where the Riau–Jambi packet crosses into North or West Sumatra are excluded."),
 }
 
 
@@ -75,6 +81,9 @@ def build(log: DropLog) -> dict:
         if province not in AREAS:
             log.add(source, sid, "register_outside_target_region", province)
             continue
+        if props["kota_kab"].strip().casefold() in RBI_BORDER_DISTRICTS:
+            log.add(source, sid, "register_covered_by_local_register", "id_big_rbi")
+            continue
         if not school_id:
             log.add(source, sid, "register_missing_school_id", props["nama_obj"])
             continue
@@ -86,7 +95,7 @@ def build(log: DropLog) -> dict:
         if not (isfinite(lon) and isfinite(lat)) or (lon, lat) == (0, 0):
             log.add(source, sid, "register_invalid_or_missing_coordinates", f"{lat},{lon}")
             continue
-        # Ten projects in four provinces share the ministry's Jakarta point.
+        # Ten projects across several provinces share one point near Jakarta.
         if (round(lon, 6), round(lat, 6)) == (106.824984, -6.351963):
             log.add(source, sid, "register_placeholder_coordinates", f"{lat},{lon}")
             continue
