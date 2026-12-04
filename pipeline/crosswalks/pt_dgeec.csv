@@ -1,0 +1,3 @@
+value,mgmt_type,group,note
+"Pública",public,public,"Public school in Continental Portugal (state agrupamento or non-grouped public school, DGEEC InfoEscolas)"
+"Privada",private_unspecified,private,"Private or cooperative school in Continental Portugal (Ensino Particular e Cooperativo); includes both association-contract (subsidised) and fee-paying schools without a contract flag in the workbook"
