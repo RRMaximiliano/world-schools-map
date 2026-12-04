@@ -1,0 +1,5 @@
+value,mgmt_type,group,note
+PublicSchools,public,public,MEHE public-school layer
+خاص مجاني,private_government_dependent,private,Free private schools receive state subsidies per pupil
+خاص - تتقاضى رسوم,private_independent,private,Fee-charging private schools outside the free-private subsidy sector
+خاص الاونروا,unknown,unknown,UNRWA is an intergovernmental agency and does not fit the public or private management categories

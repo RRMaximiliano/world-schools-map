@@ -1,0 +1,6 @@
+value,mgmt_type,group,note
+GOVERNMENT SCHOOL,public,public,Government-operated.
+GOVERNMENT-AIDED SCH,private_government_dependent,private,Non-government establishments run by management committees that receive operating grants.
+INDEPENDENT SCHOOL,private_unspecified,private,Incorporated school boards with funding share unspecified by the source.
+SPECIALISED INDEPENDENT SCH,unknown,unknown,Specialised system label does not establish the ultimate operator and funding share.
+SPECIALISED SCHOOL,unknown,unknown,This group includes publicly affiliated and non-government operators.

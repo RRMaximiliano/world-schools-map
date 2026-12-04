@@ -1,0 +1,8 @@
+value,mgmt_type,group,note
+Коммунальная собственность,public,public,Municipal or regional state ownership
+Республиканская собственность,public,public,Republican state ownership
+Собственность граждан,private_unspecified,private,Citizen-owned with no funding share reported
+Собственность предприятий без государственного и иностранного участия,private_unspecified,private,Domestic enterprise with no state participation and no funding share reported
+Собственность предприятий с участием государства (без иностранного участия),public,public,This release uses the category for Nazarbayev Intellectual Schools established by the Government under Law 394-IV
+Собственность иностранных юридических лиц,private_unspecified,private,Foreign legal entity with no funding share reported
+Собственность международных организаций,unknown,unknown,International organisation ownership does not establish who controls the school
