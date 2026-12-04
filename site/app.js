@@ -50,6 +50,9 @@ const $ = (s) => document.querySelector(s);
 const fmt = (n) => Number(n).toLocaleString("en-GB");
 const pct = (x, d = 1) => (x == null ? "no data" : `${Number(x).toFixed(d)}%`);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let DOWNLOADS = null;   // data/downloads.json: per-country files on the GitHub Release (optional)
+const REPO = "https://github.com/RRMaximiliano/world-schools-map";
+const mb = (b) => (b < 1e6 ? `${Math.max(1, Math.round(b / 1e3))} kB` : `${(b / 1e6).toFixed(b < 1e7 ? 1 : 0)} MB`);
 let SOURCES = {}, META = null, BYISO = {}, NAMES = {}, A3NAME = {}, PLACES = [], COVERAGE = [], COVBYISO = {}, map, selected = null;
 
 function step(input, colors, breaks) {
@@ -305,18 +308,28 @@ function bTip(p) {
   return h;
 }
 const LV = { pre_primary: "pre-primary", primary: "primary", secondary: "secondary", multiple: "several levels" };
-function ptTip(p, pinned) {
+function reportLink(p, ll) {
+  const title = `Problem with a school: ${p.nm || p.id}`;
+  const body = [`School: ${p.nm || "(no name)"}`, `Record: ${p.s || "osm"}:${p.id}`,
+    ll ? `Location: ${ll[1].toFixed(5)}, ${ll[0].toFixed(5)}` : "", `Shown as: ${TYPE_LAB[p.c]}`, "",
+    "What is wrong (wrong type, wrong place, closed, duplicate, not a school)?", ""].join("\n");
+  return `${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
+function ptTip(p, pinned, ll) {
   const head = `<b class="t">${p.nm ? esc(p.nm) : "<i>No name</i>"}</b>` +
     `<div class="row-cat"><i class="dot" style="background:${TYPE_COL[p.c]}"></i>${TYPE_LAB[p.c]}</div>`;
   const lv = p.lv ? row("Level", LV[p.lv] || p.lv) : "";
   if (p.s) {   // a school from an official register
     const src = SOURCES[p.s] || { name: p.s, publisher: "" };
     return head + row("Register value", p.op ? `<code>${esc(p.op)}</code>` : "none") + lv +
-      `<div class="note">From ${esc(src.name)}${src.publisher ? `, ${esc(src.publisher)}` : ""}.</div>`;
+      `<div class="note">From ${esc(src.name)}${src.publisher ? `, ${esc(src.publisher)}` : ""}.</div>` +
+      (pinned ? `<div class="note"><a href="${esc(reportLink(p, ll))}" target="_blank" rel="noopener">Report a problem with this school</a></div>`
+        : `<div class="note">Click to report a problem.</div>`);
   }
   const xo = p.x ? `<p class="warn">OpenStreetMap only: no school in this country's official register matched it. It may be a school the register lacks, or a kindergarten, college or closed school mapped as a school.</p>` : "";
   return head + row("operator:type", p.op ? `<code>${esc(p.op)}</code>` : "not tagged") + lv + xo +
-    (pinned ? `<div class="note"><a href="https://www.openstreetmap.org/${esc(p.id)}" target="_blank" rel="noopener">Open ${esc(p.id)} in OpenStreetMap</a></div>`
+    (pinned ? `<div class="note"><a href="https://www.openstreetmap.org/${esc(p.id)}" target="_blank" rel="noopener">Open ${esc(p.id)} in OpenStreetMap</a>, where anyone can correct it, ` +
+        `or <a href="${esc(reportLink(p, ll))}" target="_blank" rel="noopener">report a problem</a>.</div>`
       : `<div class="note">From OpenStreetMap. Click for a link to the entry.</div>`);
 }
 function setHover(f, kind) {
@@ -351,7 +364,7 @@ function onMove(e) {
 function onClick(e) {
   if (pointsOn()) {
     const pt = near(e, ["pts"], 6)[0];
-    if (pt) { tip.classList.add("pinned"); return show(e, ptTip(pt.properties, true), "pointer"); }
+    if (pt) { tip.classList.add("pinned"); return show(e, ptTip(pt.properties, true, pt.geometry.coordinates), "pointer"); }
   }
   hideTip();
   const c = map.queryRenderedFeatures(e.point, { layers: ["land"] })[0];
@@ -391,7 +404,13 @@ function renderCard(iso) {
     `<section><h3>Students in private institutions</h3>${bars(p)}${jumps}<p class="note">UNESCO Institute for Statistics, latest reported year for each level.</p></section>` +
     `<section><h3>Schools on the map</h3>${osm}<p class="note">A share of schools on the map, not of students.</p></section>` +
     `<section><h3>Source of public or private status</h3><p class="note">${sourceText(iso)}</p></section>` +
-    `<button class="primary" type="button" data-zoom="${esc(iso)}">Zoom to ${esc(p.name)}</button>`;
+    `<div class="card-actions"><button class="primary" type="button" data-zoom="${esc(iso)}">Zoom to ${esc(p.name)}</button>${downloadLink(iso)}</div>`;
+}
+function downloadLink(iso) {
+  const d = DOWNLOADS && DOWNLOADS.countries[iso];
+  if (!d) return "";
+  return `<a class="dl" href="${esc(DOWNLOADS.base_url + d.file)}" download>Download ${fmt(d.n)} ${d.n === 1 ? "school" : "schools"}` +
+    ` <span class="dl-meta">CSV in a zip, ${mb(d.bytes)}</span></a>`;
 }
 function openCard(iso) {
   if (!BYISO[iso]) return;
@@ -485,7 +504,7 @@ function coverageSummary() {
     `<div><b>${counts.integrated} countries</b><span>use an official school register; ${counts.available} more registers found, ${checked} countries checked</span></div>`;
 }
 function wireCoverage() {
-  $("#coverage-btn").addEventListener("click", () => { renderCoverage(); $("#coverage").showModal(); });
+  $("#coverage-btn").addEventListener("click", () => { renderCoverage(); renderCompare(); $("#coverage").showModal(); });
   $("#cov-q").addEventListener("input", renderCoverage);
   $("#cov-src").addEventListener("change", renderCoverage);
   $("#cov-table thead").addEventListener("click", (e) => {
@@ -498,6 +517,55 @@ function wireCoverage() {
   const go = (tr) => { if (!tr || !BYISO[tr.dataset.iso]) return; $("#coverage").close(); openCard(tr.dataset.iso); zoomTo(tr.dataset.iso); };
   $("#cov-table tbody").addEventListener("click", (e) => go(e.target.closest("tr[data-iso]")));
   $("#cov-table tbody").addEventListener("keydown", (e) => { if (e.key === "Enter") go(e.target.closest("tr[data-iso]")); });
+  const svg = $("#cmp-chart");
+  svg.addEventListener("click", (e) => go(e.target.closest("[data-iso]")));
+  svg.addEventListener("keydown", (e) => { if (e.key === "Enter") go(e.target.closest("[data-iso]")); });
+  svg.addEventListener("pointerover", (e) => cmpTip(e.target.closest("[data-iso]")));
+  svg.addEventListener("focusin", (e) => cmpTip(e.target.closest("[data-iso]")));
+  svg.addEventListener("pointerleave", () => cmpTip(null));
+  svg.addEventListener("focusout", () => cmpTip(null));
+}
+
+/* ---------- the map against enrolment: one dot per country with enough typed schools ---------- */
+const CMP_MIN = 50;   // typed schools needed for a country to appear; below this the share is mostly noise
+function cmpRows() {
+  return Object.keys(BYISO).map((iso) => {
+    const p = BYISO[iso], k = p.osm_known || 0;
+    if (k < CMP_MIN || p.prm_v == null) return null;
+    const c = COVBYISO[iso] || {};
+    return { iso, name: p.name, x: p.prm_v, xy: p.prm_y, y: 100 * (p.osm_priv || 0) / k, k, reg: c.src === "integrated", po: publicOnly(iso) };
+  }).filter(Boolean).sort((a, b) => a.reg - b.reg || b.k - a.k);   // registers drawn last, on top
+}
+function renderCompare() {
+  const rows = cmpRows(), W = 640, H = 420, m = { t: 12, r: 16, b: 44, l: 52 };
+  const sx = (v) => m.l + (v / 100) * (W - m.l - m.r), sy = (v) => H - m.b - (v / 100) * (H - m.t - m.b);
+  const ticks = [0, 25, 50, 75, 100];
+  const grid = ticks.map((t) => `<line class="g" x1="${sx(0)}" x2="${sx(100)}" y1="${sy(t)}" y2="${sy(t)}"/>` +
+    `<text class="ty" x="${sx(0) - 8}" y="${sy(t)}" dy="0.32em">${t}%</text>` +
+    `<text class="tx" x="${sx(t)}" y="${sy(0) + 18}">${t}%</text>`).join("");
+  const dots = rows.map((r) => `<circle class="${r.reg ? "reg" : "osm"}" cx="${sx(r.x).toFixed(1)}" cy="${sy(r.y).toFixed(1)}" r="4.5" ` +
+    `data-iso="${esc(r.iso)}" tabindex="0" role="button" aria-label="${esc(r.name)}: ${pct(r.x, 0)} of primary students private; ${pct(r.y, 0)} of typed schools on the map non-state"/>`).join("");
+  $("#cmp-chart").innerHTML = `<g aria-hidden="true">${grid}<line class="ref" x1="${sx(0)}" y1="${sy(0)}" x2="${sx(100)}" y2="${sy(100)}"/>` +
+    `<text class="ref-lab" x="${sx(88)}" y="${sy(88)}" dy="-0.5em" text-anchor="end">equal shares</text>` +
+    `<text class="ax" x="${(sx(0) + sx(100)) / 2}" y="${H - 6}">Students in private primary schools (UNESCO)</text>` +
+    `<text class="ax" transform="translate(14 ${(sy(0) + sy(100)) / 2}) rotate(-90)">Non-state share of typed schools on the map</text></g>${dots}`;
+  const near = rows.filter((r) => Math.abs(r.y - r.x) <= 10), regs = rows.filter((r) => r.reg), regNear = regs.filter((r) => Math.abs(r.y - r.x) <= 10);
+  $("#cmp-sum").textContent = `${rows.length} countries have at least ${CMP_MIN} schools with a known type and a UNESCO primary figure. ` +
+    `In ${near.length} of them the two shares are within 10 points; among the ${regs.length} with an official register, ${regNear.length}.`;
+}
+function cmpTip(el) {
+  const t = $("#cmp-tip");
+  if (!el) { t.hidden = true; return; }
+  const r = cmpRows().find((x) => x.iso === el.dataset.iso);
+  if (!r) return;
+  t.innerHTML = `<b class="t">${esc(r.name)}</b>` + row("Private primary students", `${pct(r.x, 1)} in ${r.xy}`) +
+    row("Non-state typed schools", pct(r.y, 1)) + row("Schools with a known type", fmt(r.k)) +
+    `<div class="note">${r.reg ? "Uses an official register." : "OpenStreetMap tags only."}${r.po ? " The register lists public schools only, so the map's share is too low." : ""} Click to open.</div>`;
+  t.hidden = false;
+  const box = $("#cmp-wrap").getBoundingClientRect(), c = el.getBoundingClientRect();
+  let x = c.right - box.left + 10, y = c.top - box.top - 10;
+  if (x + t.offsetWidth > box.width) x = c.left - box.left - t.offsetWidth - 10;
+  t.style.left = `${Math.max(0, x)}px`; t.style.top = `${Math.max(0, Math.min(y, box.height - t.offsetHeight))}px`;
 }
 
 /* ---------- search: countries and Natural Earth populated places ---------- */
@@ -519,24 +587,50 @@ function search(text) {
     if (n.startsWith(t) || a.startsWith(t)) out.push({ s: 1, kind: "city", name, a3, lon, lat });
     else if (t.length > 2 && (n.includes(t) || a.includes(t))) out.push({ s: 3, kind: "city", name, a3, lon, lat });
   }
-  return out.sort((a, b) => a.s - b.s).slice(0, 8);
+  out.sort((a, b) => a.s - b.s);
+  return [...out.slice(0, 8 - Math.min(4, schoolHits(t).length)), ...schoolHits(t)].slice(0, 8);
+}
+// From zoom 8 the school points are loaded for the area in view, so their names can be searched too.
+let hitCache = { t: null, hits: [] };
+function schoolHits(t) {
+  if (hitCache.t === t) return hitCache.hits;
+  const hits = [];
+  if (map && t.length >= 3 && map.getZoom() >= PTS_ZOOM && map.getSource("points")) {
+    const seen = new Set(), b = map.getBounds();
+    for (const f of map.querySourceFeatures("points", { sourceLayer: "schools" })) {
+      const p = f.properties, key = `${p.s || "osm"}:${p.id}`;
+      if (!p.nm || seen.has(key)) continue;
+      const [lon, lat] = f.geometry.coordinates;
+      if (!b.contains([lon, lat])) continue;
+      const n = norm(p.nm);
+      if (!n.includes(t)) continue;
+      seen.add(key);
+      hits.push({ s: n.startsWith(t) ? 0 : 1, kind: "school", name: p.nm, lon, lat, c: p.c });
+    }
+    hits.sort((a, b) => a.s - b.s || a.name.localeCompare(b.name));
+  }
+  hitCache = { t, hits: hits.slice(0, 4) };
+  return hitCache.hits;
 }
 function renderList() {
   q.setAttribute("aria-expanded", String(!list.hidden));
-  if (!results.length) { list.innerHTML = `<li class="empty" role="option" aria-disabled="true">No country or city matches</li>`; return; }
+  if (!results.length) {
+    const hint = map && map.getZoom() >= PTS_ZOOM ? "No country, city or school in view matches" : "No country or city matches. Zoom in to search school names";
+    list.innerHTML = `<li class="empty" role="option" aria-disabled="true">${hint}</li>`; return;
+  }
   list.innerHTML = results.map((r, i) => `<li role="option" id="q-opt-${i}" aria-selected="${i === active}" data-i="${i}">` +
-    `<span>${esc(r.name)}</span><span class="kind">${r.kind === "country" ? "Country" : esc(A3NAME[r.a3] || r.a3)}</span></li>`).join("");
+    `<span>${esc(r.name)}</span><span class="kind">${r.kind === "country" ? "Country" : r.kind === "school" ? `School, ${TYPE_LAB[r.c].toLowerCase()}` : esc(A3NAME[r.a3] || r.a3)}</span></li>`).join("");
   q.setAttribute("aria-activedescendant", active >= 0 ? `q-opt-${active}` : "");
 }
 function choose(r) {
   if (!r) return;
   q.value = r.name; list.hidden = true; q.setAttribute("aria-expanded", "false");
   if (r.kind === "country") { openCard(r.iso); zoomTo(r.iso); }
-  else map.flyTo({ center: [r.lon, r.lat], zoom: 11, duration: 1600 });
+  else map.flyTo({ center: [r.lon, r.lat], zoom: r.kind === "school" ? 15 : 11, duration: 1600 });
   if (narrow()) setSheet(false);
 }
 function wireSearch() {
-  q.addEventListener("input", () => { results = search(q.value); active = results.length ? 0 : -1; list.hidden = !q.value.trim(); renderList(); });
+  q.addEventListener("input", () => { hitCache.t = null; results = search(q.value); active = results.length ? 0 : -1; list.hidden = !q.value.trim(); renderList(); });
   q.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       if (list.hidden || !results.length) return;
@@ -592,6 +686,13 @@ function wire() {
   $("#pdef").addEventListener("change", (e) => { S.pdef = e.target.value; apply(); });
   $("#minknown").addEventListener("change", (e) => { S.minknown = +e.target.value; apply(); });
   $("#about-btn").addEventListener("click", () => $("#about").showModal());
+  $("#download-btn").addEventListener("click", () => { renderDownloads(); $("#download").showModal(); });
+  document.addEventListener("click", (e) => {   // links between dialogs
+    const b = e.target.closest("[data-open]"); if (!b) return;
+    b.closest("dialog")?.close();
+    if (b.dataset.open === "coverage") { renderCoverage(); renderCompare(); }
+    $(`#${b.dataset.open}`).showModal();
+  });
   $("#reset-btn").addEventListener("click", () => resetView(true));
   $("#sheet-toggle").addEventListener("click", () => setSheet($("#panel").classList.contains("collapsed")));
   $("#cities").addEventListener("click", (e) => {
@@ -604,7 +705,7 @@ function wire() {
     const z = e.target.closest("[data-zoom]"); if (z) zoomTo(z.dataset.zoom);
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape" || $("#about").open || $("#coverage").open || document.activeElement === q) return;
+    if (e.key !== "Escape" || $("#about").open || $("#coverage").open || $("#download").open || document.activeElement === q) return;
     if (tip.classList.contains("pinned")) hideTip(); else closeCard();
   });
   // List swatches take their colours from the map palette above.
@@ -616,6 +717,20 @@ function wire() {
   if (narrow()) setSheet(false);
   placeLegend();
   matchMedia("(max-width: 47.5rem)").addEventListener("change", placeLegend);
+}
+
+/* ---------- downloads ---------- */
+function renderDownloads() {
+  const box = $("#dl-files");
+  if (!DOWNLOADS) { box.innerHTML = `<p class="warn">The list of files could not be loaded. They are on the <a href="${REPO}/releases/tag/data-latest" target="_blank" rel="noopener">data-latest release</a>.</p>`; return; }
+  const d = DOWNLOADS, w = d.world_zip, pq = d.world_parquet;
+  box.innerHTML = `<ul class="dl-list">` +
+    `<li><a href="${esc(d.base_url + w.file)}" download>Every school, CSV in a zip</a> <span class="dl-meta">${fmt(w.n)} schools, ${mb(w.bytes)}</span></li>` +
+    `<li><a href="${esc(d.base_url + pq.file)}" download>Every school, Parquet</a> <span class="dl-meta">same rows, ${mb(pq.bytes)}, for R, Python, DuckDB or Stata 18</span></li></ul>` +
+    `<p class="note">Build ${esc(d.version)}. One file per country is on each country's card, and all ${Object.keys(d.countries).length} are on the <a href="${REPO}/releases/tag/data-latest" target="_blank" rel="noopener">data-latest release</a>. ` +
+    `${d.n_no_country ? `${fmt(d.n_no_country)} schools on small islands outside every country outline are in the world files only.` : ""}</p>`;
+  const cite = $("#dl-cite");
+  cite.textContent = `Rodriguez Ramirez, Rony Rodrigo Maximiliano (${d.version.slice(0, 4)}). World schools map: school locations and public or private status from OpenStreetMap and official registers. Data build ${d.version}. ${REPO}`;
 }
 
 /* ---------- About panel numbers come from the build, never typed in ---------- */
@@ -710,6 +825,7 @@ async function init() {
   const [style, meta, countries, places, coverage] = await Promise.all([
     baseStyle(), fetch("data/meta.json").then((r) => r.json()), fetch("data/countries.geojson").then((r) => r.json()),
     fetch("data/places.json").then((r) => r.json()), fetch("data/coverage.json").then((r) => r.json())]);
+  fetch("data/downloads.json").then((r) => (r.ok ? r.json() : null)).then((d) => { DOWNLOADS = d; if (selected) renderCard(selected); }).catch(() => {});
   META = meta; PLACES = places;
   meta.sources.filter((x) => x.kind === "register").forEach((x) => { SOURCES[x.source] = x; });
   COVERAGE = coverage.rows.map((r) => ({ ...r, pct: r.n ? r.known / r.n : null, src: r.reg ? r.reg.status : "unchecked" }));

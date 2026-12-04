@@ -40,20 +40,26 @@ A UIS "year" is the calendar year in which the school year ends.
 
 ## Using the map
 
-The page is set in Newsreader, an editorial serif with optical sizes, for everything read, and DM Mono for numbers,
-labels and controls. Both come from Google Fonts under the SIL Open Font Licence.
+The page is set in Source Sans 3 for text, controls and numbers (with tabular figures), and Source Serif 4 for the
+titles. Both come from Google Fonts under the SIL Open Font Licence.
 
 - Three views: **Schools** (dot map), **Enrolment** (UIS private share of enrolment by country) and **Tagged share**
   (private share, tag coverage and density of OpenStreetMap schools by grid square).
 - Search finds any country or one of the 7,342 Natural Earth populated places. Picking a country zooms to it and opens
-  its summary.
+  its summary. From zoom 8, where the school points are loaded, it also finds schools in view by name.
 - Clicking a country opens a summary card. It shows the UIS private share for each level with its year, a flag for
   any jump of 20 points or more, and the mapped OpenStreetMap schools by operator type with tag coverage and density.
-- Clicking a school (zoom 8 and closer) pins a tooltip with a link to the feature on openstreetmap.org.
+- Clicking a school (zoom 8 and closer) pins a tooltip with a link to the feature on openstreetmap.org, where anyone
+  can correct it, and a "report a problem" link that opens a GitHub issue with the school's record ID filled in.
+- Each country card links to that country's school list (a zip with a CSV, `sources.csv` and a README). "Download
+  data", at the foot of the sidebar, has the whole world as a zipped CSV and as Parquet, the licence terms and the
+  citation. The files are assets of the `data-latest` release; `pipeline/07_export.py` builds them.
 - The URL keeps the view, options, map position and open country, so a copied link reopens the same map.
 - "Coverage by country", at the foot of the sidebar, lists every country with its mapped schools, the share with a
   tagged type, the status of an official school register and the latest enrolment year. The register checks are in
-  `pipeline/sources/registry_status.csv`, explained in `pipeline/sources/AUDIT_2026-12.md`.
+  `pipeline/sources/registry_status.csv`, explained in `pipeline/sources/AUDIT_2026-12.md`. Below the table, a
+  chart sets each country's non-state share of typed schools on the map against its UIS private share of primary
+  enrolment (countries with at least 50 typed schools), to show where the map's types can be trusted.
 - The globe button under the zoom controls flies back to the world view. "Reset the map", at the foot of the
   sidebar, also restores every option and closes the country summary.
 - If the school tiles fail to load, most often because the local server has stopped, the page says so instead of
@@ -130,8 +136,13 @@ GitHub Pages hosts the site through `.github/workflows/pages.yml`, which deploys
 
 ```sh
 gh release upload data-latest site/data/schools_points.pmtiles --clobber
+gh release upload data-latest data/export/*.zip data/export/schools_world.parquet --clobber   # downloads
 git add -A && git commit -m "New data build" && git push   # or: gh workflow run pages.yml
 ```
+
+Each build that is meant to be cited also gets its own release, tagged `data-<build date>` (for example
+`data-2026-12-04`), holding the two world files. Those never change, so a citation of a build keeps working after
+`data-latest` moves on. `CITATION.cff` gives the reference.
 
 ## Pipeline
 
@@ -145,6 +156,7 @@ git add -A && git commit -m "New data build" && git push   # or: gh workflow run
 | `04b_points.py` | Every school as a point (category, name, raw `operator:type`, level, OSM ID) for zoom 8 and closer | `site/data/schools_points.pmtiles` (about 155 MB, git-ignored), `stats_points.json` |
 | `05_site.py` | Country GeoJSON (Natural Earth 1:50m) with Layer A values and OSM coverage, plus `meta.json` | `site/data/countries.geojson`, `site/data/meta.json`, `data/processed/summary.json` |
 | `06_checks.py` | Asserts that every count reconciles with the drop logs and the site data | (fails loudly) |
+| `07_export.py` | Downloadable school lists: one zip per country and one for the world (CSV, `sources.csv`, README), plus Parquet. Zips carry a fixed timestamp, so an unchanged build gives identical files | `data/export/*` (git-ignored; release assets), `site/data/downloads.json` |
 
 **Why QLever.** The public QLever endpoint for the full OSM planet (University of Freiburg, via osm2rdf) returns
 all 1.45 million `amenity=school` features, with server-side centroids for ways and relations, in about one minute.

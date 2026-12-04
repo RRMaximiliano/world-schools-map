@@ -22,8 +22,8 @@
       <p class="count"><span data-count="all"></span> schools, <span data-m="nregisters"></span> official registers</p>
     </header>
     <div class="search" role="search">
-      <label class="sr-only" for="q">Find a country or city</label>
-      <input id="q" type="search" placeholder="Find a country or city" autocomplete="off" spellcheck="false"
+      <label class="sr-only" for="q">Find a country, city or school (schools once zoomed in)</label>
+      <input id="q" type="search" placeholder="Find a country, city or school" autocomplete="off" spellcheck="false"
         role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
       <ul id="q-list" role="listbox" aria-label="Matching places" hidden></ul>
     </div>
@@ -131,6 +131,7 @@
       <p class="note">Click a country for its numbers.</p>
       <nav class="footer-links" aria-label="More">
         <button id="coverage-btn" class="link">Coverage by country</button>
+        <button id="download-btn" class="link">Download data</button>
         <button id="about-btn" class="link">About</button>
         <button id="reset-btn" class="link">Reset</button>
       </nav>
@@ -173,8 +174,32 @@
       <tbody></tbody>
     </table>
   </div>
+  <h3>How the map compares with enrolment</h3>
+  <p>Each dot is a country. Across, the share of primary students in private schools, as reported to UNESCO. Up, the share of the map's schools with a known type that are non-state. The two measure different things, since private schools are often smaller and the map counts every level, but a country far from the line usually has a coverage problem: a register of public schools only, or OpenStreetMap tags that favour one kind of school.</p>
+  <div class="cmp-key" aria-hidden="true"><span><i class="k-reg"></i>Official register</span><span><i class="k-osm"></i>OpenStreetMap tags only</span></div>
+  <div id="cmp-wrap">
+    <svg id="cmp-chart" viewBox="0 0 640 420" role="group" aria-label="Countries by private enrolment share and non-state share of schools on the map. The table above has the same countries."></svg>
+    <div id="cmp-tip" hidden></div>
+  </div>
+  <p class="note" id="cmp-sum"></p>
   <p class="note">Type known is the share of schools on the map whose operator is known, from an official register or an OpenStreetMap tag. Official register is the result of a check, in December 2026, of whether the country publishes an open school list with coordinates and public or private status. Enrolment year is the latest primary-level year reported to the UNESCO Institute for Statistics. Click a country to see it on the map.</p>
   <p class="note">The UNICEF and ITU Giga project holds about 2.2 million school locations in 54 countries, with a public or private field, but its data needs an approved access key and each government decides what is shared, so the map does not use it yet. The full check, with every source and licence, is in <a href="https://github.com/RRMaximiliano/world-schools-map/blob/main/pipeline/sources/AUDIT_2026-12.md" target="_blank" rel="noopener">AUDIT_2026-12.md</a>.</p>
+</dialog>
+
+<dialog id="download" aria-labelledby="download-h">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="download-h">Download the data</h2>
+  <p class="intro">Every school on the map, one row each, with its location, level, public or private status, and the source and licence of each record.</p>
+  <div id="dl-files"></div>
+  <h3>What is in each file</h3>
+  <p>Each zip holds the school list as a CSV, <code>sources.csv</code> with every source used in the file (publisher, link, licence, coverage) and a <code>README.txt</code> that defines every column. <code>record_source</code> says where a school's location comes from and <code>type_source</code> where its public or private status comes from: an official register, or OpenStreetMap.</p>
+  <h3>Licence</h3>
+  <p>Schools from OpenStreetMap are © OpenStreetMap contributors under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database Licence</a>. Because the files combine them with official registers, a database you publish from them must be shared under the same licence and credit OpenStreetMap contributors. Register records also keep their publishers' terms, given in <code>sources.csv</code>.</p>
+  <h3>Before you use it</h3>
+  <p>Coverage differs a lot between countries; check <button type="button" class="link" data-open="coverage">Coverage by country</button> first. Some registers list public schools only, which makes non-state shares too low, and a share of schools is not a share of students.</p>
+  <h3>How to cite</h3>
+  <p class="cite" id="dl-cite"></p>
+  <p class="note">Cite the build date, since the data change between builds. The repository's <a href="https://github.com/RRMaximiliano/world-schools-map/blob/main/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a> has the same reference for reference managers.</p>
 </dialog>
 
 <dialog id="about" aria-labelledby="about-h">

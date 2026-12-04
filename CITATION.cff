@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use these data, please cite the data build you used (the build date is in downloads.json and in each file's README.txt)."
+type: dataset
+title: "World schools map: school locations and public or private status from OpenStreetMap and official registers"
+authors:
+  - family-names: "Rodriguez Ramirez"
+    given-names: "Rony Rodrigo Maximiliano"
+repository-code: "https://github.com/RRMaximiliano/world-schools-map"
+url: "https://www.rrmaximiliano.com/world-schools-map/"
+license: ODbL-1.0
+version: "2026-12-04"
+date-released: "2026-12-04"
+keywords:
+  - schools
+  - education
+  - private schools
+  - OpenStreetMap
+  - school registers
+abstract: >-
+  Every school on the map, one row each: location, level, public or non-state management under the UIS/OECD
+  definition, and the source and licence of each record. Records come from official school registers where a country
+  publishes one, and from OpenStreetMap elsewhere. The code is MIT-licensed; the data combine OpenStreetMap (ODbL 1.0)
+  with registers under their publishers' terms, listed per file in sources.csv.

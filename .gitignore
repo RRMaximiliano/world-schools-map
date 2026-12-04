@@ -10,3 +10,5 @@ data/processed/schools.parquet
 # Individual school points (ODbL, ~80 MB); rebuilt by pipeline/04b_points.py
 site/data/schools_points.pmtiles
 data/processed/schools_osm.parquet
+# Downloadable school lists (ODbL and register terms); rebuilt by pipeline/07_export.py, published as Release assets
+data/export/

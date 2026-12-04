@@ -300,6 +300,25 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 
 ## Display
 
+- **Downloads (2026-12-04).** Every school on the map can be downloaded, by country or for the world, with the source
+  and licence of each record on its row and the sources used listed in each file. Because the files combine
+  OpenStreetMap with registers, they are distributed under the ODbL as a whole, and register rows keep their
+  publishers' terms; "Not stated" licences are flagged in the README as needing a check before reuse beyond research.
+  The 641 schools outside every country outline (OpenStreetMap schools on small islands) are in the world files only.
+  `type_source` is read from the markers that `03b_registers.py` writes into `mgmt_type_raw`, so it needs no change
+  to the combined table. Files are release assets, not part of the site, so the site stays small; a dated release per
+  cited build keeps citations stable.
+- **Map against enrolment (2026-12-04).** The coverage panel plots each country's non-state share of typed schools on
+  the map against its UIS private share of primary enrolment, for countries with at least 50 typed schools. It is a
+  diagnostic, not a validation: the two measure different things (schools against students, every level against
+  primary), so a country close to the line is consistent, not proven right, and one far from it usually has a
+  coverage problem. Dots are filled for countries with an official register and hollow for OpenStreetMap tags only,
+  in the text colour, so the map's type colours keep their meaning.
+- **School search (2026-12-04).** Search finds schools by name only among the points already loaded for the area in
+  view (zoom 8 and closer). A world-wide name index would add several hundred megabytes to the site.
+- **Reporting problems (2026-12-04).** A pinned school tooltip links to a pre-filled GitHub issue with the record ID.
+  OpenStreetMap schools also link to OpenStreetMap, where the fix belongs.
+
 - **Registers that type only one category (2026-12-04).** The Schools view colours a square by the most common known
   type, so where a register marks only one category and leaves the rest unknown, that category wins wherever it
   appears. Zambia's GRID3 layer types only its community schools, so much of Zambia shows green although most of its
