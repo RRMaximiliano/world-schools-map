@@ -43,13 +43,14 @@ META = {
     "licence": "CC BY 4.0 (Statistics Finland and OPH Vipunen)",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "reference_year": 2025,
-    "notes": ("2,501 comprehensive, special, upper-secondary (lukio) and combined schools in Finland from Statistics "
-              "Finland's 2025 WFS (ETRS-TM35FIN EPSG:3067 converted to WGS84), joined to Vipunen's basic-education "
-              "provider API for 2,135 schools. Stand-alone lukiot (329) and 37 unlinked schools lack a provider "
-              "record in Vipunen's basic-education API and remain management unknown."),
+    "notes": ("Comprehensive, special, upper-secondary (lukio) and combined schools from Statistics Finland's "
+              "2025 WFS (ETRS-TM35FIN EPSG:3067 converted to WGS84), joined to Vipunen's basic-education provider "
+              "API. Schools without a provider record remain management unknown. Åland has a separate map code "
+              "and its WFS points are handled by ax_stat."),
 }
 
 BBOX = (19.0, 32.0, 59.4, 70.2)   # Finland (lon_min, lon_max, lat_min, lat_max)
+ALAND_BBOX = (19.3, 21.25, 59.7, 60.55)  # Excludes the nearest mainland Finland school at Utö (21.37 E).
 LEVEL_BY_OLTYP = {"11": "multiple", "12": "unknown", "15": "secondary", "19": "multiple"}
 
 # Explicit set of state schools and public-university teacher-training schools in Vipunen.
@@ -132,6 +133,7 @@ def build(log: DropLog) -> dict:
 
     feats = json.loads((d / "statfi_oppilaitokset_2025.geojson").read_text(encoding="utf-8")).get("features", [])
     lon0, lon1, lat0, lat1 = BBOX
+    ax_west, ax_east, ax_south, ax_north = ALAND_BBOX
     rows = []
     for feat in sorted(feats, key=lambda f: str((f.get("properties") or {}).get("tunn") or "")):
         p = feat.get("properties") or {}
@@ -148,6 +150,9 @@ def build(log: DropLog) -> dict:
         lat = lon = None
         if ex is not None and ey is not None:
             lat, lon = tm35fin_to_latlon(float(ex), float(ey))
+            if ax_west <= lon <= ax_east and ax_south <= lat <= ax_north:
+                log.add(src, tunn, "register_out_of_scope", "Åland (separate register ax_stat)")
+                continue
             if not (lon0 <= lon <= lon1 and lat0 <= lat <= lat1):
                 log.add(src, tunn, "register_coordinates_outside_country", f"{lat},{lon}")
                 continue
