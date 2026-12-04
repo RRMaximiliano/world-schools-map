@@ -36,7 +36,7 @@ META = {
     "download_urls": [URL],
     "licence": "Not stated",
     "licence_url": None,
-    "reference_year": None,
+    "reference_year": "Undated",
     "coverage": "historical primary and secondary sites mapped by LGED, including madrasahs",
     "notes": ("Official GeoServer WFS layer lged:dpe. December 2026 snapshot of undated survey data; the "
               "portal's 2017 user guide documents the school layers. The institution field is a category, "
