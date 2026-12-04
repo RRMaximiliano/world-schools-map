@@ -1,0 +1,5 @@
+value,mgmt_type,group,note
+Munitsipaal,public,public,"Municipal public school in Estonia (EHIS)"
+Riigiomandus,public,public,"State-owned public school in Estonia (EHIS)"
+Avalik-õiguslik,public,public,"Public-law legal entity school in Estonia (EHIS)"
+Eraomand,private_government_dependent,private,"Private school in Estonia (erakool); licensed private general schools receive per-pupil state education grants and municipal operating grants under Erakooliseadus (classified as government-dependent private in OECD/UIS statistics)"
