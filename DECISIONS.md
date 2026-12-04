@@ -238,6 +238,11 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 
 ## Display
 
+- **Registers that type only one category (2026-12-04).** The Schools view colours a square by the most common known
+  type, so where a register marks only one category and leaves the rest unknown, that category wins wherever it
+  appears. Zambia's GRID3 layer types only its community schools, so much of Zambia shows green although most of its
+  schools are government schools of unknown type in that source. The country card gives the counts, including unknown.
+
 - **Dot drawing order (2026-12-03).** Large dots are drawn first and small dots on top, so a dense square never hides
   its neighbours. Before the change, India read as mostly private at world zoom although 4,295 of its 4,616 squares
   are mostly public.
