@@ -36,7 +36,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2025,
-    "coverage": "primary (Tiểu học) and upper-secondary (THPT) schools with coordinates in Hải Phòng (incl. merged Hải Dương)",
+    "coverage": "primary and upper secondary schools in Hải Phòng",
     "notes": ("Official 2025 open-data workbooks with MOET school codes, public/private codes (01 Công lập, "
               "09 Tư thục), dissolved flags and GPS coordinates; THCS workbooks on the portal have no "
               "coordinates. Multiple school-year rows per school are deduplicated to the latest year; "

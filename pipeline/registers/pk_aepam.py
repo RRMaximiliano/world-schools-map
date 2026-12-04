@@ -60,7 +60,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2016,
-    "coverage": "Punjab private and non-SED schools (2016), KP Newly Merged Districts public schools (2017), and Gilgit-Baltistan schools (2017)",
+    "coverage": "private schools in Punjab (2016), and schools in Khyber Pakhtunkhwa's merged districts and Gilgit-Baltistan (2017)",
     "notes": ("Official AEPAM/PIE ArcGIS FeatureServers linked from pie.gov.pk (hosted with UN WFP). "
               "Covers only the three non-overlapping layers omitted by pk_darbar: Punjab Private/Non-SED "
               "institutions (2016), Khyber Pakhtunkhwa Newly Merged Districts (formerly FATA, 2017), and "

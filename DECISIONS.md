@@ -56,6 +56,15 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 
 ## Scope and classification by country
 
+- **Pakistan private schools and Indonesia's outer islands (2026-12-03).** The Pakistan Institute of Education's maps
+  (with WFP) add Punjab's private and non-government schools (2016), Khyber Pakhtunkhwa's merged districts and
+  Gilgit-Baltistan (2017); none overlap the public-school register. 13,043 Punjab records that share exact coordinates
+  with two or more unrelated schools are dropped as placeholders; non-formal programmes are out of scope. Indonesia's
+  national mapping agency (BIG) base map adds 25,502 school points on the outer islands and its gazetteer 711 on Java,
+  each restricted to areas no other Indonesian register covers, so no school is counted twice; they have no management
+  field. Point registers of one country are never matched against each other, so every new register is restricted to
+  areas the others do not cover.
+
 - **DR Congo (2026-12-03).** The education ministry's public school map (DINACOPE) gives 62,822 school sites with
   public or private status in all 26 provinces; it replaces GRID3's five-province layer, which had no management field.
   Public covers conventionné schools (run by churches under agreement with the state), as the ministry's yearbook and

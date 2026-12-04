@@ -90,7 +90,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2016,
-    "coverage": "schools (incl. madrasahs) in BIG 1:25,000 RBI packets across Aceh, Riau, Jambi, Lampung, Bangka Belitung, Kalimantan (excl. Samarinda and Banjarmasin), Sulawesi and Papua",
+    "coverage": "schools on the national base map in Aceh, Riau, Jambi, Lampung, Bangka Belitung, Kalimantan, Sulawesi and Papua",
     "notes": ("Official 1:25,000 Rupabumi Indonesia topographic MapServers published openly by BIG. "
               "Keeps formal primary (SD/MI), lower secondary (SMP/MTs), upper secondary (SMA/SMK/MA) "
               "and special-education (SLB) school points; drops preschools, universities, offices and "

@@ -32,7 +32,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2025,
-    "coverage": "primary schools (SD) in Banjarmasin City, South Kalimantan",
+    "coverage": "primary schools in Banjarmasin",
     "notes": (f"Official GeoServer WFS layer {LAYER} on Geoportal Kota Banjarmasin "
               "(DINAS PENDIDIKAN KOTA BANJARMASIN TAHUN 2025). Supplies NPSN, Negeri/Swasta sector "
               "and WGS84 coordinates for primary schools only; no funding or activity field."),

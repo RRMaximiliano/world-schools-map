@@ -26,7 +26,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2026,
-    "coverage": "SEF private partner schools in seven Sindh districts (Badin, Dadu, Hyderabad, Jamshoro, Matiari, Sujawal, Thatta)",
+    "coverage": "Sindh Education Foundation partner schools in seven districts",
     "notes": ("KML export of the official Google My Maps layer embedded on sef.org.pk/school-data. "
               "Lists privately managed schools publicly funded by SEF (FAS, PSP, Microschool); does not "
               "overlap pk_darbar (public schools only). Adult/adolescent non-formal learning centres "

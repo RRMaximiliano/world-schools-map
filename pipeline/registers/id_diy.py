@@ -62,7 +62,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2025,
-    "coverage": "schools in Special Region of Yogyakarta (D.I. Yogyakarta), including madrasahs",
+    "coverage": "schools in Yogyakarta, including madrasahs",
     "notes": ("Published on Geoportal DIY's ArcGIS REST server (DIKPORA/DIY_34_DIKPORA_SEKOLAH_2025_PT). "
               "Includes primary, secondary, special-education schools and madrasahs (MI, MTs, MA) with NPSN, "
               "operating status (keaktifan) and Negeri/Swasta sector; private funding is not recorded."),

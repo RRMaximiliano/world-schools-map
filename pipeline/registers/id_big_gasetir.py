@@ -54,7 +54,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2023,
-    "coverage": "gazetteer school points (incl. madrasahs) on Java outside Jakarta, Central Java, DIY, Garut and East Java upper secondary",
+    "coverage": "gazetteer schools on Java outside the areas other registers cover",
     "notes": ("Official 2023 National Gazetteer (Gasetir RI) verified education points (STATUS='Terima'). "
               "Restricted strictly to Java outside DKI Jakarta, Central Java, D.I. Yogyakarta, Garut "
               "(all levels) and East Java upper secondary schools (id_jatim), and excluding outer islands "

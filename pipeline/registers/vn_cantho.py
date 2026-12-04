@@ -39,7 +39,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2026,
-    "coverage": "primary and secondary schools with coordinates in Cần Thơ City (incl. merged Hậu Giang and Sóc Trăng)",
+    "coverage": "primary and secondary schools in Cần Thơ",
     "notes": ("Official open-data workbooks for primary (Tiểu học), lower secondary (THCS) and upper "
               "secondary (THPT) schools with school codes, public/private status and GPS coordinates for "
               "roughly two-thirds of schools; records lacking usable coordinates are dropped."),
