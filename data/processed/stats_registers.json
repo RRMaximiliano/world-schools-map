@@ -48,6 +48,41 @@
       "n_osm_schools_in_country": 932,
       "n_osm_matched": 169
     },
+    "ao_med": {
+      "meta": {
+        "source": "ao_med",
+        "country_iso3": "AGO",
+        "name": "PN Escola Angola — Ensino e educação (MED / INE, October 2019)",
+        "publisher": "Ministério da Educação (MED) and INE Angola; spatially compiled by CIMA Foundation, hosted via Universidade de Cabo Verde ArcGIS",
+        "url": "https://services3.arcgis.com/pehVxMtgm2zkfRr1/arcgis/rest/services/PN_Escola_Angola/FeatureServer/0",
+        "download_urls": [
+          "https://services3.arcgis.com/pehVxMtgm2zkfRr1/arcgis/rest/services/PN_Escola_Angola/FeatureServer/0/query?where=1%3D1&outFields=FID%2CSistemas%2CTipo%2CNome&outSR=4326&orderByFields=FID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "https://services3.arcgis.com/pehVxMtgm2zkfRr1/arcgis/rest/services/PN_Escola_Angola/FeatureServer/0/query?where=1%3D1&outFields=FID%2CSistemas%2CTipo%2CNome&outSR=4326&orderByFields=FID&resultOffset=2000&resultRecordCount=2000&f=geojson",
+          "https://services3.arcgis.com/pehVxMtgm2zkfRr1/arcgis/rest/services/PN_Escola_Angola/FeatureServer/0/query?where=1%3D1&outFields=FID%2CSistemas%2CTipo%2CNome&outSR=4326&orderByFields=FID&resultOffset=4000&resultRecordCount=2000&f=geojson",
+          "https://services3.arcgis.com/pehVxMtgm2zkfRr1/arcgis/rest/services/PN_Escola_Angola/FeatureServer/0/query?where=1%3D1&outFields=FID%2CSistemas%2CTipo%2CNome&outSR=4326&orderByFields=FID&resultOffset=6000&resultRecordCount=2000&f=geojson",
+          "https://services3.arcgis.com/pehVxMtgm2zkfRr1/arcgis/rest/services/PN_Escola_Angola/FeatureServer/0/query?where=1%3D1&outFields=FID%2CSistemas%2CTipo%2CNome&outSR=4326&orderByFields=FID&resultOffset=8000&resultRecordCount=2000&f=geojson"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2019,
+        "coverage": "schools in the 2019 national inventory",
+        "notes": "Third-party copy: layer 0 of PN_Escola_Angola, compiled from MED and INE Angola Excel tables by CIMA Foundation (October 2019); layer 1 ('Escola OSM') is not used. No management field is recorded, so schools carry type unknown unless matched to an OpenStreetMap school with a type. Pre-primary (Centro Infantil), higher education (Universidade) and adult/non-formal training centres (Centro de Formação, which includes driving schools) are dropped."
+      },
+      "build": {
+        "n_schools": 9382,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 9382
+        },
+        "by_mgmt_type": {
+          "unknown": 9382
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 952,
+      "n_osm_matched": 457
+    },
     "ar_padron": {
       "meta": {
         "source": "ar_padron",
@@ -296,6 +331,47 @@
       "n_osm_ambiguous": 14,
       "n_osm_with_municipality": 2707
     },
+    "bd_banbeis": {
+      "meta": {
+        "source": "bd_banbeis",
+        "country_iso3": "BGD",
+        "name": "Institute Basic Information 2014 (type-only)",
+        "publisher": "Statistical Division, BANBEIS; Bangladesh Bureau of Statistics via UN OCHA for boundaries",
+        "url": "https://data.gov.bd/dataset/institute-basic-information",
+        "download_urls": [
+          "https://data.gov.bd/api/download/?id=5ebda774-9bc9-431a-8ef6-e72f80bc6045",
+          "https://data.humdata.org/dataset/401d3fae-4262-48c9-891f-461fd776d49b/resource/05d85fe2-40c0-4b57-b1b5-be9c36a592fb/download/bgd_admin_boundaries.shp.zip"
+        ],
+        "licence": "Institute register: Not stated; boundaries: CC BY 3.0 IGO",
+        "licence_url": "https://data.humdata.org/dataset/cod-ab-bgd",
+        "reference_year": 2014,
+        "kind": "type_only",
+        "coverage": "mostly secondary schools and madrasahs",
+        "notes": "THANA_ID uses the same district and upazila components as COD-AB v03; the upazila component is four digits in COD-AB and division codes can change. Urban thanas without COD-AB polygons are omitted. Unresolved management cannot supply a type. MPO participation alone does not document a school-wide public funding share."
+      },
+      "build": {
+        "n_schools": 28279,
+        "by_mgmt_type": {
+          "private_unspecified": 27159,
+          "public": 1120
+        },
+        "n_municipalities": 486
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 8428,
+      "n_osm_matched": 0,
+      "n_osm_typed": 1024,
+      "n_osm_typed_by_pass": {
+        "full": 1024
+      },
+      "n_osm_ambiguous": 30,
+      "n_osm_with_municipality": 8421,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 12,
+        "n_agree": 6,
+        "share_agree": 0.5
+      }
+    },
     "be_fwb": {
       "meta": {
         "source": "be_fwb",
@@ -376,6 +452,41 @@
         "n_agree": 158,
         "share_agree": 0.9634
       }
+    },
+    "bf_mena": {
+      "meta": {
+        "source": "bf_mena",
+        "country_iso3": "BFA",
+        "name": "Liste des écoles primaires publiques du Burkina Faso (2016-2017)",
+        "publisher": "Burkina Open Data Initiative / Ministère de l'Éducation Nationale via HDX; boundaries geoBoundaries",
+        "url": "https://data.humdata.org/dataset/liste-des-ecoles-primaires-publiques-en-2016-2017",
+        "download_urls": [
+          "https://data.humdata.org/dataset/ab714c13-4030-41de-acf2-fbb7766ae59e/resource/4efe955d-2ddc-4eee-b101-f1242dd6ab30/download/liste-des-ecoles-primaires-publiques-du-burkina-en-2016_2017.xlsx",
+          "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/BFA/ADM3/geoBoundaries-BFA-ADM3.geojson"
+        ],
+        "licence": "CC BY 4.0; boundaries Public Domain",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2017,
+        "kind": "type_only",
+        "coverage": "public primary schools (2016–17)",
+        "notes": "Official list of public primary schools by region, province and commune (11,101 rows; no coordinates; private and secondary schools absent). Joined type-only to Public Domain geoBoundaries ADM3 commune polygons."
+      },
+      "build": {
+        "n_schools": 10913,
+        "by_mgmt_type": {
+          "public": 10913
+        },
+        "n_municipalities": 343
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 5509,
+      "n_osm_matched": 0,
+      "n_osm_typed": 1,
+      "n_osm_typed_by_pass": {
+        "full": 1
+      },
+      "n_osm_ambiguous": 0,
+      "n_osm_with_municipality": 5486
     },
     "bg_mon": {
       "meta": {
@@ -703,6 +814,37 @@
         "share_agree": 0.9246
       }
     },
+    "cd_grid3": {
+      "meta": {
+        "source": "cd_grid3",
+        "country_iso3": "COD",
+        "name": "GRID3 COD - Schools v1.0",
+        "publisher": "CIESIN (Columbia University) and Ministère de la Santé Publique, Hygiène et Prévention, DRC (GRID3 via HDX)",
+        "url": "https://data.humdata.org/dataset/grid3-cod-schools-v1-0",
+        "download_urls": [
+          "https://data.humdata.org/dataset/31d386cc-2a4d-46e3-aa80-8b4949e35fac/resource/37814692-c453-48e7-b392-75ca7db4becf/download/grid3_cod_schools_v1_0.gpkg"
+        ],
+        "licence": "CC BY 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2021,
+        "coverage": "Haut-Katanga, Kasaï, Kasaï-Oriental, Kinshasa and Lomami",
+        "notes": "GRID3 field-collected operational school points (source='GRID3' for all records; not derived from OpenStreetMap) covering five DRC provinces. No management field is included, so schools carry type unknown unless matched to an OpenStreetMap school with a type. Pre-primary-only schools (Ecole Maternelle) are dropped."
+      },
+      "build": {
+        "n_schools": 11364,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 11364
+        },
+        "by_mgmt_type": {
+          "unknown": 11364
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 7333,
+      "n_osm_matched": 518
+    },
     "ch_cantons": {
       "meta": {
         "source": "ch_cantons",
@@ -791,6 +933,88 @@
         "n_osm_typed_and_matched": 144,
         "n_agree": 138,
         "share_agree": 0.9583
+      }
+    },
+    "cn_hangzhou": {
+      "meta": {
+        "source": "cn_hangzhou",
+        "country_iso3": "CHN",
+        "name": "杭州市小学和初中学校（校区）信息 (Hangzhou primary and junior secondary school campuses)",
+        "publisher": "Hangzhou Municipal Education Bureau, via the Zhejiang Public Data Open Platform (浙江省数据开放平台)",
+        "url": "https://data.zjzwfw.gov.cn/dopServer/#/dataCatalogDetail?id=i9ha_mKs%2B4aU_5OY4lxcBg%3D%3D",
+        "download_urls": [
+          "https://data.hangzhou.gov.cn/dop/upload/2701549/download.action"
+        ],
+        "licence": "浙江省数据开放平台数据开放授权许可使用协议 (free copying, publication and sharing with attribution to the platform and the download date)",
+        "licence_url": "https://data.zjzwfw.gov.cn/dopServer/#/dataCatalogDetail?id=i9ha_mKs%2B4aU_5OY4lxcBg%3D%3D",
+        "reference_year": 2026,
+        "coverage": "primary and lower secondary campuses in Hangzhou, except Yuhang and Linping",
+        "notes": "Source: 浙江省数据开放平台 (Hangzhou catalogue, updated 2026-07-21), downloaded 2026-12-03. The download link redirects to the Hangzhou portal's file store. Coordinates are GCJ-02 and converted to WGS84. 非民办 (not privately run) is coded public; 民办 is private_unspecified because funding is not recorded. Senior high schools are not in the list."
+      },
+      "build": {
+        "n_schools": 734,
+        "n_bad_coordinates": 4,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 704,
+          "private": 30
+        },
+        "by_mgmt_type": {
+          "public": 704,
+          "private_unspecified": 30
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 66839,
+      "n_osm_matched": 525,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 3,
+        "n_agree": 3,
+        "share_agree": 1.0
+      }
+    },
+    "cn_zhejiang": {
+      "meta": {
+        "source": "cn_zhejiang",
+        "kind": "type_only",
+        "country_iso3": "CHN",
+        "name": "学校基本信息 (Zhejiang school basic information), 2024",
+        "publisher": "Zhejiang Provincial Data Bureau, Zhejiang Public Data Open Platform (浙江省数据开放平台)",
+        "url": "https://data.zjzwfw.gov.cn/dopServer/#/datadetail?id=7nRF7FffQby50uLOGOJJoQ%3D%3D",
+        "download_urls": [
+          "https://data.zjzwfw.gov.cn/dopServer/dataCatalog/dataSetDetail/7nRF7FffQby50uLOGOJJoQ%3D%3D",
+          "https://data.zjzwfw.gov.cn/dopServer/storageFile/dataFileDownload/02a27aa7312849ffbdbda97a0848e819",
+          "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/CHN/ADM2/geoBoundaries-CHN-ADM2.geojson"
+        ],
+        "licence": "浙江省数据开放平台数据开放授权许可使用协议 (free copying, publication and sharing with attribution to the platform and the download date); geoBoundaries CHN ADM2: PDDL 1.0",
+        "licence_url": "https://data.zjzwfw.gov.cn/dopServer/#/datadetail?id=7nRF7FffQby50uLOGOJJoQ%3D%3D",
+        "reference_year": 2024,
+        "coverage": "Zhejiang province",
+        "notes": "Source: 浙江省数据开放平台, downloaded 2026-12-03. Undocumented endpoint: the current file link is read from POST https://data.zjzwfw.gov.cn/dopServer/dataCatalog/dataSetDetail/7nRF7FffQby50uLOGOJJoQ%3D%3D (dataDownloadList), the JSON behind the dataset page; one request. Every primary and secondary school in Zhejiang for 2024, without coordinates: it gives a type to OpenStreetMap schools whose prefecture-level city and name match uniquely. 民办 (privately run) schools are private_unspecified because the register does not say how they are funded."
+      },
+      "build": {
+        "n_schools": 5913,
+        "by_mgmt_type": {
+          "public": 5365,
+          "private_unspecified": 547,
+          "unknown": 1
+        },
+        "n_municipalities": 11
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 66314,
+      "n_osm_matched": 0,
+      "n_osm_typed": 1367,
+      "n_osm_typed_by_pass": {
+        "full": 594,
+        "loose": 773
+      },
+      "n_osm_ambiguous": 186,
+      "n_osm_with_municipality": 3283,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 5,
+        "n_agree": 5,
+        "share_agree": 1.0
       }
     },
     "co_dane": {
@@ -1467,6 +1691,49 @@
         "share_agree": 1.0
       }
     },
+    "gh_moe": {
+      "meta": {
+        "source": "gh_moe",
+        "country_iso3": "GHA",
+        "name": "Ghana Ministry of Education EMIS Schools Directory (PMDV Dashboard API)",
+        "publisher": "Ministry of Education, Ghana; boundaries OCHA COD-AB via HDX",
+        "url": "https://moedatadashboard.com/api_documentation",
+        "download_urls": [
+          "https://moedatadashboard.com/api/schools?limit=ALL",
+          "https://moedatadashboard.com/api/locations?source=D",
+          "https://data.humdata.org/dataset/dc4c17cf-59d9-478c-b2b7-acd889241194/resource/c8d647a7-f396-4108-9fe4-cf7b31731a73/download/gha_admin_boundaries.geojson.zip"
+        ],
+        "licence": "Not stated; boundaries CC BY-IGO",
+        "licence_url": null,
+        "reference_year": 2025,
+        "kind": "type_only",
+        "coverage": "schools in 260 of 261 districts",
+        "notes": "Documented public API (GET /api/schools?limit=ALL and GET /api/locations?source=D) of the Ghana Ministry of Education PMDV Dashboard. Has no coordinates (position is null across all MSRC records); joined type-only to OCHA COD-AB ADM2 districts. Pre-primary-only units (CRECHE_NURSERY / KINDERGATEN only) are dropped."
+      },
+      "build": {
+        "n_schools": 24569,
+        "by_mgmt_type": {
+          "public": 16881,
+          "private_independent": 7686,
+          "private_unspecified": 2
+        },
+        "n_municipalities": 259
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 4500,
+      "n_osm_matched": 0,
+      "n_osm_typed": 592,
+      "n_osm_typed_by_pass": {
+        "full": 592
+      },
+      "n_osm_ambiguous": 435,
+      "n_osm_with_municipality": 4497,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 238,
+        "n_agree": 235,
+        "share_agree": 0.9874
+      }
+    },
     "gr_mm": {
       "meta": {
         "source": "gr_mm",
@@ -1722,6 +1989,39 @@
         "share_agree": 1.0
       }
     },
+    "id_garut": {
+      "meta": {
+        "source": "id_garut",
+        "country_iso3": "IDN",
+        "name": "SADATA Peta Satuan Pendidikan",
+        "publisher": "Dinas Pendidikan Kabupaten Garut",
+        "url": "https://sadata-disdik.garutkab.go.id/peta",
+        "download_urls": [
+          "https://sadata-disdik.garutkab.go.id/peta/satuan.json"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2026,
+        "coverage": "primary and lower secondary schools in Garut Regency",
+        "notes": "Undocumented endpoint: https://sadata-disdik.garutkab.go.id/peta/satuan.json, the public map's school points, December 2026 snapshot. The map explicitly omits schools without coordinates and reports sector without a funding or school operating status field."
+      },
+      "build": {
+        "n_schools": 1946,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 1548,
+          "private": 398
+        },
+        "by_mgmt_type": {
+          "public": 1548,
+          "private_unspecified": 398
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 49076,
+      "n_osm_matched": 111
+    },
     "id_jakarta": {
       "meta": {
         "source": "id_jakarta",
@@ -1758,6 +2058,138 @@
         "n_osm_typed_and_matched": 2535,
         "n_agree": 2444,
         "share_agree": 0.9641
+      }
+    },
+    "id_jateng": {
+      "meta": {
+        "source": "id_jateng",
+        "country_iso3": "IDN",
+        "name": "SIPDP Peta Titik Lokasi Sekolah Jawa Tengah, 2026/27 semester 1",
+        "publisher": "Dinas Pendidikan Provinsi Jawa Tengah",
+        "url": "https://dikdaya.pdk.jatengprov.go.id/sipdp/sekolah",
+        "download_urls": [
+          "https://dikdaya.pdk.jatengprov.go.id/sipdp/peta-kordinat-sekolah?semester_id=20261&bentuk_pendidikan_id=5&status_sekolah_id=1",
+          "https://dikdaya.pdk.jatengprov.go.id/sipdp/peta-kordinat-sekolah?semester_id=20261&bentuk_pendidikan_id=5&status_sekolah_id=2",
+          "https://dikdaya.pdk.jatengprov.go.id/sipdp/peta-kordinat-sekolah?semester_id=20261&bentuk_pendidikan_id=6&status_sekolah_id=1",
+          "https://dikdaya.pdk.jatengprov.go.id/sipdp/peta-kordinat-sekolah?semester_id=20261&bentuk_pendidikan_id=6&status_sekolah_id=2",
+          "https://dikdaya.pdk.jatengprov.go.id/sipdp/peta-kordinat-sekolah?semester_id=20261&bentuk_pendidikan_id=9&status_sekolah_id=1",
+          "https://dikdaya.pdk.jatengprov.go.id/sipdp/peta-kordinat-sekolah?semester_id=20261&bentuk_pendidikan_id=9&status_sekolah_id=2",
+          "https://dikdaya.pdk.jatengprov.go.id/sipdp/peta-kordinat-sekolah?semester_id=20261&bentuk_pendidikan_id=10&status_sekolah_id=1",
+          "https://dikdaya.pdk.jatengprov.go.id/sipdp/peta-kordinat-sekolah?semester_id=20261&bentuk_pendidikan_id=10&status_sekolah_id=2",
+          "https://dikdaya.pdk.jatengprov.go.id/sipdp/peta-kordinat-sekolah?semester_id=20261&bentuk_pendidikan_id=13&status_sekolah_id=1",
+          "https://dikdaya.pdk.jatengprov.go.id/sipdp/peta-kordinat-sekolah?semester_id=20261&bentuk_pendidikan_id=13&status_sekolah_id=2",
+          "https://dikdaya.pdk.jatengprov.go.id/sipdp/peta-kordinat-sekolah?semester_id=20261&bentuk_pendidikan_id=15&status_sekolah_id=1",
+          "https://dikdaya.pdk.jatengprov.go.id/sipdp/peta-kordinat-sekolah?semester_id=20261&bentuk_pendidikan_id=15&status_sekolah_id=2",
+          "https://dikdaya.pdk.jatengprov.go.id/sipdp/peta-kordinat-sekolah?semester_id=20261&bentuk_pendidikan_id=16&status_sekolah_id=1",
+          "https://dikdaya.pdk.jatengprov.go.id/sipdp/peta-kordinat-sekolah?semester_id=20261&bentuk_pendidikan_id=16&status_sekolah_id=2",
+          "https://dikdaya.pdk.jatengprov.go.id/sipdp/peta-kordinat-sekolah?semester_id=20261&bentuk_pendidikan_id=29&status_sekolah_id=1",
+          "https://dikdaya.pdk.jatengprov.go.id/sipdp/peta-kordinat-sekolah?semester_id=20261&bentuk_pendidikan_id=29&status_sekolah_id=2",
+          "https://dikdaya.pdk.jatengprov.go.id/sipdp/peta-kordinat-sekolah?semester_id=20261&bentuk_pendidikan_id=55&status_sekolah_id=1",
+          "https://dikdaya.pdk.jatengprov.go.id/sipdp/peta-kordinat-sekolah?semester_id=20261&bentuk_pendidikan_id=55&status_sekolah_id=2"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2026,
+        "coverage": "schools in Central Java (madrasahs not included)",
+        "notes": "Undocumented endpoint: https://dikdaya.pdk.jatengprov.go.id/sipdp/peta-kordinat-sekolah, the public school map's semester, form and status filters at one-second intervals. Sector is the official Negeri or Swasta filter. No funding or activity field is supplied. Two exact coordinates shared by unrelated schools were excluded."
+      },
+      "build": {
+        "n_schools": 24376,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 19482,
+          "private": 4894
+        },
+        "by_mgmt_type": {
+          "public": 19482,
+          "private_unspecified": 4894
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 49076,
+      "n_osm_matched": 3338,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 808,
+        "n_agree": 783,
+        "share_agree": 0.9691
+      }
+    },
+    "id_jatim": {
+      "meta": {
+        "source": "id_jatim",
+        "country_iso3": "IDN",
+        "name": "Pendidikan_PT Jawa Timur, edition 1.0",
+        "publisher": "Dinas Pendidikan Provinsi Jawa Timur",
+        "url": "https://dapodikjatim.online/gis/",
+        "download_urls": [
+          "https://dapodikjatim.online/gis/data/pendidikan_PT.geojson"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2026,
+        "coverage": "upper secondary schools in East Java",
+        "notes": "The site (dapodikjatim.online, not a go.id domain) presents itself as the East Java education office's geoportal; spot checks agree with the national school directory. The geoportal's published September 2026 Dapodik layer identifies the provincial education department as publisher. Its metadata gives regional planning accuracy of 1:50,000 and excludes cadastral use. The layer supplies school management but no funding or operating status."
+      },
+      "build": {
+        "n_schools": 4082,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "private": 3291,
+          "public": 791
+        },
+        "by_mgmt_type": {
+          "private_unspecified": 3291,
+          "public": 791
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 49076,
+      "n_osm_matched": 1075,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 407,
+        "n_agree": 359,
+        "share_agree": 0.8821
+      }
+    },
+    "id_samarinda": {
+      "meta": {
+        "source": "id_samarinda",
+        "country_iso3": "IDN",
+        "name": "Sekolah SD and Sekolah SMP",
+        "publisher": "Dinas Pendidikan Kota Samarinda via Geoportal Pemerintah Kota Samarinda",
+        "url": "https://geoportal.samarindakota.go.id/satu-peta?service_id=116",
+        "download_urls": [
+          "https://geoserver-geoportal.samarindakota.go.id/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=SPASIAL_PLANNING_SMD%3ADISDIK_sekolah_sd&outputFormat=application%2Fjson&srsName=EPSG%3A4326",
+          "https://geoserver-geoportal.samarindakota.go.id/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=SPASIAL_PLANNING_SMD%3ADISDIK_sekolah_smp&outputFormat=application%2Fjson&srsName=EPSG%3A4326"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2026,
+        "coverage": "primary and lower secondary schools in Samarinda",
+        "notes": "Undocumented endpoint: https://geoserver-geoportal.samarindakota.go.id/geoserver/ows (WFS GetFeature for the public map layers SPASIAL_PLANNING_SMD:DISDIK_sekolah_sd and SPASIAL_PLANNING_SMD:DISDIK_sekolah_smp). The November 2026 layers give sector and geometry, without NPSN or funding information."
+      },
+      "build": {
+        "n_schools": 325,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 212,
+          "private": 113
+        },
+        "by_mgmt_type": {
+          "public": 212,
+          "private_unspecified": 113
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 49076,
+      "n_osm_matched": 228,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 168,
+        "n_agree": 164,
+        "share_agree": 0.9762
       }
     },
     "ie_de": {
@@ -2292,6 +2724,39 @@
         "share_agree": 1.0
       }
     },
+    "lr_unmeer": {
+      "meta": {
+        "source": "lr_unmeer",
+        "country_iso3": "LBR",
+        "name": "Liberia Schools (UNMEER Information Management / MoE-LISGIS, 2015)",
+        "publisher": "UNMEER / Liberia Ministry of Education and LISGIS (hosted on WHO/ER ArcGIS)",
+        "url": "https://services.arcgis.com/5T5nSi527N4F7luB/ArcGIS/rest/services/UNMEER_Liberia_IM_Schools_WebMappingApp/FeatureServer/0",
+        "download_urls": [
+          "https://services.arcgis.com/5T5nSi527N4F7luB/ArcGIS/rest/services/UNMEER_Liberia_IM_Schools_WebMappingApp/FeatureServer/0/query?where=1%3D1&outFields=OBJECTID%2CGlobalID%2CCOUNTY%2CDISTRICT%2CF_COD%2CF_NAM%2CLEVEL_&outSR=4326&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "https://services.arcgis.com/5T5nSi527N4F7luB/ArcGIS/rest/services/UNMEER_Liberia_IM_Schools_WebMappingApp/FeatureServer/0/query?where=1%3D1&outFields=OBJECTID%2CGlobalID%2CCOUNTY%2CDISTRICT%2CF_COD%2CF_NAM%2CLEVEL_&outSR=4326&orderByFields=OBJECTID&resultOffset=2000&resultRecordCount=2000&f=geojson",
+          "https://services.arcgis.com/5T5nSi527N4F7luB/ArcGIS/rest/services/UNMEER_Liberia_IM_Schools_WebMappingApp/FeatureServer/0/query?where=1%3D1&outFields=OBJECTID%2CGlobalID%2CCOUNTY%2CDISTRICT%2CF_COD%2CF_NAM%2CLEVEL_&outSR=4326&orderByFields=OBJECTID&resultOffset=4000&resultRecordCount=2000&f=geojson"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2015,
+        "coverage": "schools with distinct coordinates in the 2015 inventory",
+        "notes": "Historical UNMEER/MoE/LISGIS point inventory (not derived from OpenStreetMap). Has no structured management field (school names cannot be used to infer ownership), so all schools carry type unknown unless matched to OpenStreetMap. Standalone kindergarten/nursery/pre-primary units and exact coordinates shared by three or more differently named schools (settlement centroids) are dropped."
+      },
+      "build": {
+        "n_schools": 4425,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 4425
+        },
+        "by_mgmt_type": {
+          "unknown": 4425
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 858,
+      "n_osm_matched": 447
+    },
     "lt_vilnius": {
       "meta": {
         "source": "lt_vilnius",
@@ -2703,6 +3168,49 @@
         "share_agree": 0.6667
       }
     },
+    "mw_emis": {
+      "meta": {
+        "source": "mw_emis",
+        "country_iso3": "MWI",
+        "name": "Malawi Primary and Secondary Schools (EMIS spatial layers)",
+        "publisher": "Malawi Ministry of Lands (MWLANDS) / Ministry of Education EMIS",
+        "url": "https://services-eu1.arcgis.com/Xtp8ETf4fSR2xAnD/ArcGIS/rest/services/Map_of_Schools_WFL1/FeatureServer/2",
+        "download_urls": [
+          "https://services-eu1.arcgis.com/Xtp8ETf4fSR2xAnD/ArcGIS/rest/services/Map_of_Schools_WFL1/FeatureServer/2/query?where=1%3D1&outFields=FID%2CEMIS_Numbe%2CSch_Nam%2CPROPRIETOR&outSR=4326&orderByFields=FID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "https://services-eu1.arcgis.com/Xtp8ETf4fSR2xAnD/ArcGIS/rest/services/Map_of_Schools_WFL1/FeatureServer/2/query?where=1%3D1&outFields=FID%2CEMIS_Numbe%2CSch_Nam%2CPROPRIETOR&outSR=4326&orderByFields=FID&resultOffset=2000&resultRecordCount=2000&f=geojson",
+          "https://services-eu1.arcgis.com/Xtp8ETf4fSR2xAnD/ArcGIS/rest/services/Map_of_Schools_WFL1/FeatureServer/2/query?where=1%3D1&outFields=FID%2CEMIS_Numbe%2CSch_Nam%2CPROPRIETOR&outSR=4326&orderByFields=FID&resultOffset=4000&resultRecordCount=2000&f=geojson",
+          "https://services-eu1.arcgis.com/Xtp8ETf4fSR2xAnD/ArcGIS/rest/services/malawi_sec_shools_WFL1/FeatureServer/0/query?where=1%3D1&outFields=FID%2CEMIS_Numbe%2CSchool_Nam&outSR=4326&orderByFields=FID&resultOffset=0&resultRecordCount=2000&f=geojson"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2013,
+        "coverage": "schools in the ministry's mapped layers",
+        "notes": "Official Malawi Ministry of Lands ArcGIS layers derived from Ministry of Education EMIS school inventories (not derived from OpenStreetMap). Primary schools (5,982) carry PROPRIETOR (Public or Private); secondary schools (1,123, 2013 enrolment fields) have no proprietor column and carry type unknown unless matched to an OpenStreetMap school with a type."
+      },
+      "build": {
+        "n_schools": 7105,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 5667,
+          "unknown": 1123,
+          "private": 315
+        },
+        "by_mgmt_type": {
+          "public": 5667,
+          "unknown": 1123,
+          "private_unspecified": 315
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 992,
+      "n_osm_matched": 662,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 18,
+        "n_agree": 17,
+        "share_agree": 0.9444
+      }
+    },
     "mx_sep": {
       "meta": {
         "source": "mx_sep",
@@ -2872,6 +3380,47 @@
         "n_osm_typed_and_matched": 21,
         "n_agree": 20,
         "share_agree": 0.9524
+      }
+    },
+    "ne_men": {
+      "meta": {
+        "source": "ne_men",
+        "country_iso3": "NER",
+        "name": "Niger: Base de Données des Établissements Scolaires (2021-2022)",
+        "publisher": "Ministère de l'Éducation Nationale du Niger via OCHA HDX",
+        "url": "https://data.humdata.org/dataset/niger-base-de-donnees-des-etablissements-scolaires",
+        "download_urls": [
+          "https://data.humdata.org/dataset/e8dbdabf-ee26-498b-b408-65d0956a935b/resource/7680329f-7abf-462d-b349-61ffd81f1dac/download/ner_-liste_etablissements-du-niger.xlsx",
+          "https://data.humdata.org/dataset/c0e0998c-b45a-4aea-ac06-c1de1d94e596/resource/52a76bdf-7c22-43d4-9e2d-bad40351007c/download/ner_admin_boundaries.geojson.zip"
+        ],
+        "licence": "CC BY 4.0; boundaries CC BY-IGO",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2022,
+        "kind": "type_only",
+        "coverage": "primary schools",
+        "notes": "Third-party copy: OCHA HDX workbook of the Ministry's 2021-2022 primary school census (17,975 rows; Traditionnel, Medersa and Spécialisé) with Public, Privé and Communautaire status. Has no coordinates; joined type-only to OCHA COD-AB ADM3 commune polygons."
+      },
+      "build": {
+        "n_schools": 17252,
+        "by_mgmt_type": {
+          "public": 16730,
+          "private_unspecified": 522
+        },
+        "n_municipalities": 257
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 2493,
+      "n_osm_matched": 0,
+      "n_osm_typed": 201,
+      "n_osm_typed_by_pass": {
+        "full": 201
+      },
+      "n_osm_ambiguous": 53,
+      "n_osm_with_municipality": 2487,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 119,
+        "n_agree": 116,
+        "share_agree": 0.9748
       }
     },
     "ng_grid3": {
@@ -3073,6 +3622,47 @@
       "retrieved": "2026-12-04",
       "n_osm_schools_in_country": 4099,
       "n_osm_matched": 259
+    },
+    "ph_deped": {
+      "meta": {
+        "source": "ph_deped",
+        "country_iso3": "PHL",
+        "name": "PH Basic Education School Master List, SY 2020/21 (type-only)",
+        "publisher": "Department of Education via BetterGov and bendlikeabamboo; OCHA Philippines for boundaries",
+        "url": "https://data.bettergov.ph/datasets/41",
+        "download_urls": [
+          "https://www.kaggle.com/api/v1/datasets/download/bendlikeabamboo/philippines-deped-basic-education-master-list-2020",
+          "https://data.humdata.org/dataset/caf116df-f984-4deb-85ca-41b349d3f313/resource/3fa0dbcf-e07d-4506-9821-ba15baa6da07/download/phl_admin_boundaries.gdb.zip"
+        ],
+        "licence": "Master list: CC BY 4.0; boundaries: CC BY 3.0 IGO",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2020,
+        "kind": "type_only",
+        "coverage": "basic education schools",
+        "notes": "Third-party CSV copy of the official DepEd master list. Municipality names within each region link to OCHA COD-AB v03 using spelling aliases, DepEd division and the documented move of Cotabato City to BARMM. Manila's sub-city districts map to Manila. Private funding is unreported."
+      },
+      "build": {
+        "n_schools": 60733,
+        "by_mgmt_type": {
+          "public": 47542,
+          "private_unspecified": 13191
+        },
+        "n_municipalities": 1628
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 50093,
+      "n_osm_matched": 0,
+      "n_osm_typed": 29827,
+      "n_osm_typed_by_pass": {
+        "full": 29827
+      },
+      "n_osm_ambiguous": 8056,
+      "n_osm_with_municipality": 50076,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 28760,
+        "n_agree": 28746,
+        "share_agree": 0.9995
+      }
     },
     "pk_darbar": {
       "meta": {
@@ -3559,6 +4149,38 @@
         "share_agree": 0.9583
       }
     },
+    "sl_mbsse": {
+      "meta": {
+        "source": "sl_mbsse",
+        "country_iso3": "SLE",
+        "name": "Sierra Leone Education OS — 2024 Annual School Census locations",
+        "publisher": "Ministry of Basic and Senior Secondary Education (MBSSE), Sierra Leone (via Education OS)",
+        "url": "https://sl.education-os.org/",
+        "download_urls": [
+          "https://fabdata-pythondataapi.azurewebsites.net/api/v1/downloadranking?level=primary&weigthsStringEncoded=%257B%257D&numberSchools=20000&district=Nationwide&dataset=School_catchment_policy_2024.csv&rankingType=approvals&filtersStringEncoded=%257B%257D",
+          "https://fabdata-pythondataapi.azurewebsites.net/api/v1/downloadranking?level=jss&weigthsStringEncoded=%257B%257D&numberSchools=20000&district=Nationwide&dataset=School_catchment_policy_2024.csv&rankingType=approvals&filtersStringEncoded=%257B%257D",
+          "https://fabdata-pythondataapi.azurewebsites.net/api/v1/downloadranking?level=sss&weigthsStringEncoded=%257B%257D&numberSchools=20000&district=Nationwide&dataset=School_catchment_policy_2024.csv&rankingType=approvals&filtersStringEncoded=%257B%257D"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2024,
+        "notes": "Undocumented endpoint: https://fabdata-pythondataapi.azurewebsites.net/api/v1/downloadranking (3 GET requests, one per school level: primary, jss, sss; preprimary omitted), backing the public MBSSE Sierra Leone Education OS catchment map (dataset School_catchment_policy_2024.csv). Financial Support indicates public subsidy rather than managing body (mission and community schools may be supported), so all schools carry type unknown unless matched to OpenStreetMap."
+      },
+      "build": {
+        "n_schools": 10940,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 10940
+        },
+        "by_mgmt_type": {
+          "unknown": 10940
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 1953,
+      "n_osm_matched": 1587
+    },
     "ss_mest": {
       "meta": {
         "source": "ss_mest",
@@ -3725,6 +4347,74 @@
         "share_agree": 1.0
       }
     },
+    "tr_izmir": {
+      "meta": {
+        "source": "tr_izmir",
+        "country_iso3": "TUR",
+        "name": "Eğitim Kurumları",
+        "publisher": "İzmir Büyükşehir Belediyesi",
+        "url": "https://acikveri.bizizmir.com/tr/dataset/egitim-kurumlari",
+        "download_urls": [
+          "https://openapi.izmir.bel.tr/api/ibb/cbs/ilkokullar",
+          "https://openapi.izmir.bel.tr/api/ibb/cbs/ortaokullar",
+          "https://openapi.izmir.bel.tr/api/ibb/cbs/liseler",
+          "https://openapi.izmir.bel.tr/api/ibb/cbs/meslekliseleri",
+          "https://openapi.izmir.bel.tr/api/ibb/cbs/engelliokullari",
+          "https://openapi.izmir.bel.tr/api/ibb/cbs/kolejler",
+          "https://openapi.izmir.bel.tr/api/ibb/cbs/sanatokullari"
+        ],
+        "licence": "İzmir Metropolitan Municipality Open Data Licence (CC BY 4.0)",
+        "licence_url": "https://acikveri.bizizmir.com/tr/license",
+        "reference_year": 2026,
+        "coverage": "schools in İzmir province",
+        "notes": "The municipality's documented API gives school facilities with addresses and coordinates. Directory categories overlap and contain some non-school services. The API has no management or operating-status field."
+      },
+      "build": {
+        "n_schools": 1686,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 1686
+        },
+        "by_mgmt_type": {
+          "unknown": 1686
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 17409,
+      "n_osm_matched": 780
+    },
+    "tr_konya": {
+      "meta": {
+        "source": "tr_konya",
+        "country_iso3": "TUR",
+        "name": "Okullar (Konya school parcels)",
+        "publisher": "Konya Büyükşehir Belediyesi",
+        "url": "https://acikveri.konya.bel.tr/dataset/okullar",
+        "download_urls": [
+          "https://acikveri.konya.bel.tr/dataset/2a11cb48-68df-40d9-b31a-3b380d3900d9/resource/7dadb249-51ae-4c95-8061-0bfb491de5e0/download/17_202103_okullar.geojson"
+        ],
+        "licence": "CC BY 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2021,
+        "coverage": "schools in Konya province",
+        "notes": "Interior points of mapped school polygons. The municipality publishes school names and geometry without school management, activity or stable institution codes."
+      },
+      "build": {
+        "n_schools": 1538,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 1538
+        },
+        "by_mgmt_type": {
+          "unknown": 1538
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 17409,
+      "n_osm_matched": 469
+    },
     "tw_moe": {
       "meta": {
         "source": "tw_moe",
@@ -3835,18 +4525,61 @@
         "n_municipalities": 1499
       },
       "retrieved": "2026-12-04",
-      "n_osm_schools_in_country": 25642,
+      "n_osm_schools_in_country": 11573,
       "n_osm_matched": 0,
-      "n_osm_typed": 3824,
+      "n_osm_typed": 734,
       "n_osm_typed_by_pass": {
-        "full": 3824
+        "full": 734
       },
-      "n_osm_ambiguous": 581,
-      "n_osm_with_municipality": 24760,
+      "n_osm_ambiguous": 33,
+      "n_osm_with_municipality": 11185,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 1568,
-        "n_agree": 1516,
-        "share_agree": 0.9668
+        "n_osm_typed_and_matched": 264,
+        "n_agree": 238,
+        "share_agree": 0.9015
+      }
+    },
+    "ug_nsdi": {
+      "meta": {
+        "source": "ug_nsdi",
+        "country_iso3": "UGA",
+        "name": "Uganda Schools Primary, Secondary and Post-Primary Education (AFRICON EMIS 2004)",
+        "publisher": "Uganda National Planning Authority (NSDI Geoportal) / Ministry of Education and Sports (AFRICON EMIS)",
+        "url": "https://ugnsdigeoportal.com/sector/education/shapefiles",
+        "download_urls": [
+          "https://ugnsdigeoportal.com/shape_files/UgandaSchoolsPrimaryEducation29.zip",
+          "https://ugnsdigeoportal.com/shape_files/UgandaSchoolsSecondaryEducation28.zip",
+          "https://ugnsdigeoportal.com/shape_files/UgandaSchoolsPostPrimaryEducation27.zip"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2004,
+        "coverage": "schools in the 2004 national inventory",
+        "notes": "Official Uganda NSDI Geoportal shapefiles (Primary, Secondary and Post-Primary vocational/technical; Non-Formal, Other and Tertiary layers excluded). Shapefile geometries are in Arc 1960 / UTM zone 36N (EPSG:21096) and transformed to WGS 84 using the 3-parameter Uganda datum shift (dx=-160, dy=-6, dz=-302 m), matching recorded WGS 84 LON/LAT to 0.00 m. Closed, abandoned and unlocated schools are dropped. Complements the 2016 type-only ug_moes register."
+      },
+      "build": {
+        "n_schools": 20322,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 12123,
+          "private": 6388,
+          "community": 1694,
+          "unknown": 117
+        },
+        "by_mgmt_type": {
+          "public": 12123,
+          "private_unspecified": 8082,
+          "unknown": 117
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 25642,
+      "n_osm_matched": 14069,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 4625,
+        "n_agree": 4108,
+        "share_agree": 0.8882
       }
     },
     "us_nces": {
@@ -4086,44 +4819,81 @@
         "publisher": "Zambia Ministry of General Education, ZamStats and CIESIN / GRID3",
         "url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/ArcGIS/rest/services/ZMB_EPI_School/FeatureServer/6",
         "download_urls": [
-          "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/ArcGIS/rest/services/ZMB_EPI_School/FeatureServer/6/query?where=Type%3D%27School%27+AND+SubType%3D%27Community+School%27&outFields=OBJECTID%2CGlobalID%2CName%2CSubType%2CType%2CData_year&outSR=4326&orderByFields=OBJECTID&resultOffset=0&f=geojson"
+          "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/ArcGIS/rest/services/ZMB_EPI_School/FeatureServer/6/query?where=Type%3D%27School%27&outFields=OBJECTID%2CGlobalID%2CName%2CSubType%2CType%2CSource%2CData_year&outSR=4326&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=2000&f=geojson",
+          "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/ArcGIS/rest/services/ZMB_EPI_School/FeatureServer/6/query?where=Type%3D%27School%27&outFields=OBJECTID%2CGlobalID%2CName%2CSubType%2CType%2CSource%2CData_year&outSR=4326&orderByFields=OBJECTID&resultOffset=2000&resultRecordCount=2000&f=geojson",
+          "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/ArcGIS/rest/services/ZMB_EPI_School/FeatureServer/6/query?where=Type%3D%27School%27&outFields=OBJECTID%2CGlobalID%2CName%2CSubType%2CType%2CSource%2CData_year&outSR=4326&orderByFields=OBJECTID&resultOffset=4000&resultRecordCount=2000&f=geojson",
+          "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/ArcGIS/rest/services/ZMB_EPI_School/FeatureServer/6/query?where=Type%3D%27School%27&outFields=OBJECTID%2CGlobalID%2CName%2CSubType%2CType%2CSource%2CData_year&outSR=4326&orderByFields=OBJECTID&resultOffset=6000&resultRecordCount=2000&f=geojson"
         ],
         "licence": "CC BY 4.0",
         "licence_url": "https://creativecommons.org/licenses/by/4.0/",
         "reference_year": 2020,
-        "coverage": "community school subtype only",
-        "notes": "The source compiles government inventories, mostly from 2010 with some later collections. Only the explicit Community School subtype identifies a managing body. Zambia's Ministry recognizes community schools as a primary education provider."
+        "coverage": "schools in the GRID3 inventory (mainly 2010–2018)",
+        "notes": "Compiles ZamStats (2010), MoGE (prior to 2015) and MWDSEP (2017–2018) school inventories; not derived from OpenStreetMap. Pre-schools, nurseries and non-school affiliated infrastructure are dropped. Only the explicit Community School subtype identifies a managing body (mapped to private_unspecified / community); all other school subtypes carry type unknown."
       },
       "build": {
-        "n_schools": 1267,
+        "n_schools": 7033,
         "n_bad_coordinates": 0,
         "n_repeated_ids": 0,
         "by_group": {
+          "unknown": 5766,
           "community": 1267
         },
         "by_mgmt_type": {
+          "unknown": 5766,
           "private_unspecified": 1267
         }
       },
       "retrieved": "2026-12-04",
       "n_osm_schools_in_country": 4961,
-      "n_osm_matched": 224,
+      "n_osm_matched": 3055,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 26,
+        "n_osm_typed_and_matched": 25,
         "n_agree": 2,
-        "share_agree": 0.0769
+        "share_agree": 0.08
       }
+    },
+    "zw_mopse": {
+      "meta": {
+        "source": "zw_mopse",
+        "country_iso3": "ZWE",
+        "name": "Schools and their coordinates in Zimbabwe (2020)",
+        "publisher": "Zimbabwe Education Cluster / Ministry of Primary and Secondary Education via OCHA HDX",
+        "url": "https://data.humdata.org/dataset/zimbabwe-schools-in-zimbabwe",
+        "download_urls": [
+          "https://data.humdata.org/dataset/d51c8412-99bb-4935-a3b4-c2538db49f22/resource/7ce27863-30e6-4de5-ba24-388855f4364b/download/schoolsandtheircoordinates2020.xlsx"
+        ],
+        "licence": "CC BY 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2020,
+        "coverage": "schools with coordinates in the 2020 list",
+        "notes": "Third-party copy: OCHA HDX copy of the 2020 Zimbabwe school list with MoPSE school numbers and GPS coordinates. Grant_Class (P1-P3, S1-S3) describes capitation grant class and urban/rural setting rather than managing body, so all schools carry type unknown. Standalone ECD/pre-school/nursery centres listed under Primary and rows lacking coordinates (~1,900) are dropped."
+      },
+      "build": {
+        "n_schools": 7917,
+        "n_bad_coordinates": 1421,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 7917
+        },
+        "by_mgmt_type": {
+          "unknown": 7917
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 3462,
+      "n_osm_matched": 1392
     }
   },
   "n_osm": 1419681,
-  "n_osm_matched": 603141,
-  "n_osm_matched_tier2": 19929,
-  "n_register": 2591359,
-  "n_register_type_from_osm": 1329,
-  "n_osm_typed_by_type_only_register": 28073,
-  "n_osm_only_in_register_countries": 173145,
-  "n_combined": 3407899,
+  "n_osm_matched": 631630,
+  "n_osm_matched_tier2": 21739,
+  "n_register": 2703267,
+  "n_register_type_from_osm": 2139,
+  "n_osm_typed_by_type_only_register": 57995,
+  "n_osm_only_in_register_countries": 173511,
+  "n_combined": 3491318,
   "register_countries": [
+    "AGO",
     "ARE",
     "ARG",
     "ASM",
@@ -4136,6 +4906,8 @@
     "CAN",
     "CHE",
     "CHL",
+    "CHN",
+    "COD",
     "COL",
     "CRI",
     "CZE",
@@ -4164,6 +4936,7 @@
     "KOR",
     "KWT",
     "LBN",
+    "LBR",
     "LBY",
     "LKA",
     "LTU",
@@ -4172,6 +4945,7 @@
     "MNP",
     "MOZ",
     "MUS",
+    "MWI",
     "MYS",
     "NAM",
     "NGA",
@@ -4184,16 +4958,20 @@
     "PRI",
     "RWA",
     "SGP",
+    "SLE",
     "SLV",
     "SSD",
     "THA",
     "TUN",
+    "TUR",
+    "UGA",
     "URY",
     "USA",
     "VIR",
     "VUT",
     "WSM",
     "ZAF",
-    "ZMB"
+    "ZMB",
+    "ZWE"
   ]
 }
