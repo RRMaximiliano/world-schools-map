@@ -10,7 +10,8 @@ from registers import _gisco, raw_dir
 from registers._municipal import polygon_index
 from registers._point_rows import coordinate
 from registers.bg_mon import (
-    FILE_BOUNDS, FILE_MUNI, FILE_REG, LEVEL_BY_DETAIL, MUNI_OVERRIDE, URL_BOUNDS, URL_MUNI, URL_REG, _norm_bg,
+    FILE_BOUNDS, FILE_FTYPE, FILE_MUNI, FILE_REG, LEVEL_BY_DETAIL, MUNI_OVERRIDE, URL_BOUNDS, URL_FTYPE, URL_MUNI,
+    URL_REG, _norm_bg,
 )
 
 META = {
@@ -19,7 +20,7 @@ META = {
     "name": "Ministry school locations (Eurostat GISCO and active MON register)",
     "publisher": "Bulgarian Ministry of Education and Science via Eurostat GISCO",
     "url": _gisco.METADATA,
-    "download_urls": [_gisco.country_csv("BG", 2023), URL_REG, URL_MUNI, URL_BOUNDS],
+    "download_urls": [_gisco.country_csv("BG", 2023), URL_REG, URL_MUNI, URL_FTYPE, URL_BOUNDS],
     "licence": "Bulgarian public-sector reuse ordinance Art. 3(2); geoBoundaries Public Domain",
     "licence_url": "https://ruo.mon.bg/kyustendil/files/sites/13/2026/05/NaredbaPovtornoIzpolzvaneNaInformacia.pdf",
     "reference_year": 2019,
@@ -27,7 +28,7 @@ META = {
     "notes": ("Undocumented endpoint: public MON JSON POST /data/get/public-register and /data/get/municipality, "
               "as used by bg_mon. GISCO's 2019 data assign ISCED 1 to many kindergartens and secondary schools. "
               "Require an exact normalised name and municipality match to an active Ministry school and use the "
-              "Ministry's school type. GISCO leaves ownership blank."),
+              "Ministry's school type and ownership (financialSchoolType, through the bg_mon classes); GISCO leaves ownership blank."),
 }
 
 BBOX = (22.3, 28.7, 41.1, 44.3)
@@ -42,15 +43,18 @@ def fetch(refresh: bool) -> None:
                  data=json.dumps({"isRIActive": 1}), headers=headers)
     time.sleep(0.3)
     common.fetch(URL_MUNI, directory / FILE_MUNI, refresh=refresh, method="POST", data="{}", headers=headers)
+    common.fetch(URL_FTYPE, directory / FILE_FTYPE, refresh=refresh, method="POST", data="{}", headers=headers)
     common.fetch(URL_BOUNDS, directory / FILE_BOUNDS, refresh=refresh)
 
 
-def _level_lookup():
+def _lookup():
+    """Level and ownership for a GISCO row from the one active Ministry school with its name and municipality."""
     directory = raw_dir(META)
     boundaries = json.loads((directory / FILE_BOUNDS).read_text(encoding="utf-8"))
     tree, names = polygon_index(boundaries["features"], "shapeName")
     towns = json.loads((directory / FILE_MUNI).read_text(encoding="utf-8"))["data"]
     municipalities = {int(town["code"]): _norm_bg(town["label"]) for town in towns}
+    ftypes = {int(x["code"]): x["label"] for x in json.loads((directory / FILE_FTYPE).read_text(encoding="utf-8"))["data"]}
     institutions = json.loads((directory / FILE_REG).read_text(encoding="utf-8"))["data"]["publicInstitutions"]
     schools = {}
     for school in institutions:
@@ -62,20 +66,30 @@ def _level_lookup():
         area = municipalities.get(municipality)
         if area:
             key = (_norm_bg(school["name"]), MUNI_OVERRIDE.get(area, area))
-            schools[key] = None if key in schools else LEVEL_BY_DETAIL[kind]
+            ftype = school.get("financialSchoolType")
+            owner = f"{ftype}|{ftypes.get(ftype, '')}" if ftype is not None else ""
+            schools[key] = None if key in schools else (LEVEL_BY_DETAIL[kind], owner)
 
-    def levels_for(row):
+    def match(row):
         lon, lat = coordinate(row["lon"]), coordinate(row["lat"])
         if lon is None or lat is None:
-            return ()
+            return None
         indices = tree.query(shapely.Point(lon, lat), predicate="intersects")
         if len(indices) == 1:
-            key = (_norm_bg(row["name"]), _norm_bg(names[indices[0]]))
-            return SCHOOL_LEVELS.get(schools.get(key), ())
-        return ()
+            return schools.get((_norm_bg(row["name"]), _norm_bg(names[indices[0]])))
+        return None
 
-    return levels_for
+    def levels_for(row):
+        hit = match(row)
+        return SCHOOL_LEVELS.get(hit[0], ()) if hit else ()
+
+    def management(row, raw):
+        hit = match(row)
+        return hit[1] if hit else raw
+
+    return levels_for, management
 
 
 def build(log: DropLog) -> dict:
-    return _gisco.build(META, BBOX, log, levels_for=_level_lookup())
+    levels_for, management = _lookup()
+    return _gisco.build(META, BBOX, log, levels_for=levels_for, management=management)

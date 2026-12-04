@@ -6,7 +6,7 @@ ENG|Foundation special school,public,public,England LA-maintained foundation spe
 ENG|Voluntary controlled school,public,public,England LA-maintained voluntary controlled school
 ENG|Pupil referral unit,public,public,England LA-maintained pupil referral unit
 ENG|Voluntary aided school,public,public,England LA-maintained voluntary aided school without recorded religious character
-ENG|Voluntary aided school|religious,public,religious,England LA-maintained voluntary aided school with recorded religious character or diocese
+ENG|Voluntary aided school|religious,public,public,England LA-maintained voluntary aided school with recorded religious character or diocese; public, so group public (as Ireland's church-patroned schools)
 ENG|Academy converter,private_government_dependent,private,England state-funded academy run by an academy trust
 ENG|Academy converter|religious,private_government_dependent,religious,England state-funded academy with religious character or diocese
 ENG|Academy sponsor led,private_government_dependent,private,England state-funded sponsor-led academy run by an academy trust
@@ -52,11 +52,11 @@ WLS|Foundation,public,public,Wales LA-maintained foundation school
 WLS|Not Applicable,public,public,Wales LA-maintained special school (governance listed as Not Applicable)
 WLS|PRU,public,public,Wales LA-maintained pupil referral unit
 WLS|Voluntary aided,public,public,Wales LA-maintained voluntary aided school without recorded religious character
-WLS|Voluntary aided|religious,public,religious,Wales LA-maintained voluntary aided school with recorded religious character
+WLS|Voluntary aided|religious,public,public,Wales LA-maintained voluntary aided school with recorded religious character
 WLS|Independent,private_independent,private,Wales independent fee-paying school
 NIR|Controlled,public,public,Northern Ireland Education Authority controlled school
 NIR|Controlled Integrated,public,public,Northern Ireland Education Authority controlled integrated school
-NIR|Roman Catholic Maintained,public,religious,Northern Ireland Catholic maintained grant-aided school
+NIR|Roman Catholic Maintained,public,public,Northern Ireland Catholic maintained grant-aided school
 NIR|Other Maintained,public,public,Northern Ireland other maintained school (mainly Irish-medium)
 NIR|Grant Maintained Integrated,public,public,Northern Ireland grant-maintained integrated school
 NIR|Voluntary|grammar,private_government_dependent,private,Northern Ireland voluntary grammar school (state grant-aided, independent board of governors)

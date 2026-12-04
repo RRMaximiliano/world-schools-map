@@ -130,7 +130,11 @@ def build(log: DropLog) -> dict:
             log.add(source, record_id, "register_coordinates_outside_country", f"Outside DIY: {lat},{lon}")
             continue
         raw = (a.get("status_s_1") or "").strip().upper()
-        category = crosswalk.get(raw)
+        # A private madrasah (MI, MTs, MA) or Christian school (SMPTK, SMTK) is run by a religious foundation: the
+        # crosswalk keys these as STATUS|FORM, falling back to the status alone.
+        category = crosswalk.get(f"{raw}|{form}") or crosswalk.get(raw)
+        if f"{raw}|{form}" in crosswalk:
+            raw = f"{raw}|{form}"
         if category is None:
             unmapped[raw] += 1
             category = {"mgmt_type": "unknown", "group": "unknown"}

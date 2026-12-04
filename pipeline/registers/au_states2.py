@@ -58,6 +58,7 @@ FILES = {"nsw_master_2026.csv": NSW_URL, "sa_sites_2026.zip": SA_URL, "wa_school
 META = {
     "source": "au_states2",
     "country_iso3": "AUS",
+    "public_only": True,   # lists public schools only, or mostly (see DECISIONS.md)
     "name": "School locations of New South Wales, South Australia, Western Australia, the ACT and the Northern Territory",
     "publisher": "Education departments of NSW, SA, WA, the ACT and the NT",
     "url": "https://data.gov.au/data/dataset/western-australian-schools-lists",

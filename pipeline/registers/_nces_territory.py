@@ -20,6 +20,7 @@ def meta(source: str, iso3: str, place: str) -> dict:
     return {
         "source": source,
         "country_iso3": iso3,
+        "public_only": True,   # EDGE lists public schools only
         "name": f"NCES EDGE public school locations 2024-25 ({place})",
         "publisher": "National Center for Education Statistics (NCES), U.S. Department of Education",
         "url": "https://nces.ed.gov/programs/edge/Geographic/SchoolLocations",

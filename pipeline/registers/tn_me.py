@@ -13,6 +13,7 @@ CA = "http://crt.sectigo.com/SectigoPublicServerAuthenticationCADVR36.crt"
 META = {
     "source": "tn_me",
     "country_iso3": "TUN",
+    "public_only": True,   # lists public schools only, or mostly (see DECISIONS.md)
     "name": "Les établissements scolaires publics",
     "publisher": "Ministère de l’Éducation, Tunisie",
     "url": "https://catalog.data.gov.tn/fr/dataset/etablissement-scolaire-public",

@@ -80,6 +80,7 @@ FILES = {
 META = {
     "source": "ch_cantons",
     "country_iso3": "CHE",
+    "public_only": True,   # lists public schools only, or mostly (see DECISIONS.md)
     "name": "Cantonal open school registers (BE, BL, BS, GE, JU, ZH)",
     "publisher": "Cantonal geoportal and open-data offices via opendata.swiss (BE, BL, BS, GE, JU, ZH / Stadt Zürich)",
     "url": "https://opendata.swiss/",

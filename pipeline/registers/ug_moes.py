@@ -13,6 +13,7 @@ BOUNDARIES = "administrative-boundaries/sub-counties.geojson"
 META = {
     "source": "ug_moes",
     "country_iso3": "UGA",
+    "public_only": True,   # lists public schools only, or mostly (see DECISIONS.md)
     "name": "Government primary and secondary schools in Uganda",
     "publisher": "Uganda Ministry of Education and Sports via Uganda Open Data",
     "url": "https://opendata.ssmusoke.dev/public/datasets/schools",

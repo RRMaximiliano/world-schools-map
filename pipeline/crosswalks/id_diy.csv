@@ -1,3 +1,8 @@
 value,mgmt_type,group,note
 NEGERI,public,public,State school (publicly operated under regional or central government)
 SWASTA,private_unspecified,private,Private school (yayasan or other private operator; no funding split)
+SWASTA|MI,private_unspecified,religious,"Private Islamic primary school (madrasah ibtidaiyah), run by a religious foundation"
+SWASTA|MTs,private_unspecified,religious,"Private Islamic lower secondary school (madrasah tsanawiyah), run by a religious foundation"
+SWASTA|MA,private_unspecified,religious,"Private Islamic upper secondary school (madrasah aliyah), run by a religious foundation"
+SWASTA|SMPTK,private_unspecified,religious,"Private Christian theological lower secondary school, run by a religious foundation"
+SWASTA|SMTK,private_unspecified,religious,"Private Christian theological upper secondary school, run by a religious foundation"

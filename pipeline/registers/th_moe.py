@@ -28,6 +28,7 @@ URLS = {
 META = {
     "source": "th_moe",
     "country_iso3": "THA",
+    "public_only": True,   # lists public schools only, or mostly (see DECISIONS.md)
     "name": "Educational institutions by affiliation, GD Catalog 2023 snapshot",
     "publisher": "Ministry of Education, Office of the Permanent Secretary, via GD Catalog",
     "url": "https://gdcatalog.go.th/dataset/gdpublish-dataset-15_37",

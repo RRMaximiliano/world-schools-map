@@ -41,6 +41,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2024,
+    "coverage": "schools in the 2024 census with distinct coordinates",
     "notes": ("Undocumented endpoint: https://fabdata-pythondataapi.azurewebsites.net/api/v1/downloadranking "
               "(3 GET requests, one per school level: primary, jss, sss; preprimary omitted), backing the "
               "public MBSSE Sierra Leone Education OS catchment map (dataset School_catchment_policy_2024.csv). "

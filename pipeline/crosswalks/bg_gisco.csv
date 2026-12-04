@@ -1,2 +1,7 @@
 value,mgmt_type,group,note
-,unknown,unknown,This GISCO release does not supply public_private
+,unknown,unknown,No ownership: the school matched no active Ministry school
+"1|Държавно",public,public,"State public school under the Ministry of Education and Science or another ministry (ЗПУО чл. 35)"
+"2|Общинско",public,public,"Municipal public school in Bulgaria (ЗПУО чл. 35)"
+"3|Частно",private_unspecified,private,"Private school in Bulgaria (ЗПУО чл. 36); private schools may opt into state per-pupil delegated-budget funding, funding share not in register"
+"11|Духовно",private_unspecified,religious,"Religious / spiritual school in Bulgaria (Духовно училище)"
+"12|По силата на международен договор",private_independent,private,"International school operating under a bilateral treaty in Sofia (Lycée français, Anglo-American School, Deutsche Schule; fee-paying)"

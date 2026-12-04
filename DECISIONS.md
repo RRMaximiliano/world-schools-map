@@ -20,7 +20,7 @@ OpenStreetMap school that matches no register school stays on the map and is lab
 schools the register lacks (the US private-school survey misses schools, for example); many are kindergartens,
 colleges or closed schools that OpenStreetMap tags as schools: in the US, 21,877 of 54,386 lay more than about 1 km
 from any register school. The page has a switch to hide them, which shrinks dot sizes accordingly. In countries whose
-register covers only some regions (Spain) they are not labelled, because the register's absence there means nothing.
+register covers only some regions (Spain) they are not labelled, because the register's absence there means nothing. (Spain is now covered by regional, national type-only and Eurostat registers together; it is still treated as partial, because no single register covers it.) Updated 2026-12-04: a school that a type-only register typed is no longer labelled OpenStreetMap only.
 
 **Register without a type for a school (2026-12-03).** Where a register has no management type for a school (German
 Länder without an ownership field) and the matched OpenStreetMap school has one, the register record keeps the
@@ -56,6 +56,32 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 
 ## Scope and classification by country
 
+- **Independent review and fixes (2026-12-04).** A second model (Gemini) reviewed every crosswalk and decision. Changed:
+  (1) England's voluntary aided and Wales's voluntary aided schools and Northern Ireland's Catholic maintained schools
+  were public with group religious, so they counted as both public and religious (2,536 schools, and the UK country
+  card summed to 108%); they are now group public, as Ireland's church-patroned schools are, and the counts of
+  private, religious and community schools now include only non-state schools, with a build check that the counts add
+  up. (2) Zambia's community subtype is now unknown: typing only community schools made Zambia read as 84% non-state
+  against 3.2% in UIS, and the rules now forbid typing one category while the rest are unknown. (3) Rwanda's
+  government-aided church schools and Vanuatu's church education authorities are now public, as their UIS shares imply
+  (7.1% and 5.0% private at primary), the same rule as Hong Kong and Singapore. (4) Yogyakarta's private madrasahs and
+  Christian schools are now in the religious group, as madrasahs are in India and Bangladesh. (5) OpenStreetMap schools
+  typed by a type-only register are no longer labelled OpenStreetMap only. (6) Brazil's point register (81% of schools)
+  and Sierra Leone's are marked as partial coverage. (7) Bulgaria's and Croatia's Eurostat points now carry the
+  ministry's ownership (they had none, which kept the type-only registers from typing them). (8) Registers that list
+  only public schools carry a public_only flag, and the country card and Tagged share tooltip warn that the non-state
+  share there is too low. (9) Pakistan's placeholder rule counts differently named schools, not rows (13,024 dropped
+  instead of 13,043); the public register has only 247 schools on shared points, so the asymmetry is negligible.
+  Left as they are, with the reason: the UIS-consistent classes (church-run state schools public in Ireland, Kenya,
+  DR Congo, Hong Kong and Singapore, but government-dependent private in the Netherlands, Belgium and Mauritius)
+  follow what each country reports and are compared within a country against the Enrolment view; US and Alberta
+  charter schools are public and England's academies government-dependent private for the same reason; Bolivia's
+  register folds convenio (church-run, state-funded) schools into its fiscal sector, so they show as public; Spanish
+  regions tag Catholic concertados as religious only where their register says so; the US public-school file has no
+  grade field, so public pre-kindergarten and adult units cannot be removed. Licences stated as not stated are official
+  data used with attribution, as the rules allow; the third-party copies (Base dos Dados for Brazil, India Data Portal,
+  Data Darbar, jedeschule.de) are named as such in SOURCES.md.
+
 - **Eurostat GISCO education points (2026-12-04).** Eurostat's education dataset republishes national school lists
   with coordinates. It defers to each national provider's terms, so a country is used only where those terms are
   open or the data is public-sector information with no conditions under national reuse law (Bulgaria, Latvia, Malta,
@@ -70,7 +96,7 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 - **Retried sources (2026-12-04).** Tanzania's ministry (PO-RALG) workbooks give 28,181 mainland schools with
   ownership; 20 records sharing coordinates across different wards are dropped. Romania is type-only by SIRUTA
   municipality from the ministry's school network as republished by Eurostat (GISCO) under Romania's open government
-  licence; its coordinates are not used. Wuhan's 2025 directories are type-only. The Pacific Community's school file
+  licence; its coordinates are not used. (Superseded later the same day: ro_gisco_points uses the same release's coordinates as a point register; see the Eurostat entry.) Wuhan's 2025 directories are type-only. The Pacific Community's school file
   (ODC Attribution, from national EMIS data) answers the pipeline with an anti-bot challenge, so the eleven Pacific
   states it covers stay unadded; Macao's map needs prior authorization to redistribute.
 
@@ -163,7 +189,7 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
   surveys; records sharing exact coordinates across different schools (South Sudan) or marked unreliable (Libya) are
   dropped, and Libya's transposed latitude and longitude columns are corrected after checking named schools. Somalia's
   partner file is not used: schools labelled Baidoa lie near Mogadishu. Mozambique's official layer distinguishes
-  public, private and community schools; Zambia's GRID3 layer identifies only community schools, so only those are
+  public, private and community schools; Zambia's GRID3 layer identifies only community schools, so only those are (superseded twice: all GRID3 points were added on 2026-12-03, and on 2026-12-04 the community subtype was set to unknown; see the review entry)
   used. Namibia's sector counts match the ministry's 2023 census totals. Mauritius: Roman Catholic aided primary
   schools are government-dependent and religious. Morocco, Mali and Uganda are type-only by commune or sub-county.
   Tunisia lists public schools only.
@@ -197,11 +223,11 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
   the rules class community-run schools as non-state, so the register's community subtype stays community. Change:
   `pipeline/crosswalks/zm_grid3.csv`.
 
-- **Europe (2026-12-03).** France: overseas collectivities with their own country codes are dropped; schools under
+- **Europe (2026-12-03).** France: overseas collectivities with their own country codes are dropped; (they now come from the French directory under their own codes; see 'Every country checked') schools under
   contract are government-dependent private, outside contract independent. United Kingdom: academies and free schools
   are government-dependent private, maintained schools public (voluntary aided with a religious character in the
   religious group), independent schools independent; Northern Ireland's file dates from 2016. Netherlands: bijzonder
-  (special) schools are government-dependent private, as Dutch statistics report them. Belgium: only the French-speaking
+  (special) schools are government-dependent private, as Dutch statistics report them. Belgium: only the French-speaking (superseded: Flanders and the German-speaking Community were added later)
   community publishes an open file, so it is partial coverage. Sweden: type-only, because the register's bulk API has
   no coordinates. Greece: fetched over plain HTTP because the HTTPS endpoint needs legacy TLS renegotiation.
 - **Guatemala (2026-12-03).** The 2022 workbook has coordinates almost only for public schools (13,548 of 13,904 kept
@@ -250,16 +276,16 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 
 - **Licences (2026-12-03).** Open licences and official data with no stated licence are used, with attribution.
   Non-commercial or no-derivatives licences, and data behind a login, key or agreement, are not.
-- **Undocumented public endpoints (2026-12-03).** Allowed when they need no login, the build sends at most a few hundred
+- **Undocumented public endpoints (2026-12-03).** Allowed when they need no login, the build sends at most a few hundred (raised on 2026-12-03 to about 1,000 for a government's own public map, spaced at least 2 seconds apart and cached; see 'Locations without a management field, and request limits')
   requests with pauses, and nothing gets around a block or limit. Each use is named in the module's META notes,
   starting "Undocumented endpoint:", and so appears in SOURCES.md.
-- **Indonesia (2026-12-03).** Not added: the open Dapodik API answers the pipeline's HTTP client with 403 while
+- **Indonesia (2026-12-03).** Not added: (Superseded: the national API is still not used, but regional and national mapping-agency registers now cover much of Indonesia; see 'Pakistan private schools and Indonesia's outer islands'.) the open Dapodik API answers the pipeline's HTTP client with 403 while
   another client gets through, which is a filter on clients; the rules do not allow getting around it.
 - **Restrictive terms (2026-12-03).** Not used: Dubai's KHDA school data (terms restrict alteration), Senegal's ANSD
   layer (no derivatives), Turkey's school finder (all rights reserved), Iraq's EMIS (release by request only) and
   ACARA's national Australian file (redistribution restricted).
 - **Panama and Cantabria (2026-12-03).** Excluded: non-commercial licences.
-- **Thailand (2026-12-03).** Not used: the 2025 ministry file could not be reached, and the 2023 copy leaves out all
+- **Thailand (2026-12-03).** Not used: (Superseded on 2026-12-03: used as a public-only, partial register; see 'Registers that list only public schools'.) the 2025 ministry file could not be reached, and the 2023 copy leaves out all
   private, Buddhist and Bangkok schools, which would misrepresent the country.
 - **Giga (2026-12-03).** Not used: its data need an approved key and each government sets its own terms.
 

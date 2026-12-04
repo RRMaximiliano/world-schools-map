@@ -18,6 +18,7 @@ FILENAME = "KPM_2020.xlsx"
 META = {
     "source": "my_kpm",
     "country_iso3": "MYS",
+    "public_only": True,   # lists public schools only, or mostly (see DECISIONS.md)
     "name": "Senarai Sekolah Rendah dan Menengah, Januari 2020",
     "publisher": "Kementerian Pendidikan Malaysia (KPM)",
     "url": "https://www.moe.gov.my/sekolah-menengah-kebangsaan-harian",

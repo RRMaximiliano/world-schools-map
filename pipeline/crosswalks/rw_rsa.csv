@@ -1,23 +1,23 @@
 value,mgmt_type,group,note
 |,unknown,unknown,Sector missing
 |catholic,unknown,unknown,Sector missing
-governement-aided|Catholic,private_government_dependent,religious,Religious proprietor
-governement-aided|EAR,private_government_dependent,religious,Religious proprietor
-governement-aided|Goverment,unknown,unknown,Government proprietor conflicts with aided sector
-governement-aided|Leta,unknown,unknown,Government proprietor conflicts with aided sector
-governement-aided|catholic,private_government_dependent,religious,Religious proprietor
-governement-aided|goverment,unknown,unknown,Government proprietor conflicts with aided sector
-government-aided|,private_government_dependent,private,No named religious or community proprietor
-government-aided|ADEPR,private_government_dependent,religious,Religious proprietor
-government-aided|AEBR,private_government_dependent,religious,Religious proprietor
-government-aided|Catholic,private_government_dependent,religious,Religious proprietor
-government-aided|EAR,private_government_dependent,religious,Religious proprietor
-government-aided|EML,private_government_dependent,religious,Religious proprietor
-government-aided|EPR,private_government_dependent,religious,Religious proprietor
-government-aided|GoR,unknown,unknown,Government proprietor conflicts with aided sector
-government-aided|Islam,private_government_dependent,religious,Religious proprietor
-government-aided|Parents,private_government_dependent,community,Parents listed as proprietor
-government-aided|SDA,private_government_dependent,religious,Religious proprietor
+governement-aided|Catholic,public,public,Government-aided (proprietor: Catholic); Rwanda reports aided schools as public (UIS private primary share 7.1%)
+governement-aided|EAR,public,public,Government-aided (proprietor: EAR); Rwanda reports aided schools as public (UIS private primary share 7.1%)
+governement-aided|Goverment,public,public,Government-aided (proprietor: Goverment); Rwanda reports aided schools as public (UIS private primary share 7.1%)
+governement-aided|Leta,public,public,Government-aided (proprietor: Leta); Rwanda reports aided schools as public (UIS private primary share 7.1%)
+governement-aided|catholic,public,public,Government-aided (proprietor: catholic); Rwanda reports aided schools as public (UIS private primary share 7.1%)
+governement-aided|goverment,public,public,Government-aided (proprietor: goverment); Rwanda reports aided schools as public (UIS private primary share 7.1%)
+government-aided|,public,public,Government-aided (proprietor: none); Rwanda reports aided schools as public (UIS private primary share 7.1%)
+government-aided|ADEPR,public,public,Government-aided (proprietor: ADEPR); Rwanda reports aided schools as public (UIS private primary share 7.1%)
+government-aided|AEBR,public,public,Government-aided (proprietor: AEBR); Rwanda reports aided schools as public (UIS private primary share 7.1%)
+government-aided|Catholic,public,public,Government-aided (proprietor: Catholic); Rwanda reports aided schools as public (UIS private primary share 7.1%)
+government-aided|EAR,public,public,Government-aided (proprietor: EAR); Rwanda reports aided schools as public (UIS private primary share 7.1%)
+government-aided|EML,public,public,Government-aided (proprietor: EML); Rwanda reports aided schools as public (UIS private primary share 7.1%)
+government-aided|EPR,public,public,Government-aided (proprietor: EPR); Rwanda reports aided schools as public (UIS private primary share 7.1%)
+government-aided|GoR,public,public,Government-aided (proprietor: GoR); Rwanda reports aided schools as public (UIS private primary share 7.1%)
+government-aided|Islam,public,public,Government-aided (proprietor: Islam); Rwanda reports aided schools as public (UIS private primary share 7.1%)
+government-aided|Parents,public,public,Government-aided (proprietor: Parents); Rwanda reports aided schools as public (UIS private primary share 7.1%)
+government-aided|SDA,public,public,Government-aided (proprietor: SDA); Rwanda reports aided schools as public (UIS private primary share 7.1%)
 private|,private_independent,private,No named religious or community proprietor
 private|AEBR,private_independent,religious,Religious proprietor
 private|Catholic,private_independent,religious,Religious proprietor

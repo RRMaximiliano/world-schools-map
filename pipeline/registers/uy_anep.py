@@ -43,6 +43,7 @@ URLS = {f: f"{BASE}{path}/download/{f}" for f, path in FILES.items()}
 META = {
     "source": "uy_anep",
     "country_iso3": "URY",
+    "public_only": True,   # lists public schools only, or mostly (see DECISIONS.md)
     "name": "ANEP centros y oferta educativa 2026 (DGEIP, DGES, DGETP)",
     "publisher": "Administración Nacional de Educación Pública (ANEP), Uruguay",
     "url": "https://catalogodatos.gub.uy/organization/anep",

@@ -1,4 +1,4 @@
-# Schools on the map
+# World schools map
 
 Live site: https://www.rrmaximiliano.com/world-schools-map/
 
@@ -19,19 +19,20 @@ The two layers measure different things. The page labels each one, so neither ca
 | Layer | Estimand | Unit | Source |
 |---|---|---|---|
 | **A. Students, by country** | Share of enrolled **students** attending private institutions, by level (pre-primary, primary, secondary), in each country's **latest reported year** | Country or territory | UNESCO Institute for Statistics (UIS) `ETOIP.02.PR`, `ETOIP.1.PR`, `ETOIP.2T3.PR` |
-| **B. Mapped schools, gridded** | Among **mapped schools whose operator type is tagged**, the share run by a non-state operator; plus tag coverage (share tagged) and density (schools per 1,000 km²) | 1° squares (zoom 0–3), 0.25° squares (zoom 4+) | OpenStreetMap `amenity=school` via QLever |
+| **B. Mapped schools, gridded** | Among **schools on the map whose operator type is known**, the share run by a non-state operator; plus type coverage (share known) and density (schools per 1,000 km²) | 1° squares (zoom 0–3), 0.25° squares (zoom 4+) | OpenStreetMap `amenity=school` via QLever, combined with official school registers (see below) |
 
 **Schools dot map (the opening view).** Modelled on the places-of-worship figure in Tristan Hotham's *Faith on the
-map*. Each dot is a 0.25° square with at least one mapped school. It is coloured by the most common *tagged* operator
-type among its schools: public, private, religious, or community/NGO, with ties going to the earlier type in that
-order. It is sized by the number of mapped schools. Grey dots are squares where no school has an `operator:type` tag;
-that is 52,511 of 76,722 squares. Buttons show one type at a time, sized by that type's count. From zoom 8, all
-1,419,681 schools are drawn individually. Hovering shows the name, the raw tag and the level, and clicking opens the
-feature on openstreetmap.org. Below zoom 5 the background is plain land and sea; the street map takes over from zoom 5.
+map*. Each dot is a 0.25° square with at least one school on the map. It is coloured by the most common *known*
+operator type among its schools (from an official register or an OpenStreetMap tag): public, private, religious, or
+community/NGO, with ties going to the earlier type in that order. It is sized by the number of schools. Grey dots are
+squares where no school has a known type. Buttons show one type at a time, sized by that type's count. From zoom 8,
+every school is drawn individually (3,654,831 in all). Hovering shows the name, the raw type and the level;
+clicking an OpenStreetMap school opens it on openstreetmap.org. Below zoom 5 the background is plain land and sea; the street map takes over from zoom 5.
 The dots show where schools are mapped and tagged, not shares.
 
-Layer A is a share of students. Layer B is a share of mapped and tagged schools. Private schools are often
-smaller than public ones, so the two would differ even if OpenStreetMap were complete, and it is far from complete.
+Layer A is a share of students. Layer B is a share of schools on the map with a known type. Private schools are often
+smaller than public ones, so the two would differ even with complete data, and the map is not complete: where a
+country's official register lists only public schools, Layer B understates the non-state share, and the page says so.
 
 **Years.** Layer A takes each country's latest year, so the map mixes years, and it says so. Every tooltip shows
 the year. A "Year of data" view colours countries by year, and an "Oldest year shown" filter greys out stale values.
@@ -73,11 +74,13 @@ The target classification is the UIS/OECD one, based on who controls and manages
 | `unknown` | Type not recorded, or recorded ambiguously. Never imputed. |
 
 - **Layer A** cannot make the split, because UIS publishes the private total. It therefore combines both kinds of private.
-- **Layer B** classifies with [`pipeline/crosswalks/osm_operator_type.csv`](pipeline/crosswalks/osm_operator_type.csv).
+- **Layer B** classifies official register schools with each register's crosswalk in `pipeline/crosswalks/`, and
+  OpenStreetMap schools with [`pipeline/crosswalks/osm_operator_type.csv`](pipeline/crosswalks/osm_operator_type.csv).
   That file maps 109 normalised `operator:type` values to `mgmt_type`, with a finer `osm_group` (public, private,
   religious, community, ngo_nonprofit). A note column explains each non-obvious row. The split is possible only for
-  India's `private_aided` (government-dependent) and `private_unaided`/`un_recognised` (independent): 409 schools.
-  Everything else private is `private_unspecified`. The map offers two definitions of private:
+  India's `private_aided` (government-dependent) and `private_unaided`/`un_recognised` (independent) among OpenStreetMap
+  tags; many official registers make it (Chile, Spain, the UK, Australia, Sweden and others). Everything else private is
+  `private_unspecified`. The map offers two definitions of private:
   - all non-state operators (the default, consistent with UIS);
   - `operator:type=private` only.
 - Rows marked `OPEN QUESTION` in the crosswalk are judgement calls for the project owner: US charter schools →

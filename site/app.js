@@ -282,6 +282,10 @@ function cellTip(p) {
     : `<p class="warn">No school here has an operator type tag.</p>`;
   return h;
 }
+// A country whose official list covers public schools only: register schools are all public, so the non-state share of
+// typed schools on the map is too low.
+const PUBLIC_ONLY_NOTE = "This country's official school list covers public schools only (or mostly), so the non-state share on the map is too low. The enrolment figures are the better guide.";
+const publicOnly = (iso) => !!(COVBYISO[iso] && COVBYISO[iso].reg && COVBYISO[iso].reg.public_only);
 function bTip(p) {
   const k = p.known, n = p.n, g = (key) => p[key] || 0;
   let h = `<b class="t">${esc(NAMES[p.iso] || "Square")}</b><div class="note">${p.res === "1" ? "1°" : "0.25°"} square ${cellName(p)}</div>` +
@@ -297,6 +301,7 @@ function bTip(p) {
   }
   if (k === 0) h += `<p class="warn">No mapped school here has an operator type.</p>`;
   else if (k / n < 0.25) h += `<p class="warn">Most schools here have no known operator type, so the share describes the few that do.</p>`;
+  if (k > 0 && publicOnly(p.iso)) h += `<p class="warn">${PUBLIC_ONLY_NOTE}</p>`;
   return h;
 }
 const LV = { pre_primary: "pre-primary", primary: "primary", secondary: "secondary", multiple: "several levels" };
@@ -378,7 +383,8 @@ function renderCard(iso) {
       parts.map(([i, c]) => `<div class="kv"><span><i class="sw" style="background:${TYPE_COL[i]}"></i>${TYPE_LAB[i]}</span><span>${fmt(c)} (${pct(100 * c / n, 0)})</span></div>`).join("") +
       `<div class="kv"><span>Per 100,000 people</span><span>${p.osm_per100k != null ? p.osm_per100k.toFixed(1) : "no data"}</span></div>` +
       (k ? `<div class="kv"><span>Non-state share of typed schools</span><span>${pct(100 * (p.osm_priv || 0) / k, 0)}</span></div>` : "") +
-      (k / n < 0.25 ? `<p class="warn">Only ${pct(100 * k / n, 0)} of schools here have a known type, so type shares describe a small and possibly selective sample.</p>` : "");
+      (k / n < 0.25 ? `<p class="warn">Only ${pct(100 * k / n, 0)} of schools here have a known type, so type shares describe a small and possibly selective sample.</p>` : "") +
+      (publicOnly(iso) ? `<p class="warn">${PUBLIC_ONLY_NOTE}</p>` : "");
   }
   card.innerHTML = `<div class="card-head"><div><h2 id="card-title">${esc(p.name)}</h2></div>` +
     `<button class="close" type="button" aria-label="Close the country summary">×</button></div>` +

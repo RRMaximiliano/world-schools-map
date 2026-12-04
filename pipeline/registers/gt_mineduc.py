@@ -15,6 +15,7 @@ URL = ("https://datosabiertos.mineduc.gob.gt/dataset/6daf991d-59fc-4f2c-a64c-357
 META = {
     "source": "gt_mineduc",
     "country_iso3": "GTM",
+    "public_only": True,   # lists public schools only, or mostly (see DECISIONS.md)
     "name": "Información de Establecimientos Educativos con Ubicación (2022)",
     "publisher": "Ministerio de Educación, Guatemala",
     "url": "https://datosabiertos.mineduc.gob.gt/dataset/informacion-de-establecimientos-educativos-del-2013-al-2022",

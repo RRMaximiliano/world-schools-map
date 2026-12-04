@@ -46,6 +46,8 @@ def coverage(recs, vals, osm, pop, integrated: dict) -> dict:
                     "licence": uniq(m["licence"] for m in metas), "sources": [m["source"] for m in metas]}
         if not points:
             reg[iso]["type_only"] = True
+        if any(m.get("public_only") for m in metas):   # lists public schools only: the non-state share is understated
+            reg[iso]["public_only"] = True
         if points and all(m.get("coverage") for m in points):   # registers that cover only part of the country
             reg[iso]["coverage"] = uniq(m["coverage"] for m in points)
     names = {}
@@ -97,7 +99,7 @@ def source_list(sr: dict) -> list[dict]:
                     "retrieved": v.get("retrieved", ""), "rows": v["build"]["n_schools"], "notes": m.get("notes", ""),
                     "osm_matched": v["n_osm_matched"], "osm_in_country": v["n_osm_schools_in_country"],
                     "agreement": ag.get("share_agree"), "agreement_n": ag.get("n_osm_typed_and_matched"),
-                    "coverage": m.get("coverage"), "type_only": m.get("kind") == "type_only",
+                    "coverage": m.get("coverage"), "type_only": m.get("kind") == "type_only", "public_only": bool(m.get("public_only")),
                     "osm_typed": v.get("n_osm_typed"), "osm_ambiguous": v.get("n_osm_ambiguous")})
     return out
 

@@ -29,6 +29,7 @@ POINT_URLS = {
 META = {
     "source": "lk_nsdi",
     "country_iso3": "LKA",
+    "public_only": True,   # lists public schools only, or mostly (see DECISIONS.md)
     "name": "2024 Government School Census and NSDI Educational Institutions",
     "publisher": "Sri Lanka Ministry of Education and Sri Lanka National Spatial Data Infrastructure",
     "url": "https://dmb.moe.gov.lk/showStat2024.php",

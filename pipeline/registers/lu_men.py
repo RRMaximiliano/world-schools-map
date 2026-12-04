@@ -45,6 +45,7 @@ META = {
     "source": "lu_men",
     "kind": "type_only",
     "country_iso3": "LUX",
+    "public_only": True,   # lists public schools only, or mostly (see DECISIONS.md)
     "name": "Adresses des bâtiments scolaires — Écoles fondamentales (type-only)",
     "publisher": "Ministère de l'Éducation nationale, de l'Enfance et de la Jeunesse (via data.public.lu); boundaries: geoBoundaries (CC0 1.0)",
     "url": "https://data.public.lu/fr/datasets/adresses-des-batiments-scolaires-2021/",

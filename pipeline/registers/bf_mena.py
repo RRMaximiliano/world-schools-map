@@ -28,6 +28,7 @@ GEOJSON = "geoBoundaries-BFA-ADM3.geojson"
 META = {
     "source": "bf_mena",
     "country_iso3": "BFA",
+    "public_only": True,   # lists public schools only, or mostly (see DECISIONS.md)
     "name": "Liste des écoles primaires publiques du Burkina Faso (2016-2017)",
     "publisher": "Burkina Open Data Initiative / Ministère de l'Éducation Nationale via HDX; boundaries geoBoundaries",
     "url": "https://data.humdata.org/dataset/liste-des-ecoles-primaires-publiques-en-2016-2017",

@@ -52,6 +52,10 @@ def main() -> None:
     for res, rr in g["resolutions"].items():
         assert rr["n_schools"] == r["n_combined"], f"grid {res} total differs"
     ok.append("grid totals equal the combined school count at both resolutions")
+    bad = duckdb.sql(f"""SELECT iso FROM read_csv('{PROCESSED / 'osm_by_country.csv'}')
+        WHERE pub + priv <> known OR privn + rel + com <> priv""").fetchall()
+    assert not bad, f"type counts do not add up for {bad[:10]}"
+    ok.append("type counts add up in every country: public + non-state = known, private + religious + community = non-state")
     pts = read_json(PROCESSED / "stats_points.json")
     assert pts["n_points"] == r["n_combined"], "point tiles do not hold every school"
     ok.append(f"point tiles hold all {pts['n_points']:,} schools")

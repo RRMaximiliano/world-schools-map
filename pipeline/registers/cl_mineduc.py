@@ -7,8 +7,8 @@ spaces; the layout calls them "solo referencial" (approximate).
 Scope. The directory lists every establishment ever given an RBD; ESTADO_ESTAB = 1 (funcionando) are kept and
 2 (en receso), 3 (cerrado), 4 (autorizado sin matrícula) are dropped as inactive. ENS_01..ENS_11 list the teaching
 codes (Anexo II) with at least one student enrolled on 30 April: an establishment whose only code is 10 (Educación
-Parvularia) is pre-primary only and dropped. Functioning establishments with no enrolment have no teaching codes,
-so their level cannot be read; they are kept with level unknown and flagged (register_no_enrolment_flag).
+Parvularia) is pre-primary only and dropped. Functioning establishments with no teaching codes that report no
+enrolment this year are dropped (register_no_enrolment); any with enrolment are kept with level unknown and flagged.
 
 Level from the teaching codes: 110-199 (básica, regular and adult) -> primary, 310-999 (media, all tracks) ->
 secondary, both -> multiple, otherwise (special education 2xx only, or no codes) unknown. Básica covers grades 1-8,
@@ -40,8 +40,8 @@ META = {
     "licence_url": None,
     "reference_year": 2026,
     "notes": ("Functioning establishments (ESTADO_ESTAB = 1) as of 30 April 2026, minus those whose only enrolled "
-              "teaching code is parvularia; about 1,200 functioning establishments without enrolment have no "
-              "teaching codes and are kept with level unknown (some are kindergartens). Coordinates are approximate "
+              "teaching code is parvularia; about 1,200 functioning establishments with no teaching codes and no "
+              "enrolment this year are dropped. Coordinates are approximate "
               "(referencial), and básica (grades 1-8) is coded primary."),
 }
 

@@ -49,6 +49,7 @@ META = {
     "licence": "Not stated (INEP Catálogo de Escolas; Base dos Dados terms leave rights with the source)",
     "licence_url": "https://basedosdados.org/terms",
     "reference_year": 2023,
+    "coverage": "the 81% of schools that have coordinates (the rest give types to existing schools)",
     "notes": ("Third-party copy: Base dos Dados' extract of INEP's Catálogo de Escolas (file of 8 July 2024, Censo "
               "Escolar 2023), because INEP publishes school coordinates only in a dashboard. Operating schools "
               "offering Ensino Fundamental, Ensino Médio or Educação Profissional; about a quarter of all schools "

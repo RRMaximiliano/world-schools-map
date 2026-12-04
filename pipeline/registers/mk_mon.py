@@ -37,6 +37,7 @@ META = {
     "source": "mk_mon",
     "kind": "type_only",
     "country_iso3": "MKD",
+    "public_only": True,   # lists public schools only, or mostly (see DECISIONS.md)
     "name": "Регистар на основни училишта во Република Северна Македонија (type-only)",
     "publisher": "Министерство за образование и наука (via data.gov.mk); boundaries: geoBoundaries (CC BY 4.0)",
     "url": "https://data.gov.mk/dataset/80fb9a17-a563-4c76-84a0-d714011b4a88",

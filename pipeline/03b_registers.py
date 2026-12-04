@@ -124,7 +124,8 @@ def main() -> None:
         match_log.add(src, rid, "register_type_from_osm_flag", f"register type unknown; took {mt} from {oid}")
     assign = assign_types_from_type_only(con, type_only, stats, match_log)
     # Countries with a point register covering the whole country: their unmatched OpenStreetMap schools are marked
-    # osm_only (not in the official register). Registers with a META "coverage" note cover only part of a country.
+    # osm_only (not in the official register): no point register matched it and no type-only register typed it.
+    # Registers with a META "coverage" note cover only part of a country.
     national = sorted({me["country_iso3"] for me in metas if not me.get("coverage")})
     con.execute("CREATE TABLE national_reg AS SELECT unnest(?::VARCHAR[]) AS iso", [national])
     con.register("assign_df", assign)
@@ -135,7 +136,7 @@ def main() -> None:
           SELECT o.source, o.source_id, o.country_iso3, o.lat, o.lon, o.level,
                  coalesce(a.mgmt_type_raw, o.mgmt_type_raw) AS mgmt_type_raw, coalesce(a.mgmt_type, o.mgmt_type) AS mgmt_type,
                  o.year, coalesce(a.osm_group, o.osm_group) AS osm_group, o.name,
-                 o.country_iso3 IN (SELECT iso FROM national_reg) AS osm_only
+                 a.source_id IS NULL AND o.country_iso3 IN (SELECT iso FROM national_reg) AS osm_only
           FROM osm o LEFT JOIN assign a ON a.source_id = o.source_id
           WHERE o.source_id NOT IN (SELECT osm_id FROM matched)
           UNION ALL

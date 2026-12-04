@@ -28,6 +28,7 @@ META = {
     "source": "lt_vilnius",
     "kind": "point",
     "country_iso3": "LTU",
+    "public_only": True,   # lists public schools only, or mostly (see DECISIONS.md)
     "name": "Vilniaus miesto mokyklos (Mokyklos_Vilnius)",
     "publisher": "Vilniaus miesto savivaldybė / Vilniaus Planas",
     "url": "https://services1.arcgis.com/usA3lHW20rGU6glp/ArcGIS/rest/services/Mokyklos_Vilnius/FeatureServer/0",

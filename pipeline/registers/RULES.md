@@ -61,8 +61,10 @@ the map that OpenStreetMap lacks. Map every record to `mgmt_type` unknown and gr
 row); a register school matched to an OpenStreetMap school keeps the OpenStreetMap type. Examples: `kh_moeys`,
 `pg_doe`, `hn_se`. The source must still be official (a ministry, statistics office, or a programme such as GRID3
 working with the government), openly licensed, and not derived from OpenStreetMap. Set META `coverage` if it misses
-part of the country. Where a list has a partial type field (for example only community schools are marked), use the
-field where it is explicit and leave the rest unknown.
+part of the country. Do not type a list where only one category is marked (for example only community schools)
+and the rest are unknown: the Schools view colours each square by its most common known type, so that category
+would look dominant. Leave the whole list unknown and say so in the crosswalk. A field that marks public and private
+for some levels only (Malawi's primary schools) is fine.
 
 ## Engineering
 

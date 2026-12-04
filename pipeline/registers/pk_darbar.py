@@ -13,6 +13,7 @@ FILENAME = "schools_pk_2026-09-30.parquet"
 META = {
     "source": "pk_darbar",
     "country_iso3": "PAK",
+    "public_only": True,   # lists public schools only, or mostly (see DECISIONS.md)
     "name": "Government schools with positions and provenance",
     "publisher": "Provincial education departments and Pakistan Institute of Education, compiled by Data Darbar",
     "url": "https://darbar.adaad.org/datasets/schools-pk/",

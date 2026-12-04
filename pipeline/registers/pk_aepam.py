@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 import time
-from collections import Counter
+from collections import defaultdict, Counter
 from math import isfinite
 from urllib.parse import urlencode
 
@@ -108,6 +108,7 @@ def build(log: DropLog) -> dict:
     candidates = []
     unmapped: Counter[str] = Counter()
     coord_counts: Counter[tuple[float, float]] = Counter()
+    coord_names: dict = defaultdict(set)
     for tag, feat in _all_features():
         a = feat["attributes"]
         fid = a.get("FID")
@@ -138,13 +139,16 @@ def build(log: DropLog) -> dict:
 
         pt = (round(float(lat), 5), round(float(lon), 5))
         coord_counts[pt] += 1
+        coord_names[pt].add(" ".join((name or sid).casefold().split()))
         candidates.append((sid, float(lat), float(lon), pt, level, sector, a.get("Year"), name or None))
 
     rows = []
     for sid, lat, lon, pt, level, sector, yr, name in candidates:
-        n_shared = coord_counts[pt]
+        # A point shared by three or more differently named schools is a placeholder (a village or chak centroid);
+        # rows of one school at one point are not.
+        n_shared = len(coord_names[pt])
         if n_shared >= 3:
-            log.add(source, sid, "register_reused_coordinates", f"{n_shared} records at {pt[0]},{pt[1]}")
+            log.add(source, sid, "register_reused_coordinates", f"{n_shared} differently named schools at {pt[0]},{pt[1]}")
             continue
         if n_shared == 2:
             log.add(source, sid, "register_shared_coordinates_flag", f"{pt[0]},{pt[1]}")

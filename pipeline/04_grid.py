@@ -58,9 +58,9 @@ def main() -> None:
         count(*) FILTER (mgmt_type <> 'unknown') AS known,
         count(*) FILTER (mgmt_type = 'public') AS pub,
         count(*) FILTER (mgmt_type LIKE 'private%') AS priv,
-        count(*) FILTER (osm_group = 'private') AS privn,
-        count(*) FILTER (osm_group = 'religious') AS rel,
-        count(*) FILTER (osm_group IN ('community', 'ngo_nonprofit')) AS com,
+        count(*) FILTER (mgmt_type LIKE 'private%' AND osm_group = 'private') AS privn,
+        count(*) FILTER (mgmt_type LIKE 'private%' AND osm_group = 'religious') AS rel,
+        count(*) FILTER (mgmt_type LIKE 'private%' AND osm_group IN ('community', 'ngo_nonprofit')) AS com,
         count(*) FILTER (osm_only) AS xo,
         count(*) FILTER (osm_only AND mgmt_type = 'unknown') AS xou"""
     stats = {"resolutions": {}}
