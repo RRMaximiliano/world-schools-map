@@ -137,17 +137,17 @@
         3
       ],
       "n_cells": 11413,
-      "n_schools": 3610493,
-      "n_cells_with_known_type": 7989,
-      "n_cells_with_5plus_known": 6175,
-      "median_schools_per_cell": 38.0,
+      "n_schools": 3622145,
+      "n_cells_with_known_type": 7994,
+      "n_cells_with_5plus_known": 6193,
+      "median_schools_per_cell": 39.0,
       "max_schools_per_cell": 16232,
       "cells_by_top_type": {
-        "public": 7584,
+        "public": 7590,
         "private": 255,
-        "religious": 76,
+        "religious": 75,
         "community_ngo": 74,
-        "no_known_type": 3424
+        "no_known_type": 3419
       }
     },
     "025": {
@@ -156,27 +156,27 @@
         4,
         8
       ],
-      "n_cells": 91085,
-      "n_schools": 3610493,
-      "n_cells_with_known_type": 62592,
-      "n_cells_with_5plus_known": 38232,
+      "n_cells": 91096,
+      "n_schools": 3622145,
+      "n_cells_with_known_type": 62758,
+      "n_cells_with_5plus_known": 38322,
       "median_schools_per_cell": 7.0,
       "max_schools_per_cell": 4819,
       "cells_by_top_type": {
-        "public": 59655,
-        "private": 1603,
+        "public": 59815,
+        "private": 1609,
         "religious": 646,
         "community_ngo": 688,
-        "no_known_type": 28493
+        "no_known_type": 28338
       }
     }
   },
   "points": {
-    "public": 2221414,
-    "private": 622755,
-    "religious": 56768,
-    "community_ngo": 13048,
-    "unknown": 696508
+    "public": 2232283,
+    "private": 627123,
+    "religious": 56757,
+    "community_ngo": 13018,
+    "unknown": 692964
   },
   "by_region": [
     {
@@ -206,18 +206,18 @@
     {
       "region": "Europe & Central Asia",
       "n_schools": 406745,
-      "n_known": 244848,
+      "n_known": 245368,
       "population": 932653375,
       "schools_per_100k": 43.6,
-      "share_known": 0.602
+      "share_known": 0.603
     },
     {
       "region": "Sub-Saharan Africa",
-      "n_schools": 418725,
-      "n_known": 305344,
+      "n_schools": 430377,
+      "n_known": 319846,
       "population": 1321654217,
-      "schools_per_100k": 31.7,
-      "share_known": 0.729
+      "schools_per_100k": 32.6,
+      "share_known": 0.743
     },
     {
       "region": "Middle East, North Africa, Afghanistan & Pakistan",
@@ -230,7 +230,7 @@
     {
       "region": "East Asia & Pacific",
       "n_schools": 377127,
-      "n_known": 200902,
+      "n_known": 201076,
       "population": 2367527180,
       "schools_per_100k": 15.9,
       "share_known": 0.533
@@ -238,9 +238,9 @@
   ],
   "registers": {
     "n_osm": 1419681,
-    "n_osm_matched": 641706,
-    "n_register": 2832518,
-    "n_combined": 3610493,
+    "n_osm_matched": 658235,
+    "n_register": 2860699,
+    "n_combined": 3622145,
     "match_rule": {
       "near_m": 75,
       "far_m": 400,
@@ -980,6 +980,28 @@
       "type_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
+    },
+    {
+      "kind": "register",
+      "source": "cn_wuhan",
+      "country_iso3": "CHN",
+      "name": "武汉市学校基本情况分校一览表 (Wuhan school directories), 2025",
+      "publisher": "Wuhan Municipal Education Bureau (武汉市教育局)",
+      "url": "https://jyj.wuhan.gov.cn/zfxxgk/fdzdgknr/tjxx/xxmdml/",
+      "licence": "Not stated (school tables); PDDL 1.0 (geoBoundaries CHN ADM2)",
+      "licence_url": null,
+      "version": "2025",
+      "retrieved": "2026-12-04",
+      "rows": 1138,
+      "notes": "Six downloadable HTML tables published by the city education bureau. School operator comes from 举办者. School codes common to several education levels are collapsed. Vocational classes hosted by tertiary or adult institutions are excluded. Names are matched within the prefecture (420100), using the union of the historic Wuhan, Huangpi and Xinzhou polygons.",
+      "osm_matched": 0,
+      "osm_in_country": 65997,
+      "agreement": 1.0,
+      "agreement_n": 3,
+      "coverage": "Wuhan (Hubei)",
+      "type_only": true,
+      "osm_typed": 177,
+      "osm_ambiguous": 6
     },
     {
       "kind": "register",
@@ -2831,6 +2853,28 @@
     },
     {
       "kind": "register",
+      "source": "ro_gisco",
+      "country_iso3": "ROU",
+      "name": "Rețeaua școlară 2024–2025 (Eurostat GISCO 2026 release)",
+      "publisher": "Romanian Ministry of Education via Eurostat GISCO",
+      "url": "https://gisco-services.ec.europa.eu/pub/education/metadata.pdf",
+      "licence": "OGI-ROU-1.0 (schools and ANCPI boundaries); CC BY 4.0 (INS SIRUTA)",
+      "licence_url": "https://gisco-services.ec.europa.eu/pub/education/metadata.pdf#page=6",
+      "version": "2025",
+      "retrieved": "2026-12-04",
+      "rows": 8920,
+      "notes": "GISCO lists 28 April 2025 as the reference date. Uses site names and public/private ownership. Locality names in GISCO join to the INS SIRUTA register within the county encoded in the SIIIR identifier, disambiguated by postal code where needed. The boundary mirror contains ANCPI municipalities and Bucharest sectors. GISCO point coordinates play no role in the join.",
+      "osm_matched": 0,
+      "osm_in_country": 4478,
+      "agreement": 1.0,
+      "agreement_n": 21,
+      "coverage": null,
+      "type_only": true,
+      "osm_typed": 541,
+      "osm_ambiguous": 43
+    },
+    {
+      "kind": "register",
       "source": "rw_rsa",
       "country_iso3": "RWA",
       "name": "Musanze District school inventory",
@@ -3158,6 +3202,28 @@
       "type_only": true,
       "osm_typed": 3363,
       "osm_ambiguous": 11
+    },
+    {
+      "kind": "register",
+      "source": "tz_poralg",
+      "country_iso3": "TZA",
+      "name": "Basic Education Statistics in Tanzania (BEST), Consolidated Education Data 2026",
+      "publisher": "President’s Office – Regional Administration and Local Government (PO-RALG)",
+      "url": "https://tamisemi.go.tz/best-documents",
+      "licence": "Not stated",
+      "licence_url": null,
+      "version": "2026",
+      "retrieved": "2026-12-04",
+      "rows": 28181,
+      "notes": "Uses the 2026 primary and secondary BEST workbooks. Registration number identifies the school. Ownership is Government or Non-Government. Coordinates shared across different reported wards are excluded. Within-ward shared coordinates are flagged and the separately registered schools are retained.",
+      "osm_matched": 16529,
+      "osm_in_country": 24006,
+      "agreement": 0.9927,
+      "agreement_n": 13679,
+      "coverage": "mainland Tanzania (Zanzibar not included)",
+      "type_only": false,
+      "osm_typed": null,
+      "osm_ambiguous": null
     },
     {
       "kind": "register",

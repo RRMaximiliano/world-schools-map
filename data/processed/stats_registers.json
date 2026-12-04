@@ -1326,6 +1326,52 @@
       "n_osm_schools_in_country": 66839,
       "n_osm_matched": 309
     },
+    "cn_wuhan": {
+      "meta": {
+        "source": "cn_wuhan",
+        "country_iso3": "CHN",
+        "kind": "type_only",
+        "name": "武汉市学校基本情况分校一览表 (Wuhan school directories), 2025",
+        "publisher": "Wuhan Municipal Education Bureau (武汉市教育局)",
+        "url": "https://jyj.wuhan.gov.cn/zfxxgk/fdzdgknr/tjxx/xxmdml/",
+        "download_urls": [
+          "https://jyj.wuhan.gov.cn/zfxxgk/fdzdgknr/tjxx/xxmdml/202606/t20260611_2776215.shtml",
+          "https://jyj.wuhan.gov.cn/zfxxgk/fdzdgknr/tjxx/xxmdml/202606/t20260611_2776216.shtml",
+          "https://jyj.wuhan.gov.cn/zfxxgk/fdzdgknr/tjxx/xxmdml/202606/t20260611_2776219.shtml",
+          "https://jyj.wuhan.gov.cn/zfxxgk/fdzdgknr/tjxx/xxmdml/202606/t20260611_2776224.shtml",
+          "https://jyj.wuhan.gov.cn/zfxxgk/fdzdgknr/tjxx/xxmdml/202606/t20260611_2776227.shtml",
+          "https://jyj.wuhan.gov.cn/zfxxgk/fdzdgknr/tjxx/xxmdml/202606/t20260611_2776232.shtml",
+          "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/CHN/ADM2/geoBoundaries-CHN-ADM2.geojson"
+        ],
+        "licence": "Not stated (school tables); PDDL 1.0 (geoBoundaries CHN ADM2)",
+        "licence_url": null,
+        "reference_year": 2025,
+        "coverage": "Wuhan (Hubei)",
+        "notes": "Six downloadable HTML tables published by the city education bureau. School operator comes from 举办者. School codes common to several education levels are collapsed. Vocational classes hosted by tertiary or adult institutions are excluded. Names are matched within the prefecture (420100), using the union of the historic Wuhan, Huangpi and Xinzhou polygons."
+      },
+      "build": {
+        "n_schools": 1138,
+        "by_mgmt_type": {
+          "public": 1068,
+          "private_unspecified": 70
+        },
+        "n_municipalities": 1
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 65997,
+      "n_osm_matched": 0,
+      "n_osm_typed": 177,
+      "n_osm_typed_by_pass": {
+        "full": 177
+      },
+      "n_osm_ambiguous": 6,
+      "n_osm_with_municipality": 750,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 3,
+        "n_agree": 3,
+        "share_agree": 1.0
+      }
+    },
     "cn_zhejiang": {
       "meta": {
         "source": "cn_zhejiang",
@@ -4855,6 +4901,47 @@
         "share_agree": 0.9864
       }
     },
+    "ro_gisco": {
+      "meta": {
+        "source": "ro_gisco",
+        "country_iso3": "ROU",
+        "kind": "type_only",
+        "name": "Rețeaua școlară 2024–2025 (Eurostat GISCO 2026 release)",
+        "publisher": "Romanian Ministry of Education via Eurostat GISCO",
+        "url": "https://gisco-services.ec.europa.eu/pub/education/metadata.pdf",
+        "download_urls": [
+          "https://gisco-services.ec.europa.eu/pub/education/2026/csv/RO.csv",
+          "https://raw.githubusercontent.com/romania/siruta/9b1b18693e6177935521c963b48bd274c394498f/data/latest/siruta.csv",
+          "https://raw.githubusercontent.com/National-Youth-Foundation/harta-romania-uat/e009c1a99d897d3c84bf777e4bfb79403e611040/data/lau/ro_admin_lau_simplified_polygon.geojson"
+        ],
+        "licence": "OGI-ROU-1.0 (schools and ANCPI boundaries); CC BY 4.0 (INS SIRUTA)",
+        "licence_url": "https://gisco-services.ec.europa.eu/pub/education/metadata.pdf#page=6",
+        "reference_year": 2025,
+        "notes": "GISCO lists 28 April 2025 as the reference date. Uses site names and public/private ownership. Locality names in GISCO join to the INS SIRUTA register within the county encoded in the SIIIR identifier, disambiguated by postal code where needed. The boundary mirror contains ANCPI municipalities and Bucharest sectors. GISCO point coordinates play no role in the join."
+      },
+      "build": {
+        "n_schools": 8920,
+        "by_mgmt_type": {
+          "public": 8668,
+          "private_unspecified": 252
+        },
+        "n_municipalities": 3172
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 4478,
+      "n_osm_matched": 0,
+      "n_osm_typed": 541,
+      "n_osm_typed_by_pass": {
+        "full": 541
+      },
+      "n_osm_ambiguous": 43,
+      "n_osm_with_municipality": 4459,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 21,
+        "n_agree": 21,
+        "share_agree": 1.0
+      }
+    },
     "rs_mpn": {
       "meta": {
         "source": "rs_mpn",
@@ -5468,6 +5555,45 @@
         "share_agree": 1.0
       }
     },
+    "tz_poralg": {
+      "meta": {
+        "source": "tz_poralg",
+        "country_iso3": "TZA",
+        "name": "Basic Education Statistics in Tanzania (BEST), Consolidated Education Data 2026",
+        "publisher": "President’s Office – Regional Administration and Local Government (PO-RALG)",
+        "url": "https://tamisemi.go.tz/best-documents",
+        "download_urls": [
+          "https://tamisemi.go.tz/minio/tamisemi.go.tz/best-documents/1785517243561-Consolidated-Primary-Education-Data-2026.xlsx",
+          "https://tamisemi.go.tz/minio/tamisemi.go.tz/best-documents/1785504085719-Consolidated-Secondary-Education-Data-2026.xlsx"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2026,
+        "coverage": "mainland Tanzania (Zanzibar not included)",
+        "notes": "Uses the 2026 primary and secondary BEST workbooks. Registration number identifies the school. Ownership is Government or Non-Government. Coordinates shared across different reported wards are excluded. Within-ward shared coordinates are flagged and the separately registered schools are retained."
+      },
+      "build": {
+        "n_schools": 28181,
+        "n_bad_coordinates": 8,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 23766,
+          "private": 4415
+        },
+        "by_mgmt_type": {
+          "public": 23766,
+          "private_unspecified": 4415
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 24006,
+      "n_osm_matched": 16529,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 13679,
+        "n_agree": 13579,
+        "share_agree": 0.9927
+      }
+    },
     "ua_edebo": {
       "meta": {
         "source": "ua_edebo",
@@ -5969,13 +6095,13 @@
     }
   },
   "n_osm": 1419681,
-  "n_osm_matched": 641706,
-  "n_osm_matched_tier2": 22303,
-  "n_register": 2832518,
+  "n_osm_matched": 658235,
+  "n_osm_matched_tier2": 22972,
+  "n_register": 2860699,
   "n_register_type_from_osm": 2694,
-  "n_osm_typed_by_type_only_register": 58304,
+  "n_osm_typed_by_type_only_register": 59022,
   "n_osm_only_in_register_countries": 173528,
-  "n_combined": 3610493,
+  "n_combined": 3622145,
   "register_countries": [
     "AGO",
     "ALA",
@@ -6061,6 +6187,7 @@
     "THA",
     "TUN",
     "TUR",
+    "TZA",
     "UGA",
     "URY",
     "USA",
