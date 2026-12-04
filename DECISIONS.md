@@ -56,6 +56,13 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 
 ## Scope and classification by country
 
+- **DR Congo (2026-12-03).** The education ministry's public school map (DINACOPE) gives 62,822 school sites with
+  public or private status in all 26 provinces; it replaces GRID3's five-province layer, which had no management field.
+  Public covers conventionné schools (run by churches under agreement with the state), as the ministry's yearbook and
+  UNESCO count them; the map does not say which network runs a school, so they are not put in the religious group.
+  9,643 records that share coordinates with four or more differently named schools are dropped as placeholders, as are
+  3,644 offices and 3,676 pre-primary units. EPST has fewer usable sites than GRID3 in Kasaï, Kasaï-Oriental and Lomami.
+
 - **Locations without a management field, and request limits (2026-12-03).** To close the largest gaps, official
   school location lists without a public or private field are used everywhere (DR Congo's GRID3 layer, all of Zambia's
   GRID3 points, Angola, Zimbabwe, Sierra Leone, Liberia, Konya and İzmir), as Cambodia and Honduras already were.

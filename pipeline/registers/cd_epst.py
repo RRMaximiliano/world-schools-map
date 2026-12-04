@@ -32,7 +32,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2026,
-    "coverage": "Schools with usable coordinates on the DINACOPE map across DR Congo",
+    "coverage": "schools with usable coordinates on the ministry's map",
     "notes": (f"Undocumented endpoint: GET {GPS}?p=<antenne> (836 requests), discovered from the public map "
               f"at {MAP} (1 request) and its GET ?p2=<province> antenne selectors (60 requests, 897 total). "
               f"Snapshot retrieved {SNAPSHOT}. The GPS payload identifies the public or private sector. "
