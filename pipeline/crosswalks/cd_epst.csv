@@ -1,0 +1,6 @@
+value,mgmt_type,group,note
+PUBLIQUE,public,public,"DINACOPE public sector. DRC counts conventionné schools as public. The map leaves the managing network unspecified."
+PUBL. NE,public,public,"Public-sector variant also used by the ministry's SERNIE directory. The suffix and management network are unspecified."
+PRIVEE,private_unspecified,private,"DINACOPE private sector. Operator and public-funding status are unspecified."
+BUREAUX,unknown,unknown,"Administrative offices excluded from school scope before classification."
+,unknown,unknown,Sector missing.
