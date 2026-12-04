@@ -1,0 +1,4 @@
+value,mgmt_type,group,note
+Government,public,public,Managed by government
+Grant-Aided,private_government_dependent,private,Non-state managers with operating grants and teacher salaries funded by the state
+Private,private_unspecified,private,Non-state management with no school-specific funding amount or managing body
