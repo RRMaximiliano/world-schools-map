@@ -1999,6 +1999,182 @@
         "share_agree": 1.0
       }
     },
+    "id_banjarmasin": {
+      "meta": {
+        "source": "id_banjarmasin",
+        "country_iso3": "IDN",
+        "name": "Sekolah Dasar Kota Banjarmasin 2025",
+        "publisher": "Dinas Pendidikan Kota Banjarmasin via Geoportal Kota Banjarmasin",
+        "url": "https://geoportal.banjarmasinkota.go.id/",
+        "download_urls": [
+          "https://geoportal.banjarmasinkota.go.id/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=DISDIK%3ASekolah_Dasar_Kota_Banjarmasin_PT_10K&outputFormat=application%2Fjson&srsName=EPSG%3A4326"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2025,
+        "coverage": "primary schools in Banjarmasin",
+        "notes": "Official GeoServer WFS layer DISDIK:Sekolah_Dasar_Kota_Banjarmasin_PT_10K on Geoportal Kota Banjarmasin (DINAS PENDIDIKAN KOTA BANJARMASIN TAHUN 2025). Supplies NPSN, Negeri/Swasta sector and WGS84 coordinates for primary schools only; no funding or activity field."
+      },
+      "build": {
+        "n_schools": 260,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 208,
+          "private": 52
+        },
+        "by_mgmt_type": {
+          "public": 208,
+          "private_unspecified": 52
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 49076,
+      "n_osm_matched": 141,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 53,
+        "n_agree": 53,
+        "share_agree": 1.0
+      }
+    },
+    "id_big_gasetir": {
+      "meta": {
+        "source": "id_big_gasetir",
+        "country_iso3": "IDN",
+        "name": "Gasetir Republik Indonesia 2023 (Penetapan 1 & 2) — Pendidikan, Java uncovered areas",
+        "publisher": "Badan Informasi Geospasial (BIG)",
+        "url": "https://geoservices.big.go.id/rbi/rest/services/TOPONIMI",
+        "download_urls": [
+          "https://geoservices.big.go.id/rbi/rest/services/TOPONIMI/Gasetir_RI_2023_Penetapan_1/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/TOPONIMI/Gasetir_RI_2023_Penetapan_2/MapServer/0/query"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2023,
+        "coverage": "gazetteer schools on Java outside the areas other registers cover",
+        "notes": "Official 2023 National Gazetteer (Gasetir RI) verified education points (STATUS='Terima'). Restricted strictly to Java outside DKI Jakarta, Central Java, D.I. Yogyakarta, Garut (all levels) and East Java upper secondary schools (id_jatim), and excluding outer islands (id_big_rbi), so it duplicates no other Indonesian module. Locations only (no management field)."
+      },
+      "build": {
+        "n_schools": 711,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 711
+        },
+        "by_mgmt_type": {
+          "unknown": 711
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 49076,
+      "n_osm_matched": 131
+    },
+    "id_big_rbi": {
+      "meta": {
+        "source": "id_big_rbi",
+        "country_iso3": "IDN",
+        "name": "Peta Rupabumi Indonesia (RBI) 1:25,000 Bangunan & Fasilitas Umum — Pendidikan (2013–2018)",
+        "publisher": "Badan Informasi Geospasial (BIG)",
+        "url": "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM",
+        "download_urls": [
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2014_25K_ACEH01_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2014_25K_ACEH04_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2014_25K_ACEH05_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2014_25K_ACEH07_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2014_25K_ACEH09_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_25K_2013_ACEH_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2014_25K_AL_LAMPUNG_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2014_25K_LAMPUNG02_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2014_25K_LAMPUNG03_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2014_25K_LAMPUNG05_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2014_25K_BABEL01_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2014_25K_BABEL02_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2018_25K_RIAU_JAMBI_BANGUNANFASUM/MapServer/1/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2016_25K_KALIMANTAN01_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2016_25K_KALIMANTAN02_BANGUNANFASUM/MapServer/1/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2016_25K_KALIMANTAN04_BANGUNANFASUM/MapServer/1/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2014_25K_MUNABUTON01_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2014_25K_MUNABUTON02_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2014_25K_SULAWESITENGGARA_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_25K_2013_SULAWESI_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_25K_2013_SULAWESI_PAKET01_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_25K_2013_SULAWESI_PAKET02_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_25K_2013_SULAWESI_PAKET05_BANGUNANFASUM_PT/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_25K_2013_SULAWESI_PAKET06_BANGUNANFASUM_PT/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_25K_2013_SULAWESI_PAKET07_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_25K_2013_SULAWESI_PAKET10_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_25K_2013_SULAWESI_PAKET11_BANGUNANFASUM_PT/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_25K_2013_SULAWESI_PAKET14_BANGUNANFASUM/MapServer/1/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_25K_2013_SULAWESI_PAKET15_BANGUNANFASUM_PT/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_25K_2013_SULAWESI_PAKET18_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_25K_2013_SULAWESI_PAKET19_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_25K_2013_SULAWESI_PAKET23_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2016_25K_PAPUA01_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2016_25K_PAPUA02_BANGUNANFASUM/MapServer/1/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2016_25K_PAPUA04_BANGUNANFASUM/MapServer/1/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2016_25K_PAPUA05_BANGUNANFASUM/MapServer/0/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2016_25K_PAPUA06_BANGUNANFASUM/MapServer/1/query",
+          "https://geoservices.big.go.id/rbi/rest/services/BANGUNANDANFASUM/RBI_2016_25K_PAPUA10_BANGUNANFASUM/MapServer/1/query"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2016,
+        "coverage": "schools on the national base map in Aceh, Riau, Jambi, Lampung, Bangka Belitung, Kalimantan, Sulawesi and Papua",
+        "notes": "Official 1:25,000 Rupabumi Indonesia topographic MapServers published openly by BIG. Keeps formal primary (SD/MI), lower secondary (SMP/MTs), upper secondary (SMA/SMK/MA) and special-education (SLB) school points; drops preschools, universities, offices and libraries by KUGI/RBI code. Locations only (no management field). Points inside Samarinda and Banjarmasin are excluded to avoid duplicating local registers; overlapping cross-packet duplicates within 150 m with the same normalised name and level are collapsed."
+      },
+      "build": {
+        "n_schools": 25502,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 25502
+        },
+        "by_mgmt_type": {
+          "unknown": 25502
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 49076,
+      "n_osm_matched": 3622
+    },
+    "id_diy": {
+      "meta": {
+        "source": "id_diy",
+        "country_iso3": "IDN",
+        "name": "DIY_34_DIKPORA_SEKOLAH_2025_PT (D.I. Yogyakarta schools, 2025)",
+        "publisher": "Dinas Pendidikan, Pemuda, dan Olahraga (DIKPORA) Provinsi D.I. Yogyakarta",
+        "url": "https://geoportal.jogjaprov.go.id/",
+        "download_urls": [
+          "https://geoportal.jogjaprov.go.id/server/rest/services/DIKPORA/DIY_34_DIKPORA_SEKOLAH_2025_PT/FeatureServer/0/query?where=1%3D1&outFields=objectid%2Cnpsn%2Cnama_sekol%2Cbentuk_pen%2Cstatus_s_1%2Ckeaktifan%2Clintang%2Cbujur%2Ckabupaten%2Ckecamatan&outSR=4326&resultOffset=0&resultRecordCount=2000&orderByFields=objectid+ASC&f=json"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2025,
+        "coverage": "schools in Yogyakarta, including madrasahs",
+        "notes": "Published on Geoportal DIY's ArcGIS REST server (DIKPORA/DIY_34_DIKPORA_SEKOLAH_2025_PT). Includes primary, secondary, special-education schools and madrasahs (MI, MTs, MA) with NPSN, operating status (keaktifan) and Negeri/Swasta sector; private funding is not recorded."
+      },
+      "build": {
+        "n_schools": 3265,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 7,
+        "by_group": {
+          "public": 1871,
+          "private": 1394
+        },
+        "by_mgmt_type": {
+          "public": 1871,
+          "private_unspecified": 1394
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 49076,
+      "n_osm_matched": 1022,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 163,
+        "n_agree": 154,
+        "share_agree": 0.9448
+      }
+    },
     "id_garut": {
       "meta": {
         "source": "id_garut",
@@ -2118,7 +2294,7 @@
       },
       "retrieved": "2026-12-04",
       "n_osm_schools_in_country": 49076,
-      "n_osm_matched": 3338,
+      "n_osm_matched": 3337,
       "osm_tag_agreement": {
         "n_osm_typed_and_matched": 808,
         "n_agree": 783,
@@ -2156,11 +2332,11 @@
       },
       "retrieved": "2026-12-04",
       "n_osm_schools_in_country": 49076,
-      "n_osm_matched": 1075,
+      "n_osm_matched": 1071,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 407,
-        "n_agree": 359,
-        "share_agree": 0.8821
+        "n_osm_typed_and_matched": 403,
+        "n_agree": 355,
+        "share_agree": 0.8809
       }
     },
     "id_samarinda": {
@@ -3674,6 +3850,52 @@
         "share_agree": 0.9995
       }
     },
+    "pk_aepam": {
+      "meta": {
+        "source": "pk_aepam",
+        "country_iso3": "PAK",
+        "name": "Pakistan Education Institutions GIS (Punjab Private/Non-SED 2016, KP NMDs 2017, Gilgit-Baltistan 2017)",
+        "publisher": "Pakistan Institute of Education (PIE / formerly AEPAM) with UN WFP",
+        "url": "https://www.pie.gov.pk/",
+        "download_urls": [
+          "https://services3.arcgis.com/t6lYS2Pmd8iVx1fy/arcgis/rest/services/pak_punjab_edu_inst_aepam/FeatureServer/1/query",
+          "https://services3.arcgis.com/t6lYS2Pmd8iVx1fy/arcgis/rest/services/pak_kpnmd_edu_inst_aepam/FeatureServer/0/query",
+          "https://services3.arcgis.com/t6lYS2Pmd8iVx1fy/arcgis/rest/services/pak_gb_edu_inst_aepam/FeatureServer/0/query"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2016,
+        "coverage": "private schools in Punjab (2016), and schools in Khyber Pakhtunkhwa's merged districts and Gilgit-Baltistan (2017)",
+        "notes": "Official AEPAM/PIE ArcGIS FeatureServers linked from pie.gov.pk (hosted with UN WFP). Covers only the three non-overlapping layers omitted by pk_darbar: Punjab Private/Non-SED institutions (2016), Khyber Pakhtunkhwa Newly Merged Districts (formerly FATA, 2017), and Gilgit-Baltistan (2017). Non-formal basic education programmes (NFBE, NCHD, BECS) and degree colleges are dropped as out of scope. Coordinates shared by three or more schools (to 5 decimal places) are dropped as village/markaz placeholder points."
+      },
+      "build": {
+        "n_schools": 43014,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "private": 36004,
+          "public": 5813,
+          "community": 496,
+          "unknown": 477,
+          "religious": 224
+        },
+        "by_mgmt_type": {
+          "private_independent": 32463,
+          "public": 5813,
+          "private_government_dependent": 3362,
+          "private_unspecified": 899,
+          "unknown": 477
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 4870,
+      "n_osm_matched": 554,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 44,
+        "n_agree": 39,
+        "share_agree": 0.8864
+      }
+    },
     "pk_darbar": {
       "meta": {
         "source": "pk_darbar",
@@ -3703,12 +3925,43 @@
       },
       "retrieved": "2026-12-04",
       "n_osm_schools_in_country": 4870,
-      "n_osm_matched": 1068,
+      "n_osm_matched": 1048,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 36,
-        "n_agree": 33,
-        "share_agree": 0.9167
+        "n_osm_typed_and_matched": 31,
+        "n_agree": 30,
+        "share_agree": 0.9677
       }
+    },
+    "pk_sef": {
+      "meta": {
+        "source": "pk_sef",
+        "country_iso3": "PAK",
+        "name": "Sindh Education Foundation Partner Schools Map",
+        "publisher": "Sindh Education Foundation (SEF), Government of Sindh",
+        "url": "https://www.sef.org.pk/school-data",
+        "download_urls": [
+          "https://www.google.com/maps/d/kml?mid=1Lg8B1NQekLEimO-W18riewrJUT4fRD4&forcekml=1"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2026,
+        "coverage": "Sindh Education Foundation partner schools in seven districts",
+        "notes": "KML export of the official Google My Maps layer embedded on sef.org.pk/school-data. Lists privately managed schools publicly funded by SEF (FAS, PSP, Microschool); does not overlap pk_darbar (public schools only). Adult/adolescent non-formal learning centres (AALTP) are dropped as out of scope."
+      },
+      "build": {
+        "n_schools": 667,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "private": 667
+        },
+        "by_mgmt_type": {
+          "private_government_dependent": 667
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 4870,
+      "n_osm_matched": 2
     },
     "pl_rspo": {
       "meta": {
@@ -4357,6 +4610,37 @@
         "share_agree": 1.0
       }
     },
+    "tr_gaziantep": {
+      "meta": {
+        "source": "tr_gaziantep",
+        "country_iso3": "TUR",
+        "name": "Eğitim Kurumları (Gaziantep Open Data API)",
+        "publisher": "Gaziantep Büyükşehir Belediyesi",
+        "url": "https://acikveri.gaziantep.bel.tr/dataset/egitim-kurumlari",
+        "download_urls": [
+          "https://acikveriapi.gaziantep.bel.tr/api/OnemliYerler/EgitimKurumNoktalari"
+        ],
+        "licence": "Gaziantep Açık Veri Lisansı",
+        "licence_url": "https://acikveri.gaziantep.bel.tr/license",
+        "reference_year": 2026,
+        "coverage": "schools in Gaziantep, Kilis and Pazarcık (Kahramanmaraş)",
+        "notes": "The municipality's documented open API returns education POIs with categories and WGS84 coordinates across Gaziantep (six districts), Kilis and Pazarcık. Entrances (Girişi), preschools, universities, dormitories, driving schools and tutoring centres are dropped; no management or operating-status field is supplied."
+      },
+      "build": {
+        "n_schools": 1259,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 1259
+        },
+        "by_mgmt_type": {
+          "unknown": 1259
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 17409,
+      "n_osm_matched": 333
+    },
     "tr_izmir": {
       "meta": {
         "source": "tr_izmir",
@@ -4715,6 +4999,80 @@
       "n_osm_schools_in_country": 36,
       "n_osm_matched": 7
     },
+    "vn_cantho": {
+      "meta": {
+        "source": "vn_cantho",
+        "country_iso3": "VNM",
+        "name": "Danh sách các trường tiểu học, THCS và THPT trên địa bàn thành phố Cần Thơ",
+        "publisher": "Sở Giáo dục và Đào tạo Thành phố Cần Thơ (via Cổng dữ liệu mở TP. Cần Thơ)",
+        "url": "https://data.cantho.gov.vn/dataset/1d0e371c-a168-44a9-971e-43c0e8e38529",
+        "download_urls": [
+          "https://data.cantho.gov.vn/dataset/1d0e371c-a168-44a9-971e-43c0e8e38529/resource/6ca171e9-f134-4ce2-8218-731c59eb2fa4/download/tieuhoc.xlsx",
+          "https://data.cantho.gov.vn/dataset/a5df58a9-c239-4ecf-9354-4a81a8040df8/resource/34c2faee-2e1c-4eba-9df4-6e0847e44368/download/thcs.xlsx",
+          "https://data.cantho.gov.vn/dataset/aa4c28be-7de3-49b9-a6d9-6406e2893dab/resource/63edaa83-1b76-4391-931b-625f6ac9edf7/download/thpt.xlsx"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2026,
+        "coverage": "primary and secondary schools in Cần Thơ",
+        "notes": "Official open-data workbooks for primary (Tiểu học), lower secondary (THCS) and upper secondary (THPT) schools with school codes, public/private status and GPS coordinates for roughly two-thirds of schools; records lacking usable coordinates are dropped."
+      },
+      "build": {
+        "n_schools": 517,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 515,
+          "private": 2
+        },
+        "by_mgmt_type": {
+          "public": 515,
+          "private_unspecified": 2
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 8444,
+      "n_osm_matched": 123
+    },
+    "vn_haiphong": {
+      "meta": {
+        "source": "vn_haiphong",
+        "country_iso3": "VNM",
+        "name": "Danh sách Trường Tiểu học và THPT năm 2025 (Hải Phòng)",
+        "publisher": "Sở Giáo dục và Đào tạo Thành phố Hải Phòng (via Cổng dữ liệu mở TP. Hải Phòng)",
+        "url": "https://data.haiphong.gov.vn/dataset/3ebb89dc-a04b-4e86-b6ec-9c6684664d75",
+        "download_urls": [
+          "https://data.haiphong.gov.vn/dataset/3ebb89dc-a04b-4e86-b6ec-9c6684664d75/resource/cb1963c3-2046-48b6-9e2c-c901cbb2db7d/download/danh-sach-trng-tiu-hc-nm-2025.xlsx",
+          "https://data.haiphong.gov.vn/dataset/fe7c9b04-d2dd-476b-8cf2-8dce1a033f3c/resource/ba1c333c-f202-4552-9f29-68fb617b7e11/download/danh-sach-trng-thpt-nm-2025.xlsx"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2025,
+        "coverage": "primary and upper secondary schools in Hải Phòng",
+        "notes": "Official 2025 open-data workbooks with MOET school codes, public/private codes (01 Công lập, 09 Tư thục), dissolved flags and GPS coordinates; THCS workbooks on the portal have no coordinates. Multiple school-year rows per school are deduplicated to the latest year; swapped lat/lon pairs are corrected and flagged; integer-degree placeholders are dropped."
+      },
+      "build": {
+        "n_schools": 473,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 426,
+          "private": 47
+        },
+        "by_mgmt_type": {
+          "public": 426,
+          "private_unspecified": 47
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 8444,
+      "n_osm_matched": 68,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 1,
+        "n_agree": 1,
+        "share_agree": 1.0
+      }
+    },
     "vu_moet": {
       "meta": {
         "source": "vu_moet",
@@ -4895,13 +5253,13 @@
     }
   },
   "n_osm": 1419681,
-  "n_osm_matched": 634650,
-  "n_osm_matched_tier2": 21988,
-  "n_register": 2754725,
-  "n_register_type_from_osm": 2131,
+  "n_osm_matched": 640621,
+  "n_osm_matched_tier2": 22219,
+  "n_register": 2830393,
+  "n_register_type_from_osm": 2694,
   "n_osm_typed_by_type_only_register": 57995,
   "n_osm_only_in_register_countries": 173511,
-  "n_combined": 3539756,
+  "n_combined": 3609453,
   "register_countries": [
     "AGO",
     "ARE",
@@ -4978,6 +5336,7 @@
     "URY",
     "USA",
     "VIR",
+    "VNM",
     "VUT",
     "WSM",
     "ZAF",
