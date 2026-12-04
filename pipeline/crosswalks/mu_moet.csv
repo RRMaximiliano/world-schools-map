@@ -1,0 +1,9 @@
+value,mgmt_type,group,note
+Government Schools,public,public,State-managed primary schools
+State Secondary Schools,public,public,State-managed secondary schools
+Private Aided Schools RCA,private_government_dependent,religious,Roman Catholic Aided primary schools
+Private Unaided Schools,private_independent,private,Official unaided category
+PSEA Schools,private_unspecified,private,The regulator lists both aided and unaided schools
+state,public,public,State schools in the Rodrigues and Agalega file
+Private Aided,private_government_dependent,private,Aided private schools in the Rodrigues and Agalega file
+,unknown,unknown,Unrecorded school type

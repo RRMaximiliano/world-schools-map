@@ -1,0 +1,6 @@
+value,mgmt_type,group,note
+publique,public,public,The register records public management
+privée,private_unspecified,private,No funding or operator breakdown
+communautaire,private_unspecified,community,Community category without funding split
+,unknown,unknown,No status recorded
+conflicting secteur,unknown,unknown,Source rows for one CPS and school name disagree

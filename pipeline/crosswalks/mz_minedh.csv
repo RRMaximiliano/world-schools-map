@@ -1,0 +1,5 @@
+value,mgmt_type,group,note
+Pública,public,public,Public provider
+Privada,private_unspecified,private,Private provider without funding detail
+Communitári,private_unspecified,community,Truncated community provider value
+,unknown,unknown,Provider unrecorded

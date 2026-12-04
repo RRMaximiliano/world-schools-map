@@ -1,0 +1,4 @@
+value,mgmt_type,group,note
+1,public,public,First response option on assessment form; sector shares agree with the report
+2,private_unspecified,private,Second response option on assessment form; funding unrecorded
+conflicting QI_iSchoolPuplic,unknown,unknown,Identical site records disagree on sector

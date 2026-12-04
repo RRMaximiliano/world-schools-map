@@ -1,0 +1,5 @@
+value,mgmt_type,group,note
+PUBLIC,public,public,The Ministry lists the school in the public sector; sponsor does not determine management
+PRIVATE,private_unspecified,private,Funding share and managing body are unavailable
+,unknown,unknown,Missing status
+conflicting Status,unknown,unknown,Duplicate site rows disagree on status

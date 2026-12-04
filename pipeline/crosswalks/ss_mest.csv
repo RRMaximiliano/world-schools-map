@@ -1,0 +1,10 @@
+value,mgmt_type,group,note
+Government,public,public,Government managed
+Community,private_unspecified,community,Community managed without funding split
+Church/Religious,private_unspecified,religious,Religious operator without funding split
+Private (Charging SSP 250 and,private_unspecified,private,Original value is truncated; fees alone do not establish the funding share
+Other,unknown,unknown,Unspecified operator
+0,unknown,unknown,Placeholder
+159,unknown,unknown,Undocumented numeric value
+,unknown,unknown,Management missing from the register row
+conflicting Managed,unknown,unknown,Identical named site rows disagree on management
