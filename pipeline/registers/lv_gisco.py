@@ -1,5 +1,6 @@
 """Latvian school locations from GISCO verified against active VIIS enrolment files."""
 import csv
+from collections import defaultdict
 
 import common
 from common import DropLog
@@ -19,11 +20,13 @@ META = {
     "coverage": "GISCO sites verified active and in scope in the January 2026 VIIS releases",
     "notes": ("The Ministry makes the source school contacts public and publishes VIIS releases as CC0. "
               "Keep only 2022 GISCO locations with a school registration number in the January 2026 CC0 "
-              "enrolment files. GISCO's private category does not distinguish funding arrangements."),
+              "enrolment files, using enrolled grades for levels. Exclude the Cēsis and Valmiera municipal-office "
+              "geocodes shared by multiple schools. GISCO's private category does not distinguish funding."),
 }
 
 BBOX = (20.8, 28.3, 55.6, 58.2)
-GRADES = PRIM_GRADES + SEC_GRADES + ["Prof_pamatizgl_programmas_pie_specialas_izgl_iestadem"]
+SPECIAL_VOCATIONAL = "Prof_pamatizgl_programmas_pie_specialas_izgl_iestadem"
+MUNICIPAL_OFFICES = ("RAUNAS IELA 4, CĒSIS,", "LĀČPLĒŠA IELA 2, VALMIERA,")
 
 
 def fetch(refresh: bool) -> None:
@@ -32,14 +35,27 @@ def fetch(refresh: bool) -> None:
         common.fetch(url, raw_dir(META) / filename, refresh=refresh)
 
 
-def _active_school_ids():
+def _active_school_levels():
+    levels = defaultdict(set)
     for filename in (FILE_VISP, FILE_PROF):
         with (raw_dir(META) / filename).open(encoding="utf-8-sig", newline="") as stream:
             for row in csv.DictReader(stream):
-                if row["Iestades_veids"].strip() in KEEP_VEIDS and (filename == FILE_PROF or _has_enrol(row, GRADES)):
-                    yield row["Iestades_registracijas_Nr"].strip()
+                if row["Iestades_veids"].strip() not in KEEP_VEIDS:
+                    continue
+                sid = f"LV_{row['Iestades_registracijas_Nr'].strip()}"
+                if _has_enrol(row, PRIM_GRADES):
+                    levels[sid].add("1")
+                if filename == FILE_PROF or _has_enrol(row, [*SEC_GRADES, SPECIAL_VOCATIONAL]):
+                    levels[sid].add("2")
+    return levels
+
+
+def _exclude(row):
+    if row["address"].startswith(MUNICIPAL_OFFICES):
+        return "register_municipal_office_geocode", row["address"]
+    return None
 
 
 def build(log: DropLog) -> dict:
-    active = set(_active_school_ids())
-    return _gisco.build(META, BBOX, log, in_coverage=lambda row: row["id"].removeprefix("LV_") in active)
+    active = _active_school_levels()
+    return _gisco.build(META, BBOX, log, levels_for=lambda row: active.get(row["id"], ()), exclude=_exclude)
