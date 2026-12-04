@@ -1,0 +1,14 @@
+value,mgmt_type,group,note
+县级教育部门,public,public,County education bureau.
+地级教育部门,public,public,Prefecture-level city education bureau.
+省级教育部门,public,public,Provincial education department.
+中央教育部门,public,public,Ministry of Education.
+县级其他部门,public,public,Another county government department.
+地级其他部门,public,public,Another prefecture-level government department.
+省级其他部门,public,public,Another provincial government department.
+部队,public,public,Armed forces.
+事业单位,public,public,Public service unit (shiye danwei) of the state.
+集体,unknown,unknown,"Rural collective (township or village economic organisation); counted as non-private in Chinese statistics but not a public authority, so left unknown."
+地方企业,unknown,unknown,"Local enterprise, often state-owned; ownership of the enterprise is not recorded."
+民办,private_unspecified,private,"Privately run (minban); the register does not say whether it receives public funds."
+具有法人资格的中外合作办学及内地与港澳地区合作办学,private_unspecified,private,Sino-foreign or mainland-Hong Kong/Macao cooperative school with its own legal personality.
