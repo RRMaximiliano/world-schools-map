@@ -346,6 +346,19 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
   unreachable site does not block the month; the report names it, with the date of the copy used. Each refresh is a
   new data vintage in the sense of the research guardrails: the gate report, committed with the data, records what
   changed. Change: the constants at the top of `tools/refresh_gate.py`.
+  First trial run (4 December 2026, publishing off): 161 of 167 registers downloaded from GitHub's servers, and the
+  gate refused the build because six did not. Chile's archive needed `bsdtar`, which the runner lacked; the Welsh
+  list had moved to a new address; Mozambique's server did not answer GitHub's servers; Norway's map service timed
+  out; Hubei's boundary file came back corrupt; Shandong's portal refused the connection. Each attempt to reach
+  Mozambique waited 30 minutes, so the run took 2.5 hours. Fixes: a 30-second connect timeout, `bsdtar` on the runner,
+  the UK module looks up the current GIAS and Welsh files, and a point register whose server cannot be reached keeps
+  its last published build, so one server that blocks GitHub cannot stop every month's publication. Type-only and
+  approximate registers cannot do that, because they also need their boundary files, so they are skipped and the gate
+  counts the schools they typed.
+  Second trial run (same day): the gate passed (3,802,511 schools before, 3,802,500 after). Chile, the UK, Mozambique and
+  Norway downloaded. QLever answered 403 Forbidden to all seven OpenStreetMap queries, two hours after serving the first
+  run, probably a rate limit; the run kept the first run's copies and the report named them. The pipeline does not get
+  around such limits. Hubei (79 typed schools) and Shandong (110) were skipped again and reported as warnings.
 - **States and provinces (2026-12-04).** The Tagged share view can count schools by Natural Earth's first-level units
   (1:10m, public domain) as well as by grid squares, with the same counts and colours. Natural Earth's units are not
   always the current official ones (it is a cartographic product, last updated 2022), so a region's name or outline can
