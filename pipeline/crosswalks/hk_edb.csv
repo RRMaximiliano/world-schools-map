@@ -1,5 +1,5 @@
 value,mgmt_type,group,note
-AIDED,private_government_dependent,private,Fully subsidised and operated by school sponsoring bodies
+AIDED,public,public,Fully subsidised and run by school sponsoring bodies; aided schools teach most pupils, so the UIS private primary share of 21% implies they are reported as public
 CAPUT,private_government_dependent,private,Privately managed and financed with a government per-pupil subsidy
 DIRECT SUBSIDY SCHEME,private_government_dependent,private,Privately managed under the recurrent Direct Subsidy Scheme
 ENGLISH SCHOOLS FOUNDATION,private_unspecified,private,EDB classifies ESF as private and its recurrent subsidy is being phased out through 2028/29

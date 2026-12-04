@@ -38,7 +38,7 @@ META = {
     "licence": "Taiwan Open Government Data Licence 1.0",
     "licence_url": "https://data.gov.tw/license",
     "reference_year": 2026,
-    "coverage": "2026 primary and secondary directories, matched by township postal code",
+    "coverage": "general primary and secondary schools",
     "notes": ("School-year 115 records in the primary, junior secondary and senior secondary directories, "
               "including technical high schools. Uses the three-digit township code at the start of the "
               "address and municipal polygons with the same code from Chunghwa Post dataset 37759."),

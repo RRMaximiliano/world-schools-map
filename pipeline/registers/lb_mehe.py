@@ -36,7 +36,6 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2026,
-    "coverage": "schools in the ministry's GIS layers",
     "notes": ("2026 MEHE point layers. The public department field is joined by CERD code from SchoolsMap. "
               "The private layer provides no grade span. Explicit kindergarten, support-centre and adult "
               "labels are screened out. The layers provide no current operating status."),

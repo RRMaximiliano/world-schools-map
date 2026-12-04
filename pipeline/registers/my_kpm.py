@@ -25,7 +25,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2020,
-    "coverage": "government and government-aided schools only, January 2020",
+    "coverage": "government and government-aided schools",
     "notes": ("National KPM roster of government and government-aided schools. KPM and DOSM group "
               "government-aided schools with the public system. Form Six colleges are post-secondary "
               "and omitted; vocational colleges offering secondary certificates are retained."),

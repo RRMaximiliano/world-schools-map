@@ -24,7 +24,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2021,
-    "coverage": "historical Open VEMIS map snapshot",
+    "coverage": "schools on the ministry's older online map",
     "notes": ("Official school points exported from the ministry's published My Maps map. The map has no "
               "reference date; 2021 is the latest reported closure year. School authority identifies control "
               "but most fields do not distinguish government assistance at each non-government school."),

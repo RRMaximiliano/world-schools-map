@@ -26,7 +26,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2026,
-    "coverage": "schools with coordinates on the SEMIS public map",
+    "coverage": "schools with coordinates on the ministry's public map",
     "notes": ("Undocumented endpoint: https://www.semis.gov.ws/ embeds the public School Map JSON. "
               "The ministry's separate Schools Location Map provides a cross-check for points, while the "
               "release lacks school-level management and activity fields."),

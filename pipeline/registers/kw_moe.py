@@ -24,7 +24,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2026,
-    "coverage": "schools listed on the Ministry's public map",
+    "coverage": "schools on the ministry's public map",
     "notes": (f"Undocumented endpoint: {URL}. The public guide loads this CSV in one request. "
               "The file is undated; 2026 is the retrieval year. Geographic education districts and "
               "the public religious and special education districts are public. The Private Education "

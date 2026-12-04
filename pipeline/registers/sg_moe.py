@@ -26,7 +26,7 @@ META = {
     "licence": "Locations: Not stated; directory: Singapore Open Data Licence",
     "licence_url": "https://data.gov.sg/open-data-licence",
     "reference_year": 2026,
-    "coverage": "MOE directory schools with unchanged 2019 map postal codes",
+    "coverage": "schools whose 2019 map postcode matches the 2026 directory",
     "notes": ("MOE Geography Unit's public 2019 GeoSpace copy, checked against the 2026 MOE directory by "
               "exact name and postal code. The directory provides no locations for newer or relocated schools "
               "and does not cover all special education or international schools. Stand-alone junior "

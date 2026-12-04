@@ -35,7 +35,7 @@ META = {
     "licence": "Open Data Common (variant not stated)",
     "licence_url": None,
     "reference_year": 2023,
-    "coverage": "2023 public schools from selected agencies",
+    "coverage": "public schools of the agencies in the 2023 file",
     "notes": ("Partial point register. Includes OBEC, local authority, Border Patrol Police, Mahidol Wittayanusorn, "
               "National Sports University school, and military school sites. Excludes child-care, adult and "
               "support units. The register omits private general, Buddhist and Bangkok Metropolitan "

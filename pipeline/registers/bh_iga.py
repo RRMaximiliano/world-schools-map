@@ -21,7 +21,6 @@ META = {
     "licence": "Bahrain Open Government Data License",
     "licence_url": "https://www.data.gov.bh/pages/terms-and-conditions/",
     "reference_year": 2026,
-    "coverage": "schools listed in the April 2026 iGA location catalogue",
     "notes": ("April 2026 portal snapshots. X Longitude and Y Latitude agree with the Location field in both "
               "exports. School names with explicit stages identify level; the dataset provides no grade-span "
               "or private-school funding field."),

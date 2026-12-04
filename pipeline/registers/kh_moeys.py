@@ -25,7 +25,7 @@ META = {
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "reference_year": 2014,
-    "coverage": "2014 census with older mapped school locations",
+    "coverage": "schools in the 2014 census",
     "notes": ("Open Development Cambodia's copy spatially joins the ministry's 2014 school census with "
               "2012 locations. The GeoJSON declares WGS 84 / UTM zone 48N. No management field or current "
               "operating status is available."),

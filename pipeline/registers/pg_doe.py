@@ -24,7 +24,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2012,
-    "coverage": "2012 school map, excluding widely reused or missing coordinates",
+    "coverage": "schools with distinct coordinates on the 2012 map",
     "notes": ("Historical Department of Education map, using its unique linked profile IDs. The KML has no "
               "management or operating status field. Coordinates repeated across three or more records "
               "are excluded because the map frequently uses shared location points."),

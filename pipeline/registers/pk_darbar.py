@@ -20,7 +20,7 @@ META = {
     "licence": "CC BY 4.0 (Data Darbar compilation); underlying register terms vary",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "reference_year": 2026,
-    "coverage": "public schools with register coordinates in four provinces",
+    "coverage": "public schools in Balochistan, settled Khyber Pakhtunkhwa, Punjab and Sindh",
     "notes": ("Third-party copy of provincial government-school registers. Uses reported school coordinates "
               "from Balochistan, settled Khyber Pakhtunkhwa, and Sindh, and 2017 AEPAM school points linked "
               "by Data Darbar to the 2026 Punjab roster. School points from OSM, geocoded approximations "
