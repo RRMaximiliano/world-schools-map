@@ -1,0 +1,10 @@
+value,mgmt_type,group,note
+"Pašvaldība",public,public,"Municipal public school in Latvia"
+"Izglītības un zinātnes ministrija",public,public,"State school under the Ministry of Education and Science"
+"Kultūras ministrija",public,public,"State arts/music secondary school under the Ministry of Culture"
+"Zemkopības ministrija",public,public,"State agricultural vocational school under the Ministry of Agriculture"
+"Labklājības ministrija",public,public,"State school under the Ministry of Welfare"
+"Veselības ministrija",public,public,"State school under the Ministry of Health"
+"Iekšlietu ministrija",public,public,"State school under the Ministry of the Interior"
+"Aizsardzības ministrija",public,public,"State military secondary school under the Ministry of Defence"
+"Juridiska vai fiziska persona",private_unspecified,private,"Private school founded by a legal or natural person; accredited private schools receive state teacher-salary grants plus tuition fees, funding share not in register"
