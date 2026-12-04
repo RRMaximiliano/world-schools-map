@@ -12,7 +12,7 @@ META = {
     "licence": "CC0 1.0",
     "licence_url": "https://data.public.lu/fr/datasets/adresses-des-batiments-scolaires-2021/",
     "reference_year": 2021,
-    "coverage": "2020/21 public primary school buildings and listed secondary school buildings",
+    "coverage": "public primary and listed secondary school buildings (2020/21)",
     "notes": ("GISCO's 2023 vintage cites the CC0 ministry building list for school year 2020/21. Its 2026 vintage "
               "cites a different source for secondary schools whose website terms restrict redistribution. "
               "The CSV leaves public_private blank; lu_men retains public-primary typing for unmatched OSM schools."),

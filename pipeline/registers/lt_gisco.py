@@ -19,7 +19,7 @@ META = {
     "licence": "Lithuanian Geoportal open-data terms (no named licence in catalogue)",
     "licence_url": "https://data.gov.lt/datasets/3395/",
     "reference_year": 2022,
-    "coverage": "Active schools with verified ŠMIR codes outside Vilnius City Municipality",
+    "coverage": "Lithuania outside Vilnius",
     "notes": ("The official open-data catalogue lists the identical Geoportal download as open. "
               "Join GISCO identifiers to the August 2022 ŠMIR source for municipal code and deregistration date. "
               "Keep formal school groups only; exclude Vilnius municipality code 461, covered by lt_vilnius. "

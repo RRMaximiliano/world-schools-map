@@ -18,7 +18,7 @@ META = {
     "licence": "Italian Open Data Licence 2.0",
     "licence_url": "https://gisco-services.ec.europa.eu/pub/education/metadata.pdf#page=4",
     "reference_year": 2025,
-    "coverage": "Sites in both GISCO and the national MIM 2025/26 registers",
+    "coverage": "schools in both the Eurostat file and the 2025/26 ministry registers",
     "notes": ("The GISCO file includes administrative groupings and non-teaching sites. Verify the school code "
               "and scope in the same year's openly licensed MIM files using the type-only module's scope rules. "
               "State units of one institute at the same address and point are collapsed to a teaching site. "

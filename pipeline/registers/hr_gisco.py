@@ -12,7 +12,7 @@ META = {
     "licence": "CC BY (GISCO metadata); Croatian Open Licence (current ministry listings)",
     "licence_url": "https://gisco-services.ec.europa.eu/pub/education/metadata.pdf#page=4",
     "reference_year": 2026,
-    "coverage": "e-Matica institutions in the GISCO release; branch campuses are not systematically listed",
+    "coverage": "schools in the national register (branch sites not always listed)",
     "notes": ("The April 2026 release combines the ministry's primary and secondary school lists. "
               "GISCO leaves public_private blank; the e-Matica type-only register retains founder detail "
               "for unmatched OpenStreetMap schools."),

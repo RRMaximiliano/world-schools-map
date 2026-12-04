@@ -23,7 +23,7 @@ META = {
     "licence": "Bulgarian public-sector reuse ordinance Art. 3(2); geoBoundaries Public Domain",
     "licence_url": "https://ruo.mon.bg/kyustendil/files/sites/13/2026/05/NaredbaPovtornoIzpolzvaneNaInformacia.pdf",
     "reference_year": 2019,
-    "coverage": "2019 school geocodes uniquely confirmed in the current active Ministry register",
+    "coverage": "schools whose location matches one active school in the ministry register",
     "notes": ("Undocumented endpoint: public MON JSON POST /data/get/public-register and /data/get/municipality, "
               "as used by bg_mon. GISCO's 2019 data assign ISCED 1 to many kindergartens and secondary schools. "
               "Require an exact normalised name and municipality match to an active Ministry school and use the "

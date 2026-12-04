@@ -56,6 +56,17 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 
 ## Scope and classification by country
 
+- **Eurostat GISCO education points (2026-12-04).** Eurostat's education dataset republishes national school lists
+  with coordinates. It defers to each national provider's terms, so a country is used only where those terms are
+  open or the data is public-sector information with no conditions under national reuse law (Bulgaria, Latvia, Malta,
+  Portugal, Slovenia, Lithuania); Albania, Cyprus, Denmark and Hungary are excluded because the terms could not be
+  verified. Points are checked against the current national register before use (Italy against the 2025/26 MIM
+  files, Bulgaria and Latvia against active schools; GISCO codes many Bulgarian kindergartens as primary). Each module
+  is restricted to areas no other point register of the country covers (Spain's eight regions without a regional
+  file, Lithuania outside Vilnius, Belgium's German-speaking Community). Existing type-only registers stay: they type
+  OpenStreetMap schools that no point matched. Luxembourg uses the 2023 release because the 2026 one includes a
+  source that restricts redistribution. Swedish independent (fristående) schools are government-dependent private.
+
 - **Retried sources (2026-12-04).** Tanzania's ministry (PO-RALG) workbooks give 28,181 mainland schools with
   ownership; 20 records sharing coordinates across different wards are dropped. Romania is type-only by SIRUTA
   municipality from the ministry's school network as republished by Eurostat (GISCO) under Romania's open government

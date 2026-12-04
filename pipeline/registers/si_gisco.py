@@ -12,7 +12,7 @@ META = {
     "licence": "Slovenian public-sector reuse (ZDIJZ); OPSI links the source under CC BY 4.0",
     "licence_url": "https://www.gov.si/teme/informacije-javnega-znacaja/",
     "reference_year": 2025,
-    "coverage": "Primary and secondary establishments listed in GISCO; branch sites are not systematically listed",
+    "coverage": "schools in the national register (branch sites not always listed)",
     "notes": ("GISCO's 2026 country file dates the register 14 January 2025. Slovenia's OPSI open-data portal "
               "links the same Ministry register from a CC BY 4.0 entry for Ankaran. The national register is "
               "publicly accessible and covered by Slovenia's public-sector reuse rules. GISCO supplies no ownership."),

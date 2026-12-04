@@ -12,7 +12,7 @@ META = {
     "licence": "CC BY 4.0",
     "licence_url": "https://gisco-services.ec.europa.eu/pub/education/metadata.pdf#page=2",
     "reference_year": 2026,
-    "coverage": "German-speaking Community sites identified in the GISCO supplement",
+    "coverage": "the German-speaking Community",
     "notes": ("GISCO v2026_04 documents the addition of missing German-speaking Community sites. "
               "This module uses their explicit FASE IDs from the 2026 CSV and excludes the French-language "
               "communal school in Eupen. The German-speaking Community identifies the private sites in this "

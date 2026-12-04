@@ -12,7 +12,7 @@ META = {
     "licence": "Malta Re-Use of Public Sector Information Act (Cap. 546, ss. 7 and 17)",
     "licence_url": "https://legislation.mt/eli/cap/546/eng/pdf",
     "reference_year": 2026,
-    "coverage": "Primary and secondary sites listed by the Ministry",
+    "coverage": "schools listed by the ministry",
     "notes": ("GISCO sources the November 2026 file from the Ministry's public school and college directory. "
               "Malta's public-sector reuse Act allows commercial and non-commercial reuse by default for covered "
               "public-body information. Use branch names when supplied and leave management unknown."),

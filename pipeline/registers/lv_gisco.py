@@ -17,7 +17,7 @@ META = {
     "licence": "Latvian Freedom of Information Act public-sector reuse; VIIS releases CC0 1.0",
     "licence_url": "https://likumi.lv/ta/en/id/50601-freedom-of-information-law",
     "reference_year": 2022,
-    "coverage": "GISCO sites verified active and in scope in the January 2026 VIIS releases",
+    "coverage": "schools confirmed active in the 2026 register",
     "notes": ("The Ministry makes the source school contacts public and publishes VIIS releases as CC0. "
               "Keep only 2022 GISCO locations with a school registration number in the January 2026 CC0 "
               "enrolment files, using enrolled grades for levels. Exclude the Cēsis and Valmiera municipal-office "
