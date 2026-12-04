@@ -118,10 +118,7 @@ function schoolsLegend(z) {
   // In the Schools view on a wide screen the type list in the sidebar is the key, so only a caption goes here.
   const listIsKey = S.view === "schools" && !$("#legend-card").classList.contains("floating");
   const credit = `© OpenStreetMap contributors, ODbL. Dot-map design after Tristan Hotham's <i>Faith on the map</i>.`;
-  if (listIsKey) {
-    return `<p class="cap">${z >= PTS_ZOOM ? "Each dot is one mapped school, coloured as in the list above."
-      : `Each dot is a 0.25° square, sized by the number of schools. Zoom past level ${PTS_ZOOM} to see every school.`} ${credit}</p>`;
-  }
+  if (listIsKey) return `<p class="cap">${credit}</p>`;   // the caption under the list explains the dots
   if (z >= PTS_ZOOM) {
     const cats = ptsCats() || [0, 1, 2, 3, 4];
     return `<div class="lt">Each dot is one mapped school</div>` + cats.map((i) => dotRow(TYPE_COL[i], TYPE_LAB[i] + typeCount(i))).join("");
@@ -159,6 +156,13 @@ function legend() {
     if (z >= PTS_ZOOM) h += schoolsLegend(z);
   }
   $("#legend").innerHTML = h;
+  // With the type list as the key, the key section is only a credit line: no "Key" heading to open and close.
+  const lc = $("#legend-card");
+  if (lc.classList.contains("floating")) return;
+  lc.classList.toggle("plain", S.view === "schools");
+  // In the sidebar the key sits with the view it explains, before that view's Map settings (reading order = DOM order).
+  const sec = $(`#ctl-${S.view}`), before = S.view === "schools" ? null : sec.querySelector(".settings");
+  if (lc.parentNode !== sec || lc.nextElementSibling !== before) sec.insertBefore(lc, before);
 }
 
 /* ---------- state -> map and controls ---------- */
@@ -376,7 +380,7 @@ function renderCard(iso) {
       (k ? `<div class="kv"><span>Non-state share of typed schools</span><span>${pct(100 * (p.osm_priv || 0) / k, 0)}</span></div>` : "") +
       (k / n < 0.25 ? `<p class="warn">Only ${pct(100 * k / n, 0)} of schools here have a known type, so type shares describe a small and possibly selective sample.</p>` : "");
   }
-  card.innerHTML = `<div class="card-head"><div><p class="kicker">Country summary</p><h2 id="card-title">${esc(p.name)}</h2></div>` +
+  card.innerHTML = `<div class="card-head"><div><h2 id="card-title">${esc(p.name)}</h2></div>` +
     `<button class="close" type="button" aria-label="Close the country summary">×</button></div>` +
     `<section><h3>Students in private institutions</h3>${bars(p)}${jumps}<p class="note">UNESCO Institute for Statistics, latest reported year for each level.</p></section>` +
     `<section><h3>Schools on the map</h3>${osm}<p class="note">A share of schools on the map, not of students.</p></section>` +
@@ -407,7 +411,7 @@ function zoomTo(iso) {
 }
 function fitPadding() {
   if (narrow()) return { top: 48, left: 24, right: 24, bottom: Math.round(innerHeight * 0.45) };
-  const left = Math.round($("#panel").getBoundingClientRect().right) + 24;
+  const left = 48;   // the map starts at the panel's edge, so it needs no extra room for it
   const right = card.classList.contains("open") ? Math.round(innerWidth - card.getBoundingClientRect().left) + 24 : 48;
   return { top: 48, bottom: 48, left, right };
 }
@@ -615,6 +619,7 @@ function fillAbout() {
   const counts = { ...pts, all: total, nonstate: pts.private + pts.religious + pts.community_ngo };
   document.querySelectorAll("[data-count]").forEach((el) => { el.textContent = fmt(counts[el.dataset.count]); });
   const set = (k, v) => document.querySelectorAll(`[data-m="${k}"]`).forEach((el) => (el.textContent = v));
+  set("nregisters", fmt(m.sources.filter((x) => x.kind === "register").length));
   set("known", pct(100 * s.share_known_type)); set("n", fmt(s.n_schools_deduplicated));
   set("radius", s.dedup_radius_m); set("dups", fmt(s.n_duplicates_within_osm));
   set("split", fmt((s.by_mgmt_type.private_government_dependent || 0) + (s.by_mgmt_type.private_independent || 0)));
@@ -712,7 +717,6 @@ async function init() {
   map = new maplibregl.Map({ container: "map", style, ...start, minZoom: 0.4, maxZoom: 14,
     attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false });
   map.touchZoomRotate.disableRotation();
-  if (!narrow()) map.setPadding({ left: Math.round($("#panel").getBoundingClientRect().right), top: 0, right: 0, bottom: 0 });
   window.wsm = { map, S, apply, openCard };  // for tools/screenshot.mjs and console debugging
   map.addControl(new HomeControl(), "bottom-right");
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
