@@ -33,16 +33,25 @@ Management. mgmt_type_raw is '<Land>|<value used>' and is translated only throug
   provider matches CHURCH_RE. ST: provider (its legal_status holds school-type text). HB: provider. RP: provider
   (the operator's name). TH: raw Traeger (the operator's name or kind). HH: raw rechtsform. BB: raw
   schultraeger_grp and traeger ('o: Gemeinde', 'p: Erzbistum o.Bistum (kath.)'). SL: raw Trägersch. SH: raw
-  main_school_type (256 = freie Trägerschaft). BW, HE, SN: no public/private field, so '(no ownership field)'.
+  main_school_type (256 = freie Trägerschaft). BW: the ministry's Schulfinder status, joined on its site UUID,
+  with the ministry's Dienststellenschlüssel convention as a fallback. HE: Rechtsform from the statistical
+  office's school directories, joined on Schulnummer. SN: legal_status_key and operator from the official
+  Schuldatenbank API, joined on its numeric Einrichtungs-ID.
 
 Coordinates. Points whose latitude and longitude are swapped (the swapped pair falls in Germany) are swapped back and
 flagged; other points outside Germany's bounding box are dropped.
 """
 from __future__ import annotations
 
+import json
 import re
+import time
+from collections import defaultdict
+from pathlib import Path
+from urllib.parse import urlencode
 
 import duckdb
+from openpyxl import load_workbook
 
 import common
 from common import DropLog
@@ -51,6 +60,21 @@ from registers import load_crosswalk, raw_dir, write_points
 SNAPSHOT = "2026-11-28"
 CSV = f"jedeschule-data-{SNAPSHOT}.csv"
 URL = f"https://jedeschule.codefor.de/csv-data/{CSV}"
+BW_DIRECTORY = "https://lobw.kultus-bw.de/didsuche/"
+BW_MAP = "https://schulfinder.kultus-bw.de"
+BW_DISTRICTS_URL = f"{BW_MAP}/api/admin_units/5?return_ids=true&wildcard=true"
+BW_SCHOOLS_URL = f"{BW_MAP}/api/schools"
+BW_DISTRICTS_FILE = "bw-schulfinder-districts.json"
+BW_SCHOOLS_FILE = "bw-schulfinder-2026-12-04-district-{district}.json"
+HE_DIRECTORY = "https://statistik.hessen.de/publikationen/verzeichnisse"
+HE_FILES = ("verz-6_26.xlsx", "verz-7_26.xlsx")
+HE_DOWNLOAD = "https://statistik.hessen.de/sites/statistik.hessen.de/files/2026-08/"
+SN_API_DOCS = "https://schuldatenbank.sachsen.de/docs/api.html"
+SN_FIELDS = ("id", "institution_key", "legal_status_key", "owner_name", "owner_type")
+SN_QUERY = urlencode([("format", "json"), ("limit", "10000"), ("owner_extended", "yes"), ("building", "no")]
+                     + [("fields[]", field) for field in SN_FIELDS])
+SN_URL = f"https://schuldatenbank.sachsen.de/api/v1/schools?{SN_QUERY}"
+SN_FILE = "sn-management-2026-12-04.json"
 
 META = {
     "source": "de_jedeschule",
@@ -58,15 +82,21 @@ META = {
     "name": f"jedeschule.de combined school registers of the 16 Länder (snapshot {SNAPSHOT})",
     "publisher": "jedeschule.de (Datenschule / Code for Germany), from the school registers of the 16 Länder",
     "url": "https://jedeschule.codefor.de/docs",
-    "download_urls": [URL],
-    "licence": "Datenlizenz Deutschland and Länder terms, via jedeschule.de (CC BY 3.0)",
+    "download_urls": [URL, BW_DISTRICTS_URL, BW_SCHOOLS_URL, *(HE_DOWNLOAD + name for name in HE_FILES), SN_URL],
+    "licence": ("Datenlizenz Deutschland and Länder terms, via jedeschule.de (CC BY 3.0). "
+                "Hessen Statistik permits copying and redistribution with attribution (workbook Impressum). "
+                "BW Schulfinder and Sachsen Schuldatenbank API: Not stated for the data"),
     "licence_url": "https://www.govdata.de/dl-de/by-2-0",
     "reference_year": int(SNAPSHOT[:4]),
     "notes": ("General and vocational schools of the 16 Länder registers as scraped weekly by jedeschule.de; "
               "Hochschulen, Fachschulen, typed health-profession schools and administrative bodies removed, and the "
-              "Bavarian geodata layer that repeats the KM register dropped. BW, HE and SN publish no public/private "
-              "field (management unknown); health schools and Schulkindergärten filed under general vocational "
-              "types remain. Records are sites in some Länder (BW, HH, SH branches) and schools in others."),
+              "Bavarian geodata layer that repeats the KM register dropped. Health schools and Schulkindergärten "
+              "filed under general vocational types remain. Records are sites in some Länder (BW, HH, SH branches) "
+              f"and schools in others. BW: Kultusministerium / IBBW Schulfinder, with school-number rules from "
+              f"{BW_DIRECTORY}. Undocumented endpoint: {BW_DISTRICTS_URL} lists districts, and "
+              f"{BW_SCHOOLS_URL}?district=<id>&owner=1&outposts=1 returns each district's public and private sites. "
+              f"HE: Hessisches Statistisches Landesamt, 2026 general and vocational directories ({HE_DIRECTORY}). "
+              f"SN: Sächsische Schuldatenbank (Staatsministerium für Kultus), documented at {SN_API_DOCS}."),
 }
 
 LAENDER = {"BB", "BE", "BW", "BY", "HB", "HE", "HH", "MV", "NI", "NW", "RP", "SH", "SL", "SN", "ST", "TH"}
@@ -202,8 +232,111 @@ def _mgmt_raw(land: str, r: dict) -> str:
 
 
 def fetch(refresh: bool) -> None:
-    common.fetch(URL, raw_dir(META) / CSV, refresh=refresh,
+    directory = raw_dir(META)
+    common.fetch(URL, directory / CSV, refresh=refresh,
                  note=f"jedeschule.de weekly CSV dump of all Länder school registers, snapshot {SNAPSHOT}")
+    for name in HE_FILES:
+        common.fetch(HE_DOWNLOAD + name, directory / name, refresh=refresh,
+                     note="Hessisches Statistisches Landesamt, 2026 school directory (reuse with attribution)")
+    common.fetch(SN_URL, directory / SN_FILE, refresh=refresh, tries=1, timeout=60,
+                 note="Sächsische Schuldatenbank public schools API ownership fields (licence not stated)")
+    common.fetch(BW_DISTRICTS_URL, directory / BW_DISTRICTS_FILE, refresh=refresh, tries=1, timeout=60,
+                 note="Kultusministerium / IBBW Schulfinder district IDs (data licence not stated)")
+    for district in _bw_districts(directory):
+        path = directory / BW_SCHOOLS_FILE.format(district=district)
+        if refresh or not path.exists():
+            time.sleep(2)
+        url = f"{BW_SCHOOLS_URL}?{urlencode({'district': district, 'owner': 1, 'outposts': 1})}"
+        common.fetch(url, path, refresh=refresh, tries=1, timeout=60,
+                     note=f"Kultusministerium / IBBW Schulfinder for district {district} (data licence not stated)")
+
+
+def _bw_districts(directory: Path) -> list[str]:
+    data = json.loads((directory / BW_DISTRICTS_FILE).read_bytes())
+    districts = sorted({row["value"] for row in data["results"]}, key=int)
+    if not data["success"] or len(districts) != 44:
+        raise ValueError("BW Schulfinder: expected all 44 districts")
+    return districts
+
+
+def _land_management(log: DropLog) -> dict[str, dict[str, str]]:
+    """Status by official site or school ID. Conflicting evidence leaves the point untyped."""
+    directory = raw_dir(META)
+    evidence = {land: defaultdict(set) for land in ("BW", "HE", "SN")}
+
+    for district in _bw_districts(directory):
+        path = directory / BW_SCHOOLS_FILE.format(district=district)
+        data = json.loads(path.read_bytes())
+        if data["hits"] != len(data["schools"]) or not 0 < data["hits"] < 500:
+            raise ValueError(f"BW Schulfinder: incomplete school list for district {district}")
+        for index, row in enumerate(data["schools"], 1):
+            if row["uuid"]:
+                evidence["BW"][row["uuid"]].add(f"BW|Schulfinder official={row['official']}")
+            else:
+                log.add(META["source"], f"{path.name}:{index}", "register_management_missing_join_key",
+                        "BW Schulfinder site UUID is missing")
+
+    for name in HE_FILES:
+        workbook = load_workbook(directory / name, read_only=True, data_only=True)
+        try:
+            rows = workbook["Schulverzeichnis"].values
+            header = next(rows)
+            id_col = header.index("Schul-nummer")
+            status_col = header.index("Rechtsform\n1 = öffentlich\n2 = privat")
+            next(rows)  # second header row for the enrolment columns
+            for index, row in enumerate(rows, 3):
+                school_id, status = row[id_col], row[status_col]
+                if school_id is None and status is None:
+                    continue  # blank layout rows below the directory
+                if school_id is None:
+                    log.add(META["source"], f"{name}:{index}", "register_management_missing_join_key",
+                            "HE directory school number is missing")
+                    continue
+                evidence["HE"][str(school_id)].add(f"HE|Rechtsform={status}")
+        finally:
+            workbook.close()
+
+    schools = json.loads((directory / SN_FILE).read_bytes())
+    if not 0 < len(schools) < 10_000:
+        raise ValueError("SN Schuldatenbank: incomplete schools API result")
+    for index, row in enumerate(schools, 1):
+        if row["id"] is None:
+            log.add(META["source"], f"{SN_FILE}:{index}", "register_management_missing_join_key",
+                    "SN Schuldatenbank institution ID is missing")
+            continue
+        status = row["legal_status_key"]
+        church = status == "02" and (row["owner_type"] == "21" or CHURCH_RE.search(row["owner_name"] or ""))
+        value = f"SN|Rechtsform={status}" + ("|kirchlicher Träger" if church else "")
+        evidence["SN"][str(row["id"])].add(value)
+
+    management = {}
+    for land, schools in evidence.items():
+        management[land] = {}
+        for key, values in sorted(schools.items()):
+            if len(values) == 1:
+                management[land][key] = next(iter(values))
+            else:
+                log.add(META["source"], f"{land}-{key}", "register_management_conflict_flag",
+                        ", ".join(sorted(values)))
+                management[land][key] = f"{land}|(conflicting ownership)"
+    return management
+
+
+def _supplemented_management(land: str, row: dict, management: dict[str, str]) -> str | None:
+    if land != "BW":
+        return management.get(row["id"].split("-", 1)[1])
+
+    value = management.get(row["bw_uuid"])
+    school_id = row["id"].split("-", 1)[1]
+    # The ministry directory explicitly labels 041… as public and 043… as private.
+    if re.fullmatch(r"04[13][0-9]{5}", school_id):
+        prefix = school_id[:3]
+        if value is None:
+            return f"BW|Dienststellenschlüssel={prefix}"
+        official = "0" if prefix == "041" else "1"
+        if value != f"BW|Schulfinder official={official}":
+            return "BW|(conflicting ownership)"
+    return value
 
 
 def _load(con: duckdb.DuckDBPyConnection) -> list[dict]:
@@ -224,7 +357,8 @@ def _load(con: duckdb.DuckDBPyConnection) -> list[dict]:
             json_extract_string(raw, '$.rechtsform') AS hh_rechtsform,
             json_extract_string(raw, '$."Trägersch"') AS sl_traeger, json_extract_string(raw, '$.Traeger') AS th_traeger,
             json_extract_string(raw, '$.main_school_type') AS sh_main, json_extract_string(raw, '$.school_type') AS sh_type,
-            json_extract(raw, '$.ausbildungsrichtungen')::VARCHAR AS by_ausb
+            json_extract(raw, '$.ausbildungsrichtungen')::VARCHAR AS by_ausb,
+            json_extract_string(raw, '$.uuid') AS bw_uuid
         FROM raw ORDER BY id"""
     cur = con.execute(q)
     names = [d[0] for d in cur.description]
@@ -235,6 +369,7 @@ def build(log: DropLog) -> dict:
     src = META["source"]
     con = duckdb.connect()
     rows = _load(con)
+    management = _land_management(log)
     lon0, lon1, lat0, lat1 = BBOX
     inside = lambda la, lo: la is not None and lo is not None and lat0 <= la <= lat1 and lon0 <= lo <= lon1  # noqa: E731
     out = []
@@ -256,7 +391,13 @@ def build(log: DropLog) -> dict:
             else:
                 log.add(src, sid, "register_coordinates_outside_country", f"{lat},{lon}")
                 continue
-        out.append((sid, lat, lon, _level(land, st, r), _mgmt_raw(land, r), _clean(r["name"])))
+        raw_type = _mgmt_raw(land, r)
+        if land in management:
+            raw_type = _supplemented_management(land, r, management[land]) or raw_type
+            if raw_type == "BW|(conflicting ownership)":
+                log.add(src, sid, "register_management_conflict_flag",
+                        "BW Schulfinder status and ministry school-number convention disagree or UUID is ambiguous")
+        out.append((sid, lat, lon, _level(land, st, r), raw_type, _clean(r["name"])))
 
     xw = load_crosswalk(src)
     con.execute("CREATE OR REPLACE TABLE xw (value VARCHAR, mgmt_type VARCHAR, grp VARCHAR)")
@@ -275,5 +416,20 @@ def build(log: DropLog) -> dict:
     stats = write_points(con, "reg", META, log)
     stats["by_land"] = dict(con.execute("SELECT split_part(source_id, '-', 1), count(*) FROM _ok GROUP BY 1 "
                                         "ORDER BY 1").fetchall())
+    stats["management_by_land"] = {
+        land: dict(zip(("matched", "school_number_only", "public", "private", "religious", "unmatched", "unknown"),
+                       counts))
+        for land, *counts in con.execute("""SELECT split_part(source_id, '-', 1) AS land,
+            count(*) FILTER (WHERE mgmt_type_raw NOT LIKE '%|(no ownership field)'
+                               AND mgmt_type_raw NOT LIKE 'BW|Dienststellenschlüssel=%'),
+            count(*) FILTER (WHERE mgmt_type_raw LIKE 'BW|Dienststellenschlüssel=%'),
+            count(*) FILTER (WHERE "group" = 'public'),
+            count(*) FILTER (WHERE "group" = 'private'),
+            count(*) FILTER (WHERE "group" = 'religious'),
+            count(*) FILTER (WHERE mgmt_type_raw LIKE '%|(no ownership field)'
+                               OR mgmt_type_raw LIKE 'BW|Dienststellenschlüssel=%'),
+            count(*) FILTER (WHERE "group" = 'unknown')
+        FROM _ok WHERE land IN ('BW', 'HE', 'SN') GROUP BY 1 ORDER BY 1""").fetchall()
+    }
     con.close()
     return stats

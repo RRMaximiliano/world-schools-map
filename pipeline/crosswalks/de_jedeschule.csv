@@ -18,7 +18,12 @@ BB|p: Waldorf-Schultr.als e.V.,private_unspecified,private,"schultraeger_grp p (
 BE|oeffentlich,public,public,öffentlich
 BE|privat,private_unspecified,private,privat; Ersatz/Ergänzung status not given
 BE|öffentlich,public,public,öffentlich
-BW|(no ownership field),unknown,unknown,BW register publishes no public/private field
+BW|(conflicting ownership),unknown,unknown,official ownership evidence conflicts
+BW|(no ownership field),unknown,unknown,no Schulfinder site match or usable Dienststellenschlüssel
+BW|Dienststellenschlüssel=041,public,public,public school as labelled by the BW ministry directory
+BW|Dienststellenschlüssel=043,private_unspecified,private,private school as labelled by the BW ministry directory. funding and operator unspecified
+BW|Schulfinder official=0,public,public,public school in the BW ministry Schulfinder
+BW|Schulfinder official=1,private_unspecified,private,private school in the BW ministry Schulfinder. funding and operator unspecified
 BY|Privatschule (Ergänzungsschule),private_independent,private,private Ergänzungsschule (no public funding)
 "BY|Privatschule (Ersatzschule, staatlich anerkannt)",private_government_dependent,private,"private Ersatzschule (state-recognised or state-approved, publicly funded); no operator field"
 "BY|Privatschule (Ersatzschule, staatlich genehmigt)",private_government_dependent,private,"private Ersatzschule (state-recognised or state-approved, publicly funded); no operator field"
@@ -29,7 +34,10 @@ HB|(missing),unknown,unknown,no value in the record
 HB|Freier Träger,private_unspecified,private,freier Träger; Ersatz/Ergänzung status not given
 HB|Stadt Bremen,public,public,municipal (Stadtgemeinde) operator
 HB|Stadt Bremerhaven,public,public,municipal (Stadtgemeinde) operator
-HE|(no ownership field),unknown,unknown,HE register publishes no public/private field
+HE|(conflicting ownership),unknown,unknown,Hessen Statistik directories disagree on Rechtsform
+HE|(no ownership field),unknown,unknown,school number absent from the Hessen Statistik directories
+HE|Rechtsform=1,public,public,public school in the Hessen Statistik directories
+HE|Rechtsform=2,private_unspecified,private,private school in the Hessen Statistik directories. funding and operator unspecified
 HH|anerkannte Ergänzungsschule,private_independent,private,private Ergänzungsschule (no public funding)
 HH|eingetragene Ergänzungsschule,private_independent,private,private Ergänzungsschule (no public funding)
 HH|sonstige Ergänzungsschule,private_independent,private,private Ergänzungsschule (no public funding)
@@ -438,7 +446,12 @@ SH|main_school_type=8,public,public,"main school type 8 Förderzentrum; the regi
 SL|(missing),unknown,unknown,no value in the record
 SL|privat,private_unspecified,private,privat; Ersatz/Ergänzung status not given
 SL|öffentlich,public,public,öffentlich
-SN|(no ownership field),unknown,unknown,SN register publishes no public/private field
+SN|(conflicting ownership),unknown,unknown,Schuldatenbank records disagree on ownership
+SN|(no ownership field),unknown,unknown,institution ID absent from the Sachsen Schuldatenbank schools export
+SN|Rechtsform=01,public,public,public institution in the Sachsen Schuldatenbank
+SN|Rechtsform=02,private_unspecified,private,institution in free ownership. Ersatz/Ergänzung and funding unspecified
+SN|Rechtsform=02|kirchlicher Träger,private_unspecified,religious,institution in free ownership. official owner type Kirche or named religious operator
+SN|Rechtsform=09,unknown,unknown,other educational institution in the Sachsen Schuldatenbank. ownership unspecified
 ST|(missing),unknown,unknown,no value in the record
 ST|frei,private_unspecified,private,freier Träger; Ersatz/Ergänzung status not given
 ST|öffentlich (Kommune),public,public,öffentlich (Kommune)

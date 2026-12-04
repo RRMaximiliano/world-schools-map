@@ -263,9 +263,15 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
   they work inside other schools. The subsidised private subcontrol is not used, so private schools stay unspecified.
 - **Japan (2026-12-03).** 202 schools carry an undocumented closure code 9; they look suspended (for example island
   schools) but are kept and flagged, because the code is not documented.
-- **Germany (2026-12-03).** Fachschulen and Fachakademien are dropped as post-secondary. Baden-Württemberg, Hessen and
-  Sachsen publish no ownership field, so their schools have a type only where a matched OpenStreetMap school had one.
-  Private schools (Ersatzschulen) are government-dependent private, as German statistics report them.
+- **Germany (2026-12-03).** Fachschulen and Fachakademien are dropped as post-secondary. The jedeschule snapshot lacks
+  ownership fields for Baden-Württemberg, Hessen and Sachsen. Private schools identified as Ersatzschulen are
+  government-dependent private, as German statistics report them.
+- **Germany (2026-12-04).** Baden-Württemberg joins the Kultusministerium / IBBW Schulfinder by site UUID, including
+  branches, and uses the ministry's public (041) and private (043) school-number prefixes for unmatched numbered
+  records. Hessen joins the Hessisches Statistisches Landesamt's 2026 general and vocational directories by school
+  number. Sachsen joins the Sächsische Schuldatenbank by institution ID and uses the operator type or name to identify
+  religious providers. Private funding status is unspecified. Schulfinder and the Schuldatenbank API have no stated
+  data licence. Hessen's workbooks permit copying and redistribution with attribution.
 - **Spain (2026-12-03).** 11 regional directories are used. Cantabria is excluded because its licence is
   non-commercial, which cannot be mixed into the map's openly licensed files. The Basque register's undocumented
   private codes 32 and 33 (by school names, the ikastolas and the Catholic network) are both kept as private, not
