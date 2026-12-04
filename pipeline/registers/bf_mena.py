@@ -36,7 +36,7 @@ META = {
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "reference_year": 2017,
     "kind": "type_only",
-    "coverage": "public primary schools only (2016-2017)",
+    "coverage": "public primary schools (2016–17)",
     "notes": ("Official list of public primary schools by region, province and commune (11,101 rows; "
               "no coordinates; private and secondary schools absent). Joined type-only to Public Domain "
               "geoBoundaries ADM3 commune polygons."),

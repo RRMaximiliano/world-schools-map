@@ -36,7 +36,7 @@ META = {
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "reference_year": 2020,
-    "coverage": "operational schools compiled mainly from 2010–2018 government inventories",
+    "coverage": "schools in the GRID3 inventory (mainly 2010–2018)",
     "notes": ("Compiles ZamStats (2010), MoGE (prior to 2015) and MWDSEP (2017–2018) school inventories; "
               "not derived from OpenStreetMap. Pre-schools, nurseries and non-school affiliated infrastructure "
               "are dropped. Only the explicit Community School subtype identifies a managing body "

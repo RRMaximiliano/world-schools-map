@@ -38,7 +38,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2015,
-    "coverage": "schools with distinct coordinates in the 2015 UNMEER/MoE inventory",
+    "coverage": "schools with distinct coordinates in the 2015 inventory",
     "notes": ("Historical UNMEER/MoE/LISGIS point inventory (not derived from OpenStreetMap). Has no "
               "structured management field (school names cannot be used to infer ownership), so all schools "
               "carry type unknown unless matched to OpenStreetMap. Standalone kindergarten/nursery/pre-primary "

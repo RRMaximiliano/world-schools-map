@@ -26,7 +26,7 @@ META = {
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "reference_year": 2020,
-    "coverage": "primary and secondary schools with coordinates in the 2020 list",
+    "coverage": "schools with coordinates in the 2020 list",
     "notes": ("Third-party copy: OCHA HDX copy of the 2020 Zimbabwe school list with MoPSE school numbers "
               "and GPS coordinates. Grant_Class (P1-P3, S1-S3) describes capitation grant class and urban/rural "
               "setting rather than managing body, so all schools carry type unknown. Standalone ECD/pre-school/"

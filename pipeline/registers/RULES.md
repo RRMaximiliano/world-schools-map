@@ -43,7 +43,8 @@ logged once with its count (`register_unmapped_management_value_flag`).
   allows reuse; say so in META notes.
 - Undocumented public endpoints (such as the JSON behind an official website's map) are allowed when they need no
   login, you send no more than a few hundred requests with a pause between them, and you do not get around a block,
-  CAPTCHA or rate limit. Say exactly which endpoint you used in META notes, starting with "Undocumented endpoint:".
+  CAPTCHA or rate limit. Up to about 1,000 requests are allowed when the endpoint is a government's own public map, the
+  requests are spaced at least 2 seconds apart, and every response is cached so later builds send none. Say exactly which endpoint you used in META notes, starting with "Undocumented endpoint:".
 - Never scrape page by page at scale (thousands of HTML pages), never use headless browsers on dashboards.
 
 ## Registers without coordinates (type-only)

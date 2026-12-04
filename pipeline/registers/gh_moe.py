@@ -34,7 +34,7 @@ META = {
     "licence_url": None,
     "reference_year": 2025,
     "kind": "type_only",
-    "coverage": "schools in 260 of 261 districts (Guan district absent from 2021 COD-AB boundaries)",
+    "coverage": "schools in 260 of 261 districts",
     "notes": ("Documented public API (GET /api/schools?limit=ALL and GET /api/locations?source=D) of the "
               "Ghana Ministry of Education PMDV Dashboard. Has no coordinates (position is null across all "
               "MSRC records); joined type-only to OCHA COD-AB ADM2 districts. Pre-primary-only units "

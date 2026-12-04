@@ -46,7 +46,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2013,
-    "coverage": "primary and secondary schools in the MWLANDS EMIS spatial layers",
+    "coverage": "schools in the ministry's mapped layers",
     "notes": ("Official Malawi Ministry of Lands ArcGIS layers derived from Ministry of Education EMIS school "
               "inventories (not derived from OpenStreetMap). Primary schools (5,982) carry PROPRIETOR "
               "(Public or Private); secondary schools (1,123, 2013 enrolment fields) have no proprietor column "

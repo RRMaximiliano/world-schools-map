@@ -37,7 +37,7 @@ META = {
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "reference_year": 2022,
     "kind": "type_only",
-    "coverage": "primary schools (Education de Base) in communes matched to OCHA COD-AB ADM3",
+    "coverage": "primary schools",
     "notes": ("Third-party copy: OCHA HDX workbook of the Ministry's 2021-2022 primary school census "
               "(17,975 rows; Traditionnel, Medersa and Spécialisé) with Public, Privé and Communautaire "
               "status. Has no coordinates; joined type-only to OCHA COD-AB ADM3 commune polygons."),

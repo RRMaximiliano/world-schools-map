@@ -36,7 +36,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2019,
-    "coverage": "primary and secondary schools in the 2019 MED/INE spatial inventory",
+    "coverage": "schools in the 2019 national inventory",
     "notes": ("Third-party copy: layer 0 of PN_Escola_Angola, compiled from MED and INE Angola Excel tables "
               "by CIMA Foundation (October 2019); layer 1 ('Escola OSM') is not used. No management field is "
               "recorded, so schools carry type unknown unless matched to an OpenStreetMap school with a type. "

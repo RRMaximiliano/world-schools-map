@@ -25,7 +25,7 @@ META = {
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "reference_year": 2021,
-    "coverage": "five provinces (Haut-Katanga, Kasaï, Kasaï-Oriental, Kinshasa and Lomami)",
+    "coverage": "Haut-Katanga, Kasaï, Kasaï-Oriental, Kinshasa and Lomami",
     "notes": ("GRID3 field-collected operational school points (source='GRID3' for all records; not derived "
               "from OpenStreetMap) covering five DRC provinces. No management field is included, so schools "
               "carry type unknown unless matched to an OpenStreetMap school with a type. Pre-primary-only "

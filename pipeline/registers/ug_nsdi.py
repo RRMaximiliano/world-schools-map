@@ -30,7 +30,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2004,
-    "coverage": "schools in the 2004 EMIS spatial inventory",
+    "coverage": "schools in the 2004 national inventory",
     "notes": ("Official Uganda NSDI Geoportal shapefiles (Primary, Secondary and Post-Primary vocational/technical; "
               "Non-Formal, Other and Tertiary layers excluded). Shapefile geometries are in Arc 1960 / UTM zone 36N "
               "(EPSG:21096) and transformed to WGS 84 using the 3-parameter Uganda datum shift (dx=-160, dy=-6, "
