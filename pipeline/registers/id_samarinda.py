@@ -33,7 +33,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2026,
-    "coverage": "Samarinda City, East Kalimantan; primary and lower secondary schools",
+    "coverage": "primary and lower secondary schools in Samarinda",
     "notes": (f"Undocumented endpoint: {ENDPOINT} (WFS GetFeature for the public map layers "
               "SPASIAL_PLANNING_SMD:DISDIK_sekolah_sd and SPASIAL_PLANNING_SMD:DISDIK_sekolah_smp). "
               "The November 2026 layers give sector and geometry, without NPSN or funding information."),

@@ -22,7 +22,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2026,
-    "coverage": "Garut Regency, West Java, only; primary and lower secondary schools with recorded locations",
+    "coverage": "primary and lower secondary schools in Garut Regency",
     "notes": (f"Undocumented endpoint: {URL}, the public map's school points, December 2026 snapshot. "
               "The map explicitly omits schools without coordinates and reports sector without "
               "a funding or school operating status field."),

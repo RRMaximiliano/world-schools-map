@@ -21,8 +21,8 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2026,
-    "coverage": "East Java only; upper secondary general, vocational and special schools",
-    "notes": ("The geoportal's published September 2026 Dapodik layer identifies the provincial education "
+    "coverage": "upper secondary schools in East Java",
+    "notes": ("The site (dapodikjatim.online, not a go.id domain) presents itself as the East Java education office's geoportal; spot checks agree with the national school directory. The geoportal's published September 2026 Dapodik layer identifies the provincial education "
               "department as publisher. Its metadata gives regional planning accuracy of 1:50,000 and "
               "excludes cadastral use. The layer supplies school management but no funding or operating status."),
 }

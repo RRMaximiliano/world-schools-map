@@ -27,7 +27,7 @@ META = {
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "reference_year": 2021,
-    "coverage": "Konya province only, March 2021",
+    "coverage": "schools in Konya province",
     "notes": ("Interior points of mapped school polygons. The municipality publishes school names and geometry "
               "without school management, activity or stable institution codes."),
 }

@@ -39,7 +39,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2026,
-    "coverage": "Central Java only; SD, SMP, SMA, SMK, SLB and SPK with coordinates; madrasah filters returned no rows",
+    "coverage": "schools in Central Java (madrasahs not included)",
     "notes": (f"Undocumented endpoint: {ENDPOINT}, the public school map's semester, form and status filters "
               "at one-second intervals. Sector is the official Negeri or Swasta filter. No funding or activity "
               "field is supplied. Two exact coordinates shared by unrelated schools were excluded."),

@@ -36,7 +36,7 @@ META = {
     "licence_url": "https://data.humdata.org/dataset/cod-ab-bgd",
     "reference_year": 2014,
     "kind": "type_only",
-    "coverage": "BANBEIS's largely secondary EIIN roster, where an OCHA upazila code resolves",
+    "coverage": "mostly secondary schools and madrasahs",
     "notes": ("THANA_ID uses the same district and upazila components as COD-AB v03; the upazila component "
               "is four digits in COD-AB and division codes can change. Urban thanas without COD-AB polygons "
               "are omitted. Unresolved management cannot supply a type. MPO participation alone does not "

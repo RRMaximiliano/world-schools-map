@@ -62,7 +62,7 @@ META = {
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "reference_year": 2020,
     "kind": "type_only",
-    "coverage": "National DepEd master list where region and municipality names resolve to a COD-AB code",
+    "coverage": "basic education schools",
     "notes": ("Third-party CSV copy of the official DepEd master list. Municipality names within each region "
               "link to OCHA COD-AB v03 using spelling aliases, DepEd division and the documented move of "
               "Cotabato City to BARMM. Manila's sub-city districts map to Manila. Private funding is unreported."),

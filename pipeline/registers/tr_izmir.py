@@ -24,7 +24,7 @@ META = {
     "licence": "İzmir Metropolitan Municipality Open Data Licence (CC BY 4.0)",
     "licence_url": "https://acikveri.bizizmir.com/tr/license",
     "reference_year": 2026,
-    "coverage": "İzmir province only, December 2026 API snapshot",
+    "coverage": "schools in İzmir province",
     "notes": ("The municipality's documented API gives school facilities with addresses and coordinates. "
               "Directory categories overlap and contain some non-school services. The API has no management "
               "or operating-status field."),
