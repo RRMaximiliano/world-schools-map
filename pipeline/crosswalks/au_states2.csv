@@ -1,0 +1,12 @@
+value,mgmt_type,group,note
+NSW|Government,public,public,New South Wales Department of Education government school (the master dataset lists only these)
+SA|Government,public,public,South Australia Department for Education government school (the sites file lists only these)
+WA|Government,public,public,Western Australia Department of Education public school
+WA|Non-government,private_government_dependent,private,"Western Australia non-government school (Catholic or independent; the list gives no split); receives recurrent public funding, as in au_states"
+ACT|Government,public,public,ACT Education Directorate public school
+ACT|Non-government,private_government_dependent,private,"ACT non-government school (Catholic or independent; no split in the layer); receives recurrent public funding, as in au_states"
+NT|Government,public,public,Northern Territory Department of Education government school
+NT|Non-government|Catholic,private_government_dependent,religious,Northern Territory Catholic school (directory religion field)
+NT|Non-government|Christian,private_government_dependent,religious,"Northern Territory Christian school (directory religion field: run by a church or Christian association)"
+NT|Non-government|Independent,private_government_dependent,private,Northern Territory independent school (directory religion field: no religious affiliation)
+NT|Non-government|n/a,private_government_dependent,private,Northern Territory non-government school with religion 'n/a'
