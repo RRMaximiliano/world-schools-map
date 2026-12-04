@@ -136,18 +136,18 @@
         0,
         3
       ],
-      "n_cells": 11447,
-      "n_schools": 3783161,
-      "n_cells_with_known_type": 8004,
-      "n_cells_with_5plus_known": 6189,
-      "median_schools_per_cell": 39.0,
+      "n_cells": 11472,
+      "n_schools": 3802511,
+      "n_cells_with_known_type": 8066,
+      "n_cells_with_5plus_known": 6230,
+      "median_schools_per_cell": 40.0,
       "max_schools_per_cell": 16232,
       "cells_by_top_type": {
-        "public": 7637,
-        "private": 268,
+        "public": 7632,
+        "private": 335,
         "religious": 74,
         "community_ngo": 25,
-        "no_known_type": 3443
+        "no_known_type": 3406
       }
     },
     "025": {
@@ -156,27 +156,27 @@
         4,
         8
       ],
-      "n_cells": 91639,
-      "n_schools": 3783161,
-      "n_cells_with_known_type": 63161,
-      "n_cells_with_5plus_known": 39494,
+      "n_cells": 91782,
+      "n_schools": 3802511,
+      "n_cells_with_known_type": 63282,
+      "n_cells_with_5plus_known": 39549,
       "median_schools_per_cell": 8.0,
       "max_schools_per_cell": 4819,
       "cells_by_top_type": {
-        "public": 60728,
-        "private": 1601,
+        "public": 60726,
+        "private": 1724,
         "religious": 611,
         "community_ngo": 221,
-        "no_known_type": 28478
+        "no_known_type": 28500
       }
     }
   },
   "points": {
     "public": 2329196,
-    "private": 633880,
+    "private": 637021,
     "religious": 56963,
     "community_ngo": 11697,
-    "unknown": 751425
+    "unknown": 767634
   },
   "by_region": [
     {
@@ -213,11 +213,11 @@
     },
     {
       "region": "Sub-Saharan Africa",
-      "n_schools": 430377,
-      "n_known": 318605,
+      "n_schools": 449727,
+      "n_known": 321746,
       "population": 1321654217,
-      "schools_per_100k": 32.6,
-      "share_known": 0.74
+      "schools_per_100k": 34.0,
+      "share_known": 0.715
     },
     {
       "region": "Middle East, North Africa, Afghanistan & Pakistan",
@@ -239,8 +239,8 @@
   "registers": {
     "n_osm": 1419681,
     "n_osm_matched": 724111,
-    "n_register": 3087591,
-    "n_combined": 3783161,
+    "n_register": 3106941,
+    "n_combined": 3802511,
     "match_rule": {
       "near_m": 75,
       "far_m": 400,
@@ -3357,6 +3357,39 @@
       "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
+    },
+    {
+      "kind": "register",
+      "source": "sd_moe",
+      "country_iso3": "SDN",
+      "name": "Sudan - Schools",
+      "publisher": "Ministry of Education and UNICEF via HDX",
+      "url": "https://data.humdata.org/dataset/sudan-schools",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "version": "2021",
+      "retrieved": "2026-12-04",
+      "rows": 19379,
+      "notes": "School list with locality codes and no coordinates. Non-governmental is the only explicit ownership value. Unmatched schools are placed at approximate positions inside their localities.",
+      "osm_matched": 0,
+      "osm_in_country": 3841,
+      "agreement": null,
+      "agreement_n": null,
+      "coverage": null,
+      "type_only": false,
+      "public_only": false,
+      "osm_typed": 0,
+      "osm_ambiguous": 6,
+      "approximate": true,
+      "placed": 19350,
+      "matched_by_name": 13,
+      "boundaries": {
+        "name": "Sudan - Subnational Administrative Boundaries (COD-AB ADM2, v03)",
+        "publisher": "Information Management Working Group (IMWG) and OCHA via HDX",
+        "url": "https://data.humdata.org/dataset/cod-ab-sdn",
+        "licence": "CC BY 3.0 IGO",
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/igo/legalcode"
+      }
     },
     {
       "kind": "register",

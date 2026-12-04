@@ -5691,6 +5691,56 @@
       "n_osm_schools_in_country": 556,
       "n_osm_matched": 28
     },
+    "sd_moe": {
+      "meta": {
+        "source": "sd_moe",
+        "country_iso3": "SDN",
+        "kind": "approximate",
+        "name": "Sudan - Schools",
+        "publisher": "Ministry of Education and UNICEF via HDX",
+        "url": "https://data.humdata.org/dataset/sudan-schools",
+        "download_urls": [
+          "https://data.humdata.org/dataset/f1592eb8-576b-491c-b82c-98116563a571/resource/8f39a8df-555a-4ceb-9983-82d286e232ab/download/sudan-schools_hxl.xlsx",
+          "https://data.humdata.org/dataset/a66a4b6c-92de-4507-9546-aa1900474180/resource/018af991-4aa7-4043-a0d5-e429a55851fb/download/sdn_admin_boundaries.geojson.zip"
+        ],
+        "licence": "CC BY 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2021,
+        "boundaries": {
+          "name": "Sudan - Subnational Administrative Boundaries (COD-AB ADM2, v03)",
+          "publisher": "Information Management Working Group (IMWG) and OCHA via HDX",
+          "url": "https://data.humdata.org/dataset/cod-ab-sdn",
+          "licence": "CC BY 3.0 IGO",
+          "licence_url": "https://creativecommons.org/licenses/by/3.0/igo/legalcode"
+        },
+        "notes": "School list with locality codes and no coordinates. Non-governmental is the only explicit ownership value. Unmatched schools are placed at approximate positions inside their localities."
+      },
+      "build": {
+        "n_schools": 19379,
+        "by_mgmt_type": {
+          "unknown": 16238,
+          "private_unspecified": 3141
+        },
+        "n_municipalities": 185,
+        "n_rows_read": 19379,
+        "n_missing_id": 0,
+        "n_repeated_id": 0
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 3841,
+      "n_osm_matched": 0,
+      "n_osm_typed": 0,
+      "n_osm_typed_by_pass": {},
+      "n_osm_ambiguous": 6,
+      "n_osm_with_municipality": 3835,
+      "n_register_matched_by_name": 13,
+      "n_register_added": 19350,
+      "n_register_no_locality_polygon": 16,
+      "approximate_by_mgmt_type": {
+        "private_unspecified": 3141,
+        "unknown": 16209
+      }
+    },
     "se_gisco": {
       "meta": {
         "source": "se_gisco",
@@ -6965,11 +7015,13 @@
   "n_osm": 1419681,
   "n_osm_matched": 724111,
   "n_osm_matched_tier2": 27465,
-  "n_register": 3087591,
+  "n_register_approximate": 19350,
+  "n_register": 3106941,
   "n_register_type_from_osm": 2334,
   "n_osm_typed_by_type_only_register": 33706,
+  "n_osm_typed_by_approximate_register": 0,
   "n_osm_only_in_register_countries": 162459,
-  "n_combined": 3783161,
+  "n_combined": 3802511,
   "register_countries": [
     "AGO",
     "ALA",
@@ -7057,6 +7109,7 @@
     "PYF",
     "ROU",
     "RWA",
+    "SDN",
     "SGP",
     "SLE",
     "SLV",

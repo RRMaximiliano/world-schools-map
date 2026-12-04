@@ -6,18 +6,18 @@
         0,
         3
       ],
-      "n_cells": 11447,
-      "n_schools": 3783161,
-      "n_cells_with_known_type": 8004,
-      "n_cells_with_5plus_known": 6189,
-      "median_schools_per_cell": 39.0,
+      "n_cells": 11472,
+      "n_schools": 3802511,
+      "n_cells_with_known_type": 8066,
+      "n_cells_with_5plus_known": 6230,
+      "median_schools_per_cell": 40.0,
       "max_schools_per_cell": 16232,
       "cells_by_top_type": {
-        "public": 7637,
-        "private": 268,
+        "public": 7632,
+        "private": 335,
         "religious": 74,
         "community_ngo": 25,
-        "no_known_type": 3443
+        "no_known_type": 3406
       }
     },
     "025": {
@@ -26,23 +26,23 @@
         4,
         8
       ],
-      "n_cells": 91639,
-      "n_schools": 3783161,
-      "n_cells_with_known_type": 63161,
-      "n_cells_with_5plus_known": 39494,
+      "n_cells": 91782,
+      "n_schools": 3802511,
+      "n_cells_with_known_type": 63282,
+      "n_cells_with_5plus_known": 39549,
       "median_schools_per_cell": 8.0,
       "max_schools_per_cell": 4819,
       "cells_by_top_type": {
-        "public": 60728,
-        "private": 1601,
+        "public": 60726,
+        "private": 1724,
         "religious": 611,
         "community_ngo": 221,
-        "no_known_type": 28478
+        "no_known_type": 28500
       }
     }
   },
   "tippecanoe": "tippecanoe v2.79.0",
-  "pmtiles_bytes": 20371543,
+  "pmtiles_bytes": 20410062,
   "by_wb_region": [
     {
       "region": "South Asia",
@@ -78,11 +78,11 @@
     },
     {
       "region": "Sub-Saharan Africa",
-      "n_schools": 430377,
-      "n_known": 318605,
+      "n_schools": 449727,
+      "n_known": 321746,
       "population": 1321654217,
-      "schools_per_100k": 32.6,
-      "share_known": 0.74
+      "schools_per_100k": 34.0,
+      "share_known": 0.715
     },
     {
       "region": "Middle East, North Africa, Afghanistan & Pakistan",
