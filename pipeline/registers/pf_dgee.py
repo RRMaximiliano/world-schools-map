@@ -58,8 +58,11 @@ def build(log):
             oid = props["OBJECTID"]
             sid = str(oid)
             label = props["Etablissem"]
+            name = props["Etabliss_1"].strip()
             typ = props["TypeMAP"]
-            if (typ not in LEVELS or label.endswith(" - MATERNELLE") or label in NON_SITES
+            preschool_site = (name.startswith("ECOLE MATERNELLE") or " - SITE MATERNELLE" in name
+                              or " - SITE ECOLE MATERNELLE" in name)
+            if (typ not in LEVELS or preschool_site or label in NON_SITES
                     or label.startswith("ULE PENITENTIAIRE")):
                 log.add(META["source"], sid, "register_out_of_scope", f"{typ}: {label}")
                 continue
@@ -69,6 +72,6 @@ def build(log):
             level = "multiple" if oid == 82 else LEVELS[typ]
             ownership = f"{props['Enseigneme']}|{props['Direction']}"
             lon, lat = (feature["geometry"] or {}).get("coordinates", (None, None))[:2]
-            yield sid, props["Etabliss_1"].strip(), level, ownership, lat, lon
+            yield sid, name, level, ownership, lat, lon
 
     return build_points(rows(), META, BBOX, log)
