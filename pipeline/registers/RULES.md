@@ -53,6 +53,16 @@ If a full register has a public/private field and a municipality code but no coo
 name matches exactly one register school in the same municipality. You also need an open boundary file for those
 municipalities whose codes match the register's.
 
+## Registers without a management field (locations only)
+
+An official school list with coordinates but no public or private field is still worth a module: it puts schools on
+the map that OpenStreetMap lacks. Map every record to `mgmt_type` unknown and group unknown through the crosswalk (one
+row); a register school matched to an OpenStreetMap school keeps the OpenStreetMap type. Examples: `kh_moeys`,
+`pg_doe`, `hn_se`. The source must still be official (a ministry, statistics office, or a programme such as GRID3
+working with the government), openly licensed, and not derived from OpenStreetMap. Set META `coverage` if it misses
+part of the country. Where a list has a partial type field (for example only community schools are marked), use the
+field where it is explicit and leave the rest unknown.
+
 ## Engineering
 
 - Download only through `common.fetch()` into `raw_dir(META)`; prefer dated file names so builds are reproducible.
