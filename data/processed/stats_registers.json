@@ -83,6 +83,37 @@
       "n_osm_schools_in_country": 952,
       "n_osm_matched": 457
     },
+    "aq_georef": {
+      "meta": {
+        "source": "aq_georef",
+        "country_iso3": "ATA",
+        "name": "Mapa Educativo Nacional via Georef — Base Esperanza",
+        "publisher": "Secretaría de Educación and Georef, Argentina",
+        "url": "https://mapa.educacion.gob.ar/legajo/940011700",
+        "download_urls": [
+          "https://apis.datos.gob.ar/georef/api/v2.0/establecimientos-educativos?departamento=94028&campos=completo&max=100"
+        ],
+        "licence": "Not stated (Georef school extract)",
+        "licence_url": null,
+        "reference_year": 2026,
+        "coverage": "Argentina's school at Base Esperanza",
+        "notes": "Georef filters to education establishments in department 94028, Antártida Argentina. Tierra del Fuego's education ministry confirms primary teaching at this campus. Natural Earth codes the location as ATA, and ar_padron drops it outside Argentina's bbox."
+      },
+      "build": {
+        "n_schools": 1,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 1
+        },
+        "by_mgmt_type": {
+          "public": 1
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 2,
+      "n_osm_matched": 1
+    },
     "ar_padron": {
       "meta": {
         "source": "ar_padron",
@@ -294,6 +325,37 @@
         "n_agree": 2234,
         "share_agree": 1.0
       }
+    },
+    "ax_stat": {
+      "meta": {
+        "source": "ax_stat",
+        "country_iso3": "ALA",
+        "name": "Educational Institutions 2025 — Åland",
+        "publisher": "Statistics Finland (Tilastokeskus)",
+        "url": "https://stat.fi/en/services/statistical-data-services/geographic-data/educational-institutions",
+        "download_urls": [
+          "https://geo.stat.fi/geoserver/oppilaitokset/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=oppilaitokset%3Aoppilaitokset&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=59.7%2C19.3%2C60.55%2C21.25%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326"
+        ],
+        "licence": "CC BY 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2025,
+        "coverage": "comprehensive and general upper secondary schools",
+        "notes": "Åland is a separate map unit. The Statistics Finland WFS supplies WGS84 coordinates and school types. No management is provided for Åland in this source. Vocational upper secondary is outside the published WFS layer."
+      },
+      "build": {
+        "n_schools": 23,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 23
+        },
+        "by_mgmt_type": {
+          "unknown": 23
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 28,
+      "n_osm_matched": 20
     },
     "az_etn": {
       "meta": {
@@ -570,6 +632,44 @@
         "share_agree": 1.0
       }
     },
+    "bl_dne": {
+      "meta": {
+        "source": "bl_dne",
+        "country_iso3": "BLM",
+        "name": "Annuaire de l'éducation — Saint-Barthélemy",
+        "publisher": "Direction du numérique pour l'éducation (DNE), Ministère de l'Éducation nationale",
+        "url": "https://data.education.gouv.fr/explore/dataset/fr-en-annuaire-education/",
+        "download_urls": [
+          "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-annuaire-education/exports/csv?where=code_departement+%3D+%27977%27&delimiter=%3B"
+        ],
+        "licence": "Licence Ouverte v2.0 (Etalab)",
+        "licence_url": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
+        "reference_year": 2026,
+        "notes": "Snapshot 2026-12-04, department 977. Open primary, secondary and special education. The two Mireille Choisy records use a single UAI. The Caméléon Bleu primary and secondary records share a site. Points whose precision is given as Ville are approximate."
+      },
+      "build": {
+        "n_schools": 7,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "private": 5,
+          "public": 2
+        },
+        "by_mgmt_type": {
+          "private_government_dependent": 3,
+          "public": 2,
+          "private_independent": 2
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 5,
+      "n_osm_matched": 3,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 3,
+        "n_agree": 2,
+        "share_agree": 0.6667
+      }
+    },
     "bo_seie": {
       "meta": {
         "source": "bo_seie",
@@ -702,6 +802,44 @@
       "osm_tag_agreement": {
         "n_osm_typed_and_matched": 718,
         "n_agree": 718,
+        "share_agree": 1.0
+      }
+    },
+    "bt_nsdi": {
+      "meta": {
+        "source": "bt_nsdi",
+        "country_iso3": "BTN",
+        "name": "Education Centers - Schools",
+        "publisher": "Bhutan National Spatial Data Infrastructure, National Land Commission Secretariat",
+        "url": "https://nsdi.systems.gov.bt/map?l=4959d9acb1e141e0a363b8dd91ac803b",
+        "download_urls": [
+          "https://nsdi.systems.gov.bt/server/rest/services/Hosted/Education_Centers/FeatureServer/0/query?where=1%3D1&outFields=fid%2Cschool%2Cftype%2Ccategory%2Cgewog%2Cdzongkhag_%2Cremarks_1&outSR=4326&f=geojson"
+        ],
+        "licence": "Open (publisher item)",
+        "licence_url": "https://nsdi.systems.gov.bt/map?l=4959d9acb1e141e0a363b8dd91ac803b",
+        "reference_year": 2025,
+        "coverage": "schools in the national spatial data layer",
+        "notes": "Use constraints on the NSDI item are marked Open. The item was updated in July 2025 and does not specify a school census year. Extended classrooms are separate sites providing primary education. Each feature's MultiPoint geometry contains one point."
+      },
+      "build": {
+        "n_schools": 457,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 441,
+          "private": 16
+        },
+        "by_mgmt_type": {
+          "public": 441,
+          "private_unspecified": 16
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 318,
+      "n_osm_matched": 168,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 15,
+        "n_agree": 15,
         "share_agree": 1.0
       }
     },
@@ -1742,31 +1880,69 @@
         "licence": "CC BY 4.0 (Statistics Finland and OPH Vipunen)",
         "licence_url": "https://creativecommons.org/licenses/by/4.0/",
         "reference_year": 2025,
-        "notes": "2,501 comprehensive, special, upper-secondary (lukio) and combined schools in Finland from Statistics Finland's 2025 WFS (ETRS-TM35FIN EPSG:3067 converted to WGS84), joined to Vipunen's basic-education provider API for 2,135 schools. Stand-alone lukiot (329) and 37 unlinked schools lack a provider record in Vipunen's basic-education API and remain management unknown."
+        "notes": "Comprehensive, special, upper-secondary (lukio) and combined schools from Statistics Finland's 2025 WFS (ETRS-TM35FIN EPSG:3067 converted to WGS84), joined to Vipunen's basic-education provider API. Schools without a provider record remain management unknown. Åland has a separate map code and its WFS points are handled by ax_stat."
       },
       "build": {
-        "n_schools": 2346,
+        "n_schools": 2323,
         "n_bad_coordinates": 0,
         "n_repeated_ids": 0,
         "by_group": {
           "public": 1930,
-          "unknown": 350,
+          "unknown": 327,
           "private": 52,
           "religious": 14
         },
         "by_mgmt_type": {
           "public": 1930,
-          "unknown": 350,
+          "unknown": 327,
           "private_government_dependent": 66
         }
       },
-      "retrieved": "2026-12-03",
+      "retrieved": "2026-12-04",
       "n_osm_schools_in_country": 3386,
       "n_osm_matched": 2281,
       "osm_tag_agreement": {
         "n_osm_typed_and_matched": 263,
         "n_agree": 261,
         "share_agree": 0.9924
+      }
+    },
+    "fo_torshavn": {
+      "meta": {
+        "source": "fo_torshavn",
+        "country_iso3": "FRO",
+        "name": "Skúlar og frískúlar — Tórshavnar kommuna",
+        "publisher": "Tórshavnar kommuna",
+        "url": "https://www.torshavn.fo/dagstovnur-og-skuli/skuli/finn-skula/",
+        "download_urls": [
+          "https://gis.torshavn.fo/arcgis/rest/services/heimasida/poi_heimasida/MapServer/1/query?where=1%3D1&outFields=OBJECTID%2Cname%2Ccity%2Caddress%2Cfeature_type&outSR=4326&f=geojson"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2026,
+        "coverage": "schools in Tórshavn municipality",
+        "notes": "The municipal school's map and directory share ArcGIS object IDs. The directory identifies municipal, frískúli and special-school sites. Section 18 of the Faroese Frískúlar Act provides government and municipal financing to frískúlar. School-specific grade spans are absent."
+      },
+      "build": {
+        "n_schools": 12,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 11,
+          "private": 1
+        },
+        "by_mgmt_type": {
+          "public": 11,
+          "private_government_dependent": 1
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 62,
+      "n_osm_matched": 8,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 1,
+        "n_agree": 1,
+        "share_agree": 1.0
       }
     },
     "fr_annuaire": {
@@ -1947,6 +2123,47 @@
         "n_osm_typed_and_matched": 238,
         "n_agree": 235,
         "share_agree": 0.9874
+      }
+    },
+    "gm_mobse": {
+      "meta": {
+        "source": "gm_mobse",
+        "country_iso3": "GMB",
+        "kind": "type_only",
+        "name": "List of Schools 2025",
+        "publisher": "Ministry of Basic and Secondary Education (MoBSE); boundaries OCHA COD-AB via HDX",
+        "url": "https://www.mobse-website.org/publications/school-list",
+        "download_urls": [
+          "https://www.mobse-website.org/documents/school-list.xlsx?download=1&sha256=15b5faad6b4392739bfd331d8ecd6cf94ae37bc2b58b105749e77c589184c9aa&version=424a592cc0cabdc6b5c8f47960ae2c53cee04375585e4838d58e7624daac9927",
+          "https://data.humdata.org/dataset/9f2ce756-2e50-4042-a952-32160977d223/resource/7dec73e0-1c4f-403c-953e-cdad41c01b0e/download/gmb_admin_boundaries.geojson.zip"
+        ],
+        "licence": "Not stated; boundaries CC BY-IGO",
+        "licence_url": null,
+        "reference_year": 2025,
+        "notes": "Locally managed government, grant-aided and private basic and secondary schools. Matches by school name within OCHA COD districts; Banjul and Kanifing are grouped by council as in the register. The separate ECD directory is outside scope."
+      },
+      "build": {
+        "n_schools": 1983,
+        "by_mgmt_type": {
+          "private_unspecified": 1024,
+          "public": 829,
+          "private_government_dependent": 130
+        },
+        "n_municipalities": 42
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 351,
+      "n_osm_matched": 0,
+      "n_osm_typed": 27,
+      "n_osm_typed_by_pass": {
+        "full": 27
+      },
+      "n_osm_ambiguous": 62,
+      "n_osm_with_municipality": 348,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 3,
+        "n_agree": 3,
+        "share_agree": 1.0
       }
     },
     "gr_mm": {
@@ -2978,6 +3195,40 @@
         "share_agree": 1.0
       }
     },
+    "ky_ngis": {
+      "meta": {
+        "source": "ky_ngis",
+        "country_iso3": "CYM",
+        "name": "National GIS campus points and OES Educational Institutions directory",
+        "publisher": "Cayman Islands Lands & Survey Department and Office of Education Standards",
+        "url": "https://www.oes.gov.ky/education-institutions",
+        "download_urls": [
+          "https://adapter1.caymanlandinfo.ky/wahost/rest/services/Navigation_FreeViewer/MapServer/4/query?where=Type+%3D+%27Educational+Institution%27&outFields=OBJECTID%2CType%2CLANDREF%2CName%2CISLAND&outSR=4326&f=geojson",
+          "https://www.oes.gov.ky/education-institutions"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2026,
+        "coverage": "schools on Grand Cayman",
+        "notes": "National GIS Campus Points filtered to Educational Institution, joined to the Office of Education Standards directory by name with aliases for renamed schools. Only NGIS sites matched to an in-scope directory record are used. The Cayman Prep primary and high school are separate campuses. John Gray's NGIS point predates its campus move and is omitted pending a verified location."
+      },
+      "build": {
+        "n_schools": 22,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "private": 12,
+          "public": 10
+        },
+        "by_mgmt_type": {
+          "private_unspecified": 12,
+          "public": 10
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 18,
+      "n_osm_matched": 10
+    },
     "kz_nobd": {
       "meta": {
         "source": "kz_nobd",
@@ -3057,6 +3308,44 @@
         "n_osm_typed_and_matched": 16,
         "n_agree": 15,
         "share_agree": 0.9375
+      }
+    },
+    "lc_gis": {
+      "meta": {
+        "source": "lc_gis",
+        "country_iso3": "LCA",
+        "name": "Saint Lucia Schools (edu:schools)",
+        "publisher": "Government of Saint Lucia, GeoServices",
+        "url": "https://geoservices.govt.lc/maps/schools/",
+        "download_urls": [
+          "https://geoservices.govt.lc/geoserver/edu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=edu%3Aschools&outputFormat=application%2Fjson&srsName=EPSG%3A4326"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2026,
+        "coverage": "schools in the government's map layer",
+        "notes": "The official WFS exposes WGS84 points and a Public/Private field. The map carries no data vintage or operating status; 2026 is the snapshot year. Infant schools are part of primary education in Saint Lucia. Vieux Fort Comprehensive has two distinct sites."
+      },
+      "build": {
+        "n_schools": 108,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 101,
+          "private": 7
+        },
+        "by_mgmt_type": {
+          "public": 101,
+          "private_unspecified": 7
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 139,
+      "n_osm_matched": 99,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 18,
+        "n_agree": 18,
+        "share_agree": 1.0
       }
     },
     "lk_nsdi": {
@@ -3363,6 +3652,39 @@
         "share_agree": 0.9091
       }
     },
+    "mc_aefe": {
+      "meta": {
+        "source": "mc_aefe",
+        "country_iso3": "MCO",
+        "name": "AEFE geolocation directory — Monaco",
+        "publisher": "Agence pour l’enseignement français à l’étranger (AEFE), copy by Sébastien Ferry",
+        "url": "https://www.data.gouv.fr/datasets/geolocalisation-des-etablissements-du-reseau-denseignement-de-laefe",
+        "download_urls": [
+          "https://static.data.gouv.fr/resources/liste-des-etablissements-francais-a-letranger/20261021-145711/fr-en-geolocalisation-efe.csv"
+        ],
+        "licence": "Licence Ouverte v2.0 (Etalab)",
+        "licence_url": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
+        "reference_year": 2026,
+        "coverage": "schools with usable coordinates",
+        "notes": "Coordinates from the openly licensed October 2026 copy of AEFE's map, which may include older positions. UAI codes and accredited levels checked against the June 2026 decree: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000054352307. School sector follows Monaco's official 2025 education guide. Preschool-only institutions and the old Collège Charles-III point are excluded."
+      },
+      "build": {
+        "n_schools": 8,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 6,
+          "private": 2
+        },
+        "by_mgmt_type": {
+          "public": 6,
+          "private_government_dependent": 2
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 12,
+      "n_osm_matched": 5
+    },
     "md_sime": {
       "meta": {
         "source": "md_sime",
@@ -3400,6 +3722,44 @@
       "osm_tag_agreement": {
         "n_osm_typed_and_matched": 6,
         "n_agree": 6,
+        "share_agree": 1.0
+      }
+    },
+    "mf_dne": {
+      "meta": {
+        "source": "mf_dne",
+        "country_iso3": "MAF",
+        "name": "Annuaire de l'éducation — Saint-Martin",
+        "publisher": "Direction du numérique pour l'éducation (DNE), Ministère de l'Éducation nationale",
+        "url": "https://data.education.gouv.fr/explore/dataset/fr-en-annuaire-education/",
+        "download_urls": [
+          "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-annuaire-education/exports/csv?where=code_departement+%3D+%27978%27&delimiter=%3B"
+        ],
+        "licence": "Licence Ouverte v2.0 (Etalab)",
+        "licence_url": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
+        "reference_year": 2026,
+        "notes": "Snapshot 2026-12-04, department 978. Open primary, secondary and special education. French Saint Martin only. The primary school and lycée on Route de Spring have distinct UAIs and both use street-level geocoding, so both are retained. Points whose precision is given as Ville are approximate."
+      },
+      "build": {
+        "n_schools": 22,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 13,
+          "private": 9
+        },
+        "by_mgmt_type": {
+          "public": 13,
+          "private_independent": 8,
+          "private_government_dependent": 1
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 23,
+      "n_osm_matched": 9,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 4,
+        "n_agree": 4,
         "share_agree": 1.0
       }
     },
@@ -3773,6 +4133,45 @@
         "share_agree": 0.9524
       }
     },
+    "nc_dne": {
+      "meta": {
+        "source": "nc_dne",
+        "country_iso3": "NCL",
+        "name": "Annuaire de l'éducation — Nouvelle-Calédonie",
+        "publisher": "Direction du numérique pour l'éducation (DNE), Ministère de l'Éducation nationale",
+        "url": "https://data.education.gouv.fr/explore/dataset/fr-en-annuaire-education/",
+        "download_urls": [
+          "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-annuaire-education/exports/csv?where=code_departement+%3D+%27988%27&delimiter=%3B"
+        ],
+        "licence": "Licence Ouverte v2.0 (Etalab)",
+        "licence_url": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
+        "reference_year": 2026,
+        "notes": "Snapshot 2026-12-04, department 988. Open primary, secondary and special education. Includes primary schools with coordinates. Several secondary and special-education sites lack coordinates. The Wani vocational programme shares the collège's UAI and location. Points whose precision is given as Ville are approximate.",
+        "coverage": "schools with coordinates in the national directory"
+      },
+      "build": {
+        "n_schools": 273,
+        "n_bad_coordinates": 27,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 173,
+          "private": 100
+        },
+        "by_mgmt_type": {
+          "public": 173,
+          "private_government_dependent": 93,
+          "private_independent": 7
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 319,
+      "n_osm_matched": 243,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 4,
+        "n_agree": 4,
+        "share_agree": 1.0
+      }
+    },
     "ne_men": {
       "meta": {
         "source": "ne_men",
@@ -3812,6 +4211,42 @@
         "n_osm_typed_and_matched": 119,
         "n_agree": 116,
         "share_agree": 0.9748
+      }
+    },
+    "nf_qed": {
+      "meta": {
+        "source": "nf_qed",
+        "country_iso3": "NFK",
+        "name": "Queensland state school locations — Norfolk Island",
+        "publisher": "State of Queensland (Department of Education)",
+        "url": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+        "download_urls": [
+          "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Society/SchoolsAndSchoolCatchments/MapServer/6/query?where=centre_code+%3D+%27B059%27&outFields=centre_code%2Ccentre_name%2Cdata_currency&outSR=4326&f=geojson"
+        ],
+        "licence": "CC BY 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "reference_year": 2026,
+        "coverage": "Norfolk Island Central School",
+        "notes": "The senior-secondary point identifies the island's state school, B059. The Queensland School Directory lists its year levels as Prep to 12: https://schoolsdirectory.eq.edu.au/Details/B059."
+      },
+      "build": {
+        "n_schools": 1,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 1
+        },
+        "by_mgmt_type": {
+          "public": 1
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 1,
+      "n_osm_matched": 1,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 1,
+        "n_agree": 1,
+        "share_agree": 1.0
       }
     },
     "ng_grid3": {
@@ -3981,6 +4416,45 @@
         "n_osm_typed_and_matched": 769,
         "n_agree": 577,
         "share_agree": 0.7503
+      }
+    },
+    "pf_dgee": {
+      "meta": {
+        "source": "pf_dgee",
+        "country_iso3": "PYF",
+        "name": "Établissements scolaires de la Polynésie française",
+        "publisher": "Direction générale de l’éducation et des enseignements (DGEE), Polynésie française",
+        "url": "https://www.arcgis.com/home/item.html?id=e199b15fadc54d2ca10ebb9981e347ef",
+        "download_urls": [
+          "https://services.arcgis.com/L4H4rU26VyhEF588/ArcGIS/rest/services/Etablissements_scolaires_PF/FeatureServer/1/query?where=1%3D1&outFields=OBJECTID%2CEtablissem%2CEtabliss_1%2CDEGRE%2CDirection%2CEnseigneme%2CTypeMAP%2CType%2CCommune%2CIle%2CUAI%2CMULTI_UAI&outSR=4326&f=geojson"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2023,
+        "coverage": "schools in the 2023 education directorate layer",
+        "notes": "The ArcGIS item attributes the original school-map data to DGEE and dates to September 2023. Includes lower-secondary vocational CJA and CETAD sites, with school programmes at the same campus collapsed. UAI can be shared by distinct campuses, so the layer's object ID is used. Religious networks are identified through Direction; the layer gives no contract/funding field."
+      },
+      "build": {
+        "n_schools": 249,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 216,
+          "religious": 29,
+          "private": 4
+        },
+        "by_mgmt_type": {
+          "public": 216,
+          "private_unspecified": 33
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 277,
+      "n_osm_matched": 196,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 146,
+        "n_agree": 130,
+        "share_agree": 0.8904
       }
     },
     "pg_doe": {
@@ -4215,6 +4689,43 @@
         "n_osm_typed_and_matched": 2549,
         "n_agree": 2486,
         "share_agree": 0.9753
+      }
+    },
+    "pm_dne": {
+      "meta": {
+        "source": "pm_dne",
+        "country_iso3": "SPM",
+        "name": "Annuaire de l'éducation — Saint-Pierre-et-Miquelon",
+        "publisher": "Direction du numérique pour l'éducation (DNE), Ministère de l'Éducation nationale",
+        "url": "https://data.education.gouv.fr/explore/dataset/fr-en-annuaire-education/",
+        "download_urls": [
+          "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-annuaire-education/exports/csv?where=code_departement+%3D+%27975%27&delimiter=%3B"
+        ],
+        "licence": "Licence Ouverte v2.0 (Etalab)",
+        "licence_url": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
+        "reference_year": 2026,
+        "notes": "Snapshot 2026-12-04, department 975. Open primary, secondary and special education. The collège, lycée and vocational section at Émile Letournel share the same address and coordinates. Points whose precision is given as Ville are approximate."
+      },
+      "build": {
+        "n_schools": 7,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 4,
+          "private": 3
+        },
+        "by_mgmt_type": {
+          "public": 4,
+          "private_government_dependent": 3
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 6,
+      "n_osm_matched": 5,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 3,
+        "n_agree": 2,
+        "share_agree": 0.6667
       }
     },
     "pr_iepr": {
@@ -5458,24 +5969,28 @@
     }
   },
   "n_osm": 1419681,
-  "n_osm_matched": 640938,
-  "n_osm_matched_tier2": 22236,
-  "n_register": 2831351,
+  "n_osm_matched": 641706,
+  "n_osm_matched_tier2": 22303,
+  "n_register": 2832518,
   "n_register_type_from_osm": 2694,
-  "n_osm_typed_by_type_only_register": 58277,
-  "n_osm_only_in_register_countries": 173511,
-  "n_combined": 3610094,
+  "n_osm_typed_by_type_only_register": 58304,
+  "n_osm_only_in_register_countries": 173528,
+  "n_combined": 3610493,
   "register_countries": [
     "AGO",
+    "ALA",
     "ARE",
     "ARG",
     "ASM",
+    "ATA",
     "AUS",
     "AUT",
     "BEL",
     "BHR",
+    "BLM",
     "BOL",
     "BRA",
+    "BTN",
     "CAN",
     "CHE",
     "CHL",
@@ -5483,6 +5998,7 @@
     "COD",
     "COL",
     "CRI",
+    "CYM",
     "CZE",
     "DEU",
     "DNK",
@@ -5492,6 +6008,7 @@
     "EST",
     "FIN",
     "FRA",
+    "FRO",
     "GBR",
     "GRC",
     "GTM",
@@ -5511,8 +6028,11 @@
     "LBN",
     "LBR",
     "LBY",
+    "LCA",
     "LKA",
     "LTU",
+    "MAF",
+    "MCO",
     "MDA",
     "MEX",
     "MNP",
@@ -5521,6 +6041,8 @@
     "MWI",
     "MYS",
     "NAM",
+    "NCL",
+    "NFK",
     "NGA",
     "NLD",
     "NOR",
@@ -5529,10 +6051,12 @@
     "PNG",
     "POL",
     "PRI",
+    "PYF",
     "RWA",
     "SGP",
     "SLE",
     "SLV",
+    "SPM",
     "SSD",
     "THA",
     "TUN",
