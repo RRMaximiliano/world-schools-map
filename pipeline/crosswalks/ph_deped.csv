@@ -1,0 +1,6 @@
+value,mgmt_type,group,note
+public,public,public,DepEd public sector
+suc_luc,public,public,Basic education managed by state or local universities and colleges
+private / non_sectarian,private_unspecified,private,Private nonsectarian school without funding information
+private / sectarian,private_unspecified,religious,Private sectarian school without funding information
+private / local_international_school,private_unspecified,private,Private international school without funding information

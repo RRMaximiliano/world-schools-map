@@ -1,0 +1,9 @@
+value,mgmt_type,group,note
+GOVERNMENT,public,public,Government management
+GOVERNMENT PRIMARY,public,public,Government primary management category
+LOCAL GOVERNMENT,public,public,Local government management
+NON-GOVERNMENT,private_unspecified,private,Non-government management with no school-wide funding share
+NON-GOVERNMENT / Madrasha,private_unspecified,religious,Non-government institution in the madrasah sector
+Run by Christian Missionaries,private_unspecified,religious,Religious management with no school-wide funding share
+AUTONOMOUS,unknown,unknown,Autonomy alone does not identify who controls the institution
+OTHERS,unknown,unknown,Other management with no further detail
