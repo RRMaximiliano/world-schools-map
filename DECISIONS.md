@@ -56,6 +56,15 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 
 ## Scope and classification by country
 
+- **Every country checked; small territories (2026-12-04).** All 241 countries and territories on the map now have a
+  recorded check. French overseas collectivities with their own map codes (New Caledonia, French Polynesia,
+  Saint-Martin, Saint-Barthélemy, Saint-Pierre-et-Miquelon) use the French national directory or the territory's own
+  layer; Åland's schools move from Finland's register to Åland's map code. In Cabo Verde, Guinea-Bissau, the Comoros,
+  Laos, Mauritania and the Seychelles the only openly geolocated schools are the one to six schools of the French
+  overseas network (AEFE); they are not used, because a foreign network's schools are not a national register and
+  would mark those countries as covered. Monaco's schools, which belong to that network by agreement, are used. The
+  Gambia's 2025 school list is type-only by district (grant-aided schools are government-dependent private).
+
 - **Pakistan private schools and Indonesia's outer islands (2026-12-03).** The Pakistan Institute of Education's maps
   (with WFP) add Punjab's private and non-government schools (2016), Khyber Pakhtunkhwa's merged districts and
   Gilgit-Baltistan (2017); none overlap the public-school register. 13,043 Punjab records that share exact coordinates
