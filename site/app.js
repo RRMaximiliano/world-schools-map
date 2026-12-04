@@ -417,17 +417,23 @@ const SRC_LAB = { integrated: "Added", available: "Found, not yet added", partia
 function sourceText(iso) {
   const r = COVBYISO[iso], reg = r && r.reg;
   if (reg && reg.status === "integrated") {
-    const src = Object.values(SOURCES).find((x) => x.country_iso3 === iso);
-    if (src && src.type_only) {
-      const ag = src.agreement != null ? ` Where those schools already had an OpenStreetMap type tag, it agreed with the register for ${pct(100 * src.agreement, 0)} of ${fmt(src.agreement_n)}.` : "";
-      return `${esc(reg.register_name)} (${esc(reg.publisher)}, ${esc(reg.licence)}) lists schools with public or private status but no coordinates, so it adds no schools. ` +
-        `${fmt(src.osm_typed)} OpenStreetMap schools took its type because their name matched one register school in the same municipality, and no other.${ag} ` +
-        `In all, ${pct(100 * r.pct, 0)} of the ${fmt(r.n)} schools on the map here have a known type.`;
+    const srcs = Object.values(SOURCES).filter((x) => x.country_iso3 === iso), parts = [];
+    const pts = srcs.filter((x) => !x.type_only), typ = srcs.filter((x) => x.type_only);
+    const by = (x) => `${esc(x.name)} (${esc(x.publisher)}, ${esc(x.licence)})`;
+    const agree = (x, what) => x.agreement != null ? ` Where ${what} already had an OpenStreetMap type tag, it agreed with the register on public or non-state for ${pct(100 * x.agreement, 0)} of ${fmt(x.agreement_n)}.` : "";
+    if (pts.length) {
+      const cov = pts.filter((x) => x.coverage).map((x) => `${esc(x.coverage)} (${esc(x.name)})`);
+      parts.push(`${fmt(r.n_register)} schools and their public or private status come from ${pts.map(by).join(" and ")}.` +
+        (reg.coverage ? ` The register${pts.length > 1 ? "s cover" : " covers"} ${cov.join("; ")} only; elsewhere in the country, schools come from OpenStreetMap.` : "") +
+        ` ${fmt(pts.reduce((a, x) => a + (x.osm_matched || 0), 0))} OpenStreetMap schools matched a register school and were replaced by it; ${fmt(r.n_osm)} more OpenStreetMap schools with no match stay on the map.` +
+        (pts.length === 1 ? agree(pts[0], "a matched school") : ""));
     }
-    const agreeTxt = src && src.agreement != null ? ` Where an OpenStreetMap school carried a type tag, it agreed with the register on public or non-state for ${pct(100 * src.agreement, 0)} of ${fmt(src.agreement_n)} matched schools.` : "";
-    const part = reg.coverage ? ` The register covers ${esc(reg.coverage)} only; elsewhere in the country, schools come from OpenStreetMap.` : "";
-    return `${fmt(r.n_register)} schools and their public or private status come from ${esc(reg.register_name)} (${esc(reg.publisher)}, ${esc(reg.licence)}).${part} ` +
-      `${fmt(src ? src.osm_matched : 0)} OpenStreetMap schools matched a register school and were replaced by it; ${fmt(r.n_osm)} more OpenStreetMap schools with no match stay on the map.${agreeTxt}`;
+    for (const x of typ) {
+      parts.push(`${by(x)} lists schools with public or private status but no coordinates${x.coverage ? `, used for ${esc(x.coverage)}` : ""}, so it adds no schools. ` +
+        `${fmt(x.osm_typed)} OpenStreetMap schools took its type because their name matched one register school in the same municipality, and no other.${agree(x, "those schools")}`);
+    }
+    if (!pts.length) parts.push(`In all, ${pct(100 * r.pct, 0)} of the ${fmt(r.n)} schools on the map here have a known type.`);
+    return parts.join(" ");
   }
   const osmPart = r && r.n ? `OpenStreetMap tags cover ${pct(100 * r.pct, 0)} of the ${fmt(r.n)} schools on the map.` : "No schools are mapped in OpenStreetMap.";
   if (!reg) return `${osmPart} No official register has been checked yet.`;

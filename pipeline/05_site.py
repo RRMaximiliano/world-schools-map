@@ -36,13 +36,18 @@ def coverage(recs, vals, osm, pop, integrated: dict) -> dict:
     with open(ROOT / "pipeline" / "sources" / "registry_status.csv", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             reg[r["iso3"]] = {k: v for k, v in r.items() if v and k != "iso3"}
-    for iso, meta in integrated.items():   # registers in the pipeline override the checked status
-        reg[iso] = {**reg.get(iso, {}), "status": "integrated", "register_name": meta["name"], "publisher": meta["publisher"],
-                    "register_url": meta["url"], "licence": meta["licence"]}
-        if meta.get("kind") == "type_only":
+    for iso, metas in integrated.items():   # registers in the pipeline override the checked status
+        # A country can have several registers (two language communities; regional point files plus a national type-only
+        # list). Names are joined; "coverage" is set only when no point register covers the whole country.
+        points = [m for m in metas if m.get("kind") != "type_only"]
+        uniq = lambda xs: "; ".join(dict.fromkeys(xs))  # noqa: E731
+        reg[iso] = {**reg.get(iso, {}), "status": "integrated", "register_name": uniq(m["name"] for m in metas),
+                    "publisher": uniq(m["publisher"] for m in metas), "register_url": metas[0]["url"],
+                    "licence": uniq(m["licence"] for m in metas), "sources": [m["source"] for m in metas]}
+        if not points:
             reg[iso]["type_only"] = True
-        if meta.get("coverage"):   # a register that covers only part of the country, e.g. some Spanish regions
-            reg[iso]["coverage"] = meta["coverage"]
+        if points and all(m.get("coverage") for m in points):   # registers that cover only part of the country
+            reg[iso]["coverage"] = uniq(m["coverage"] for m in points)
     names = {}
     for r in recs:
         names.setdefault(r["iso3"], r["NAME_LONG"] or r["NAME"])
@@ -171,7 +176,9 @@ def main() -> None:
     write_json(places, SITE_DATA / "places.json", indent=None)
 
     sr = read_json(PROCESSED / "stats_registers.json")
-    integrated = {v["meta"]["country_iso3"]: v["meta"] for v in sr["sources"].values()}
+    integrated: dict[str, list] = {}
+    for src in sorted(sr["sources"]):
+        integrated.setdefault(sr["sources"][src]["meta"]["country_iso3"], []).append(sr["sources"][src]["meta"])
     write_json(coverage(recs, vals, osm, pop, integrated), SITE_DATA / "coverage.json", indent=None)
     sources = source_list(sr)
     write_sources_md(sources)
