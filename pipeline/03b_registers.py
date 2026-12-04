@@ -50,6 +50,10 @@ def main() -> None:
     stats: dict = {"match_rule": {"near_m": MATCH_NEAR_M, "far_m": MATCH_FAR_M, "name_similarity": MATCH_NAME, "tier2": TIER2},
                    "sources": {}}
     metas, coordinate_free = [], []
+    # The previous build's register stats; with data/interim/registers/<source>.parquet (restored from the release in
+    # the monthly refresh) they let a refresh keep a point register whose server cannot be reached.
+    prev_path = PROCESSED / "stats_registers.json"
+    prev = json.loads(prev_path.read_text())["sources"] if prev_path.exists() else {}
     for m in modules():
         meta = m.META
         print(f"== register {meta['source']} ({meta['country_iso3']})", flush=True)
@@ -62,8 +66,20 @@ def main() -> None:
             # build from being published if the loss matters. A normal run still stops here.
             if not a.refresh:
                 raise
-            print(f"   SKIPPED: {type(e).__name__}: {str(e)[:200]}", flush=True)
-            reg_log.add(meta["source"], meta["source"], "register_skipped_fetch_failed", f"{type(e).__name__}: {str(e)[:200]}")
+            src, why = meta["source"], f"{type(e).__name__}: {str(e)[:200]}"
+            p = prev.get(src)
+            if p and meta.get("kind") not in {"type_only", "approximate"} and out_path(src).exists():
+                # A point register's previous build is self-contained, so the refresh keeps it and says so. (Type-only
+                # and approximate registers also need their boundary files, so they are skipped instead.)
+                print(f"   PREVIOUS BUILD KEPT: {why}", flush=True)
+                reg_log.add(src, src, "register_previous_build_kept_flag", why)
+                from common import _log_refresh_failure
+                _log_refresh_failure(out_path(src), meta.get("url", ""), e)
+                stats["sources"][src] = {"meta": meta, "build": p["build"], "retrieved": p.get("retrieved", ""), "stale": True}
+                metas.append(meta)
+                continue
+            print(f"   SKIPPED: {why}", flush=True)
+            reg_log.add(src, src, "register_skipped_fetch_failed", why)
             continue
         retrieved = sorted({v.get("retrieved_utc", "")[:10] for k, v in
                             ((k, manifest_entry(k)) for k in _manifest_keys(meta["source"])) if v})

@@ -30,8 +30,12 @@ import common
 from common import DropLog
 from registers import load_crosswalk, raw_dir, write_points
 
-GIAS_DATE = "20261203"
+# England's GIAS extract and the Welsh address list are republished under new dated addresses. A normal run uses the
+# cached copies (eng_gias.csv, wls_address_list.ods); a refresh finds the current addresses first.
+GIAS_DATE = "20261203"   # the extract used by the cached copy; a refresh takes the newest one
 URL_ENG = f"https://ea-edubase-api-prod.azurewebsites.net/edubase/downloads/public/edubasealldata{GIAS_DATE}.csv"
+URL_ENG_DAILY = "https://ea-edubase-api-prod.azurewebsites.net/edubase/downloads/public/edubasealldata{}.csv"
+URL_WLS_PAGE = "https://www.gov.wales/address-list-schools"
 URL_WLS_ODS = "https://www.gov.wales/sites/default/files/publications/2026-10/address-list-schools-values.ods"
 URL_WLS_WFS = ("https://datamap.gov.wales/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature"
                "&typeNames=geonode:maintained_schools_wg&outputFormat=application/json&srsName=EPSG:4326")
@@ -147,12 +151,36 @@ def bng_to_wgs84(e: float, n: float) -> tuple[float, float]:
     return math.degrees(lat2), math.degrees(math.atan2(y2, x2))
 
 
+def _current_urls() -> tuple[str, str]:
+    """The newest GIAS daily extract (today or up to a week back) and the ODS linked from the Welsh landing page."""
+    import datetime
+    import re
+
+    import requests
+    h = {"User-Agent": common.USER_AGENT}
+    eng = URL_ENG
+    for k in range(8):
+        day = (datetime.date.today() - datetime.timedelta(days=k)).strftime("%Y%m%d")
+        r = requests.head(URL_ENG_DAILY.format(day), headers=h, timeout=(30, 60), allow_redirects=True)
+        if r.status_code == 200:
+            eng = URL_ENG_DAILY.format(day)
+            break
+    page = requests.get(URL_WLS_PAGE, headers={"User-Agent": "Mozilla/5.0"}, timeout=(30, 60)).text
+    m = re.search(r'href="(https://www\.gov\.wales/sites/default/files/publications/[^"]*address-list-schools[^"]*\.ods)"', page)
+    return eng, (m.group(1) if m else URL_WLS_ODS)
+
+
 def fetch(refresh: bool) -> None:
     d = raw_dir(META)
-    common.fetch(URL_ENG, d / f"eng_gias_{GIAS_DATE}.csv", refresh=refresh,
-                 note=f"DfE England GIAS daily extract ({GIAS_DATE})")
-    common.fetch(URL_WLS_ODS, d / "wls_address_list_2026-10.ods", refresh=refresh,
-                 headers={"User-Agent": "Mozilla/5.0"}, note="Welsh Government address list of schools (Oct 2026)")
+    eng, wls = URL_ENG, URL_WLS_ODS
+    if refresh:
+        try:
+            eng, wls = _current_urls()
+        except Exception as e:  # noqa: BLE001 - fall back to the known addresses; common.fetch keeps cached copies
+            print(f"  could not look up the current GIAS or Welsh addresses: {e}")
+    common.fetch(eng, d / "eng_gias.csv", refresh=refresh, note=f"DfE England GIAS daily extract ({eng[-12:-4]})")
+    common.fetch(wls, d / "wls_address_list.ods", refresh=refresh,
+                 headers={"User-Agent": "Mozilla/5.0"}, note=f"Welsh Government address list of schools ({wls.split('/')[-2]})")
     common.fetch(URL_WLS_WFS, d / "wls_maintained_wfs.geojson", refresh=refresh,
                  note="DataMapWales WFS maintained_schools_wg (EPSG:4326)")
     for off in SCT_OFFSETS:
@@ -211,7 +239,7 @@ def build(log: DropLog) -> dict:
 
     # 1. England (GIAS) — also collect BNG coordinates for Welsh establishments as fallback.
     gias_wales_xy: dict[str, tuple[float, float]] = {}
-    with open(d / f"eng_gias_{GIAS_DATE}.csv", encoding="cp1252", newline="") as f:
+    with open(d / "eng_gias.csv", encoding="cp1252", newline="") as f:
         for r in csv.DictReader(f):
             urn = r["URN"].strip()
             grp = r["EstablishmentTypeGroup (name)"].strip()
@@ -276,7 +304,7 @@ def build(log: DropLog) -> dict:
         coords = g.get("coordinates")
         if p.get("school_code") and coords and len(coords) >= 2:
             wls_wfs[str(p["school_code"]).strip()] = (float(coords[1]), float(coords[0]))
-    sheets = _read_ods_sheets(d / "wls_address_list_2026-10.ods")
+    sheets = _read_ods_sheets(d / "wls_address_list.ods")
     wls_lvl = {"Primary": "primary", "Secondary": "secondary", "Middle": "multiple", "Special": "unknown"}
     for row in sheets["Maintained"][1:]:
         if len(row) < 9 or not row[0].isdigit():

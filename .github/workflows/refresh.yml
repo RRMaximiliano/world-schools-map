@@ -65,6 +65,17 @@ jobs:
           mkdir -p ~/tippecanoe-bin && cp /tmp/tippecanoe/tippecanoe ~/tippecanoe-bin/
       - run: echo "$HOME/tippecanoe-bin" >> "$GITHUB_PATH"
 
+      - name: Install bsdtar (Chile's register is a RAR archive)
+        run: sudo apt-get update && sudo apt-get install -y libarchive-tools
+
+      - name: Restore the last published register builds
+        # Used only for a point register whose server cannot be reached and has no cached download (03b_registers.py).
+        run: |
+          mkdir -p data/interim/registers
+          if gh release download data-latest --pattern register_builds.tar.gz --dir /tmp; then
+            tar -xzf /tmp/register_builds.tar.gz -C data/interim/registers
+          fi
+
       - name: Restore last month's raw downloads
         uses: actions/cache/restore@v4
         with:
@@ -95,7 +106,8 @@ jobs:
         run: |
           set -euo pipefail
           day=$(date -u +%Y-%m-%d)
-          gh release upload data-latest site/data/schools_points.pmtiles data/export/*.zip data/export/schools_world.parquet --clobber
+          tar -czf /tmp/register_builds.tar.gz -C data/interim/registers .
+          gh release upload data-latest site/data/schools_points.pmtiles data/export/*.zip data/export/schools_world.parquet /tmp/register_builds.tar.gz --clobber
           if ! gh release view "data-$day" >/dev/null 2>&1; then
             n=$(python3 -c "import json; print(f\"{json.load(open('site/data/downloads.json'))['n_schools']:,}\")")
             gh release create "data-$day" data/export/schools_world.zip data/export/schools_world.parquet \

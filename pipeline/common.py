@@ -121,7 +121,8 @@ def fetch(url: str, dest: Path, *, refresh: bool = False, method: str = "GET", d
         try:
             print(f"  fetch   {url[:110]}{'...' if len(url) > 110 else ''}")
             verify = _ca_bundle(extra_ca) if extra_ca else True
-            with requests.request(method, url, data=data, headers=h, stream=True, timeout=timeout, verify=verify) as r:
+            # Connect within 30 s; the read timeout stays long for big files and slow servers.
+            with requests.request(method, url, data=data, headers=h, stream=True, timeout=(30, timeout), verify=verify) as r:
                 r.raise_for_status()
                 with open(tmp, "wb") as f:
                     for chunk in r.iter_content(1 << 20):
@@ -154,7 +155,7 @@ def _log_refresh_failure(dest: Path, url: str, err: Exception) -> None:
         w = _csv.writer(f, lineterminator="\n")
         if new:
             w.writerow(["file", "url", "error", "cached_retrieved_utc"])
-        entry = manifest_entry(str(dest.relative_to(RAW))) or {}
+        entry = (manifest_entry(str(dest.relative_to(RAW))) if dest.is_relative_to(RAW) else {}) or {}
         w.writerow([str(dest.relative_to(ROOT)), url[:300], f"{type(err).__name__}: {str(err)[:200]}", entry.get("retrieved_utc", "")])
 
 

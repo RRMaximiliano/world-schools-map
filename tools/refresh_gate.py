@@ -8,7 +8,8 @@ more than a source update plausibly explains, which usually means a source faile
   - the world total changes by more than 3%;
   - a country with at least 1,000 schools loses more than 15% of them, or its share of schools with a known type
     falls by more than 15 points;
-  - a register with at least 500 schools loses more than 20% of them, or disappears.
+  - a register with at least 500 schools loses more than 20% of them, or disappears (a type-only register counts the
+    OpenStreetMap schools it typed). A smaller register that disappears is listed as a warning.
 
 It writes a Markdown report either way (the biggest changes, every failed check, and the sources whose download failed
 and whose previous copy was used) and exits 1 when a check fails. Exit 0 means the build may be published.
@@ -37,7 +38,9 @@ def by_country(text: str) -> dict:
 
 
 def by_register(stats: dict) -> dict:
-    return {k: v["build"]["n_schools"] for k, v in stats["sources"].items() if v["meta"].get("kind") != "type_only"}
+    """Schools each register adds, or for a type-only register the OpenStreetMap schools it typed."""
+    return {k: (v.get("n_osm_typed", 0) if v["meta"].get("kind") == "type_only" else v["build"]["n_schools"])
+            for k, v in stats["sources"].items()}
 
 
 def main() -> int:
@@ -67,14 +70,18 @@ def main() -> int:
             fails.append(f"{iso}: schools fell from {n0:,} to {n1:,}")
         if n0 >= COUNTRY_MIN and s1 < s0 - KNOWN_PTS:
             fails.append(f"{iso}: known type fell from {s0:.1f}% to {s1:.1f}%")
+    warns = []
     for src in sorted(set(old_r) | set(new_r)):
         n0, n1 = old_r.get(src, 0), new_r.get(src)
-        if n1 is None and n0:
+        if n1 is None and n0 >= REG_MIN:
             fails.append(f"register {src} is missing ({n0:,} schools before)")
+        elif n1 is None and n0:
+            warns.append(f"register {src} is missing ({n0:,} schools before, under the {REG_MIN:,} limit)")
         elif n0 >= REG_MIN and n1 is not None and n1 < n0 * (1 - REG_LOSS):
             fails.append(f"register {src}: schools fell from {n0:,} to {n1:,}")
 
     lines += ["", "## Failed checks", ""] + ([f"- {f}" for f in fails] or ["None."])
+    lines += ["", "## Warnings", ""] + ([f"- {w}" for w in warns] or ["None."])
     rows = sorted((r for r in rows if r[1] != r[2] or abs(r[3] - r[4]) >= 0.05), key=lambda r: (-abs(r[2] - r[1]), r[0]))
     lines += ["", "## Largest changes by country", "", "| Country | Before | After | Known before | Known after |",
               "|---|---:|---:|---:|---:|"]
