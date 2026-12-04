@@ -1,0 +1,8 @@
+value,mgmt_type,group,note
+1,public,public,"Regional office of school administration (regionálny úrad školskej správy, state public school)"
+2,public,public,"Municipality or city (obec, mesto)"
+3,public,public,"Self-governing region (samosprávny kraj)"
+8,public,public,"Other state administration authority (iný orgán štátnej správy)"
+5,private_government_dependent,private,"Private founder (súkromník); Slovak private schools in the official network receive per-pupil state normative funding (classified as government-dependent private in OECD/UIS statistics)"
+6,private_government_dependent,religious,"Church or religious society (cirkev, náboženská spoločnosť); receives per-pupil state normative funding (government-dependent private)"
+9,private_independent,private,"Foreign entity (zahraničný subjekt) operating an international/foreign school in Slovakia"
