@@ -7,17 +7,17 @@
         3
       ],
       "n_cells": 11387,
-      "n_schools": 3609453,
-      "n_cells_with_known_type": 7928,
-      "n_cells_with_5plus_known": 6149,
+      "n_schools": 3610094,
+      "n_cells_with_known_type": 7932,
+      "n_cells_with_5plus_known": 6156,
       "median_schools_per_cell": 39.0,
       "max_schools_per_cell": 16232,
       "cells_by_top_type": {
-        "public": 7525,
-        "private": 253,
+        "public": 7530,
+        "private": 252,
         "religious": 76,
         "community_ngo": 74,
-        "no_known_type": 3459
+        "no_known_type": 3455
       }
     },
     "025": {
@@ -26,23 +26,23 @@
         4,
         8
       ],
-      "n_cells": 91027,
-      "n_schools": 3609453,
-      "n_cells_with_known_type": 62391,
-      "n_cells_with_5plus_known": 38147,
+      "n_cells": 91033,
+      "n_schools": 3610094,
+      "n_cells_with_known_type": 62436,
+      "n_cells_with_5plus_known": 38181,
       "median_schools_per_cell": 7.0,
       "max_schools_per_cell": 4819,
       "cells_by_top_type": {
-        "public": 59470,
-        "private": 1587,
+        "public": 59516,
+        "private": 1586,
         "religious": 646,
         "community_ngo": 688,
-        "no_known_type": 28636
+        "no_known_type": 28597
       }
     }
   },
   "tippecanoe": "tippecanoe v2.79.0",
-  "pmtiles_bytes": 20266365,
+  "pmtiles_bytes": 20270317,
   "by_wb_region": [
     {
       "region": "South Asia",
@@ -94,11 +94,11 @@
     },
     {
       "region": "East Asia & Pacific",
-      "n_schools": 376403,
-      "n_known": 199294,
+      "n_schools": 377044,
+      "n_known": 200530,
       "population": 2367527180,
       "schools_per_100k": 15.9,
-      "share_known": 0.529
+      "share_known": 0.532
     }
   ]
 }

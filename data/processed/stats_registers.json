@@ -983,6 +983,211 @@
         "share_agree": 1.0
       }
     },
+    "cn_hubei": {
+      "meta": {
+        "source": "cn_hubei",
+        "kind": "type_only",
+        "country_iso3": "CHN",
+        "name": "宜昌市学校信息 (Yichang schools), 2026",
+        "publisher": "Yichang Municipal Education Bureau (宜昌市教育局), via the Yichang Public Data Open Platform (宜昌市公共数据开放平台)",
+        "url": "https://data.yichang.gov.cn/kf/open/table/detail/1001319",
+        "download_urls": [
+          "https://data.yichang.gov.cn/athena/file/dataSet/total/1001319/csv",
+          "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/CHN/ADM2/geoBoundaries-CHN-ADM2.geojson"
+        ],
+        "licence": "宜昌市公共数据开放平台数据开放授权许可使用协议 (allows copying, publication, use and sharing; requires platform and download-date attribution, filing the use with the platform, and passing the terms through to downstream users); geoBoundaries CHN ADM2: PDDL 1.0",
+        "licence_url": "https://data.yichang.gov.cn/athena/image/yichangshikaifangxieyi.pdf",
+        "reference_year": 2026,
+        "coverage": "Yichang (Hubei)",
+        "notes": "Source: 宜昌市公共数据开放平台 (dataset 1001319, updated 2026-11-03), downloaded 2026-12-04. The reference year denotes the catalogue version. Matches OpenStreetMap schools by prefecture and name. Kindergartens and one higher-education vocational college (三峡旅游职业技术学院) are dropped; multi-level rows for one school are collapsed to a single record. 民办 schools are private_unspecified."
+      },
+      "build": {
+        "n_schools": 393,
+        "by_mgmt_type": {
+          "public": 377,
+          "private_unspecified": 16
+        },
+        "n_municipalities": 1
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 65997,
+      "n_osm_matched": 0,
+      "n_osm_typed": 79,
+      "n_osm_typed_by_pass": {
+        "full": 39,
+        "loose": 40
+      },
+      "n_osm_ambiguous": 12,
+      "n_osm_with_municipality": 254,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 1,
+        "n_agree": 1,
+        "share_agree": 1.0
+      }
+    },
+    "cn_jiangsu": {
+      "meta": {
+        "source": "cn_jiangsu",
+        "kind": "type_only",
+        "country_iso3": "CHN",
+        "name": "常州市全市中小学学校（机构）信息 (Changzhou primary and secondary schools), 2025",
+        "publisher": "Changzhou Municipal Education Bureau (常州市教育局), via the Changzhou government open data portal",
+        "url": "https://opendata.changzhou.gov.cn/open/index/apidetail/1757-city",
+        "download_urls": [
+          "https://opendata.changzhou.gov.cn/index.php?m=open&c=index&a=downtype",
+          "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/CHN/ADM2/geoBoundaries-CHN-ADM2.geojson"
+        ],
+        "licence": "Not stated (data marked 无条件开放, unconditionally open); geoBoundaries CHN ADM2: PDDL 1.0",
+        "licence_url": null,
+        "reference_year": 2025,
+        "coverage": "Changzhou (Jiangsu)",
+        "notes": "Source: 常州市政府数据开放平台, dataset 1757 (updated 2026-01-04), downloaded 2026-12-04. Undocumented endpoint: the page's 导出当前数据 (export) button, POST https://opendata.changzhou.gov.cn/index.php?m=open&c=index&a=downtype with form fields data_resid=1757, down_type=csv, datapage=1 and the page as Referer; one request, which returns the whole table as GB18030 CSV without a header. Snapshot of 2025-12-31 only. 民办 schools are private_unspecified."
+      },
+      "build": {
+        "n_schools": 418,
+        "by_mgmt_type": {
+          "public": 393,
+          "private_unspecified": 25
+        },
+        "n_municipalities": 1,
+        "snapshot": "2025-12-31"
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 65997,
+      "n_osm_matched": 0,
+      "n_osm_typed": 257,
+      "n_osm_typed_by_pass": {
+        "full": 205,
+        "loose": 52
+      },
+      "n_osm_ambiguous": 22,
+      "n_osm_with_municipality": 446,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 2,
+        "n_agree": 2,
+        "share_agree": 1.0
+      }
+    },
+    "cn_ningbo": {
+      "meta": {
+        "source": "cn_ningbo",
+        "country_iso3": "CHN",
+        "name": "宁海县小学信息 (Ninghai County primary schools), 2025",
+        "publisher": "Ninghai County (宁海县), via the Zhejiang Public Data Open Platform (浙江省数据开放平台)",
+        "url": "https://data.zjzwfw.gov.cn/dopServer/#/datadetail?id=LPhev5gbq5Juepkteo0QSg%3D%3D",
+        "download_urls": [
+          "https://data.zjzwfw.gov.cn/nb_api/ftp/downloadFile3?url=/private/uploadFile/dbc5e5f0-5840-4100-b952-950f5240b215/2025-04-27/DD868204-4EDC-C5C3-C471-7F3956EBAD1BJSONAll.zip",
+          "https://data.zjzwfw.gov.cn/dopServer/dataCatalog/dataSetDetail/7nRF7FffQby50uLOGOJJoQ%3D%3D",
+          "https://data.zjzwfw.gov.cn/dopServer/storageFile/dataFileDownload/02a27aa7312849ffbdbda97a0848e819"
+        ],
+        "licence": "浙江省数据开放平台数据开放授权许可使用协议 (allows copying, publication, use and sharing; requires platform and download-date attribution, filing the use with the platform, and passing the terms through to downstream users)",
+        "licence_url": "https://data.zjzwfw.gov.cn/dopServer/#/datadetail?id=LPhev5gbq5Juepkteo0QSg%3D%3D",
+        "reference_year": 2025,
+        "coverage": "primary schools in Ninghai County (Zhejiang)",
+        "notes": "Source: 浙江省数据开放平台, downloaded 2026-12-04. The JSON export has school coordinates and identification codes. School codes are joined to Zhejiang's 2024 register within Ninghai County to verify coverage and obtain management. Coordinates are rounded and read as WGS84."
+      },
+      "build": {
+        "n_schools": 41,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 40,
+          "private": 1
+        },
+        "by_mgmt_type": {
+          "public": 40,
+          "private_unspecified": 1
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 66839,
+      "n_osm_matched": 8
+    },
+    "cn_shandong": {
+      "meta": {
+        "source": "cn_shandong",
+        "kind": "type_only",
+        "country_iso3": "CHN",
+        "name": "菏泽市各级各类学校基本信息 (Heze schools of all types, basic information), 2025",
+        "publisher": "Heze Municipal Education Bureau (菏泽市教育局), via the Shandong Public Data Open Platform (山东公共数据开放平台)",
+        "url": "https://data.sd.gov.cn/portal/catalog/f4c3622452ef4d8a9f4511863422f09b",
+        "download_urls": [
+          "https://data.sd.gov.cn/rcservice/docouter?docid=ADC0264DC3244809828776BAF826AA38",
+          "https://data.sd.gov.cn/rcservice/docouter?docid=89F5A42603524E4887030632E06202C7",
+          "https://data.sd.gov.cn/rcservice/docouter?docid=FF5BE503459C4036891DACF1CFDDDA0C",
+          "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/CHN/ADM2/geoBoundaries-CHN-ADM2.geojson"
+        ],
+        "licence": "山东公共数据开放平台数据使用许可 (unconditionally open data may be freely used, spread and shared; results must cite the source); geoBoundaries CHN ADM2: PDDL 1.0",
+        "licence_url": "https://data.sd.gov.cn/portal/catalog/f4c3622452ef4d8a9f4511863422f09b",
+        "reference_year": 2025,
+        "coverage": "Heze (Shandong)",
+        "notes": "Source: 山东公共数据开放平台, version of 2025-06-27 (three CSV parts), downloaded 2026-12-04. Undocumented endpoint: files are fetched from https://data.sd.gov.cn/rcservice/docouter?docid=<idInRc>, where the dataset page's download button redirects; three requests. No coordinates: it gives a type to OpenStreetMap schools in Heze whose names match uniquely. 民办 schools are private_unspecified."
+      },
+      "build": {
+        "n_schools": 2019,
+        "by_mgmt_type": {
+          "public": 1763,
+          "private_unspecified": 256
+        },
+        "n_municipalities": 1
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 65997,
+      "n_osm_matched": 0,
+      "n_osm_typed": 110,
+      "n_osm_typed_by_pass": {
+        "full": 69,
+        "loose": 41
+      },
+      "n_osm_ambiguous": 27,
+      "n_osm_with_municipality": 336,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 1,
+        "n_agree": 1,
+        "share_agree": 1.0
+      }
+    },
+    "cn_wenzhou": {
+      "meta": {
+        "source": "cn_wenzhou",
+        "country_iso3": "CHN",
+        "name": "温州市小学、初中、高中地理位置信息 (Wenzhou primary, junior and senior secondary school locations)",
+        "publisher": "Wenzhou Municipal Bureau of Natural Resources and Planning (温州市自然资源和规划局), via the Zhejiang Public Data Open Platform (浙江省数据开放平台)",
+        "url": "https://data.zjzwfw.gov.cn/dopServer/#/datadetail?id=RqQyWfhAmLtIwkY1rDuSaw%3D%3D",
+        "download_urls": [
+          "https://data.wenzhou.gov.cn/jdop_front/resource/data/downloadNew.do?fileType=csv&iid=5306",
+          "https://data.wenzhou.gov.cn/jdop_front/resource/data/downloadNew.do?fileType=csv&iid=6208",
+          "https://data.wenzhou.gov.cn/jdop_front/resource/data/download.do?fileType=csv&iid=5308"
+        ],
+        "licence": "浙江省数据开放平台数据开放授权许可使用协议 (free copying, publication and sharing with attribution to the platform and the download date)",
+        "licence_url": "https://data.zjzwfw.gov.cn/dopServer/#/datadetail?id=RqQyWfhAmLtIwkY1rDuSaw%3D%3D",
+        "reference_year": 2026,
+        "coverage": "Wenzhou (Zhejiang), schools confirmed by the provincial register",
+        "notes": "Source: 浙江省数据开放平台 (Wenzhou catalogue; primary and junior files updated 2026-07-23, senior 2026-04-02), downloaded 2026-12-04; the links point to the Wenzhou portal's file store. Coordinates are WGS84. Kept only where the Zhejiang provincial register (cn_zhejiang) confirms the school by a unique name within Wenzhou; public or private comes from that register."
+      },
+      "build": {
+        "n_schools": 917,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 841,
+          "private": 76
+        },
+        "by_mgmt_type": {
+          "public": 841,
+          "private_unspecified": 76
+        },
+        "n_by_match_pass": {
+          "campus_full": 80,
+          "campus_loose": 26,
+          "full": 721,
+          "loose": 90
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 66839,
+      "n_osm_matched": 309
+    },
     "cn_zhejiang": {
       "meta": {
         "source": "cn_zhejiang",
@@ -1012,15 +1217,15 @@
         "n_municipalities": 11
       },
       "retrieved": "2026-12-04",
-      "n_osm_schools_in_country": 66314,
+      "n_osm_schools_in_country": 65997,
       "n_osm_matched": 0,
-      "n_osm_typed": 1367,
+      "n_osm_typed": 1203,
       "n_osm_typed_by_pass": {
-        "full": 594,
-        "loose": 773
+        "full": 520,
+        "loose": 683
       },
-      "n_osm_ambiguous": 186,
-      "n_osm_with_municipality": 3283,
+      "n_osm_ambiguous": 160,
+      "n_osm_with_municipality": 3009,
       "osm_tag_agreement": {
         "n_osm_typed_and_matched": 5,
         "n_agree": 5,
@@ -5253,13 +5458,13 @@
     }
   },
   "n_osm": 1419681,
-  "n_osm_matched": 640621,
-  "n_osm_matched_tier2": 22219,
-  "n_register": 2830393,
+  "n_osm_matched": 640938,
+  "n_osm_matched_tier2": 22236,
+  "n_register": 2831351,
   "n_register_type_from_osm": 2694,
-  "n_osm_typed_by_type_only_register": 57995,
+  "n_osm_typed_by_type_only_register": 58277,
   "n_osm_only_in_register_countries": 173511,
-  "n_combined": 3609453,
+  "n_combined": 3610094,
   "register_countries": [
     "AGO",
     "ARE",
