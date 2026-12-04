@@ -38,7 +38,7 @@ def _location(row):
     ))
 
 
-def build(meta, bbox, log, *, exclude=None, in_coverage=None, management=None):
+def build(meta, bbox, log, *, exclude=None, in_coverage=None, levels_for=None, management=None, site_key=None):
     """Use ISCED 1–3, keeping separately identified schools that share an address."""
     source = meta["source"]
     iso2 = meta["download_urls"][0].rsplit("/", 1)[1].removesuffix(".csv")
@@ -53,12 +53,13 @@ def build(meta, bbox, log, *, exclude=None, in_coverage=None, management=None):
             log.add(source, sid, "register_wrong_country_code", row["cntr_id"])
             continue
         # Some releases use semicolons for combinations of levels offered at a site.
-        levels = SCHOOL_LEVELS.intersection(re.split("[-;]", row["levels"].strip()))
+        levels = (set(levels_for(row)) if levels_for else
+                  SCHOOL_LEVELS.intersection(re.split("[-;]", row["levels"].strip())))
         if not levels:
             log.add(source, sid, "register_out_of_scope", f"ISCED {row['levels']!r}")
             continue
-        if exclude and (reason := exclude(row)):
-            log.add(source, sid, "register_out_of_scope", reason)
+        if exclude and (drop := exclude(row)):
+            log.add(source, sid, *drop)
             continue
         if in_coverage and not in_coverage(row):
             log.add(source, sid, "register_outside_coverage", meta["coverage"])
@@ -76,8 +77,9 @@ def build(meta, bbox, log, *, exclude=None, in_coverage=None, management=None):
             addresses_at_point[lat, lon].add(address)
         # Exact duplicates can offer different levels. Avoid collapsing schools across
         # addresses, or mixing distinct operator types at a shared location.
-        if name and lat is not None and lon is not None:
-            key = (name.casefold(), address, lat, lon, raw)
+        label = site_key(row) if site_key else name.casefold()
+        if label and lat is not None and lon is not None:
+            key = (label, address, lat, lon, raw)
         else:
             key = (sid,)
         if key in sites:
