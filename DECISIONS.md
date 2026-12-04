@@ -322,6 +322,12 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 
 ## Display
 
+- **States and provinces (2026-12-04).** The Tagged share view can count schools by Natural Earth's first-level units
+  (1:10m, public domain) as well as by grid squares, with the same counts and colours. Natural Earth's units are not
+  always the current official ones (it is a cartographic product, last updated 2022), so a region's name or outline can
+  differ from the country's own; they were chosen because they cover every country under one licence. Schools are
+  placed by containment, else in the nearest unit within 0.05 degrees; the 2,459 schools further offshore have no region.
+  Change: `pipeline/04c_regions.py`.
 - **Downloads (2026-12-04).** Every school on the map can be downloaded, by country or for the world, with the source
   and licence of each record on its row and the sources used listed in each file. Because the files combine
   OpenStreetMap with registers, they are distributed under the ODbL as a whole, and register rows keep their
