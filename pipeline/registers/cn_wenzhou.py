@@ -60,7 +60,7 @@ META = {
                 "the platform and the download date)"),
     "licence_url": PAGE + FILES["primary"][3],
     "reference_year": 2026,
-    "coverage": "Wenzhou prefecture-level city, Zhejiang",
+    "coverage": "Wenzhou (Zhejiang), schools confirmed by the provincial register",
     "notes": ("Source: 浙江省数据开放平台 (Wenzhou catalogue; primary and junior files updated 2026-07-23, senior "
               "2026-04-02), downloaded 2026-12-04; the links point to the Wenzhou portal's file store. Coordinates are "
               "WGS84. Kept only where the Zhejiang provincial register (cn_zhejiang) confirms the school by a unique name "
