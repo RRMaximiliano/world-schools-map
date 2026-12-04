@@ -44,7 +44,7 @@ META = {
                 "results must cite the source); geoBoundaries CHN ADM2: PDDL 1.0"),
     "licence_url": f"https://data.sd.gov.cn/portal/catalog/{CATALOG}",
     "reference_year": 2025,
-    "coverage": "Heze prefecture-level city, Shandong",
+    "coverage": "Heze (Shandong)",
     "notes": ("Source: 山东公共数据开放平台, version of 2025-06-27 (three CSV parts), downloaded 2026-12-04. "
               "Undocumented endpoint: files are fetched from https://data.sd.gov.cn/rcservice/docouter?docid=<idInRc>, "
               "where the dataset page's download button redirects; three requests. No coordinates: it gives a type to "

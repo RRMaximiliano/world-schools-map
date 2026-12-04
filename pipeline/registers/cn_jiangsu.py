@@ -46,7 +46,7 @@ META = {
     "licence": "Not stated (data marked 无条件开放, unconditionally open); geoBoundaries CHN ADM2: PDDL 1.0",
     "licence_url": None,
     "reference_year": 2025,
-    "coverage": "Changzhou prefecture-level city, Jiangsu",
+    "coverage": "Changzhou (Jiangsu)",
     "notes": ("Source: 常州市政府数据开放平台, dataset 1757 (updated 2026-01-04), downloaded 2026-12-04. Undocumented "
               "endpoint: the page's 导出当前数据 (export) button, POST " + EXPORT + " with form fields data_resid=1757, "
               "down_type=csv, datapage=1 and the page as Referer; one request, which returns the whole table as GB18030 "
