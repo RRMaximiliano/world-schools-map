@@ -1,0 +1,4 @@
+value,mgmt_type,group,note
+Negeri,public,public,Government-operated madrasah
+Swasta,private_unspecified,private,Private madrasah with no operator or funding details
+Mixed sectors,unknown,unknown,Different sectors at the same coordinate
