@@ -99,7 +99,13 @@
           <button data-v="share" aria-pressed="true">Private share</button><button data-v="coverage" aria-pressed="false">Tag coverage</button><button data-v="count" aria-pressed="false">Density</button>
         </div>
       </div>
-      <p class="caption">Schools counted in grid squares. The private share is a share of schools with a known type, not
+      <div class="group">
+        <div class="field" id="bunit-label">Count by</div>
+        <div class="seg seg2" id="bunit" role="group" aria-labelledby="bunit-label">
+          <button data-v="grid" aria-pressed="true">Grid squares</button><button data-v="region" aria-pressed="false">States and provinces</button>
+        </div>
+      </div>
+      <p class="caption" id="b-caption">Schools counted in grid squares. The private share is a share of schools with a known type, not
         of students and not of all schools.</p>
       <details class="settings" id="b-share-opts">
         <summary>Map settings</summary>
@@ -112,7 +118,7 @@
             </select>
           </div>
           <div class="group">
-            <label class="field" for="minknown">Hide squares with fewer than</label>
+            <label class="field" for="minknown" id="minknown-label">Hide squares with fewer than</label>
             <select id="minknown">
               <option value="1">1 school of known type</option><option value="5" selected>5 schools of known type</option><option value="20">20 schools of known type</option>
             </select>

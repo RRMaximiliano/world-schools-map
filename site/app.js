@@ -11,7 +11,7 @@ const BASE_STYLE = "https://tiles.openfreemap.org/styles/positron";
 const DETAIL_ZOOM = 5;   // street-map detail comes in from here; below it, plain land and sea as in Hotham's figure
 const PTS_ZOOM = 8;      // individual schools from here
 const DEFAULTS = { view: "schools", dsel: "top", showunk: true, osmonly: true, level: "prm", amode: "value", minyear: 0, dots: false,
-  bmode: "share", pdef: "priv", minknown: 5 };
+  bmode: "share", pdef: "priv", minknown: 5, bunit: "grid" };
 const S = { ...DEFAULTS };
 const LEVEL = { pre: "pre-primary", prm: "primary", sec: "secondary" };
 const narrow = () => matchMedia("(max-width: 47.5rem)").matches;
@@ -154,7 +154,7 @@ function legend() {
       h = ramp(RAMP_COV, ["0", ...BRK_COV, "100%"], "Share of mapped schools with a known operator type (%)");
     } else {
       h = ramp(RAMP_DEN, ["", ...BRK_DEN.map(fmt), ""], "Schools per 1,000 km²",
-        `<p class="cap">Squares are 1° at world view and 0.25° when zoomed in.</p>`);
+        `<p class="cap">${S.bunit === "region" ? "Per state, province or region." : "Squares are 1° at world view and 0.25° when zoomed in."}</p>`);
     }
     if (z >= PTS_ZOOM) h += schoolsLegend(z);
   }
@@ -171,7 +171,7 @@ function legend() {
 /* ---------- state -> map and controls ---------- */
 const vis = (id, on) => map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
 function syncControls() {
-  for (const [id, key] of [["#dsel", "dsel"], ["#level", "level"], ["#amode", "amode"], ["#bmode", "bmode"]]) {
+  for (const [id, key] of [["#dsel", "dsel"], ["#level", "level"], ["#amode", "amode"], ["#bmode", "bmode"], ["#bunit", "bunit"]]) {
     $(id).querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === String(S[key]))));
   }
   $("#minyear").value = String(S.minyear); $("#pdef").value = S.pdef; $("#minknown").value = String(S.minknown);
@@ -182,6 +182,10 @@ function syncControls() {
     $(`#tab-${k}`).tabIndex = S.view === k ? 0 : -1;
   }
   $("#b-share-opts").hidden = S.bmode !== "share";
+  $("#b-caption").textContent = S.bunit === "region"
+    ? "Schools counted by state, province or region (Natural Earth first-level units). The private share is a share of schools with a known type, not of students and not of all schools."
+    : "Schools counted in grid squares. The private share is a share of schools with a known type, not of students and not of all schools.";
+  $("#minknown-label").textContent = S.bunit === "region" ? "Hide regions with fewer than" : "Hide squares with fewer than";
   $("#showunk-row").hidden = S.dsel !== "top";
   if (META) {
     const L = META.layer_a[S.level], b = L.drawn_latest_year_bins;
@@ -194,12 +198,14 @@ function apply() {
   if (!map || !map.getLayer("cells")) return;
   const v = S.view;
   ["a-fill", "a-hatch", "a-line"].forEach((id) => vis(id, v === "enrol"));
-  ["b-fill", "b-line"].forEach((id) => vis(id, v === "share"));
+  ["b-fill", "b-line"].forEach((id) => vis(id, v === "share" && S.bunit === "grid"));
+  ["r-fill", "r-line"].forEach((id) => vis(id, v === "share" && S.bunit === "region"));
   vis("cells", v === "schools" || (v === "enrol" && S.dots));
   vis("pts", v !== "enrol" || S.dots);
   map.setPaintProperty("a-fill", "fill-color", aColor());
   map.setFilter("a-hatch", ["all", ["has", `${S.level}_pv`], [">=", ["get", `${S.level}_y`], S.minyear]]);
   map.setPaintProperty("b-fill", "fill-color", bColor());
+  map.setPaintProperty("r-fill", "fill-color", bColor());
   map.setFilter("cells", dotFilter());
   map.setPaintProperty("cells", "circle-color", dotColor());
   map.setPaintProperty("cells", "circle-radius", dotRadius());
@@ -211,9 +217,9 @@ function apply() {
 }
 
 /* ---------- URL state: #v=…&t=…&m=zoom/lat/lng&c=ISO ---------- */
-const HASH = { v: "view", t: "dsel", u: "showunk", xo: "osmonly", lv: "level", am: "amode", my: "minyear", d: "dots", bm: "bmode", pd: "pdef", mk: "minknown" };
+const HASH = { v: "view", t: "dsel", u: "showunk", xo: "osmonly", lv: "level", am: "amode", my: "minyear", d: "dots", bm: "bmode", pd: "pdef", mk: "minknown", bu: "bunit" };
 const ALLOWED = { view: ["schools", "enrol", "share"], dsel: Object.keys(SEL), level: Object.keys(LEVEL), amode: ["value", "year"],
-  minyear: [0, 2015, 2020], bmode: ["share", "coverage", "count"], pdef: ["priv", "privn"], minknown: [1, 5, 20] };
+  minyear: [0, 2015, 2020], bmode: ["share", "coverage", "count"], pdef: ["priv", "privn"], minknown: [1, 5, 20], bunit: ["grid", "region"] };
 function readHash() {
   const p = new URLSearchParams(location.hash.slice(1)), out = {};
   for (const [k, key] of Object.entries(HASH)) {
@@ -291,7 +297,8 @@ const PUBLIC_ONLY_NOTE = "This country's official school list covers public scho
 const publicOnly = (iso) => !!(COVBYISO[iso] && COVBYISO[iso].reg && COVBYISO[iso].reg.public_only);
 function bTip(p) {
   const k = p.known, n = p.n, g = (key) => p[key] || 0;
-  let h = `<b class="t">${esc(NAMES[p.iso] || "Square")}</b><div class="note">${p.res === "1" ? "1°" : "0.25°"} square ${cellName(p)}</div>` +
+  let h = (p.rid ? `<b class="t">${esc(p.rn)}</b><div class="note">${esc(p.rt || "Region")}, ${esc(NAMES[p.iso] || p.iso)}</div>`
+    : `<b class="t">${esc(NAMES[p.iso] || "Square")}</b><div class="note">${p.res === "1" ? "1°" : "0.25°"} square ${cellName(p)}</div>`) +
     row("Schools", fmt(n), S.bmode === "count") +
     row("Per 1,000 km²", (1000 * n / p.km2).toFixed(1)) +
     row("Known operator type", `${fmt(k)} (${pct(100 * k / n, 0)})`, S.bmode === "coverage");
@@ -335,7 +342,8 @@ function ptTip(p, pinned, ll) {
 function setHover(f, kind) {
   map.setFilter("hover-a", ["==", ["get", "iso"], kind === "a" ? f.properties.iso : ""]);
   const p = kind === "b" ? f.properties : null;
-  map.setFilter("hover-b", p ? ["all", ["==", ["geometry-type"], "Polygon"], ["==", ["get", "y"], p.y], ["==", ["get", "x"], p.x], ["==", ["get", "res"], p.res]] : ["==", ["get", "y"], -9999]);
+  map.setFilter("hover-b", p && !p.rid ? ["all", ["==", ["geometry-type"], "Polygon"], ["==", ["get", "y"], p.y], ["==", ["get", "x"], p.x], ["==", ["get", "res"], p.res]] : ["==", ["get", "y"], -9999]);
+  map.setFilter("hover-r", ["==", ["get", "rid"], p && p.rid ? p.rid : ""]);
 }
 const near = (e, layers, b = 4) => map.queryRenderedFeatures([[e.point.x - b, e.point.y - b], [e.point.x + b, e.point.y + b]], { layers });
 function show(e, html, cursor = "default") { tip.innerHTML = html; tip.hidden = false; place(e); map.getCanvas().style.cursor = cursor; }
@@ -355,7 +363,7 @@ function onMove(e) {
       setHover(null); return show(e, h);
     }
   }
-  const layer = S.view === "enrol" ? "a-fill" : S.view === "share" ? "b-fill" : null;
+  const layer = S.view === "enrol" ? "a-fill" : S.view === "share" ? (S.bunit === "region" ? "r-fill" : "b-fill") : null;
   const f = layer && map.queryRenderedFeatures(e.point, { layers: [layer] })[0];
   if (!f) { tip.hidden = true; setHover(null); map.getCanvas().style.cursor = ""; return; }
   setHover(f, S.view === "enrol" ? "a" : "b");
@@ -678,7 +686,7 @@ function wire() {
       t.focus(); t.click();
     });
   });
-  seg("#dsel", "dsel"); seg("#level", "level"); seg("#amode", "amode"); seg("#bmode", "bmode");
+  seg("#dsel", "dsel"); seg("#level", "level"); seg("#amode", "amode"); seg("#bmode", "bmode"); seg("#bunit", "bunit");
   $("#showunk").addEventListener("change", (e) => { S.showunk = e.target.checked; apply(); });
   $("#osmonly").addEventListener("change", (e) => { S.osmonly = e.target.checked; apply(); });
   $("#dots").addEventListener("change", (e) => { S.dots = e.target.checked; apply(); });
@@ -851,6 +859,7 @@ async function init() {
       attribution: 'Enrolment: <a href="https://uis.unesco.org">UNESCO UIS</a> (CC BY-SA 3.0 IGO) · Boundaries: Natural Earth' });
     const osm = 'Schools © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)';
     map.addSource("grid", { type: "vector", url: "pmtiles://" + new URL("data/schools_grid.pmtiles", location.href).href, attribution: osm });
+    map.addSource("regions", { type: "vector", url: "pmtiles://" + new URL("data/regions.pmtiles", location.href).href, attribution: "Regions: Natural Earth" });
     map.addSource("points", { type: "vector", url: "pmtiles://" + new URL("data/schools_points.pmtiles", location.href).href, attribution: osm });
     // Plain land under everything; the street map's own land and water cover it from DETAIL_ZOOM.
     map.addLayer({ id: "land", type: "fill", source: "countries", paint: { "fill-color": LAND } }, afterSea);
@@ -865,6 +874,10 @@ async function init() {
       paint: { "fill-color": bColor(), "fill-opacity": ["interpolate", ["linear"], ["zoom"], 7, 0.88, 9, 0.3] } });
     add({ id: "b-line", type: "line", source: "grid", "source-layer": "grid", minzoom: 6, filter: ["==", ["geometry-type"], "Polygon"],
       paint: { "line-color": "#ffffff", "line-width": 0.4, "line-opacity": 0.7 } });
+    add({ id: "r-fill", type: "fill", source: "regions", "source-layer": "regions",
+      paint: { "fill-color": bColor(), "fill-opacity": ["interpolate", ["linear"], ["zoom"], 7, 0.88, 9, 0.3] } });
+    add({ id: "r-line", type: "line", source: "regions", "source-layer": "regions",
+      paint: { "line-color": "#ffffff", "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.2, 6, 0.8], "line-opacity": 0.8 } });
     add({ id: "cells", type: "circle", source: "grid", "source-layer": "grid", maxzoom: PTS_ZOOM, filter: dotFilter(),
       // Large dots first, small dots on top, so a dense square never hides its neighbours; squares with no known
       // type go underneath everything.
@@ -877,6 +890,7 @@ async function init() {
         "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 1.8, 11, 3.2, 14, 5.5],
         "circle-stroke-color": "#ffffff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 9, 0, 11, 0.8] } });
     add({ id: "hover-a", type: "line", source: "countries", filter: ["==", ["get", "iso"], ""], paint: { "line-color": "#111", "line-width": 1.6 } });
+    add({ id: "hover-r", type: "line", source: "regions", "source-layer": "regions", filter: ["==", ["get", "rid"], ""], paint: { "line-color": "#111", "line-width": 1.6 } });
     add({ id: "hover-b", type: "line", source: "grid", "source-layer": "grid", filter: ["==", ["get", "y"], -9999], paint: { "line-color": "#111", "line-width": 1.6 } });
     add({ id: "sel-line", type: "line", source: "countries", filter: ["==", ["get", "iso"], ""], paint: { "line-color": "#1d1c1a", "line-width": 2 } });
     map.on("mousemove", onMove);

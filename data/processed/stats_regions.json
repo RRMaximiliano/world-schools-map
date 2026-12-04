@@ -1,0 +1,12 @@
+{
+  "n_regions_in_source": 4596,
+  "n_regions_with_schools": 4427,
+  "n_schools": 3782711,
+  "n_assigned_within": 3753720,
+  "n_assigned_nearest": 26532,
+  "n_no_region": 2459,
+  "n_in_regions": 3780252,
+  "nearest_max_deg": 0.05,
+  "simplify_deg": 0.005,
+  "pmtiles_bytes": 14790746
+}
