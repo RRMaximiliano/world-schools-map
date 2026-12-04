@@ -1,0 +1,4 @@
+value,mgmt_type,group,note
+Public School,public,public,Public school in the Education Centers layer
+Public ECR,public,public,Public Extended Classroom
+Private School,private_unspecified,private,Private school with no funding field
