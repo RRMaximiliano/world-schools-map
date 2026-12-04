@@ -56,6 +56,22 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 
 ## Scope and classification by country
 
+- **Turkey metropolitan municipalities (2026-12-04).** Added two metropolitan municipal GIS registers from undocumented
+  public ArcGIS MapServer endpoints (no login or key, cached): Denizli (`tr_denizli`, 560 school sites: 516 public
+  from `MEB_Resmi_Kurumlar` and 44 private_independent from `MEB_Ozel_Kurumlar`) and Muğla (`tr_mugla`, 96 location-only
+  sites, partial coverage concentrated in Menteşe). In Denizli, private MEB schools under Law 5580 are classified
+  `private_independent` (group `private`, matching OECD reporting, including secular educational foundations), and
+  multi-level schools sharing a MERNİS building code within the same management layer are collapsed to one site (101
+  rows collapsed; 581 non-schools such as pre-primary units, courses, dormitories, driving schools, therapy centres,
+  BİLSEM, Halk Eğitimi and ministry offices dropped). Other Turkish metropolitan portals were retried or surveyed:
+  Istanbul (`data.ibb.gov.tr`, `sehirharitasi.ibb.gov.tr`), Antalya (`acikveri.antalya.bel.tr`), Kocaeli, Kayseri,
+  Balıkesir, Eskişehir, Manisa, Malatya and BulutKBS timed out; Ankara's Kent Rehberi API returned HTTP 401 and its
+  public ArcGIS catalog holds only district attainment statistics and municipal facilities; Antalya's public ArcGIS
+  building layer carries OpenStreetMap tags (`building=*`) and is excluded; Sakarya's CityGuide API returned HTTP 403
+  requiring an `Origin`/`Referer` header (not bypassed) while its CKAN school workbook lacks coordinates and management;
+  Bursa, Denizli CKAN, Çanakkale and Kadıköy have no usable school point list; Tuzla's CSV lacks coordinates and an
+  explicit management field; Trabzon, Ordu and Tekirdağ GIS hosts were blocked (HTTP 403/500 or login).
+
 - **Bangladesh, the Philippines and more of Indonesia (2026-12-04).** Bangladesh: the Local Government Engineering
   Department's GIS gives 77,748 school sites from an undated survey, without names; government primary schools are
   public, and the former non-government and community primary schools, nationalised from 2013, are left unknown. With
