@@ -1,0 +1,13 @@
+value,mgmt_type,group,note
+"Gemeenschapsonderwijs|GO! onderwijs van de Vlaamse Gemeenschap",public,public,"Community education (GO!) run directly by the Flemish Community"
+"Officieel gesubsidieerd onderwijs|OVSG",public,public,"Official subsidised education run by municipalities (OVSG)"
+"Officieel gesubsidieerd onderwijs|Provinciaal Onderwijs Vlaanderen",public,public,"Official subsidised education run by Flemish provinces"
+"Andere|OVSG",public,public,"Special-education schools run by the Vlaamse Gemeenschapscommissie (VGC), public authority in Brussels"
+"Vrij gesubsidieerd onderwijs|Kat.Ond.Vla.",private_government_dependent,religious,"Free subsidised Catholic schools (Katholiek Onderwijs Vlaanderen)"
+"Vrij gesubsidieerd onderwijs|IPCO",private_government_dependent,religious,"Free subsidised Protestant-Christian schools (IPCO)"
+"Vrij gesubsidieerd onderwijs|FOPEM",private_government_dependent,private,"Free subsidised non-confessional method schools (FOPEM)"
+"Vrij gesubsidieerd onderwijs|Federatie Steinerscholen",private_government_dependent,private,"Free subsidised Steiner/Waldorf schools"
+"Vrij gesubsidieerd onderwijs|VOOP",private_government_dependent,private,"Free subsidised independent pluralist schools (VOOP)"
+"Vrij gesubsidieerd onderwijs|Syntrum",private_government_dependent,private,"Free subsidised dual-vocational/Syntra secondary education"
+"Vrij gesubsidieerd onderwijs|OVSG",private_government_dependent,private,"Free subsidised school operated by a private vzw (Tikvatenoe vzw)"
+"Vrij gesubsidieerd onderwijs|",private_government_dependent,private,"Free subsidised schools without a listed umbrella federation (koepel)"
