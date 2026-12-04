@@ -1,5 +1,5 @@
 # Deploy site/ to GitHub Pages.
-# site/data/schools_points.pmtiles (about 74 MB) is not in git. It lives as an asset on the GitHub Release tagged
+# site/data/schools_points.pmtiles (about 192 MB) is not in git. It lives as an asset on the GitHub Release tagged
 # "data-latest"; this workflow downloads it into site/data/ before uploading the site.
 # To publish new data: rebuild locally, then
 #   gh release upload data-latest site/data/schools_points.pmtiles --clobber
@@ -9,8 +9,9 @@ name: Deploy site to GitHub Pages
 on:
   push:
     branches: [main]
-  release:
-    types: [published, edited]
+  # No release trigger: a release event runs on its tag (data-latest, data-YYYY-MM-DD), and the github-pages
+  # environment only accepts deployments from main, so every such run failed. Releases are published together with a
+  # push to main, or the refresh workflow starts this one with workflow_dispatch.
   workflow_dispatch:
 
 permissions:
