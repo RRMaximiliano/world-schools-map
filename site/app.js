@@ -422,9 +422,9 @@ function sourceText(iso) {
     const by = (x) => `${esc(x.name)} (${esc(x.publisher)}, ${esc(x.licence)})`;
     const agree = (x, what) => x.agreement != null ? ` Where ${what} already had an OpenStreetMap type tag, it agreed with the register on public or non-state for ${pct(100 * x.agreement, 0)} of ${fmt(x.agreement_n)}.` : "";
     if (pts.length) {
-      const cov = pts.filter((x) => x.coverage).map((x) => `${esc(x.coverage)} (${esc(x.name)})`);
+      const cov = pts.filter((x) => x.coverage).map((x) => pts.length > 1 ? `${esc(x.name)} covers ${esc(x.coverage)}` : `The register covers ${esc(x.coverage)}`);
       parts.push(`${fmt(r.n_register)} schools and their public or private status come from ${pts.map(by).join(" and ")}.` +
-        (reg.coverage ? ` The register${pts.length > 1 ? "s cover" : " covers"} ${cov.join("; ")} only; elsewhere in the country, schools come from OpenStreetMap.` : "") +
+        (reg.coverage ? ` ${cov.join("; ")}; other schools come from OpenStreetMap.` : "") +
         ` ${fmt(pts.reduce((a, x) => a + (x.osm_matched || 0), 0))} OpenStreetMap schools matched a register school and were replaced by it; ${fmt(r.n_osm)} more OpenStreetMap schools with no match stay on the map.` +
         (pts.length === 1 ? agree(pts[0], "a matched school") : ""));
     }
@@ -457,7 +457,7 @@ function renderCoverage() {
   $("#cov-table tbody").innerHTML = rows.map((r) => `<tr data-iso="${esc(r.iso)}" tabindex="0">` +
     `<th scope="row">${esc(r.name)}</th><td>${r.n ? fmt(r.n) : "0"}</td><td>${r.per100k != null ? r.per100k.toFixed(1) : ""}</td>` +
     `<td class="pct"><span class="mini" aria-hidden="true"><i style="inline-size:${r.pct ? Math.max(1, 100 * r.pct) : 0}%"></i></span>${r.pct != null ? pct(100 * r.pct, 0) : ""}</td>` +
-    `<td class="src src-${r.src}">${SRC_LAB[r.src]}${r.reg && r.reg.coverage ? `<span class="cov-part">${esc(r.reg.coverage)} only</span>` : ""}${r.reg && r.reg.type_only ? `<span class="cov-part">types existing schools; no coordinates</span>` : ""}</td><td>${r.prm_y || ""}</td></tr>`).join("") ||
+    `<td class="src src-${r.src}">${SRC_LAB[r.src]}${r.reg && r.reg.coverage ? `<span class="cov-part">${esc(r.reg.coverage)}</span>` : ""}${r.reg && r.reg.type_only ? `<span class="cov-part">types existing schools; no coordinates</span>` : ""}</td><td>${r.prm_y || ""}</td></tr>`).join("") ||
     `<tr><td colspan="6" class="empty">No country matches.</td></tr>`;
   document.querySelectorAll("#cov-table th[data-sort]").forEach((th) =>
     th.setAttribute("aria-sort", th.dataset.sort === k ? (d < 0 ? "descending" : "ascending") : "none"));

@@ -170,24 +170,39 @@ in `_flag` mark records that are kept but flagged; all other reasons mark record
 Every judgement call (matching rules, scope and classification by country, sources not used) is in
 `DECISIONS.md`, with the evidence for it and how to reverse it.
 
-Ten countries use an official school register in place of OpenStreetMap where the two overlap: Chile (MINEDUC),
-Germany (jedeschule.de, from the 16 Länder registers), India (UDISE+, India Data Portal copy), Japan (MLIT P29),
-Mexico (SEP), Nigeria (GRID3), Peru (MINEDU ESCALE), South Korea (data.go.kr), Spain (11 regional directories; see
-SOURCES.md for the regions and why the others are missing) and the United States (NCES EDGE). Together they add
-1,890,794 schools. Italy's school registers (MIM) have no coordinates, so they are used as a type-only register: an
-OpenStreetMap school takes the register's public or private status when its name matches exactly one register school in
-the same comune, and no other OpenStreetMap school there has that name (5,807 schools typed, with a second pass on surname and number; see DECISIONS.md). Where a register has no type for a school (Baden-Württemberg, Hessen and Sachsen
-have no ownership field) and the matched OpenStreetMap school has one, the register record keeps the OpenStreetMap type. `SOURCES.md`, generated
-by the build, lists each one with its version, retrieval date, licence and the rows used, plus a dated history.
+88 countries and territories use one or more of 95 official school registers. The list is in `SOURCES.md` (generated
+by the build, with each register's version, retrieval date, licence, rows used and agreement with OpenStreetMap tags,
+plus a dated history), and the page's coverage table shows every country's status; `pipeline/sources/registry_status.csv`
+records the check for 174 countries, with the reason wherever no usable open register was found.
+
+Registers come in three kinds:
+
+- **Point registers** (74) have coordinates. Their schools replace matching OpenStreetMap schools and add the rest.
+  Some cover only part of a country (some regions, or public schools only); they are marked as partial coverage.
+- **Type-only registers** (21) list schools with public or private status but no coordinates (Italy, Portugal, Ukraine,
+  Morocco, Taiwan, much of the Balkans and the Caucasus, Spain's national register for regions without an open file).
+  They add no schools: an OpenStreetMap school takes the register's status when its name matches exactly one register
+  school in the same municipality, and no other OpenStreetMap school there has that name (28,073 schools typed).
+- **Location-only registers** (Cambodia, Papua New Guinea, Samoa, Honduras) have coordinates but no management field.
+  Their schools have type unknown unless a matched OpenStreetMap school has one, the rule also used for German Länder
+  without an ownership field.
 
 `pipeline/03b_registers.py` combines them with OpenStreetMap. An OpenStreetMap school within 75 m of a register
 school, or within 400 m with a similar name (Jaro-Winkler 0.88 or more), is treated as the same school and replaced
-by the register record. 278,331 OpenStreetMap schools matched (8,845 in a second, probable-duplicate tier); every match is in `data/logs/drops_matching.csv.gz`.
-OpenStreetMap schools with no match stay on the map, labelled OpenStreetMap only (107,119 in countries with a national register), and a switch on the page hides them. Where a matched OpenStreetMap school had an `operator:type` tag,
-it agreed with the register on public against non-state for 92% to 99% of schools in eight countries, 83% in Nigeria
-and 75% in Peru.
+by the register record; a second tier catches probable duplicates. 603,141 OpenStreetMap schools matched (19,929 in
+the second tier); every match is in `data/logs/drops_matching.csv.gz`. OpenStreetMap schools with no match stay on the
+map; in countries whose register covers the whole country they are labelled OpenStreetMap only (173,145), and a switch
+on the page hides them. Where a matched OpenStreetMap school had an `operator:type` tag, it agreed with the register
+on public against non-state for 92% to 100% of schools in most countries; the exceptions (Ireland, Hong Kong, Kenya,
+Peru, the Netherlands, Ecuador, Mali, Nigeria, Ukraine) are explained in `DECISIONS.md`, and in each the register's
+type is used.
 
-The map now holds 3,194,085 schools, 78% with a known public or private type, from OpenStreetMap and 37 official registers (see SOURCES.md for the list and the coverage table on the page for every country).
+Registers that list only public schools (Pakistan, Thailand, Malaysia, Sri Lanka, Tunisia, Uruguay, the US
+territories) lower the Tagged share view's private share in those countries, because no private register balances
+them. The Enrolment view, from UNESCO figures, is unaffected and is the one to compare across countries.
+
+The map now holds 3,407,899 schools, 81% with a known public or private type: 1,419,681 from OpenStreetMap, of which
+603,141 were replaced by register records, and 2,591,359 from registers.
 
 ## Common schema
 
@@ -195,7 +210,7 @@ The map now holds 3,194,085 schools, 78% with a known public or private type, fr
 
 | Column | Type | Notes |
 |---|---|---|
-| `source` | text | `osm`, `us_nces`, `in_udise`, `ng_grid3`, `mx_sep`, `pe_escale`, `jp_mlit`, `kr_moe`, `cl_mineduc`, `de_jedeschule`, `es_regions` (Italy's `it_mim` types OpenStreetMap rows and adds none) |
+| `source` | text | `osm` or a register id such as `us_nces` (one per module in `pipeline/registers/`; type-only registers add no rows) |
 | `source_id` | text | Unique within `source` (`node/123`, an NCES ID, a UDISE code, ...) |
 | `country_iso3` | text | ISO 3166-1 alpha-3, or the Natural Earth `ADM0_A3` code where none exists (e.g. `KOS`) |
 | `lat`, `lon` | double | WGS84; ways and relations use their centroid |
