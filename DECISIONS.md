@@ -56,6 +56,25 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 
 ## Scope and classification by country
 
+- **Locations without a management field, and request limits (2026-12-03).** To close the largest gaps, official
+  school location lists without a public or private field are used everywhere (DR Congo's GRID3 layer, all of Zambia's
+  GRID3 points, Angola, Zimbabwe, Sierra Leone, Liberia, Konya and İzmir), as Cambodia and Honduras already were.
+  Undocumented endpoints may take up to about 1,000 requests when the endpoint is a government's own public map, the
+  requests are at least 2 seconds apart and every response is cached; DR Congo's EPST school map needs about 940.
+- **China (2026-12-03).** Zhejiang's open-data platform publishes the province's school register (2024) under an
+  agreement that allows copying and sharing with attribution; it has no coordinates, so it is type-only, matched
+  within prefecture-level cities because the only open county polygons (geoBoundaries) predate today's counties.
+  Hangzhou's campus list has coordinates in GCJ-02, the offset datum Chinese law requires for published maps; they are
+  converted to WGS84 (median 38 m from matching OpenStreetMap schools, against 521 m unconverted). Rural collective and
+  local-enterprise schools are left unknown. Portals that require login or an application are not used.
+- **Second round in Africa and Asia (2026-12-03).** Uganda's 2004 national inventory is reprojected from Arc 1960 (the
+  datum shift checked against the file's own coordinates). Sierra Leone's census portal marks government support, not
+  management, so its schools are type unknown. Ghana, Niger, Burkina Faso, Bangladesh and the Philippines are
+  type-only by district, commune, upazila or municipality. In Indonesia four more provincial or local layers are used;
+  the East Java geoportal is not on a government (go.id) domain but presents itself as the provincial education
+  office's site and agrees with the national directory. Myanmar (MIMU) and Afghanistan (UNDP) are not used: their
+  terms forbid redistribution.
+
 - **Rest of Europe and the Caucasus (2026-12-03).** Belgium now has both large communities: Flanders' free subsidised
   schools are government-dependent private, split into religious and other by their umbrella body, which agrees with
   Belgium's UIS private share (54% at primary). About 333 Flemish points stored in the wrong Belgian projection are
