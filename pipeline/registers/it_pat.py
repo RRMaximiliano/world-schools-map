@@ -18,7 +18,8 @@ carattere statale' and provincial schools are public; paritarie are private_unsp
 Comune. The register's comune names are matched (accents and punctuation folded) to ISTAT's list of comuni of the
 province of Trento (code 022). Many Trentino comuni merged between 2015 and 2020 and the register still names the old
 ones; those are mapped to their successor with ISTAT's list of suppressed comuni (Elenco comuni soppressi, following
-chains of mergers; splits 'per scorporo' are ignored). Names found in neither list are logged and dropped. admin_codes() uses ISTAT's
+chains of mergers; splits 'per scorporo' are ignored). Ladin and Mòcheno comuni with a second name after ' - ' are matched on the
+Italian part. Names found in neither list are logged and dropped. admin_codes() uses ISTAT's
 1 January 2026 generalised boundaries, converted from UTM 32N with it_mim's Krüger series, restricted to the province
 so that only OpenStreetMap schools in Trentino are typed. Names are normalised as in it_mim.
 """
@@ -144,7 +145,8 @@ def build(log: DropLog) -> dict:
                 continue
             sede = u.find("sede")
             cname = sede.find("comune").get("descrizione") if sede is not None and sede.find("comune") is not None else ""
-            code = comuni.get(_fold(cname))
+            # Ladin and German comuni carry a second name after ' - ' (CANAZEI - CIANACEI)
+            code = comuni.get(_fold(cname)) or comuni.get(_fold(cname.split(' - ')[0]))
             if code is None:
                 log.add(src, sid, "register_unknown_comune", f"{cname!r} is neither a 2026 comune of the province nor a merged one")
                 continue
