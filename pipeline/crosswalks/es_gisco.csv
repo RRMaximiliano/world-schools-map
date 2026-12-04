@@ -1,0 +1,7 @@
+value,mgmt_type,group,note
+PUBLIC,public,public,Public facility in the RCD
+PRIVATE,private_unspecified,private,Private in GISCO without separate verified funding flag
+PUBLIC|PRIVATE FACILITY,private_unspecified,private,GISCO PUBLIC includes concertados; facility category establishes private operation
+PRIVATE|PRIVATE FACILITY,private_unspecified,private,Private facility with no explicit contract flag
+PUBLIC|CONCERTADO,private_government_dependent,private,Explicit privately operated subsidised facility in the RCD category
+PRIVATE|CONCERTADO,private_government_dependent,private,Explicit privately operated subsidised facility in the RCD category
