@@ -364,8 +364,22 @@ button { -webkit-tap-highlight-color: transparent; }
   .seg button, .typelist button, .primary, .close, .tabs button, .settings > summary::before { transition-property: rotate, scale, background-color, color, border-color; transition-duration: 150ms; transition-timing-function: ease-out; }
   .seg button:not(:disabled):active, .primary:not(:disabled):active { scale: 0.96; }
 }
+/* Wide screens: the card is a second flat margin on the right, the mirror of the sidebar, and the map's
+   bottom-right controls move left of it while it is open. */
+@media (min-width: 47.5001rem) {
+  .card {
+    position: fixed; inset-block: 0; inset-inline-end: 0; inline-size: var(--sidebar-width); max-block-size: none;
+    border: 0; border-inline-start: 1px solid var(--color-rule); border-radius: 0; box-shadow: none;
+    translate: 1rem 0; filter: none;
+  }
+  .card.open { translate: 0 0; }
+  .card.closing { translate: 1rem 0; filter: none; }
+  .maplibregl-ctrl-bottom-right { transition: inset-inline-end 300ms ease-out; }
+  body:has(.card.open:not(.closing)) .maplibregl-ctrl-bottom-right { inset-inline-end: var(--sidebar-width); }
+}
 @media (prefers-reduced-motion: reduce) {
   .card, .card.open, .card.closing { translate: none; filter: none; }
+  .maplibregl-ctrl-bottom-right { transition: none; }
 }
 
 /* ---------- narrow screens: the sidebar becomes a bottom sheet ----------
