@@ -1,0 +1,11 @@
+value,mgmt_type,group,note
+PUBLIC,public,public,GISCO public with no unique CVTI founder match
+PUBLIC|1,public,public,Regional office of school administration
+PUBLIC|2,public,public,Municipality or city
+PUBLIC|3,public,public,Self-governing region
+PUBLIC|8,public,public,Other state administration authority
+PUBLIC|9,unknown,unknown,GISCO public conflicts with a foreign CVTI founder
+PRIVATE,private_unspecified,private,GISCO private with no unique CVTI founder match
+PRIVATE|5,private_government_dependent,private,Private founder with per-pupil normative public funding
+PRIVATE|6,private_government_dependent,religious,Church founder with per-pupil normative public funding
+PRIVATE|9,private_independent,private,Foreign founder in the CVTI register
