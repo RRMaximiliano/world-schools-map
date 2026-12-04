@@ -21,7 +21,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2026,
-    "coverage": "Schools in the published GeoServices layer",
+    "coverage": "schools in the government's map layer",
     "notes": ("The official WFS exposes WGS84 points and a Public/Private field. The map carries no data vintage "
               "or operating status; 2026 is the snapshot year. Infant schools are part of primary education "
               "in Saint Lucia. Vieux Fort Comprehensive has two distinct sites."),

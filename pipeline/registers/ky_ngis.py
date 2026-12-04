@@ -26,7 +26,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2026,
-    "coverage": "Geocoded and verified school sites on Grand Cayman",
+    "coverage": "schools on Grand Cayman",
     "notes": ("National GIS Campus Points filtered to Educational Institution, joined to the Office of Education "
               "Standards directory by name with aliases for renamed schools. Only NGIS sites matched to an "
               "in-scope directory record are used. The Cayman Prep primary and high school are separate campuses. "

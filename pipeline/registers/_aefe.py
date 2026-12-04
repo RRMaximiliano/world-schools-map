@@ -24,7 +24,7 @@ def metadata(source, iso3, country, notes):
         "licence": "Licence Ouverte v2.0 (Etalab)",
         "licence_url": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
         "reference_year": 2026,
-        "coverage": "Schools in the AEFE network with verified levels and usable coordinates",
+        "coverage": "schools with usable coordinates",
         "notes": (f"Coordinates from the openly licensed October 2026 copy of AEFE's map, which may include older "
                   f"positions. UAI codes and accredited levels checked against the June 2026 decree: {ACCREDITATION}. "
                   f"{notes}"),

@@ -7,7 +7,7 @@ META = _dne_overseas.metadata(
     "Includes primary schools with coordinates. Several secondary and special-education sites lack coordinates. "
     "The Wani vocational programme shares the collège's UAI and location.",
 )
-META["coverage"] = "Geocoded Annuaire establishments"
+META["coverage"] = "schools with coordinates in the national directory"
 BBOX = (163.4, 168.3, -23.2, -19.3)
 
 

@@ -24,7 +24,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2023,
-    "coverage": "Geocoded establishments in the 2023 DGEE layer",
+    "coverage": "schools in the 2023 education directorate layer",
     "notes": ("The ArcGIS item attributes the original school-map data to DGEE and dates to September 2023. "
               "Includes lower-secondary vocational CJA and CETAD sites, with school programmes at the same "
               "campus collapsed. UAI can be shared by distinct campuses, so the layer's object ID is used. "

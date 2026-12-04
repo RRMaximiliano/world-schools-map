@@ -22,7 +22,7 @@ META = {
     "licence": "Open (publisher item)",
     "licence_url": ITEM,
     "reference_year": 2025,
-    "coverage": "School sites in the published NSDI Education Centers layer",
+    "coverage": "schools in the national spatial data layer",
     "notes": ("Use constraints on the NSDI item are marked Open. The item was updated in July 2025 and "
               "does not specify a school census year. Extended classrooms are separate sites providing "
               "primary education. Each feature's MultiPoint geometry contains one point."),

@@ -18,7 +18,7 @@ META = {
     "licence": "Not stated (Georef school extract)",
     "licence_url": None,
     "reference_year": 2026,
-    "coverage": "Argentina's Base Esperanza school only",
+    "coverage": "Argentina's school at Base Esperanza",
     "notes": ("Georef filters to education establishments in department 94028, Antártida Argentina. "
               "Tierra del Fuego's education ministry confirms primary teaching at this campus. "
               "Natural Earth codes the location as ATA, and ar_padron drops it outside Argentina's bbox."),

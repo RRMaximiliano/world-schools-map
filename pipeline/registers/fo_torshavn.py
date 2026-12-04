@@ -20,7 +20,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2026,
-    "coverage": "Primary and lower-secondary schools listed by Tórshavn municipality",
+    "coverage": "schools in Tórshavn municipality",
     "notes": ("The municipal school's map and directory share ArcGIS object IDs. The directory identifies "
               "municipal, frískúli and special-school sites. Section 18 of the Faroese Frískúlar Act provides "
               "government and municipal financing to frískúlar. School-specific grade spans are absent."),

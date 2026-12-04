@@ -22,7 +22,7 @@ META = {
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "reference_year": 2026,
-    "coverage": "Queensland state school locations on Norfolk Island",
+    "coverage": "Norfolk Island Central School",
     "notes": ("The senior-secondary point identifies the island's state school, B059. The Queensland School "
               "Directory lists its year levels as Prep to 12: https://schoolsdirectory.eq.edu.au/Details/B059."),
 }

@@ -24,7 +24,7 @@ META = {
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "reference_year": 2025,
-    "coverage": "Geocoded comprehensive and general upper-secondary schools",
+    "coverage": "comprehensive and general upper secondary schools",
     "notes": ("Åland is a separate map unit. The Statistics Finland WFS supplies WGS84 coordinates and school "
               "types. No management is provided for Åland in this source. Vocational upper secondary is outside "
               "the published WFS layer."),
