@@ -1,0 +1,5 @@
+value,mgmt_type,group,note
+Centro público,public,public,"RCD naturaleza Centro público: owned and run by a public administration (regional education department, municipality, Ministry)"
+Centro privado|concertado,private_government_dependent,private,"Private centre listed by the RCD search for concertado = Sí: holds an education agreement (concierto) under which the state funds its teaching, as Spain reports concertado centres to UNESCO/OECD"
+Centro privado|no concertado,private_independent,private,"Private centre listed by the RCD search for concertado = No: no education agreement, fee-funded"
+Centro privado|(not in either list),private_unspecified,private,Private centre that appeared in neither the concertado nor the non-concertado search; funding unknown
