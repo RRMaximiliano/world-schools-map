@@ -1,0 +1,6 @@
+value,mgmt_type,group,note
+PUBLIC|DGEE,public,public,Public establishment
+PRIVÉ|DEC,private_unspecified,religious,Direction de l'enseignement catholique
+PRIVÉ|EPM,private_unspecified,religious,Enseignement protestant Maohi
+PRIVÉ|DEA,private_unspecified,religious,Direction de l'enseignement adventiste
+PRIVÉ|DGEE,private_unspecified,private,Private establishment without a network or contract field
