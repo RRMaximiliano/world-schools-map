@@ -158,6 +158,7 @@
       "meta": {
         "source": "as_nces",
         "country_iso3": "ASM",
+        "public_only": true,
         "name": "NCES EDGE public school locations 2024-25 (American Samoa)",
         "publisher": "National Center for Education Statistics (NCES), U.S. Department of Education",
         "url": "https://nces.ed.gov/programs/edge/Geographic/SchoolLocations",
@@ -279,6 +280,7 @@
       "meta": {
         "source": "au_states2",
         "country_iso3": "AUS",
+        "public_only": true,
         "name": "School locations of New South Wales, South Australia, Western Australia, the ACT and the Northern Territory",
         "publisher": "Education departments of NSW, SA, WA, the ACT and the NT",
         "url": "https://data.gov.au/data/dataset/western-australian-schools-lists",
@@ -420,18 +422,56 @@
         "n_municipalities": 486
       },
       "retrieved": "2026-12-04",
-      "n_osm_schools_in_country": 8428,
+      "n_osm_schools_in_country": 6386,
       "n_osm_matched": 0,
-      "n_osm_typed": 1024,
+      "n_osm_typed": 685,
       "n_osm_typed_by_pass": {
-        "full": 1024
+        "full": 685
       },
-      "n_osm_ambiguous": 30,
-      "n_osm_with_municipality": 8421,
+      "n_osm_ambiguous": 14,
+      "n_osm_with_municipality": 6379,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 12,
-        "n_agree": 6,
-        "share_agree": 0.5
+        "n_osm_typed_and_matched": 7,
+        "n_agree": 3,
+        "share_agree": 0.4286
+      }
+    },
+    "bd_lged": {
+      "meta": {
+        "source": "bd_lged",
+        "country_iso3": "BGD",
+        "name": "LGED GIS Portal – educational institution points",
+        "publisher": "Local Government Engineering Department (LGED), Bangladesh",
+        "url": "https://gis.lged.gov.bd/Map/Public/published-map",
+        "download_urls": [
+          "https://gis.lged.gov.bd/GeoServerGateway/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=lged%3Adpe&outputFormat=application%2Fjson&srsName=EPSG%3A4326&sortBy=gid+A&propertyName=gid%2Cgeom%2Cinstitutio%2Ccategory%2Ctype%2Cupazila_id%2Cdist_id"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": "Undated",
+        "coverage": "primary and secondary sites in an undated LGED survey (no school names)",
+        "notes": "Official GeoServer WFS layer lged:dpe. December 2026 snapshot of undated survey data; the portal's 2017 user guide documents the school layers. The institution field is a category, with no school names, national IDs or operating status. Legacy non-government and community primary categories are type unknown because DPE documents their nationalisation from 2013."
+      },
+      "build": {
+        "n_schools": 77748,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 41656,
+          "public": 36092
+        },
+        "by_mgmt_type": {
+          "unknown": 41656,
+          "public": 36092
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 8428,
+      "n_osm_matched": 2042,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 15,
+        "n_agree": 15,
+        "share_agree": 1.0
       }
     },
     "be_fwb": {
@@ -562,6 +602,7 @@
       "meta": {
         "source": "bf_mena",
         "country_iso3": "BFA",
+        "public_only": true,
         "name": "Liste des écoles primaires publiques du Burkina Faso (2016-2017)",
         "publisher": "Burkina Open Data Initiative / Ministère de l'Éducation Nationale via HDX; boundaries geoBoundaries",
         "url": "https://data.humdata.org/dataset/liste-des-ecoles-primaires-publiques-en-2016-2017",
@@ -604,23 +645,27 @@
           "https://gisco-services.ec.europa.eu/pub/education/2023/csv/BG.csv",
           "https://ri-api.mon.bg/data/get/public-register",
           "https://ri-api.mon.bg/data/get/municipality",
+          "https://ri-api.mon.bg/data/get/financialSchoolTypesNoLimit",
           "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/BGR/ADM2/geoBoundaries-BGR-ADM2.geojson"
         ],
         "licence": "Bulgarian public-sector reuse ordinance Art. 3(2); geoBoundaries Public Domain",
         "licence_url": "https://ruo.mon.bg/kyustendil/files/sites/13/2026/05/NaredbaPovtornoIzpolzvaneNaInformacia.pdf",
         "reference_year": 2019,
         "coverage": "schools whose location matches one active school in the ministry register",
-        "notes": "Undocumented endpoint: public MON JSON POST /data/get/public-register and /data/get/municipality, as used by bg_mon. GISCO's 2019 data assign ISCED 1 to many kindergartens and secondary schools. Require an exact normalised name and municipality match to an active Ministry school and use the Ministry's school type. GISCO leaves ownership blank."
+        "notes": "Undocumented endpoint: public MON JSON POST /data/get/public-register and /data/get/municipality, as used by bg_mon. GISCO's 2019 data assign ISCED 1 to many kindergartens and secondary schools. Require an exact normalised name and municipality match to an active Ministry school and use the Ministry's school type and ownership (financialSchoolType, through the bg_mon classes); GISCO leaves ownership blank."
       },
       "build": {
         "n_schools": 1491,
         "n_bad_coordinates": 0,
         "n_repeated_ids": 0,
         "by_group": {
-          "unknown": 1491
+          "public": 1480,
+          "private": 7,
+          "religious": 4
         },
         "by_mgmt_type": {
-          "unknown": 1491
+          "public": 1480,
+          "private_unspecified": 11
         },
         "n_source_rows": 3843,
         "by_log_reason": {
@@ -629,7 +674,12 @@
       },
       "retrieved": "2026-12-04",
       "n_osm_schools_in_country": 2252,
-      "n_osm_matched": 574
+      "n_osm_matched": 574,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 129,
+        "n_agree": 128,
+        "share_agree": 0.9922
+      }
     },
     "bg_mon": {
       "meta": {
@@ -804,6 +854,7 @@
         "licence": "Not stated (INEP Catálogo de Escolas; Base dos Dados terms leave rights with the source)",
         "licence_url": "https://basedosdados.org/terms",
         "reference_year": 2023,
+        "coverage": "the 81% of schools that have coordinates (the rest give types to existing schools)",
         "notes": "Third-party copy: Base dos Dados' extract of INEP's Catálogo de Escolas (file of 8 July 2024, Censo Escolar 2023), because INEP publishes school coordinates only in a dashboard. Operating schools offering Ensino Fundamental, Ensino Médio or Educação Profissional; about a quarter of all schools have no coordinates and are dropped. Private schools are private_unspecified, including those with a public agreement (conveniada)."
       },
       "build": {
@@ -1078,6 +1129,7 @@
       "meta": {
         "source": "ch_cantons",
         "country_iso3": "CHE",
+        "public_only": true,
         "name": "Cantonal open school registers (BE, BL, BS, GE, JU, ZH)",
         "publisher": "Cantonal geoportal and open-data offices via opendata.swiss (BE, BL, BS, GE, JU, ZH / Stadt Zürich)",
         "url": "https://opendata.swiss/",
@@ -1139,7 +1191,7 @@
         "licence": "Not stated",
         "licence_url": null,
         "reference_year": 2026,
-        "notes": "Functioning establishments (ESTADO_ESTAB = 1) as of 30 April 2026, minus those whose only enrolled teaching code is parvularia; about 1,200 functioning establishments without enrolment have no teaching codes and are kept with level unknown (some are kindergartens). Coordinates are approximate (referencial), and básica (grades 1-8) is coded primary."
+        "notes": "Functioning establishments (ESTADO_ESTAB = 1) as of 30 April 2026, minus those whose only enrolled teaching code is parvularia; about 1,200 functioning establishments with no teaching codes and no enrolment this year are dropped. Coordinates are approximate (referencial), and básica (grades 1-8) is coded primary."
       },
       "build": {
         "n_schools": 10475,
@@ -2193,9 +2245,9 @@
         "n_bad_coordinates": 141,
         "n_repeated_ids": 0,
         "by_group": {
-          "public": 11798,
+          "public": 14334,
           "private": 10878,
-          "religious": 6405
+          "religious": 3869
         },
         "by_mgmt_type": {
           "public": 14334,
@@ -2416,6 +2468,7 @@
       "meta": {
         "source": "gt_mineduc",
         "country_iso3": "GTM",
+        "public_only": true,
         "name": "Información de Establecimientos Educativos con Ubicación (2022)",
         "publisher": "Ministerio de Educación, Guatemala",
         "url": "https://datosabiertos.mineduc.gob.gt/dataset/informacion-de-establecimientos-educativos-del-2013-al-2022",
@@ -2457,6 +2510,7 @@
       "meta": {
         "source": "gu_nces",
         "country_iso3": "GUM",
+        "public_only": true,
         "name": "NCES EDGE public school locations 2024-25 (Guam)",
         "publisher": "National Center for Education Statistics (NCES), U.S. Department of Education",
         "url": "https://nces.ed.gov/programs/edge/Geographic/SchoolLocations",
@@ -2568,23 +2622,29 @@
         "publisher": "Croatian Ministry of Science, Education and Youth via Eurostat GISCO",
         "url": "https://gisco-services.ec.europa.eu/pub/education/metadata.pdf",
         "download_urls": [
-          "https://gisco-services.ec.europa.eu/pub/education/2026/csv/HR.csv"
+          "https://gisco-services.ec.europa.eu/pub/education/2026/csv/HR.csv",
+          "https://data.gov.hr/ckan/dataset/2841fb78-c828-4ab2-8cdc-f22abeed3a8c/resource/osnovne-skole/download/data.json",
+          "https://data.gov.hr/ckan/dataset/05eeb14f-5a94-4f63-b518-29a00a2b850d/resource/srednje-skole/download/data.json"
         ],
         "licence": "CC BY (GISCO metadata); Croatian Open Licence (current ministry listings)",
         "licence_url": "https://gisco-services.ec.europa.eu/pub/education/metadata.pdf#page=4",
         "reference_year": 2026,
         "coverage": "schools in the national register (branch sites not always listed)",
-        "notes": "The April 2026 release combines the ministry's primary and secondary school lists. GISCO leaves public_private blank; the e-Matica type-only register retains founder detail for unmatched OpenStreetMap schools."
+        "notes": "The April 2026 release combines the ministry's primary and secondary school lists. GISCO leaves public_private blank; each point takes its founder (Osnivač) from the ministry's e-Matica lists by school code (the GISCO id ends in it), through the hr_mzom classes."
       },
       "build": {
         "n_schools": 1356,
         "n_bad_coordinates": 0,
         "n_repeated_ids": 0,
         "by_group": {
-          "unknown": 1356
+          "public": 1278,
+          "private": 42,
+          "religious": 28,
+          "community": 8
         },
         "by_mgmt_type": {
-          "unknown": 1356
+          "public": 1278,
+          "private_unspecified": 78
         },
         "n_source_rows": 1369,
         "by_log_reason": {
@@ -2594,7 +2654,12 @@
       },
       "retrieved": "2026-12-04",
       "n_osm_schools_in_country": 2475,
-      "n_osm_matched": 1286
+      "n_osm_matched": 1286,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 354,
+        "n_agree": 354,
+        "share_agree": 1.0
+      }
     },
     "hr_mzom": {
       "meta": {
@@ -2798,7 +2863,8 @@
         "n_repeated_ids": 7,
         "by_group": {
           "public": 1871,
-          "private": 1394
+          "private": 1052,
+          "religious": 342
         },
         "by_mgmt_type": {
           "public": 1871,
@@ -2812,6 +2878,44 @@
         "n_osm_typed_and_matched": 163,
         "n_agree": 154,
         "share_agree": 0.9448
+      }
+    },
+    "id_djps": {
+      "meta": {
+        "source": "id_djps",
+        "country_iso3": "IDN",
+        "name": "PHTC Madrasah rehabilitation sites (2026 map)",
+        "publisher": "Direktorat Jenderal Prasarana Strategis, Kementerian Pekerjaan Umum",
+        "url": "https://djps.pu.go.id/program/peta-sebaran-strategis",
+        "download_urls": [
+          "https://djps.pu.go.id/assets/geojson/Big_Data_Infras_PS_public.geojson"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2026,
+        "coverage": "madrasahs in a public works rehabilitation programme",
+        "notes": "Undocumented endpoint: https://djps.pu.go.id/assets/geojson/Big_Data_Infras_PS_public.geojson, the public DJPS map's GeoJSON snapshot. PHTC records identify existing MI, MTs and MA schools selected for rehabilitation. Negeri/Swasta reports sector, with no operator or private funding details. Java, the BIG gazetteer's full Java envelope, provinces covered by RBI and districts where the Riau–Jambi packet crosses into North or West Sumatra are excluded."
+      },
+      "build": {
+        "n_schools": 267,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "private": 177,
+          "public": 90
+        },
+        "by_mgmt_type": {
+          "private_unspecified": 177,
+          "public": 90
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 49076,
+      "n_osm_matched": 64,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 3,
+        "n_agree": 2,
+        "share_agree": 0.6667
       }
     },
     "id_garut": {
@@ -2846,6 +2950,37 @@
       "retrieved": "2026-12-04",
       "n_osm_schools_in_country": 49076,
       "n_osm_matched": 111
+    },
+    "id_hdx_moe": {
+      "meta": {
+        "source": "id_hdx_moe",
+        "country_iso3": "IDN",
+        "name": "Indonesia Ministry of Education school facilities, June 2015",
+        "publisher": "Indonesia Ministry of Education via OCHA Regional Office for Asia and the Pacific",
+        "url": "https://data.humdata.org/dataset/indonesia-education-facilities",
+        "download_urls": [
+          "https://data.humdata.org/dataset/9f1f1a57-b863-4e19-a0ab-a0e06d91f1d3/resource/ccb4ed2c-2340-43d0-a99f-729aac77a6d7/download/idn_school_facilities.zip"
+        ],
+        "licence": "CC BY",
+        "licence_url": "https://data.humdata.org/api/3/action/package_show?id=indonesia-education-facilities",
+        "reference_year": 2015,
+        "coverage": "schools in North, West and South Sumatra, Bengkulu, Bali, the Nusa Tenggara and other areas no other register covers (2015)",
+        "notes": "OCHA HDX republishes June 2015 Ministry of Education points under CC BY. The four source school forms are distinct from DJPS's MI, MTs and MA madrasahs. Existing-register regions are excluded, with lower grades admitted on outer East Java islands beyond the BIG gazetteer's Java extent. Anambas and Natuna are east of BIG's Riau–Jambi packet. Districts where that packet crosses into North or West Sumatra are excluded. The file has no national school ID, ownership or operating-status field."
+      },
+      "build": {
+        "n_schools": 46432,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 46432
+        },
+        "by_mgmt_type": {
+          "unknown": 46432
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 49076,
+      "n_osm_matched": 8050
     },
     "id_jakarta": {
       "meta": {
@@ -3616,6 +3751,7 @@
       "meta": {
         "source": "lk_nsdi",
         "country_iso3": "LKA",
+        "public_only": true,
         "name": "2024 Government School Census and NSDI Educational Institutions",
         "publisher": "Sri Lanka Ministry of Education and Sri Lanka National Spatial Data Infrastructure",
         "url": "https://dmb.moe.gov.lk/showStat2024.php",
@@ -3745,6 +3881,7 @@
         "source": "lt_vilnius",
         "kind": "point",
         "country_iso3": "LTU",
+        "public_only": true,
         "name": "Vilniaus miesto mokyklos (Mokyklos_Vilnius)",
         "publisher": "Vilniaus miesto savivaldybė / Vilniaus Planas",
         "url": "https://services1.arcgis.com/usA3lHW20rGU6glp/ArcGIS/rest/services/Mokyklos_Vilnius/FeatureServer/0",
@@ -3815,6 +3952,7 @@
         "source": "lu_men",
         "kind": "type_only",
         "country_iso3": "LUX",
+        "public_only": true,
         "name": "Adresses des bâtiments scolaires — Écoles fondamentales (type-only)",
         "publisher": "Ministère de l'Éducation nationale, de l'Enfance et de la Jeunesse (via data.public.lu); boundaries: geoBoundaries (CC0 1.0)",
         "url": "https://data.public.lu/fr/datasets/adresses-des-batiments-scolaires-2021/",
@@ -4150,6 +4288,7 @@
         "source": "mk_mon",
         "kind": "type_only",
         "country_iso3": "MKD",
+        "public_only": true,
         "name": "Регистар на основни училишта во Република Северна Македонија (type-only)",
         "publisher": "Министерство за образование и наука (via data.gov.mk); boundaries: geoBoundaries (CC BY 4.0)",
         "url": "https://data.gov.mk/dataset/80fb9a17-a563-4c76-84a0-d714011b4a88",
@@ -4231,6 +4370,7 @@
       "meta": {
         "source": "mp_nces",
         "country_iso3": "MNP",
+        "public_only": true,
         "name": "NCES EDGE public school locations 2024-25 (the Northern Mariana Islands)",
         "publisher": "National Center for Education Statistics (NCES), U.S. Department of Education",
         "url": "https://nces.ed.gov/programs/edge/Geographic/SchoolLocations",
@@ -4431,6 +4571,7 @@
       "meta": {
         "source": "my_kpm",
         "country_iso3": "MYS",
+        "public_only": true,
         "name": "Senarai Sekolah Rendah dan Menengah, Januari 2020",
         "publisher": "Kementerian Pendidikan Malaysia (KPM)",
         "url": "https://www.moe.gov.my/sekolah-menengah-kebangsaan-harian",
@@ -4933,18 +5074,56 @@
         "n_municipalities": 1628
       },
       "retrieved": "2026-12-04",
-      "n_osm_schools_in_country": 50093,
+      "n_osm_schools_in_country": 23120,
       "n_osm_matched": 0,
-      "n_osm_typed": 29827,
+      "n_osm_typed": 13251,
       "n_osm_typed_by_pass": {
-        "full": 29827
+        "full": 13251
       },
-      "n_osm_ambiguous": 8056,
-      "n_osm_with_municipality": 50076,
+      "n_osm_ambiguous": 2220,
+      "n_osm_with_municipality": 23106,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 28760,
-        "n_agree": 28746,
-        "share_agree": 0.9995
+        "n_osm_typed_and_matched": 12286,
+        "n_agree": 12274,
+        "share_agree": 0.999
+      }
+    },
+    "ph_geo_deped": {
+      "meta": {
+        "source": "ph_geo_deped",
+        "country_iso3": "PHL",
+        "public_only": true,
+        "name": "DepEd School Geographical Location, SY 2015/16",
+        "publisher": "Philippine Department of Education via Global Education Observatory and BetterGov.PH",
+        "url": "https://github.com/Global-Education-Observatory/geo-dataset",
+        "download_urls": [
+          "https://raw.githubusercontent.com/Global-Education-Observatory/geo-dataset/main/db/geo/phl_geo.csv",
+          "https://www.kaggle.com/api/v1/datasets/download/bendlikeabamboo/philippines-deped-basic-education-master-list-2020"
+        ],
+        "licence": "CC BY 4.0",
+        "licence_url": "https://github.com/Global-Education-Observatory/geo-dataset/blob/main/LICENSE",
+        "reference_year": 2015,
+        "coverage": "public schools with 2015/16 coordinates",
+        "notes": "CC BY third-party copy. GEO's published phl_geo.py reads latitude and longitude directly from the DepEd SY 2015/16 School Geographical Location workbook. The map uses the SY 2020/21 DepEd master list to verify public sector and region by permanent school ID. GEO uses geoBoundaries regions for the point locations. Missing ADM1 matches and region conflicts are excluded. The dataset has no current school operating or campus relocation information."
+      },
+      "build": {
+        "n_schools": 40543,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 40543
+        },
+        "by_mgmt_type": {
+          "public": 40543
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 50093,
+      "n_osm_matched": 26973,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 26443,
+        "n_agree": 26383,
+        "share_agree": 0.9977
       }
     },
     "pk_aepam": {
@@ -4966,21 +5145,21 @@
         "notes": "Official AEPAM/PIE ArcGIS FeatureServers linked from pie.gov.pk (hosted with UN WFP). Covers only the three non-overlapping layers omitted by pk_darbar: Punjab Private/Non-SED institutions (2016), Khyber Pakhtunkhwa Newly Merged Districts (formerly FATA, 2017), and Gilgit-Baltistan (2017). Non-formal basic education programmes (NFBE, NCHD, BECS) and degree colleges are dropped as out of scope. Coordinates shared by three or more schools (to 5 decimal places) are dropped as village/markaz placeholder points."
       },
       "build": {
-        "n_schools": 43014,
+        "n_schools": 43033,
         "n_bad_coordinates": 0,
         "n_repeated_ids": 0,
         "by_group": {
-          "private": 36004,
+          "private": 36022,
           "public": 5813,
-          "community": 496,
+          "community": 497,
           "unknown": 477,
           "religious": 224
         },
         "by_mgmt_type": {
-          "private_independent": 32463,
+          "private_independent": 32475,
           "public": 5813,
-          "private_government_dependent": 3362,
-          "private_unspecified": 899,
+          "private_government_dependent": 3368,
+          "private_unspecified": 900,
           "unknown": 477
         }
       },
@@ -4997,6 +5176,7 @@
       "meta": {
         "source": "pk_darbar",
         "country_iso3": "PAK",
+        "public_only": true,
         "name": "Government schools with positions and provenance",
         "publisher": "Provincial education departments and Pakistan Institute of Education, compiled by Data Darbar",
         "url": "https://darbar.adaad.org/datasets/schools-pk/",
@@ -5190,6 +5370,7 @@
       "meta": {
         "source": "pr_nces",
         "country_iso3": "PRI",
+        "public_only": true,
         "name": "NCES EDGE public school locations 2024-25 (Puerto Rico)",
         "publisher": "National Center for Education Statistics (NCES), U.S. Department of Education",
         "url": "https://nces.ed.gov/programs/edge/Geographic/SchoolLocations",
@@ -5462,17 +5643,14 @@
         "n_bad_coordinates": 9,
         "n_repeated_ids": 0,
         "by_group": {
-          "religious": 86,
-          "public": 35,
-          "private": 20,
-          "community": 7,
-          "unknown": 1
+          "public": 109,
+          "private": 18,
+          "religious": 16,
+          "community": 6
         },
         "by_mgmt_type": {
-          "private_government_dependent": 73,
-          "private_independent": 40,
-          "public": 35,
-          "unknown": 1
+          "public": 109,
+          "private_independent": 40
         }
       },
       "retrieved": "2026-12-03",
@@ -5818,6 +5996,7 @@
         "licence": "Not stated",
         "licence_url": null,
         "reference_year": 2024,
+        "coverage": "schools in the 2024 census with distinct coordinates",
         "notes": "Undocumented endpoint: https://fabdata-pythondataapi.azurewebsites.net/api/v1/downloadranking (3 GET requests, one per school level: primary, jss, sss; preprimary omitted), backing the public MBSSE Sierra Leone Education OS catchment map (dataset School_catchment_policy_2024.csv). Financial Support indicates public subsidy rather than managing body (mission and community schools may be supported), so all schools carry type unknown unless matched to OpenStreetMap."
       },
       "build": {
@@ -5928,6 +6107,7 @@
       "meta": {
         "source": "th_moe",
         "country_iso3": "THA",
+        "public_only": true,
         "name": "Educational institutions by affiliation, GD Catalog 2023 snapshot",
         "publisher": "Ministry of Education, Office of the Permanent Secretary, via GD Catalog",
         "url": "https://gdcatalog.go.th/dataset/gdpublish-dataset-15_37",
@@ -5969,6 +6149,7 @@
       "meta": {
         "source": "tn_me",
         "country_iso3": "TUN",
+        "public_only": true,
         "name": "Les établissements scolaires publics",
         "publisher": "Ministère de l’Éducation, Tunisie",
         "url": "https://catalog.data.gov.tn/fr/dataset/etablissement-scolaire-public",
@@ -6227,6 +6408,7 @@
       "meta": {
         "source": "ug_moes",
         "country_iso3": "UGA",
+        "public_only": true,
         "name": "Government primary and secondary schools in Uganda",
         "publisher": "Uganda Ministry of Education and Sports via Uganda Open Data",
         "url": "https://opendata.ssmusoke.dev/public/datasets/schools",
@@ -6351,6 +6533,7 @@
       "meta": {
         "source": "uy_anep",
         "country_iso3": "URY",
+        "public_only": true,
         "name": "ANEP centros y oferta educativa 2026 (DGEIP, DGES, DGETP)",
         "publisher": "Administración Nacional de Educación Pública (ANEP), Uruguay",
         "url": "https://catalogodatos.gub.uy/organization/anep",
@@ -6402,6 +6585,7 @@
       "meta": {
         "source": "vi_nces",
         "country_iso3": "VIR",
+        "public_only": true,
         "name": "NCES EDGE public school locations 2024-25 (the US Virgin Islands)",
         "publisher": "National Center for Education Statistics (NCES), U.S. Department of Education",
         "url": "https://nces.ed.gov/programs/edge/Geographic/SchoolLocations",
@@ -6524,15 +6708,14 @@
         "n_bad_coordinates": 0,
         "n_repeated_ids": 0,
         "by_group": {
-          "public": 324,
-          "religious": 175,
+          "public": 499,
           "private": 19,
           "community": 3,
           "unknown": 1
         },
         "by_mgmt_type": {
-          "public": 324,
-          "private_unspecified": 197,
+          "public": 499,
+          "private_unspecified": 22,
           "unknown": 1
         }
       },
@@ -6633,22 +6816,15 @@
         "n_bad_coordinates": 0,
         "n_repeated_ids": 0,
         "by_group": {
-          "unknown": 5766,
-          "community": 1267
+          "unknown": 7033
         },
         "by_mgmt_type": {
-          "unknown": 5766,
-          "private_unspecified": 1267
+          "unknown": 7033
         }
       },
       "retrieved": "2026-12-04",
       "n_osm_schools_in_country": 4961,
-      "n_osm_matched": 3055,
-      "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 25,
-        "n_agree": 2,
-        "share_agree": 0.08
-      }
+      "n_osm_matched": 3055
     },
     "zw_mopse": {
       "meta": {
@@ -6683,13 +6859,13 @@
     }
   },
   "n_osm": 1419681,
-  "n_osm_matched": 686776,
-  "n_osm_matched_tier2": 24773,
-  "n_register": 2921926,
-  "n_register_type_from_osm": 3289,
-  "n_osm_typed_by_type_only_register": 50621,
-  "n_osm_only_in_register_countries": 179680,
-  "n_combined": 3654831,
+  "n_osm_matched": 723905,
+  "n_osm_matched_tier2": 27458,
+  "n_register": 3086935,
+  "n_register_type_from_osm": 3260,
+  "n_osm_typed_by_type_only_register": 33706,
+  "n_osm_only_in_register_countries": 162459,
+  "n_combined": 3782711,
   "register_countries": [
     "AGO",
     "ALA",
@@ -6700,6 +6876,7 @@
     "AUS",
     "AUT",
     "BEL",
+    "BGD",
     "BGR",
     "BHR",
     "BLM",
@@ -6768,6 +6945,7 @@
     "NOR",
     "PAK",
     "PER",
+    "PHL",
     "PNG",
     "POL",
     "PRI",

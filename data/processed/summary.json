@@ -136,18 +136,18 @@
         0,
         3
       ],
-      "n_cells": 11415,
-      "n_schools": 3654831,
-      "n_cells_with_known_type": 8009,
-      "n_cells_with_5plus_known": 6209,
+      "n_cells": 11447,
+      "n_schools": 3782711,
+      "n_cells_with_known_type": 8004,
+      "n_cells_with_5plus_known": 6189,
       "median_schools_per_cell": 39.0,
       "max_schools_per_cell": 16232,
       "cells_by_top_type": {
-        "public": 7605,
-        "private": 255,
-        "religious": 75,
-        "community_ngo": 74,
-        "no_known_type": 3406
+        "public": 7637,
+        "private": 268,
+        "religious": 74,
+        "community_ngo": 25,
+        "no_known_type": 3443
       }
     },
     "025": {
@@ -156,36 +156,36 @@
         4,
         8
       ],
-      "n_cells": 91243,
-      "n_schools": 3654831,
-      "n_cells_with_known_type": 63339,
-      "n_cells_with_5plus_known": 39231,
-      "median_schools_per_cell": 7.0,
+      "n_cells": 91634,
+      "n_schools": 3782711,
+      "n_cells_with_known_type": 63113,
+      "n_cells_with_5plus_known": 39402,
+      "median_schools_per_cell": 8.0,
       "max_schools_per_cell": 4819,
       "cells_by_top_type": {
-        "public": 60396,
-        "private": 1616,
-        "religious": 641,
-        "community_ngo": 686,
-        "no_known_type": 27904
+        "public": 60676,
+        "private": 1603,
+        "religious": 612,
+        "community_ngo": 222,
+        "no_known_type": 28521
       }
     }
   },
   "points": {
-    "public": 2269396,
-    "private": 632577,
-    "religious": 56801,
-    "community_ngo": 12997,
-    "unknown": 683060
+    "public": 2322195,
+    "private": 632077,
+    "religious": 56877,
+    "community_ngo": 11738,
+    "unknown": 759824
   },
   "by_region": [
     {
       "region": "South Asia",
-      "n_schools": 1436961,
-      "n_known": 1393058,
+      "n_schools": 1512667,
+      "n_known": 1428800,
       "population": 1692252900,
-      "schools_per_100k": 84.9,
-      "share_known": 0.969
+      "schools_per_100k": 89.4,
+      "share_known": 0.945
     },
     {
       "region": "Latin America & Caribbean",
@@ -206,41 +206,41 @@
     {
       "region": "Europe & Central Asia",
       "n_schools": 439388,
-      "n_known": 287959,
+      "n_known": 290334,
       "population": 932653375,
       "schools_per_100k": 47.1,
-      "share_known": 0.655
+      "share_known": 0.661
     },
     {
       "region": "Sub-Saharan Africa",
       "n_schools": 430377,
-      "n_known": 319846,
+      "n_known": 318605,
       "population": 1321654217,
       "schools_per_100k": 32.6,
-      "share_known": 0.743
+      "share_known": 0.74
     },
     {
       "region": "Middle East, North Africa, Afghanistan & Pakistan",
-      "n_schools": 230155,
-      "n_known": 161086,
+      "n_schools": 230174,
+      "n_known": 161105,
       "population": 828025185,
       "schools_per_100k": 27.8,
       "share_known": 0.7
     },
     {
       "region": "East Asia & Pacific",
-      "n_schools": 377127,
-      "n_known": 201076,
+      "n_schools": 429282,
+      "n_known": 215297,
       "population": 2367527180,
-      "schools_per_100k": 15.9,
-      "share_known": 0.533
+      "schools_per_100k": 18.1,
+      "share_known": 0.502
     }
   ],
   "registers": {
     "n_osm": 1419681,
-    "n_osm_matched": 686776,
-    "n_register": 2921926,
-    "n_combined": 3654831,
+    "n_osm_matched": 723905,
+    "n_register": 3086935,
+    "n_combined": 3782711,
     "match_rule": {
       "near_m": 75,
       "far_m": 400,
@@ -318,6 +318,7 @@
       "agreement_n": null,
       "coverage": "schools in the 2019 national inventory",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -340,6 +341,7 @@
       "agreement_n": null,
       "coverage": "comprehensive and general upper secondary schools",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -362,6 +364,7 @@
       "agreement_n": null,
       "coverage": "Abu Dhabi emirate only",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -384,6 +387,7 @@
       "agreement_n": 14295,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -406,6 +410,7 @@
       "agreement_n": 6,
       "coverage": "public schools only",
       "type_only": false,
+      "public_only": true,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -428,6 +433,7 @@
       "agreement_n": null,
       "coverage": "Argentina's school at Base Esperanza",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -450,6 +456,7 @@
       "agreement_n": 2969,
       "coverage": "Victoria, Queensland and Tasmania",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -472,6 +479,7 @@
       "agreement_n": 2234,
       "coverage": "New South Wales and South Australia (government schools only), Western Australia, the ACT and the Northern Territory",
       "type_only": false,
+      "public_only": true,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -494,6 +502,7 @@
       "agreement_n": 136,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -516,6 +525,7 @@
       "agreement_n": null,
       "coverage": null,
       "type_only": true,
+      "public_only": false,
       "osm_typed": 24,
       "osm_ambiguous": 14
     },
@@ -538,6 +548,7 @@
       "agreement_n": 115,
       "coverage": "Fédération Wallonie-Bruxelles (Wallonia and French-speaking Brussels)",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -560,6 +571,7 @@
       "agreement_n": 1,
       "coverage": "the German-speaking Community",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -582,6 +594,7 @@
       "agreement_n": 164,
       "coverage": "the Flemish Community (Flanders and Dutch-speaking schools in Brussels)",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -604,6 +617,7 @@
       "agreement_n": null,
       "coverage": "public primary schools (2016–17)",
       "type_only": true,
+      "public_only": true,
       "osm_typed": 1,
       "osm_ambiguous": 0
     },
@@ -621,13 +635,37 @@
       "rows": 28279,
       "notes": "THANA_ID uses the same district and upazila components as COD-AB v03; the upazila component is four digits in COD-AB and division codes can change. Urban thanas without COD-AB polygons are omitted. Unresolved management cannot supply a type. MPO participation alone does not document a school-wide public funding share.",
       "osm_matched": 0,
-      "osm_in_country": 8428,
-      "agreement": 0.5,
-      "agreement_n": 12,
+      "osm_in_country": 6386,
+      "agreement": 0.4286,
+      "agreement_n": 7,
       "coverage": "mostly secondary schools and madrasahs",
       "type_only": true,
-      "osm_typed": 1024,
-      "osm_ambiguous": 30
+      "public_only": false,
+      "osm_typed": 685,
+      "osm_ambiguous": 14
+    },
+    {
+      "kind": "register",
+      "source": "bd_lged",
+      "country_iso3": "BGD",
+      "name": "LGED GIS Portal – educational institution points",
+      "publisher": "Local Government Engineering Department (LGED), Bangladesh",
+      "url": "https://gis.lged.gov.bd/Map/Public/published-map",
+      "licence": "Not stated",
+      "licence_url": null,
+      "version": "Undated",
+      "retrieved": "2026-12-04",
+      "rows": 77748,
+      "notes": "Official GeoServer WFS layer lged:dpe. December 2026 snapshot of undated survey data; the portal's 2017 user guide documents the school layers. The institution field is a category, with no school names, national IDs or operating status. Legacy non-government and community primary categories are type unknown because DPE documents their nationalisation from 2013.",
+      "osm_matched": 2042,
+      "osm_in_country": 8428,
+      "agreement": 1.0,
+      "agreement_n": 15,
+      "coverage": "primary and secondary sites in an undated LGED survey (no school names)",
+      "type_only": false,
+      "public_only": false,
+      "osm_typed": null,
+      "osm_ambiguous": null
     },
     {
       "kind": "register",
@@ -641,13 +679,14 @@
       "version": "2019",
       "retrieved": "2026-12-04",
       "rows": 1491,
-      "notes": "Undocumented endpoint: public MON JSON POST /data/get/public-register and /data/get/municipality, as used by bg_mon. GISCO's 2019 data assign ISCED 1 to many kindergartens and secondary schools. Require an exact normalised name and municipality match to an active Ministry school and use the Ministry's school type. GISCO leaves ownership blank.",
+      "notes": "Undocumented endpoint: public MON JSON POST /data/get/public-register and /data/get/municipality, as used by bg_mon. GISCO's 2019 data assign ISCED 1 to many kindergartens and secondary schools. Require an exact normalised name and municipality match to an active Ministry school and use the Ministry's school type and ownership (financialSchoolType, through the bg_mon classes); GISCO leaves ownership blank.",
       "osm_matched": 574,
       "osm_in_country": 2252,
-      "agreement": null,
-      "agreement_n": null,
+      "agreement": 0.9922,
+      "agreement_n": 129,
       "coverage": "schools whose location matches one active school in the ministry register",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -670,6 +709,7 @@
       "agreement_n": 103,
       "coverage": null,
       "type_only": true,
+      "public_only": false,
       "osm_typed": 535,
       "osm_ambiguous": 210
     },
@@ -692,6 +732,7 @@
       "agreement_n": 7,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -714,6 +755,7 @@
       "agreement_n": 3,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -736,6 +778,7 @@
       "agreement_n": 1779,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -756,8 +799,9 @@
       "osm_in_country": 64029,
       "agreement": 0.9941,
       "agreement_n": 17562,
-      "coverage": null,
+      "coverage": "the 81% of schools that have coordinates (the rest give types to existing schools)",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -780,6 +824,7 @@
       "agreement_n": 718,
       "coverage": "only the schools br_inep leaves out for lack of coordinates",
       "type_only": true,
+      "public_only": false,
       "osm_typed": 1697,
       "osm_ambiguous": 70
     },
@@ -802,6 +847,7 @@
       "agreement_n": 15,
       "coverage": "schools in the national spatial data layer",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -824,6 +870,7 @@
       "agreement_n": 5545,
       "coverage": "British Columbia, Ontario and Québec",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -846,6 +893,7 @@
       "agreement_n": 769,
       "coverage": "Alberta, Saskatchewan, Manitoba, New Brunswick, Nova Scotia, Prince Edward Island, Newfoundland and Labrador, Yukon, Northwest Territories and Nunavut",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -868,6 +916,7 @@
       "agreement_n": 255,
       "coverage": "the cantons of Bern, Basel-Landschaft, Basel-Stadt, Geneva, Jura and Zürich (public schools, and private schools in Basel-Landschaft)",
       "type_only": false,
+      "public_only": true,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -883,13 +932,14 @@
       "version": "2026",
       "retrieved": "2026-12-03",
       "rows": 10475,
-      "notes": "Functioning establishments (ESTADO_ESTAB = 1) as of 30 April 2026, minus those whose only enrolled teaching code is parvularia; about 1,200 functioning establishments without enrolment have no teaching codes and are kept with level unknown (some are kindergartens). Coordinates are approximate (referencial), and básica (grades 1-8) is coded primary.",
+      "notes": "Functioning establishments (ESTADO_ESTAB = 1) as of 30 April 2026, minus those whose only enrolled teaching code is parvularia; about 1,200 functioning establishments with no teaching codes and no enrolment this year are dropped. Coordinates are approximate (referencial), and básica (grades 1-8) is coded primary.",
       "osm_matched": 9838,
       "osm_in_country": 12513,
       "agreement": 0.9583,
       "agreement_n": 144,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -912,6 +962,7 @@
       "agreement_n": 3,
       "coverage": "primary and lower secondary campuses in Hangzhou, except Yuhang and Linping",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -934,6 +985,7 @@
       "agreement_n": 1,
       "coverage": "Yichang (Hubei)",
       "type_only": true,
+      "public_only": false,
       "osm_typed": 79,
       "osm_ambiguous": 12
     },
@@ -956,6 +1008,7 @@
       "agreement_n": 2,
       "coverage": "Changzhou (Jiangsu)",
       "type_only": true,
+      "public_only": false,
       "osm_typed": 257,
       "osm_ambiguous": 22
     },
@@ -978,6 +1031,7 @@
       "agreement_n": null,
       "coverage": "primary schools in Ninghai County (Zhejiang)",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1000,6 +1054,7 @@
       "agreement_n": 1,
       "coverage": "Heze (Shandong)",
       "type_only": true,
+      "public_only": false,
       "osm_typed": 110,
       "osm_ambiguous": 27
     },
@@ -1022,6 +1077,7 @@
       "agreement_n": null,
       "coverage": "Wenzhou (Zhejiang), schools confirmed by the provincial register",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1044,6 +1100,7 @@
       "agreement_n": 3,
       "coverage": "Wuhan (Hubei)",
       "type_only": true,
+      "public_only": false,
       "osm_typed": 177,
       "osm_ambiguous": 6
     },
@@ -1066,6 +1123,7 @@
       "agreement_n": 5,
       "coverage": "Zhejiang province",
       "type_only": true,
+      "public_only": false,
       "osm_typed": 1203,
       "osm_ambiguous": 160
     },
@@ -1088,6 +1146,7 @@
       "agreement_n": 263,
       "coverage": "schools with usable coordinates on the ministry's map",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1110,6 +1169,7 @@
       "agreement_n": 18462,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1132,6 +1192,7 @@
       "agreement_n": 2023,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1154,6 +1215,7 @@
       "agreement_n": null,
       "coverage": "schools on Grand Cayman",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1176,6 +1238,7 @@
       "agreement_n": 152,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1198,6 +1261,7 @@
       "agreement_n": 2365,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1220,6 +1284,7 @@
       "agreement_n": 3,
       "coverage": "Copenhagen (public schools) and Randers",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1242,6 +1307,7 @@
       "agreement_n": 107,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1264,6 +1330,7 @@
       "agreement_n": 616,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1286,6 +1353,7 @@
       "agreement_n": 156,
       "coverage": "Asturias, Cantabria, Castilla-La Mancha, Extremadura, Murcia, La Rioja, Ceuta and Melilla",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1308,6 +1376,7 @@
       "agreement_n": 136,
       "coverage": "Asturias, Cantabria, Castilla-La Mancha, Extremadura, Murcia, La Rioja, Ceuta and Melilla (the regions es_regions does not cover)",
       "type_only": true,
+      "public_only": false,
       "osm_typed": 969,
       "osm_ambiguous": 94
     },
@@ -1330,6 +1399,7 @@
       "agreement_n": 4268,
       "coverage": "Catalonia, Comunitat Valenciana, Andalucía, Castilla y León, Comunidad de Madrid, Comunidad Foral de Navarra, Euskadi, Galicia, Aragón, Illes Balears and Canarias",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1352,6 +1422,7 @@
       "agreement_n": 30,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1374,6 +1445,7 @@
       "agreement_n": 263,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1396,6 +1468,7 @@
       "agreement_n": 48712,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1418,6 +1491,7 @@
       "agreement_n": 1,
       "coverage": "schools in Tórshavn municipality",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1440,6 +1514,7 @@
       "agreement_n": 20023,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1462,6 +1537,7 @@
       "agreement_n": 676,
       "coverage": null,
       "type_only": true,
+      "public_only": false,
       "osm_typed": 822,
       "osm_ambiguous": 81
     },
@@ -1484,6 +1560,7 @@
       "agreement_n": 238,
       "coverage": "schools in 260 of 261 districts",
       "type_only": true,
+      "public_only": false,
       "osm_typed": 592,
       "osm_ambiguous": 435
     },
@@ -1506,6 +1583,7 @@
       "agreement_n": 3,
       "coverage": null,
       "type_only": true,
+      "public_only": false,
       "osm_typed": 27,
       "osm_ambiguous": 62
     },
@@ -1528,6 +1606,7 @@
       "agreement_n": 81,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1550,6 +1629,7 @@
       "agreement_n": 21,
       "coverage": "public schools with coordinates",
       "type_only": false,
+      "public_only": true,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1572,6 +1652,7 @@
       "agreement_n": null,
       "coverage": "public schools only",
       "type_only": false,
+      "public_only": true,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1594,6 +1675,7 @@
       "agreement_n": 33,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1616,6 +1698,7 @@
       "agreement_n": null,
       "coverage": "school sites in the 2020 planning register",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1631,13 +1714,14 @@
       "version": "2026",
       "retrieved": "2026-12-04",
       "rows": 1356,
-      "notes": "The April 2026 release combines the ministry's primary and secondary school lists. GISCO leaves public_private blank; the e-Matica type-only register retains founder detail for unmatched OpenStreetMap schools.",
+      "notes": "The April 2026 release combines the ministry's primary and secondary school lists. GISCO leaves public_private blank; each point takes its founder (Osnivač) from the ministry's e-Matica lists by school code (the GISCO id ends in it), through the hr_mzom classes.",
       "osm_matched": 1286,
       "osm_in_country": 2475,
-      "agreement": null,
-      "agreement_n": null,
+      "agreement": 1.0,
+      "agreement_n": 354,
       "coverage": "schools in the national register (branch sites not always listed)",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1660,6 +1744,7 @@
       "agreement_n": 27,
       "coverage": null,
       "type_only": true,
+      "public_only": false,
       "osm_typed": 55,
       "osm_ambiguous": 23
     },
@@ -1682,6 +1767,7 @@
       "agreement_n": 53,
       "coverage": "primary schools in Banjarmasin",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1704,6 +1790,7 @@
       "agreement_n": null,
       "coverage": "gazetteer schools on Java outside the areas other registers cover",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1726,6 +1813,7 @@
       "agreement_n": null,
       "coverage": "schools on the national base map in Aceh, Riau, Jambi, Lampung, Bangka Belitung, Kalimantan, Sulawesi and Papua",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1748,6 +1836,30 @@
       "agreement_n": 163,
       "coverage": "schools in Yogyakarta, including madrasahs",
       "type_only": false,
+      "public_only": false,
+      "osm_typed": null,
+      "osm_ambiguous": null
+    },
+    {
+      "kind": "register",
+      "source": "id_djps",
+      "country_iso3": "IDN",
+      "name": "PHTC Madrasah rehabilitation sites (2026 map)",
+      "publisher": "Direktorat Jenderal Prasarana Strategis, Kementerian Pekerjaan Umum",
+      "url": "https://djps.pu.go.id/program/peta-sebaran-strategis",
+      "licence": "Not stated",
+      "licence_url": null,
+      "version": "2026",
+      "retrieved": "2026-12-04",
+      "rows": 267,
+      "notes": "Undocumented endpoint: https://djps.pu.go.id/assets/geojson/Big_Data_Infras_PS_public.geojson, the public DJPS map's GeoJSON snapshot. PHTC records identify existing MI, MTs and MA schools selected for rehabilitation. Negeri/Swasta reports sector, with no operator or private funding details. Java, the BIG gazetteer's full Java envelope, provinces covered by RBI and districts where the Riau–Jambi packet crosses into North or West Sumatra are excluded.",
+      "osm_matched": 64,
+      "osm_in_country": 49076,
+      "agreement": 0.6667,
+      "agreement_n": 3,
+      "coverage": "madrasahs in a public works rehabilitation programme",
+      "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1770,6 +1882,30 @@
       "agreement_n": null,
       "coverage": "primary and lower secondary schools in Garut Regency",
       "type_only": false,
+      "public_only": false,
+      "osm_typed": null,
+      "osm_ambiguous": null
+    },
+    {
+      "kind": "register",
+      "source": "id_hdx_moe",
+      "country_iso3": "IDN",
+      "name": "Indonesia Ministry of Education school facilities, June 2015",
+      "publisher": "Indonesia Ministry of Education via OCHA Regional Office for Asia and the Pacific",
+      "url": "https://data.humdata.org/dataset/indonesia-education-facilities",
+      "licence": "CC BY",
+      "licence_url": "https://data.humdata.org/api/3/action/package_show?id=indonesia-education-facilities",
+      "version": "2015",
+      "retrieved": "2026-12-04",
+      "rows": 46432,
+      "notes": "OCHA HDX republishes June 2015 Ministry of Education points under CC BY. The four source school forms are distinct from DJPS's MI, MTs and MA madrasahs. Existing-register regions are excluded, with lower grades admitted on outer East Java islands beyond the BIG gazetteer's Java extent. Anambas and Natuna are east of BIG's Riau–Jambi packet. Districts where that packet crosses into North or West Sumatra are excluded. The file has no national school ID, ownership or operating-status field.",
+      "osm_matched": 8050,
+      "osm_in_country": 49076,
+      "agreement": null,
+      "agreement_n": null,
+      "coverage": "schools in North, West and South Sumatra, Bengkulu, Bali, the Nusa Tenggara and other areas no other register covers (2015)",
+      "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1792,6 +1928,7 @@
       "agreement_n": 2535,
       "coverage": "Jakarta only, schools with map coordinates",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1814,6 +1951,7 @@
       "agreement_n": 808,
       "coverage": "schools in Central Java (madrasahs not included)",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1836,6 +1974,7 @@
       "agreement_n": 403,
       "coverage": "upper secondary schools in East Java",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1858,6 +1997,7 @@
       "agreement_n": 168,
       "coverage": "primary and lower secondary schools in Samarinda",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1880,6 +2020,7 @@
       "agreement_n": 2264,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1902,6 +2043,7 @@
       "agreement_n": 298,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1924,6 +2066,7 @@
       "agreement_n": 1,
       "coverage": "Tel Aviv-Yafo municipality only",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1946,6 +2089,7 @@
       "agreement_n": 1044,
       "coverage": "schools in both the Eurostat file and the 2025/26 ministry registers",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -1968,6 +2112,7 @@
       "agreement_n": 305,
       "coverage": null,
       "type_only": true,
+      "public_only": false,
       "osm_typed": 2670,
       "osm_ambiguous": 951
     },
@@ -1990,6 +2135,7 @@
       "agreement_n": 1,
       "coverage": "Provincia autonoma di Trento",
       "type_only": true,
+      "public_only": false,
       "osm_typed": 92,
       "osm_ambiguous": 31
     },
@@ -2012,6 +2158,7 @@
       "agreement_n": 2530,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2034,6 +2181,7 @@
       "agreement_n": 67,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2056,6 +2204,7 @@
       "agreement_n": 2408,
       "coverage": "schools listed in 2010",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2078,6 +2227,7 @@
       "agreement_n": null,
       "coverage": "schools in the 2014 census",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2100,6 +2250,7 @@
       "agreement_n": 73,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2122,6 +2273,7 @@
       "agreement_n": 24,
       "coverage": "schools on the ministry's public map",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2144,6 +2296,7 @@
       "agreement_n": 16,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2166,6 +2319,7 @@
       "agreement_n": null,
       "coverage": "schools with distinct coordinates in the 2015 inventory",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2188,6 +2342,7 @@
       "agreement_n": 27,
       "coverage": "schools with reliable coordinates in the 2012 assessment",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2210,6 +2365,7 @@
       "agreement_n": 18,
       "coverage": "schools in the government's map layer",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2232,6 +2388,7 @@
       "agreement_n": 22,
       "coverage": "government schools only",
       "type_only": false,
+      "public_only": true,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2254,6 +2411,7 @@
       "agreement_n": null,
       "coverage": "Lithuania outside Vilnius",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2276,6 +2434,7 @@
       "agreement_n": 7,
       "coverage": "public schools in Vilnius",
       "type_only": false,
+      "public_only": true,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2298,6 +2457,7 @@
       "agreement_n": null,
       "coverage": "public primary and listed secondary school buildings (2020/21)",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2320,6 +2480,7 @@
       "agreement_n": null,
       "coverage": "public primary schools only",
       "type_only": true,
+      "public_only": true,
       "osm_typed": 7,
       "osm_ambiguous": 2
     },
@@ -2342,6 +2503,7 @@
       "agreement_n": 17,
       "coverage": "schools confirmed active in the 2026 register",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2364,6 +2526,7 @@
       "agreement_n": 3,
       "coverage": null,
       "type_only": true,
+      "public_only": false,
       "osm_typed": 131,
       "osm_ambiguous": 37
     },
@@ -2386,6 +2549,7 @@
       "agreement_n": 4,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2408,6 +2572,7 @@
       "agreement_n": 11,
       "coverage": "schools with a uniquely linked commune",
       "type_only": true,
+      "public_only": false,
       "osm_typed": 320,
       "osm_ambiguous": 49
     },
@@ -2430,6 +2595,7 @@
       "agreement_n": null,
       "coverage": "schools with usable coordinates",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2452,6 +2618,7 @@
       "agreement_n": 6,
       "coverage": "Moldova outside Transnistria",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2474,6 +2641,7 @@
       "agreement_n": 872,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2496,6 +2664,7 @@
       "agreement_n": 1,
       "coverage": "public primary schools only",
       "type_only": true,
+      "public_only": true,
       "osm_typed": 83,
       "osm_ambiguous": 29
     },
@@ -2518,6 +2687,7 @@
       "agreement_n": 1299,
       "coverage": "reporting regions with commune codes",
       "type_only": true,
+      "public_only": false,
       "osm_typed": 1309,
       "osm_ambiguous": 38
     },
@@ -2540,6 +2710,7 @@
       "agreement_n": null,
       "coverage": "schools listed by the ministry",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2562,6 +2733,7 @@
       "agreement_n": null,
       "coverage": "public schools only",
       "type_only": false,
+      "public_only": true,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2584,6 +2756,7 @@
       "agreement_n": 118,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2606,6 +2779,7 @@
       "agreement_n": 3,
       "coverage": "Mauritius island and Rodrigues",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2628,6 +2802,7 @@
       "agreement_n": 18,
       "coverage": "schools in the ministry's mapped layers",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2650,6 +2825,7 @@
       "agreement_n": 257,
       "coverage": "government and government-aided schools",
       "type_only": false,
+      "public_only": true,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2672,6 +2848,7 @@
       "agreement_n": 21,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2694,6 +2871,7 @@
       "agreement_n": 4,
       "coverage": "schools with coordinates in the national directory",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2716,6 +2894,7 @@
       "agreement_n": 119,
       "coverage": "primary schools",
       "type_only": true,
+      "public_only": false,
       "osm_typed": 201,
       "osm_ambiguous": 53
     },
@@ -2738,6 +2917,7 @@
       "agreement_n": 1,
       "coverage": "Norfolk Island Central School",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2760,6 +2940,7 @@
       "agreement_n": 107,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2782,6 +2963,7 @@
       "agreement_n": 219,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2804,6 +2986,7 @@
       "agreement_n": 3012,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2818,7 +3001,7 @@
       "licence_url": null,
       "version": "2016",
       "retrieved": "2026-12-04",
-      "rows": 43014,
+      "rows": 43033,
       "notes": "Official AEPAM/PIE ArcGIS FeatureServers linked from pie.gov.pk (hosted with UN WFP). Covers only the three non-overlapping layers omitted by pk_darbar: Punjab Private/Non-SED institutions (2016), Khyber Pakhtunkhwa Newly Merged Districts (formerly FATA, 2017), and Gilgit-Baltistan (2017). Non-formal basic education programmes (NFBE, NCHD, BECS) and degree colleges are dropped as out of scope. Coordinates shared by three or more schools (to 5 decimal places) are dropped as village/markaz placeholder points.",
       "osm_matched": 554,
       "osm_in_country": 4870,
@@ -2826,6 +3009,7 @@
       "agreement_n": 44,
       "coverage": "private schools in Punjab (2016), and schools in Khyber Pakhtunkhwa's merged districts and Gilgit-Baltistan (2017)",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2848,6 +3032,7 @@
       "agreement_n": 31,
       "coverage": "public schools in Balochistan, settled Khyber Pakhtunkhwa, Punjab and Sindh",
       "type_only": false,
+      "public_only": true,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2870,6 +3055,7 @@
       "agreement_n": null,
       "coverage": "Sindh Education Foundation partner schools in seven districts",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2892,6 +3078,7 @@
       "agreement_n": 769,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2909,13 +3096,37 @@
       "rows": 60733,
       "notes": "Third-party CSV copy of the official DepEd master list. Municipality names within each region link to OCHA COD-AB v03 using spelling aliases, DepEd division and the documented move of Cotabato City to BARMM. Manila's sub-city districts map to Manila. Private funding is unreported.",
       "osm_matched": 0,
-      "osm_in_country": 50093,
-      "agreement": 0.9995,
-      "agreement_n": 28760,
+      "osm_in_country": 23120,
+      "agreement": 0.999,
+      "agreement_n": 12286,
       "coverage": "basic education schools",
       "type_only": true,
-      "osm_typed": 29827,
-      "osm_ambiguous": 8056
+      "public_only": false,
+      "osm_typed": 13251,
+      "osm_ambiguous": 2220
+    },
+    {
+      "kind": "register",
+      "source": "ph_geo_deped",
+      "country_iso3": "PHL",
+      "name": "DepEd School Geographical Location, SY 2015/16",
+      "publisher": "Philippine Department of Education via Global Education Observatory and BetterGov.PH",
+      "url": "https://github.com/Global-Education-Observatory/geo-dataset",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://github.com/Global-Education-Observatory/geo-dataset/blob/main/LICENSE",
+      "version": "2015",
+      "retrieved": "2026-12-04",
+      "rows": 40543,
+      "notes": "CC BY third-party copy. GEO's published phl_geo.py reads latitude and longitude directly from the DepEd SY 2015/16 School Geographical Location workbook. The map uses the SY 2020/21 DepEd master list to verify public sector and region by permanent school ID. GEO uses geoBoundaries regions for the point locations. Missing ADM1 matches and region conflicts are excluded. The dataset has no current school operating or campus relocation information.",
+      "osm_matched": 26973,
+      "osm_in_country": 50093,
+      "agreement": 0.9977,
+      "agreement_n": 26443,
+      "coverage": "public schools with 2015/16 coordinates",
+      "type_only": false,
+      "public_only": true,
+      "osm_typed": null,
+      "osm_ambiguous": null
     },
     {
       "kind": "register",
@@ -2936,6 +3147,7 @@
       "agreement_n": null,
       "coverage": "schools with distinct coordinates on the 2012 map",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2958,6 +3170,7 @@
       "agreement_n": 2549,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -2980,6 +3193,7 @@
       "agreement_n": 3,
       "coverage": "private schools only",
       "type_only": true,
+      "public_only": false,
       "osm_typed": 55,
       "osm_ambiguous": 5
     },
@@ -3002,6 +3216,7 @@
       "agreement_n": 185,
       "coverage": "public schools only",
       "type_only": false,
+      "public_only": true,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3024,6 +3239,7 @@
       "agreement_n": 44,
       "coverage": "mainland Portugal",
       "type_only": true,
+      "public_only": false,
       "osm_typed": 52,
       "osm_ambiguous": 139
     },
@@ -3046,6 +3262,7 @@
       "agreement_n": 5053,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3068,6 +3285,7 @@
       "agreement_n": 146,
       "coverage": "schools in the 2023 education directorate layer",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3090,6 +3308,7 @@
       "agreement_n": 7,
       "coverage": null,
       "type_only": true,
+      "public_only": false,
       "osm_typed": 126,
       "osm_ambiguous": 7
     },
@@ -3112,6 +3331,7 @@
       "agreement_n": 89,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3134,6 +3354,7 @@
       "agreement_n": null,
       "coverage": "Musanze District",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3156,6 +3377,7 @@
       "agreement_n": 8,
       "coverage": "schools whose 2019 map postcode matches the 2026 directory",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3176,8 +3398,9 @@
       "osm_in_country": 1953,
       "agreement": null,
       "agreement_n": null,
-      "coverage": null,
+      "coverage": "schools in the 2024 census with distinct coordinates",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3200,6 +3423,7 @@
       "agreement_n": 237,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3222,6 +3446,7 @@
       "agreement_n": 3,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3244,6 +3469,7 @@
       "agreement_n": 35,
       "coverage": null,
       "type_only": true,
+      "public_only": false,
       "osm_typed": 757,
       "osm_ambiguous": 350
     },
@@ -3266,6 +3492,7 @@
       "agreement_n": 16,
       "coverage": "schools with distinct coordinates in the 2015 survey",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3288,6 +3515,7 @@
       "agreement_n": 2,
       "coverage": null,
       "type_only": true,
+      "public_only": false,
       "osm_typed": 26,
       "osm_ambiguous": 6
     },
@@ -3310,6 +3538,7 @@
       "agreement_n": 99,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3332,6 +3561,7 @@
       "agreement_n": null,
       "coverage": "schools in the national register (branch sites not always listed)",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3354,6 +3584,7 @@
       "agreement_n": 820,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3376,6 +3607,7 @@
       "agreement_n": 31,
       "coverage": null,
       "type_only": true,
+      "public_only": false,
       "osm_typed": 199,
       "osm_ambiguous": 10
     },
@@ -3398,6 +3630,7 @@
       "agreement_n": 45,
       "coverage": "public schools of the agencies in the 2023 file",
       "type_only": false,
+      "public_only": true,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3420,6 +3653,7 @@
       "agreement_n": 8,
       "coverage": "public schools only",
       "type_only": false,
+      "public_only": true,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3442,6 +3676,7 @@
       "agreement_n": null,
       "coverage": "schools in Gaziantep, Kilis and Pazarcık (Kahramanmaraş)",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3464,6 +3699,7 @@
       "agreement_n": null,
       "coverage": "schools in İzmir province",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3486,6 +3722,7 @@
       "agreement_n": null,
       "coverage": "schools in Konya province",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3508,6 +3745,7 @@
       "agreement_n": 234,
       "coverage": "general primary and secondary schools",
       "type_only": true,
+      "public_only": false,
       "osm_typed": 3363,
       "osm_ambiguous": 11
     },
@@ -3530,6 +3768,7 @@
       "agreement_n": 13679,
       "coverage": "mainland Tanzania (Zanzibar not included)",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3552,6 +3791,7 @@
       "agreement_n": 264,
       "coverage": "government schools with joinable sub-county codes",
       "type_only": true,
+      "public_only": true,
       "osm_typed": 734,
       "osm_ambiguous": 33
     },
@@ -3574,6 +3814,7 @@
       "agreement_n": 4625,
       "coverage": "schools in the 2004 national inventory",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3596,6 +3837,7 @@
       "agreement_n": 132,
       "coverage": null,
       "type_only": true,
+      "public_only": false,
       "osm_typed": 3097,
       "osm_ambiguous": 207
     },
@@ -3618,6 +3860,7 @@
       "agreement_n": 2339,
       "coverage": "public schools only (ANEP)",
       "type_only": false,
+      "public_only": true,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3640,6 +3883,7 @@
       "agreement_n": 17589,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3662,6 +3906,7 @@
       "agreement_n": null,
       "coverage": "public schools only",
       "type_only": false,
+      "public_only": true,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3684,6 +3929,7 @@
       "agreement_n": null,
       "coverage": "primary and secondary schools in Cần Thơ",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3706,6 +3952,7 @@
       "agreement_n": 1,
       "coverage": "primary and upper secondary schools in Hải Phòng",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3728,6 +3975,7 @@
       "agreement_n": null,
       "coverage": "schools on the ministry's older online map",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3750,6 +3998,7 @@
       "agreement_n": null,
       "coverage": "schools with coordinates on the ministry's public map",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3772,6 +4021,7 @@
       "agreement_n": 3404,
       "coverage": null,
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3790,10 +4040,11 @@
       "notes": "Compiles ZamStats (2010), MoGE (prior to 2015) and MWDSEP (2017–2018) school inventories; not derived from OpenStreetMap. Pre-schools, nurseries and non-school affiliated infrastructure are dropped. Only the explicit Community School subtype identifies a managing body (mapped to private_unspecified / community); all other school subtypes carry type unknown.",
       "osm_matched": 3055,
       "osm_in_country": 4961,
-      "agreement": 0.08,
-      "agreement_n": 25,
+      "agreement": null,
+      "agreement_n": null,
       "coverage": "schools in the GRID3 inventory (mainly 2010–2018)",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     },
@@ -3816,6 +4067,7 @@
       "agreement_n": null,
       "coverage": "schools with coordinates in the 2020 list",
       "type_only": false,
+      "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
     }
