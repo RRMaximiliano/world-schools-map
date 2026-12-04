@@ -1,0 +1,7 @@
+value,mgmt_type,group,note
+עירוני,public,public,Municipal ownership.
+ציבורי אחר,public,public,Other public ownership.
+פרטי,private_unspecified,private,Private ownership with the funding share unspecified.
+משותף,unknown,unknown,Shared ownership with control unspecified.
+בשימוש מע' עירוניות,unknown,unknown,Municipal use does not establish ownership or control.
+לא ידוע,unknown,unknown,Ownership is unknown in the municipal register.
