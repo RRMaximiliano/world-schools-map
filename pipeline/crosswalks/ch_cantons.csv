@@ -1,0 +1,9 @@
+value,mgmt_type,group,note
+BE_public_volksschule,public,public,"Public compulsory school (Volksschule) published by Canton Bern (OEVSCHUL)"
+BL_public,public,public,"Public primary or lower-secondary school published by Canton Basel-Landschaft (dataset 11150)"
+BL_private,private_independent,private,"Approved private school published by Canton Basel-Landschaft (dataset 11160); private schools in Switzerland are predominantly fee-paying"
+BS_public,public,public,"Public school published by Canton Basel-Stadt (Gemeinde Basel SSBA and Riehen/Bettingen dataset 100030)"
+GE_public,public,public,"Public school published by Canton Genève (DIP / SITG)"
+JU_public,public,public,"Public school published by Canton Jura (SEN_17_04)"
+ZH_public_canton_sekii,public,public,"Public cantonal upper-secondary or vocational school published by Canton Zürich (OGDZHWFS)"
+ZH_public_stadt,public,public,"Public municipal compulsory or special school published by Stadt Zürich (Schulanlagen WFS)"
