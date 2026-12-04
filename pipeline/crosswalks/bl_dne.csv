@@ -1,0 +1,15 @@
+value,mgmt_type,group,note
+Public|SANS OBJET,public,public,Public establishment (state or local authority)
+Privé|CONTRAT D'ASSOCIATION TOUTES CLASSES,private_government_dependent,private,Private school under contrat d'association (state-funded teachers and operating grant)
+Privé|CONTRAT SIMPLE TOUTES CLASSES,private_government_dependent,private,Private primary/special school under contrat simple (state-paid teachers)
+Privé|SOUS CONTRAT ETABLISSEMENT AGRICOLE,private_government_dependent,private,Private agricultural school (incl. MFR) under contract with the Ministry of Agriculture
+Privé|CONTRAT ASSOCIATION PARTIE DES CLASSES,private_government_dependent,private,Private school with contrat d'association for part of its classes
+Privé|C0NTRAT SIMPLE POUR PARTIE DES CLASSES,private_government_dependent,private,Private school with contrat simple for part of its classes (source spells C0NTRAT with zero)
+Privé|CONTRAT TTES CLASSES SIMPLE+ASSOCIATION,private_government_dependent,private,Private school under combined contrat simple and contrat d'association for all classes
+Privé|CONTRAT PARTIE DES CLASSES SIMPLE+ASSOC,private_government_dependent,private,Private school under combined contrat simple and contrat d'association for part of its classes
+Privé|HORS CONTRAT,private_independent,private,Private school outside state contract (hors contrat; fee-paying or associative)
+Privé|SANS OBJET,private_unspecified,private,Private establishment with contrat marked SANS OBJET (mainly médico-social and a few MFRs)
+Privé|INCONNU DU GESTIONNAIRE,private_unspecified,private,Private establishment whose contract status is unknown to the manager
+Privé|(missing),private_unspecified,private,Private establishment with blank contract field
+(missing)|SANS OBJET,unknown,unknown,Missing public/private status
+(missing)|HORS CONTRAT,private_independent,private,Missing public/private status with HORS CONTRAT
