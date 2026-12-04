@@ -1,0 +1,5 @@
+value,mgmt_type,group,notes
+KBH:Kommunal,public,public,Copenhagen Municipality (Københavns Kommune) public folkeskole / specialskole (ejerforhold=Kommunal)
+Randers:Off,public,public,Randers Municipality public folkeskole (type=Off)
+Randers:Specialskole,public,public,Randers Municipality public special school (type=Specialskole)
+Randers:Privat,private_government_dependent,private,Private independent school (friskole/privatskole) in Randers receiving ~76% statutory state per-pupil subsidy under Friskoleloven
