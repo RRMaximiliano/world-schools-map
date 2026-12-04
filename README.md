@@ -26,7 +26,7 @@ map*. Each dot is a 0.25° square with at least one school on the map. It is col
 operator type among its schools (from an official register or an OpenStreetMap tag): public, private, religious, or
 community/NGO, with ties going to the earlier type in that order. It is sized by the number of schools. Grey dots are
 squares where no school has a known type. Buttons show one type at a time, sized by that type's count. From zoom 8,
-every school is drawn individually (3,782,711 in all). Hovering shows the name, the raw type and the level;
+every school is drawn individually (3,783,161 in all). Hovering shows the name, the raw type and the level;
 clicking an OpenStreetMap school opens it on openstreetmap.org. Below zoom 5 the background is plain land and sea; the street map takes over from zoom 5.
 The dots show where schools are mapped and tagged, not shares.
 
@@ -186,7 +186,7 @@ in `_flag` mark records that are kept but flagged; all other reasons mark record
 Every judgement call (matching rules, scope and classification by country, sources not used) is in
 `DECISIONS.md`, with the evidence for it and how to reverse it.
 
-120 countries and territories use one or more of 164 official school registers. The list is in `SOURCES.md` (generated
+120 countries and territories use one or more of 166 official school registers. The list is in `SOURCES.md` (generated
 by the build, with each register's version, retrieval date, licence, rows used and agreement with OpenStreetMap tags,
 plus a dated history), and the page's coverage table shows every country's status; `pipeline/sources/registry_status.csv`
 records the check for all 240 countries and territories on the map, with the reason wherever no usable open register was found.
@@ -219,8 +219,8 @@ Registers that list only public schools (Pakistan, Thailand, Malaysia, Sri Lanka
 territories) lower the Tagged share view's private share in those countries, because no private register balances
 them. The Enrolment view, from UNESCO figures, is unaffected and is the one to compare across countries.
 
-The map now holds 3,782,711 schools, 80% with a known public or private type: 1,419,681 from OpenStreetMap, of which
-723,905 were replaced by register records, and 3,086,935 from registers.
+The map now holds 3,783,161 schools, 80% with a known public or private type: 1,419,681 from OpenStreetMap, of which
+724,111 were replaced by register records, and 3,087,591 from registers.
 
 ## Common schema
 

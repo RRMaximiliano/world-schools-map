@@ -1679,28 +1679,33 @@
         "publisher": "jedeschule.de (Datenschule / Code for Germany), from the school registers of the 16 Länder",
         "url": "https://jedeschule.codefor.de/docs",
         "download_urls": [
-          "https://jedeschule.codefor.de/csv-data/jedeschule-data-2026-11-28.csv"
+          "https://jedeschule.codefor.de/csv-data/jedeschule-data-2026-11-28.csv",
+          "https://schulfinder.kultus-bw.de/api/admin_units/5?return_ids=true&wildcard=true",
+          "https://schulfinder.kultus-bw.de/api/schools",
+          "https://statistik.hessen.de/sites/statistik.hessen.de/files/2026-08/verz-6_26.xlsx",
+          "https://statistik.hessen.de/sites/statistik.hessen.de/files/2026-08/verz-7_26.xlsx",
+          "https://schuldatenbank.sachsen.de/api/v1/schools?format=json&limit=10000&owner_extended=yes&building=no&fields%5B%5D=id&fields%5B%5D=institution_key&fields%5B%5D=legal_status_key&fields%5B%5D=owner_name&fields%5B%5D=owner_type"
         ],
-        "licence": "Datenlizenz Deutschland and Länder terms, via jedeschule.de (CC BY 3.0)",
+        "licence": "Datenlizenz Deutschland and Länder terms, via jedeschule.de (CC BY 3.0). Hessen Statistik permits copying and redistribution with attribution (workbook Impressum). BW Schulfinder and Sachsen Schuldatenbank API: Not stated for the data",
         "licence_url": "https://www.govdata.de/dl-de/by-2-0",
         "reference_year": 2026,
-        "notes": "General and vocational schools of the 16 Länder registers as scraped weekly by jedeschule.de; Hochschulen, Fachschulen, typed health-profession schools and administrative bodies removed, and the Bavarian geodata layer that repeats the KM register dropped. BW, HE and SN publish no public/private field (management unknown); health schools and Schulkindergärten filed under general vocational types remain. Records are sites in some Länder (BW, HH, SH branches) and schools in others."
+        "notes": "General and vocational schools of the 16 Länder registers as scraped weekly by jedeschule.de; Hochschulen, Fachschulen, typed health-profession schools and administrative bodies removed, and the Bavarian geodata layer that repeats the KM register dropped. Health schools and Schulkindergärten filed under general vocational types remain. Records are sites in some Länder (BW, HH, SH branches) and schools in others. BW: Kultusministerium / IBBW Schulfinder, with school-number rules from https://lobw.kultus-bw.de/didsuche/. Undocumented endpoint: https://schulfinder.kultus-bw.de/api/admin_units/5?return_ids=true&wildcard=true lists districts, and https://schulfinder.kultus-bw.de/api/schools?district=<id>&owner=1&outposts=1 returns each district's public and private sites. HE: Hessisches Statistisches Landesamt, 2026 general and vocational directories (https://statistik.hessen.de/publikationen/verzeichnisse). SN: Sächsische Schuldatenbank (Staatsministerium für Kultus), documented at https://schuldatenbank.sachsen.de/docs/api.html."
       },
       "build": {
         "n_schools": 31203,
         "n_bad_coordinates": 3290,
         "n_repeated_ids": 0,
         "by_group": {
-          "public": 18732,
-          "unknown": 9653,
-          "private": 2371,
-          "religious": 447
+          "public": 26066,
+          "private": 4177,
+          "religious": 565,
+          "unknown": 395
         },
         "by_mgmt_type": {
-          "public": 18732,
-          "unknown": 9653,
+          "public": 26066,
+          "private_unspecified": 2942,
           "private_government_dependent": 1749,
-          "private_unspecified": 1018,
+          "unknown": 395,
           "private_independent": 51
         },
         "by_land": {
@@ -1720,15 +1725,44 @@
           "SN": 2028,
           "ST": 857,
           "TH": 988
+        },
+        "management_by_land": {
+          "BW": {
+            "matched": 5369,
+            "school_number_only": 32,
+            "public": 4209,
+            "private": 1192,
+            "religious": 0,
+            "unmatched": 248,
+            "unknown": 216
+          },
+          "HE": {
+            "matched": 1858,
+            "school_number_only": 0,
+            "public": 1728,
+            "private": 130,
+            "religious": 0,
+            "unmatched": 3,
+            "unknown": 3
+          },
+          "SN": {
+            "matched": 1999,
+            "school_number_only": 0,
+            "public": 1397,
+            "private": 484,
+            "religious": 118,
+            "unmatched": 29,
+            "unknown": 29
+          }
         }
       },
-      "retrieved": "2026-12-03",
+      "retrieved": "2026-12-04",
       "n_osm_schools_in_country": 34966,
       "n_osm_matched": 27770,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 2365,
-        "n_agree": 2307,
-        "share_agree": 0.9755
+        "n_osm_typed_and_matched": 3346,
+        "n_agree": 3277,
+        "share_agree": 0.9794
       }
     },
     "dk_municipal": {
@@ -6182,6 +6216,45 @@
         "share_agree": 1.0
       }
     },
+    "tr_denizli": {
+      "meta": {
+        "source": "tr_denizli",
+        "country_iso3": "TUR",
+        "name": "Kent Rehberi — MEB Resmi ve Özel Kurumlar (Denizli)",
+        "publisher": "Denizli Büyükşehir Belediyesi",
+        "url": "https://kentrehberi.denizli.bel.tr/",
+        "download_urls": [
+          "https://cbsportal.denizli.bel.tr/server/rest/services/cesitliyayinlar/onemlinokta/MapServer/21/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=json",
+          "https://cbsportal.denizli.bel.tr/server/rest/services/cesitliyayinlar/onemlinokta/MapServer/23/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=json"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2026,
+        "coverage": "schools in Denizli province",
+        "notes": "Undocumented endpoint: https://cbsportal.denizli.bel.tr/server/rest/services/cesitliyayinlar/onemlinokta/MapServer/{21,23}/query (public ArcGIS MapServer behind Kent Rehberi, no login or key; 2 requests spaced 2 s apart, cached). Publishes separate official public (MEB_Resmi_Kurumlar) and private (MEB_Ozel_Kurumlar) layers with MERNİS building codes and WGS84 coordinates (updated July 2026). Pre-primary units, courses, driving schools, dormitories, rehabilitation centres, BİLSEM, Halk Eğitimi and ministry offices are dropped; multi-level schools sharing a MERNİS building code are collapsed to one site."
+      },
+      "build": {
+        "n_schools": 560,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 516,
+          "private": 44
+        },
+        "by_mgmt_type": {
+          "public": 516,
+          "private_independent": 44
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 17409,
+      "n_osm_matched": 155,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 23,
+        "n_agree": 23,
+        "share_agree": 1.0
+      }
+    },
     "tr_gaziantep": {
       "meta": {
         "source": "tr_gaziantep",
@@ -6280,6 +6353,37 @@
       "retrieved": "2026-12-04",
       "n_osm_schools_in_country": 17409,
       "n_osm_matched": 469
+    },
+    "tr_mugla": {
+      "meta": {
+        "source": "tr_mugla",
+        "country_iso3": "TUR",
+        "name": "Kent Rehberi — Eğitim Kurumları (Muğla)",
+        "publisher": "Muğla Büyükşehir Belediyesi",
+        "url": "https://cbs.mugla.bel.tr/kentrehberi/",
+        "download_urls": [
+          "https://muglacbs.mugla.bel.tr/cbs/rest/services/POI/POI/MapServer/8/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=json"
+        ],
+        "licence": "Not stated",
+        "licence_url": null,
+        "reference_year": 2023,
+        "coverage": "partial schools in Muğla province (mainly Menteşe and neighbouring districts)",
+        "notes": "Undocumented endpoint: https://muglacbs.mugla.bel.tr/cbs/rest/services/POI/POI/MapServer/8/query (public ArcGIS MapServer behind Muğla Kent Rehberi, no login or key; 1 request, cached). Last edited November 2023. Covers 9 of Muğla's 13 districts (heavily concentrated in Menteşe; Fethiye, Dalaman, Datça and Seydikemer are absent). Universities, faculties, preschools, language and driving courses, tutoring centres, Halk Eğitim and offices are dropped; no management field is supplied."
+      },
+      "build": {
+        "n_schools": 96,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 96
+        },
+        "by_mgmt_type": {
+          "unknown": 96
+        }
+      },
+      "retrieved": "2026-12-04",
+      "n_osm_schools_in_country": 17409,
+      "n_osm_matched": 51
     },
     "tw_moe": {
       "meta": {
@@ -6859,13 +6963,13 @@
     }
   },
   "n_osm": 1419681,
-  "n_osm_matched": 723905,
-  "n_osm_matched_tier2": 27458,
-  "n_register": 3086935,
-  "n_register_type_from_osm": 3260,
+  "n_osm_matched": 724111,
+  "n_osm_matched_tier2": 27465,
+  "n_register": 3087591,
+  "n_register_type_from_osm": 2334,
   "n_osm_typed_by_type_only_register": 33706,
   "n_osm_only_in_register_countries": 162459,
-  "n_combined": 3782711,
+  "n_combined": 3783161,
   "register_countries": [
     "AGO",
     "ALA",
