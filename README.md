@@ -154,6 +154,7 @@ Each build that is meant to be cited also gets its own release, tagged `data-<bu
 | `03b_registers.py` | Downloads and builds the official registers, matches OpenStreetMap schools to them, writes the combined table | `data/processed/schools.parquet` (git-ignored), `stats_registers.json`, `data/logs/drops_registers.csv.gz`, `drops_matching.csv.gz` |
 | `04_grid.py` | 1° and 0.25° grids, PMTiles, OSM coverage by country | `site/data/schools_grid.pmtiles`, `data/processed/grid_*.csv`, `osm_by_country.csv` |
 | `04b_points.py` | Every school as a point (category, name, raw `operator:type`, level, OSM ID) for zoom 8 and closer | `site/data/schools_points.pmtiles` (about 155 MB, git-ignored), `stats_points.json` |
+| `04c_regions.py` | Schools by Natural Earth first-level region (state, province), same counts as the grid squares | `site/data/regions.pmtiles`, `data/processed/regions.csv`, `stats_regions.json` |
 | `05_site.py` | Country GeoJSON (Natural Earth 1:50m) with Layer A values and OSM coverage, plus `meta.json` | `site/data/countries.geojson`, `site/data/meta.json`, `data/processed/summary.json` |
 | `06_checks.py` | Asserts that every count reconciles with the drop logs and the site data | (fails loudly) |
 | `07_export.py` | Downloadable school lists: one zip per country and one for the world (CSV, `sources.csv`, README), plus Parquet. Zips carry a fixed timestamp, so an unchanged build gives identical files | `data/export/*` (git-ignored; release assets), `site/data/downloads.json` |
