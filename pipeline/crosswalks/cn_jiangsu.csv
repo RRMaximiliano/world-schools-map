@@ -1,0 +1,7 @@
+value,mgmt_type,group,note
+县级教育部门,public,public,County education bureau.
+地级教育部门,public,public,Prefecture-level city education bureau.
+省级教育部门,public,public,Provincial education department.
+县级其他部门,public,public,Another county government department.
+地级其他部门,public,public,Another prefecture-level government department.
+民办,private_unspecified,private,"Privately run (minban); the register does not say whether it receives public funds."
