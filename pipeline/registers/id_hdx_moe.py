@@ -48,9 +48,7 @@ META = {
     "licence": "CC BY",
     "licence_url": "https://data.humdata.org/api/3/action/package_show?id=indonesia-education-facilities",
     "reference_year": 2015,
-    "coverage": ("SD, SMP, SMA and SMK in North, West and South Sumatra, Bengkulu, Bali outside the BIG Java "
-                 "envelope, West and East Nusa Tenggara, Maluku, North Maluku, Anambas and Natuna; "
-                 "SD and SMP on the East Java islands outside that envelope"),
+    "coverage": "schools in North, West and South Sumatra, Bengkulu, Bali, the Nusa Tenggara and other areas no other register covers (2015)",
     "notes": ("OCHA HDX republishes June 2015 Ministry of Education points under CC BY. The four source "
               "school forms are distinct from DJPS's MI, MTs and MA madrasahs. Existing-register regions are "
               "excluded, with lower grades admitted on outer East Java islands beyond the BIG gazetteer's "

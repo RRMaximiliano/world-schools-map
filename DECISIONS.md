@@ -56,6 +56,15 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 
 ## Scope and classification by country
 
+- **Bangladesh, the Philippines and more of Indonesia (2026-12-04).** Bangladesh: the Local Government Engineering
+  Department's GIS gives 77,748 school sites from an undated survey, without names; government primary schools are
+  public, and the former non-government and community primary schools, nationalised from 2013, are left unknown. With
+  no names, these points match OpenStreetMap schools only by distance. The Philippines: DepEd's 2015/16 coordinates of
+  public schools, through the Global Education Observatory's CC BY copy, each checked by school ID against the
+  2020/21 master list; the register is public only and flagged so. Indonesia: the education ministry's 2015 school
+  facilities (via OCHA, CC BY) and 267 public-works madrasah sites, both restricted to areas no other Indonesian
+  register covers, with no exact or near duplicates against them.
+
 - **Independent review and fixes (2026-12-04).** A second model (Gemini) reviewed every crosswalk and decision. Changed:
   (1) England's voluntary aided and Wales's voluntary aided schools and Northern Ireland's Catholic maintained schools
   were public with group religious, so they counted as both public and religious (2,536 schools, and the UK country

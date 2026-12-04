@@ -31,6 +31,7 @@ REGIONS = {
 META = {
     "source": "ph_geo_deped",
     "country_iso3": "PHL",
+    "public_only": True,   # public schools only; ph_deped types private ones
     "name": "DepEd School Geographical Location, SY 2015/16",
     "publisher": "Philippine Department of Education via Global Education Observatory and BetterGov.PH",
     "url": GEO,
@@ -38,7 +39,7 @@ META = {
     "licence": "CC BY 4.0",
     "licence_url": f"{GEO}/blob/main/LICENSE",
     "reference_year": 2015,
-    "coverage": "public elementary and secondary schools with historical coordinates and matching DepEd roster IDs",
+    "coverage": "public schools with 2015/16 coordinates",
     "notes": ("CC BY third-party copy. GEO's published phl_geo.py reads latitude and longitude directly "
               "from the DepEd SY 2015/16 School Geographical Location workbook. The map uses the "
               "SY 2020/21 DepEd master list to verify public sector and region by permanent school ID. "

@@ -43,8 +43,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2026,
-    "coverage": ("PHTC rehabilitation sites in North, West and South Sumatra, Bengkulu, Bali outside the BIG "
-                 "Java envelope, West and East Nusa Tenggara, Maluku and North Maluku"),
+    "coverage": "madrasahs in a public works rehabilitation programme",
     "notes": (f"Undocumented endpoint: {URL}, the public DJPS map's GeoJSON snapshot. "
               "PHTC records identify existing MI, MTs and MA schools selected for rehabilitation. "
               "Negeri/Swasta reports sector, with no operator or private funding details. "
