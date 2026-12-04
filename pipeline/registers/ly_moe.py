@@ -23,7 +23,7 @@ META = {
     "licence": "CC BY 3.0 IGO",
     "licence_url": "https://creativecommons.org/licenses/by/3.0/igo/",
     "reference_year": 2012,
-    "coverage": "2012 assessed schools with reliable GPS",
+    "coverage": "schools with reliable coordinates in the 2012 assessment",
     "notes": ("The HDX copy of the joint national assessment carries coordinates under transposed headings. "
               "The report’s Annex IV lists public then private under the workbook’s QI_iSchoolPuplic question. "
               "Rows that the assessment labels unreliable are dropped, as in the published report."),

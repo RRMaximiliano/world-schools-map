@@ -19,7 +19,7 @@ META = {
     "licence": "CC BY 4.0",
     "licence_url": "https://creativecommons.org/licenses/by/4.0/",
     "reference_year": 2010,
-    "coverage": "2010 inventory",
+    "coverage": "schools listed in 2010",
     "notes": ("HDX copy of the Ministry's historical inventory. Status supplies the sector. "
               "Sponsor is a separate designation and does not determine operational control."),
 }

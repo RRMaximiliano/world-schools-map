@@ -22,7 +22,7 @@ META = {
     "licence": "Public Domain / No restrictions",
     "licence_url": None,
     "reference_year": 2015,
-    "coverage": "2015 SSSAMS schools with distinguishable GPS",
+    "coverage": "schools with distinct coordinates in the 2015 survey",
     "notes": ("HDX copy of the Ministry system's historical point inventory. Managed records government, "
               "community, religious and private operators. The source uses payam or county averages "
               "for some schools, so coordinate pairs shared by different school names are dropped. "

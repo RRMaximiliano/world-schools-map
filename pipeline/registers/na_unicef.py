@@ -26,7 +26,6 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2023,
-    "coverage": "2023 Annual Education Census",
     "notes": ("UNICEF's joined layer has the same state and private counts as the Ministry's 2023 census. "
               "School types S and P correspond to the census report's state and private categories."),
 }

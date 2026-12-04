@@ -30,7 +30,7 @@ META = {
     "licence": "CC BY-SA 4.0",
     "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "reference_year": 2023,
-    "coverage": "main island and Rodrigues; some primary schools lack GPS",
+    "coverage": "Mauritius island and Rodrigues",
     "notes": ("Primary file uploaded in April 2023. Secondary file uploaded in September 2021 "
               "and uses the Private Secondary Education Authority (PSEA) directory. A separate Ministry "
               "file adds primary schools from Rodrigues with GPS. The Agalega rows lack coordinates. "

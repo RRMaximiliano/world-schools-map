@@ -27,7 +27,6 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2019,
-    "coverage": "2019 Ministry inventory",
     "notes": ("The government's Rede Nacional SIG layer credits MINEDH and defines Ensino as the provider "
               "category. Identical rows for the same school code are collapsed. General and vocational schools "
               "with explicit school-level labels are retained."),
