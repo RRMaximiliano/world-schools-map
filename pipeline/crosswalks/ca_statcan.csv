@@ -1,0 +1,32 @@
+value,mgmt_type,group,note
+AB|Public,public,public,Alberta public school authority
+AB|Separate,public,public,"Alberta Catholic separate school authority, part of the publicly funded system"
+AB|Francophone,public,public,Alberta francophone regional authority (public)
+AB|Provincial,public,public,"Alberta provincial school (run by the province, e.g. in hospitals and institutions)"
+AB|Charter,public,public,"Alberta charter school: publicly funded, run by a non-profit board under provincial charter; counted as public as Alberta reports it"
+AB|Federal First Nations,public,public,"Alberta First Nations school (band-operated or federal), public as in the OpenStreetMap crosswalk"
+AB|Private School,private_unspecified,private,"Alberta private school; accredited-funded ones receive partial provincial funding, others none, and ODEF does not say which"
+AB|..,unknown,unknown,Alberta record without a facility type
+AB|(blank),unknown,unknown,Alberta record without a facility type
+NS|Public,public,public,Nova Scotia public school (regional centre for education or CSAP)
+NS|Private,private_independent,private,Nova Scotia private school; Nova Scotia gives private schools no general public funding
+NS|(blank),unknown,unknown,Nova Scotia record without a facility type
+NB|Public,public,public,New Brunswick public school (anglophone or francophone district)
+NB|Alternative Learning Centre,public,public,New Brunswick district alternative learning centre for secondary students
+NB|First Nations School,public,public,"New Brunswick First Nations school, public as in the OpenStreetMap crosswalk"
+NB|(blank),unknown,unknown,New Brunswick record without a facility type
+PE|Public,public,public,Prince Edward Island public school (Public Schools Branch or CSLF)
+MB|public school division,public,public,Manitoba record under a public school division or district
+MB|FIRST NATIONS SCHOOLS,public,public,"Manitoba First Nations school (band-operated), public as in the OpenStreetMap crosswalk"
+MB|INSTITUTIONAL SCHOOLS,public,public,"Manitoba institutional school (provincially run, in care and treatment facilities)"
+MB|INDEPENDENT SCHOOLS,private_government_dependent,private,"Manitoba funded independent school: privately run, receives provincial operating grants (about half of public per-pupil funding)"
+MB|NON-FUNDED SCHOOLS,private_independent,private,Manitoba non-funded independent school: privately run without provincial funding
+MB|ARCH. OF WINNIPEG CATHOLIC SCHOOLS,private_government_dependent,religious,"Manitoba Catholic school of the Archdiocese of Winnipeg: funded independent school run by a religious body"
+MB|CATHOLIC SCHOOLS COMMISSION,private_government_dependent,religious,"Manitoba Catholic Schools Commission school: funded independent school run by a religious body"
+NL|public school division,public,public,Newfoundland and Labrador public school (NLESD region or Conseil scolaire francophone)
+NL|District 804 - Native,public,public,"Newfoundland and Labrador Innu school (band-operated), public as in the OpenStreetMap crosswalk"
+NL|District 803 - Private,private_unspecified,private,Newfoundland and Labrador private school; funding not recorded
+SK|school division list,public,public,"Saskatchewan Active List of School Division Schools: public and Catholic separate school divisions, both publicly administered"
+NT|school division list,public,public,Northwest Territories directory of schools: public divisional education councils and authorities
+NU|school division list,public,public,Nunavut school list: territorial public schools and the francophone school board
+YT|school division list,public,public,Yukon school list: territorial public schools and the francophone school board
