@@ -12,7 +12,14 @@ roughly 19,000 records. A unique name match within the same locality keeps the O
 and uses the register's ownership if specified. The remaining register schools with valid locality codes
 get generated positions inside their OCHA COD-AB locality. The cost is that an individual marker can
 represent a school whose site coordinates are unknown. Rings identify those markers, and a map setting
-can hide them. The download identifies their coordinate precision as `admin_area`.
+can hide them. The download identifies their coordinate precision as `admin_area`. Type: the register's status
+field marks 3,141 schools "nongovernmental" and 14,723 "normal", with nomadic, quranic, special-needs and other
+categories for the rest; no value says government. Typing only the non-governmental schools would make every typed
+Sudanese school private, which the single-category rule in `pipeline/registers/RULES.md` forbids (Zambia's community
+schools are the precedent), so all Sudanese register schools are type unknown and the raw value is kept. Evidence for
+the other reading: the non-governmental share of the list, 16%, lies between UIS's private shares for primary (10.6%)
+and secondary (20.2%) in 2019, which fits "normal" meaning government. Reading "normal" as public would be an
+inference the register does not state; it is left to the project owner.
 
 **Matching OpenStreetMap schools to register schools (2026-12-03).** An OpenStreetMap school is the same school as a
 register school, and is replaced by it, when it lies within 75 m, or within 400 m with a name similarity of at least

@@ -27,7 +27,7 @@ the square's schools, taken from an official register or an OpenStreetMap tag. T
 religious, and community or NGO. A tie goes to the type listed first. The dot's size is the number of schools. A grey
 dot is a square where no school has a known type. Buttons show one type at a time, sized by that type's count.
 
-From zoom 8 the map draws each of the 3,783,161 schools as its own dot. Hovering over a school shows its name, raw type
+From zoom 8 the map draws each of the 3,802,511 schools as its own dot. Hovering over a school shows its name, raw type
 and level. Clicking an OpenStreetMap school links to it on openstreetmap.org. Below zoom 5 the background is plain land
 and sea, and the street map appears from zoom 5. The dots show where schools are mapped and tagged. They do not show a
 share of students.
@@ -132,7 +132,7 @@ uv run python pipeline/run_all.py --refresh  # download every source again first
 uv run python pipeline/serve.py              # http://127.0.0.1:8000, serving the byte ranges that PMTiles needs
 ```
 
-Most of a run from cached files goes to `03b_registers.py`, which builds 166 registers, and to tippecanoe. A run with
+Most of a run from cached files goes to `03b_registers.py`, which builds 167 registers, and to tippecanoe. A run with
 `--refresh` downloads about 3.4 GB and sends up to about 1,000 spaced requests to some government map servers, so it
 takes much longer. `python -m http.server` does not work, because it ignores HTTP Range requests.
 
@@ -164,7 +164,7 @@ of them or 15 points of its known-type share, or when a register with at least 5
 disappears. A source that cannot be reached keeps last month's copy, and the report lists it. When the gate passes,
 the workflow uploads the new files, creates a dated release, commits the data and redeploys the site. When the run
 fails, it publishes nothing and opens an issue with the report. A manual run from the Actions tab builds and reports
-without publishing unless "publish" is ticked. The figures in this README are from the build of 4 December 2026. The
+without publishing unless "publish" is ticked. The figures in this README are from the last build of 4 December 2026. The
 site, `SOURCES.md` and the download files carry the figures of the latest build.
 
 ## Pipeline
@@ -210,12 +210,12 @@ ending in `_flag` marks a record that is kept and flagged. Every other reason ma
 `DECISIONS.md` records every judgement call, with its evidence and how to reverse it: the matching rules, the scope
 and classification of each country's register, and the sources not used.
 
-120 countries and territories use at least one of 166 official school registers. `SOURCES.md`, written by the build,
+121 countries and territories use at least one of 167 official school registers. `SOURCES.md`, written by the build,
 lists each register with its version, retrieval date, licence, rows used and agreement with OpenStreetMap tags, and a
 dated history. `pipeline/sources/registry_status.csv` records the check of all 240 countries and territories on the
 map, with the reason wherever no usable open register was found. The page's coverage table shows the same status.
 
-There are three kinds of register:
+There are four kinds of register:
 
 - **Point registers.** 133 registers give coordinates. Their schools replace the matching OpenStreetMap schools, and
   the rest are added. A register that covers only some regions, or only public schools, is marked as partial.
@@ -228,6 +228,11 @@ There are three kinds of register:
   Konya, İzmir and Muğla in Turkey, and most of Zambia publish coordinates without a management field. Their schools
   have an unknown type unless a matched OpenStreetMap school has one. The same rule applies to German register
   records whose state list has no ownership field.
+- **Approximate-location registers.** Sudan's register lists 19,379 schools by locality, without coordinates. A school
+  whose name matches exactly one OpenStreetMap school in its locality keeps the OpenStreetMap location. The other
+  19,350 are placed at generated positions inside their locality and drawn as hollow rings, which a map setting
+  hides. The downloads mark them `admin_area` in `location_precision`. The register marks no school as government, so
+  their type is unknown.
 
 `pipeline/03b_registers.py` combines the registers with OpenStreetMap. An OpenStreetMap school within 75 m of a
 register school, or within 400 m with a similar name, is the same school, and the register record replaces it. A
@@ -245,8 +250,8 @@ Some registers list only public schools: Pakistan, Thailand, Malaysia, Sri Lanka
 territories. No private register balances them, so the Tagged share view understates the private share in those
 countries. The Enrolment view uses UNESCO figures and is the one to compare across countries.
 
-The map holds 3,783,161 schools, and 80% have a known public or private type. 1,419,681 come from OpenStreetMap, and
-register records replaced 724,111 of them. 3,087,591 come from registers.
+The map holds 3,802,511 schools, and 79.7% have a known public or private type. 1,419,681 come from OpenStreetMap,
+and register records replaced 724,111 of them. 3,106,941 come from registers, 19,350 of them at approximate locations.
 
 ## Common schema
 

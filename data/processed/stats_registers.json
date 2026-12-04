@@ -5718,8 +5718,7 @@
       "build": {
         "n_schools": 19379,
         "by_mgmt_type": {
-          "unknown": 16238,
-          "private_unspecified": 3141
+          "unknown": 19379
         },
         "n_municipalities": 185,
         "n_rows_read": 19379,
@@ -5737,8 +5736,7 @@
       "n_register_added": 19350,
       "n_register_no_locality_polygon": 16,
       "approximate_by_mgmt_type": {
-        "private_unspecified": 3141,
-        "unknown": 16209
+        "unknown": 19350
       }
     },
     "se_gisco": {

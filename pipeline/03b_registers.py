@@ -53,8 +53,18 @@ def main() -> None:
     for m in modules():
         meta = m.META
         print(f"== register {meta['source']} ({meta['country_iso3']})", flush=True)
-        m.fetch(a.refresh)
-        st = m.build(reg_log)
+        try:
+            m.fetch(a.refresh)
+            st = m.build(reg_log)
+        except Exception as e:  # noqa: BLE001
+            # Only a refresh may go on without a register: its download failed and no earlier copy exists (common.fetch
+            # keeps the earlier copy when there is one). The drop log names it and tools/refresh_gate.py stops the
+            # build from being published if the loss matters. A normal run still stops here.
+            if not a.refresh:
+                raise
+            print(f"   SKIPPED: {type(e).__name__}: {str(e)[:200]}", flush=True)
+            reg_log.add(meta["source"], meta["source"], "register_skipped_fetch_failed", f"{type(e).__name__}: {str(e)[:200]}")
+            continue
         retrieved = sorted({v.get("retrieved_utc", "")[:10] for k, v in
                             ((k, manifest_entry(k)) for k in _manifest_keys(meta["source"])) if v})
         stats["sources"][meta["source"]] = {"meta": meta, "build": st, "retrieved": retrieved[-1] if retrieved else ""}
