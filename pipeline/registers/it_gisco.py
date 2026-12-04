@@ -21,6 +21,7 @@ META = {
     "coverage": "Sites in both GISCO and the national MIM 2025/26 registers",
     "notes": ("The GISCO file includes administrative groupings and non-teaching sites. Verify the school code "
               "and scope in the same year's openly licensed MIM files using the type-only module's scope rules. "
+              "State units of one institute at the same address and point are collapsed to a teaching site. "
               "The national files do not cover all autonomous provinces. Paritarie remain private_unspecified, "
               "in line with it_mim."),
 }
@@ -34,7 +35,7 @@ def fetch(refresh: bool) -> None:
         common.fetch(BASE + filename, raw_dir(META) / filename, refresh=refresh)
 
 
-def _school_codes(filename):
+def _school_sites(filename):
     with (raw_dir(META) / filename).open(encoding="utf-8-sig", newline="") as stream:
         for row in csv.DictReader(stream):
             kind = row["DESCRIZIONETIPOLOGIAGRADOISTRUZIONESCUOLA"].strip()
@@ -45,16 +46,22 @@ def _school_codes(filename):
             else:
                 level = _level(kind)
             if level:
-                yield row["CODICESCUOLA"].strip()
+                code = row["CODICESCUOLA"].strip()
+                yield code, row.get("CODICEISTITUTORIFERIMENTO", "").strip() or code
 
 
 def build(log: DropLog) -> dict:
     managed_sites = {
-        "PUBLIC": set(_school_codes(STATE)),
-        "PRIVATE": set(_school_codes(PARITARIA)),
+        "PUBLIC": dict(_school_sites(STATE)),
+        "PRIVATE": dict(_school_sites(PARITARIA)),
     }
 
     def in_coverage(row):
         return row["id"].removeprefix("IT_") in managed_sites.get(row["public_private"].strip().upper(), ())
 
-    return _gisco.build(META, BBOX, log, in_coverage=in_coverage)
+    def site_key(row):
+        if row["public_private"].strip().upper() == "PUBLIC" and row["address"].strip():
+            return managed_sites["PUBLIC"][row["id"].removeprefix("IT_")]
+        return (row["site_name"].strip() or row["name"].strip()).casefold()
+
+    return _gisco.build(META, BBOX, log, in_coverage=in_coverage, site_key=site_key)
