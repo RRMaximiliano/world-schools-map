@@ -1,0 +1,9 @@
+value,mgmt_type,group,note
+中央教育部门,public,public,National education department
+省级教育部门,public,public,Provincial education department
+地级教育部门,public,public,Prefecture education department
+县级教育部门,public,public,County or district education department
+省级其他部门,public,public,Other provincial government department
+地级其他部门,public,public,Other prefecture government department
+县级其他部门,public,public,Other county or district government department
+民办,private_unspecified,private,Private operator without a funding breakdown
