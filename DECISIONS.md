@@ -26,6 +26,26 @@ register covers only some regions (Spain) they are not labelled, because the reg
 Länder without an ownership field) and the matched OpenStreetMap school has one, the register record keeps the
 OpenStreetMap type, marked in `mgmt_type_raw` and logged as `register_type_from_osm_flag`.
 
+**Registers that list only public schools (2026-12-03).** Pakistan (four provinces), Thailand, Malaysia, Sri Lanka,
+Tunisia, Uruguay and the US territories publish open lists of public schools only. They are used, marked as partial
+coverage, so their unmatched OpenStreetMap schools are not labelled "not in the register" and private schools still
+come from OpenStreetMap. The cost: adding many public schools that OpenStreetMap lacked lowers the private share in the
+Tagged share view for those countries, because no private register balances them. The Enrolment view (UNESCO figures)
+is not affected and remains the comparison to use across countries. Thailand reverses the earlier decision to leave
+it out: with partial coverage marked, its register labels only schools that are public.
+
+**Registers with locations but no management field (2026-12-03).** Cambodia (2014 census), Papua New Guinea (2012
+map), Samoa (ministry map) and Honduras (SIPLIE 2020) give official school locations without a public or private
+field. They add schools with type unknown; a register school matched to an OpenStreetMap school keeps the
+OpenStreetMap type (the rule for German Länder without an ownership field).
+
+**Where a classification follows what the country reports to UNESCO (2026-12-03).** When a register's own categories
+allow either reading, the class is chosen to agree with the country's UIS figures, as for Ireland and the
+Netherlands. Hong Kong's aided schools and Singapore's government-aided schools are public: aided schools are most of
+Hong Kong's schools and about a third of Singapore's primary schools, while UIS puts the private primary share at 21%
+and 4.8%. Hong Kong's register gives 20% non-state schools after the change. Malaysia's government-aided schools are
+public for the same reason (UIS 9%).
+
 **Registers without coordinates (type-only) (2026-12-03).** A register that lists schools with public or private
 status but no coordinates (Italy) adds no schools. An OpenStreetMap school takes its type when its normalised name
 matches exactly one register school in the same municipality and no other OpenStreetMap school there shares the
@@ -36,6 +56,44 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 
 ## Scope and classification by country
 
+- **Honduras (2026-12-03).** SIPLIE, the Secretaría de Educación's infrastructure planning register, has no
+  management field and nothing says it lists only public schools; some names suggest private bilingual schools. Its
+  schools have type unknown. Change: `pipeline/crosswalks/hn_se.csv`, if the Secretaría confirms SIPLIE is public only.
+- **United States territories (2026-12-03).** OpenStreetMap and the map treat Puerto Rico, the US Virgin Islands, Guam,
+  American Samoa and the Northern Mariana Islands as separate countries, so their NCES public schools are separate
+  registers under those codes; before, they carried USA and could never match. Puerto Rico's private school directory
+  is a type-only register by municipio.
+- **Spain, national register (2026-12-03).** The Ministry's Registro Estatal de Centros Docentes (no licence stated)
+  types OpenStreetMap schools in the eight communities without an open regional file, Cantabria included: the regional
+  Cantabrian file is non-commercial, the Ministry's register is a different source. It has no bulk file; the module
+  uses its search form (126 requests, one second apart), named in the module's notes.
+- **Canada and Australia (2026-12-03).** Statistics Canada's Open Database of Educational Facilities covers the ten
+  jurisdictions without a provincial file (2021-22; about 40% of rows in Saskatchewan, Manitoba, Newfoundland and the
+  territories lack coordinates and are left out). Manitoba's funded independent schools are government-dependent
+  private; separate (Catholic) and First Nations schools and Alberta charter schools are public. Australia now covers
+  all eight jurisdictions; New South Wales and South Australia publish government schools only. The NSW spatial
+  layer is not used: it is a copy of ACARA's restricted file.
+- **Brazil, schools without coordinates (2026-12-03).** The 25,172 in-scope schools that Base dos Dados' copy gives
+  without coordinates form a type-only register by IBGE municipality, with the same crosswalk as the point register.
+- **Italy, Trento (2026-12-03).** The province's CC0 register is type-only, like the national one; Bolzano and Valle
+  d'Aosta publish no open list.
+- **Africa (2026-12-03).** Kenya's register is the 2010 ministry inventory (the 2024 census is published only as a
+  report), so it is marked as covering the schools listed in 2010. South Sudan (2015) and Libya (2012) are historical
+  surveys; records sharing exact coordinates across different schools (South Sudan) or marked unreliable (Libya) are
+  dropped, and Libya's transposed latitude and longitude columns are corrected after checking named schools. Somalia's
+  partner file is not used: schools labelled Baidoa lie near Mogadishu. Mozambique's official layer distinguishes
+  public, private and community schools; Zambia's GRID3 layer identifies only community schools, so only those are
+  used. Namibia's sector counts match the ministry's 2023 census totals. Mauritius: Roman Catholic aided primary
+  schools are government-dependent and religious. Morocco, Mali and Uganda are type-only by commune or sub-county.
+  Tunisia lists public schools only.
+- **Asia and the Pacific (2026-12-03).** Pakistan uses Data Darbar's CC BY compilation of provincial government files,
+  keeping only official coordinates. Sri Lanka joins the 2024 government census to the national spatial layer by school
+  number. Kazakhstan's government-participation schools (Nazarbayev Intellectual Schools) are public by statute.
+  Lebanon's free private schools are government-dependent, fee-paying ones independent, and UNRWA schools unknown
+  (intergovernmental). Abu Dhabi charter schools are government-dependent private. Taiwan is type-only by township
+  postal code. Indonesia: only Jakarta's education office map is used; the national and West Java downloads refuse the
+  pipeline's client and are not worked around.
+
 - **Lower agreement with OpenStreetMap tags (2026-12-03).** Where matched OpenStreetMap schools carried a type tag,
   agreement with the register is 92% or more in most countries, but 77% in Ecuador, 75% in Peru, 82% in Nigeria and 83%
   in Ukraine. In Ecuador and Peru much of the gap is definitional: OpenStreetMap often tags fiscomisional (Ecuador) and
@@ -45,6 +103,11 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
   Ireland's church-patroned state schools as religious or private, which Ireland reports as public; and they tag
   Dutch publicly funded 'bijzonder' schools as public, which the Netherlands reports as government-dependent private.
   The registers match what each country reports to UNESCO, which is what the Enrolment view shows.
+  The same holds for three registers added later. Kenya (67% of 2,408): 618 of the disagreements are schools that
+  OpenStreetMap tags with a religious operator, which the ministry lists as public; churches sponsor many Kenyan public
+  schools without running them. Hong Kong (6% of 33): OpenStreetMap tags aided schools by their sponsoring body
+  (association, church). Zambia (2 of 26): OpenStreetMap tags community schools as public; the register's community
+  subtype is used. Mali, type-only, agrees for 79% of 1,299.
 
 - **Europe (2026-12-03).** France: overseas collectivities with their own country codes are dropped; schools under
   contract are government-dependent private, outside contract independent. United Kingdom: academies and free schools
@@ -104,6 +167,9 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
   starting "Undocumented endpoint:", and so appears in SOURCES.md.
 - **Indonesia (2026-12-03).** Not added: the open Dapodik API answers the pipeline's HTTP client with 403 while
   another client gets through, which is a filter on clients; the rules do not allow getting around it.
+- **Restrictive terms (2026-12-03).** Not used: Dubai's KHDA school data (terms restrict alteration), Senegal's ANSD
+  layer (no derivatives), Turkey's school finder (all rights reserved), Iraq's EMIS (release by request only) and
+  ACARA's national Australian file (redistribution restricted).
 - **Panama and Cantabria (2026-12-03).** Excluded: non-commercial licences.
 - **Thailand (2026-12-03).** Not used: the 2025 ministry file could not be reached, and the 2023 copy leaves out all
   private, Buddhist and Bangkok schools, which would misrepresent the country.
