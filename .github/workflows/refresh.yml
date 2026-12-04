@@ -1,0 +1,139 @@
+# Monthly data refresh: download every source again, rebuild, and publish only if tools/refresh_gate.py passes.
+#
+# - A source that cannot be reached keeps last month's copy (restored from the Actions cache); the report lists it.
+# - If the pipeline fails or the gate fails, nothing is published and an issue is opened with the report.
+# - On success: new tiles and downloads go to the data-latest release, a dated release data-YYYY-MM-DD holds the world
+#   files for citation, the data files are committed to main, and pages.yml redeploys the site.
+# - Actions evicts a cache entry after 7 days without use, so a weekly job restores the raw-data cache to keep it.
+name: Monthly data refresh
+
+on:
+  schedule:
+    - cron: "0 5 3 * *"    # refresh: 05:00 UTC on the 3rd of every month
+    - cron: "0 4 * * 1"    # keep the raw-data cache alive: 04:00 UTC every Monday
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish the build if the gate passes (off: build and report only)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  keep-cache:
+    if: github.event_name == 'schedule' && github.event.schedule == '0 4 * * 1'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/raw
+          key: raw-none
+          restore-keys: raw-
+
+  refresh:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 5 3 * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Restore tippecanoe
+        id: tc
+        uses: actions/cache@v4
+        with:
+          path: ~/tippecanoe-bin
+          key: tippecanoe-2.79.0-${{ runner.os }}
+      - name: Build tippecanoe 2.79.0
+        if: steps.tc.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update && sudo apt-get install -y build-essential libsqlite3-dev zlib1g-dev
+          git clone --depth 1 --branch 2.79.0 https://github.com/felt/tippecanoe.git /tmp/tippecanoe
+          make -C /tmp/tippecanoe -j"$(nproc)"
+          mkdir -p ~/tippecanoe-bin && cp /tmp/tippecanoe/tippecanoe ~/tippecanoe-bin/
+      - run: echo "$HOME/tippecanoe-bin" >> "$GITHUB_PATH"
+
+      - name: Restore last month's raw downloads
+        uses: actions/cache/restore@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+
+      - name: Refresh and rebuild
+        id: build
+        run: |
+          uv sync --frozen
+          uv run python pipeline/run_all.py --refresh 2>&1 | tee data/logs/refresh_run.log
+          exit "${PIPESTATUS[0]}"
+
+      - name: Save raw downloads
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+
+      - name: Gate
+        id: gate
+        run: uv run python tools/refresh_gate.py --report data/logs/refresh_report.md
+
+      - name: Publish
+        if: env.PUBLISH == 'true'
+        run: |
+          set -euo pipefail
+          day=$(date -u +%Y-%m-%d)
+          gh release upload data-latest site/data/schools_points.pmtiles data/export/*.zip data/export/schools_world.parquet --clobber
+          if ! gh release view "data-$day" >/dev/null 2>&1; then
+            n=$(python3 -c "import json; print(f\"{json.load(open('site/data/downloads.json'))['n_schools']:,}\")")
+            gh release create "data-$day" data/export/schools_world.zip data/export/schools_world.parquet \
+              --title "Data build $day: $n schools" --latest=false \
+              --notes "Monthly refresh. Fixed data build for citation; see CITATION.cff and the README inside the zip. Gate report: data/logs/refresh_report.md in the commit for this build."
+          fi
+          uv run python - <<'EOF'
+          import csv, datetime
+          with open("pipeline/sources/history.csv", "a", newline="") as f:
+              csv.writer(f, lineterminator="\n").writerow([datetime.date.today().isoformat(),
+                  "Monthly refresh: every source downloaded again (see data/logs/refresh_report.md for changes and any source whose previous copy was kept)."])
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/processed data/logs site/data SOURCES.md pipeline/sources/history.csv
+          git commit -m "Monthly data refresh $day"
+          git push
+          gh workflow run pages.yml
+
+      - name: Upload the report and run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: refresh-report
+          path: |
+            data/logs/refresh_report.md
+            data/logs/refresh_run.log
+            data/logs/refresh_failures.csv
+          if-no-files-found: ignore
+
+      - name: Open an issue when the refresh fails
+        if: failure()
+        run: |
+          {
+            echo "The monthly refresh of ${{ github.run_id }} did not publish."
+            echo
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            if [ -f data/logs/refresh_report.md ]; then cat data/logs/refresh_report.md; else echo "The pipeline stopped before the gate. The run log is in the run's artifacts."; tail -40 data/logs/refresh_run.log 2>/dev/null | sed 's/^/    /'; fi
+          } > /tmp/issue.md
+          gh issue create --title "Monthly data refresh failed ($(date -u +%Y-%m-%d))" --body-file /tmp/issue.md

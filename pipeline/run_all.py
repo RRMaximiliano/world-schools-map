@@ -15,6 +15,8 @@ STEPS = ["01_download.py", "02_countries.py", "03_schools.py", "03b_registers.py
 
 
 def main() -> None:
+    if "--refresh" in sys.argv:   # a fresh list of sources whose refresh failed (see common.fetch)
+        (HERE.parent / "data" / "logs" / "refresh_failures.csv").unlink(missing_ok=True)
     for step in STEPS:
         args = [sys.executable, str(HERE / step)]
         if step in ("01_download.py", "03b_registers.py") and "--refresh" in sys.argv:

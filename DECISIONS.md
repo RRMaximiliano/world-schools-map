@@ -322,6 +322,13 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 
 ## Display
 
+- **Monthly refresh (2026-12-04).** Approved by the project owner. A scheduled workflow downloads every source again on
+  the 3rd of each month and publishes only if `tools/refresh_gate.py` passes. The limits (3% for the world, 15% or 15
+  points for a country with 1,000 schools or more, 20% for a register with 500 or more) are set to let a normal new
+  vintage through and stop a failed or truncated download. A source that is down keeps its previous copy, so one
+  unreachable site does not block the month; the report names it, with the date of the copy used. Each refresh is a
+  new data vintage in the sense of the research guardrails: the gate report, committed with the data, records what
+  changed. Change: the constants at the top of `tools/refresh_gate.py`.
 - **States and provinces (2026-12-04).** The Tagged share view can count schools by Natural Earth's first-level units
   (1:10m, public domain) as well as by grid squares, with the same counts and colours. Natural Earth's units are not
   always the current official ones (it is a cartographic product, last updated 2022), so a region's name or outline can

@@ -12,3 +12,5 @@ site/data/schools_points.pmtiles
 data/processed/schools_osm.parquet
 # Downloadable school lists (ODbL and register terms); rebuilt by pipeline/07_export.py, published as Release assets
 data/export/
+# Full log of a monthly refresh run; kept as a workflow artifact, not in git
+data/logs/refresh_run.log

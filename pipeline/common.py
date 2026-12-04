@@ -132,9 +132,30 @@ def fetch(url: str, dest: Path, *, refresh: bool = False, method: str = "GET", d
         except Exception as e:  # noqa: BLE001 - retry any network failure, then re-raise
             print(f"  attempt {attempt}/{tries} failed: {e}")
             if attempt == tries:
+                if refresh and dest.exists():
+                    # A refresh keeps the previous copy when the source is down, and says so: the run goes on with
+                    # last month's file, and refresh_failures.csv (read by tools/refresh_gate.py) lists it.
+                    print(f"  STALE   refresh failed; keeping the cached copy of {dest.relative_to(ROOT)}")
+                    _log_refresh_failure(dest, url, e)
+                    return dest
                 raise
             time.sleep(10 * attempt)
     return dest
+
+
+REFRESH_FAILURES = ROOT / "data" / "logs" / "refresh_failures.csv"
+
+
+def _log_refresh_failure(dest: Path, url: str, err: Exception) -> None:
+    import csv as _csv
+    new = not REFRESH_FAILURES.exists()
+    REFRESH_FAILURES.parent.mkdir(parents=True, exist_ok=True)
+    with open(REFRESH_FAILURES, "a", newline="", encoding="utf-8") as f:
+        w = _csv.writer(f, lineterminator="\n")
+        if new:
+            w.writerow(["file", "url", "error", "cached_retrieved_utc"])
+        entry = manifest_entry(str(dest.relative_to(RAW))) or {}
+        w.writerow([str(dest.relative_to(ROOT)), url[:300], f"{type(err).__name__}: {str(err)[:200]}", entry.get("retrieved_utc", "")])
 
 
 # --------------------------------------------------------------------------- drop log

@@ -155,6 +155,16 @@ A build meant for citation also gets its own release, tagged `data-<build date>`
 holds the two world files and never changes, so a citation keeps working after `data-latest` moves on.
 `CITATION.cff` gives the reference.
 
+**Monthly refresh.** `.github/workflows/refresh.yml` runs on the 3rd of every month. It downloads every source again,
+rebuilds the data and runs `tools/refresh_gate.py`, which compares the new build with the one in git. The gate refuses
+to publish when the world total moves by more than 3%, when a country with at least 1,000 schools loses more than 15%
+of them or 15 points of its known-type share, or when a register with at least 500 schools loses more than 20% or
+disappears. A source that cannot be reached keeps last month's copy, and the report lists it. When the gate passes,
+the workflow uploads the new files, creates a dated release, commits the data and redeploys the site. When the run
+fails, it publishes nothing and opens an issue with the report. A manual run from the Actions tab builds and reports
+without publishing unless "publish" is ticked. The figures in this README are from the build of 4 December 2026. The
+site, `SOURCES.md` and the download files carry the figures of the latest build.
+
 ## Pipeline
 
 | Step | What it does | Main outputs |
