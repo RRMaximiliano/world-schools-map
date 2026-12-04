@@ -1,0 +1,7 @@
+value,mgmt_type,group,note
+DGEIP|COMUN,public,public,ANEP Dirección General de Educación Inicial y Primaria: common public primary school
+DGEIP|ESPECIAL,public,public,ANEP DGEIP public special-education school
+DGEIP|CENTRO,public,public,"ANEP DGEIP numbered public centre (rural training, experimental reading and writing, rural ecological centre)"
+DGES,public,public,ANEP Dirección General de Educación Secundaria: public liceo
+DGETP|SEDE CENTRAL,public,public,"ANEP Dirección General de Educación Técnico Profesional (UTU): main site of a public technical school"
+DGETP|SEDE ANEXO,public,public,ANEP DGETP (UTU): annex site of a public technical school
