@@ -2,7 +2,8 @@
 
 Public schools come from the EDGE geocode file, which covers the CCD universe of operational public schools. It
 has no school type or grade span, so every public school is kept and its level is 'unknown'. Private schools come
-from the PSS public-use file; kindergarten-terminal schools (GRADE2 = 0) are dropped as pre-primary only.
+from the PSS public-use file; kindergarten-terminal schools (GRADE2 = 0) are dropped as pre-primary only. Public
+schools in Puerto Rico and the US Virgin Islands are left to pr_nces and vi_nces (countries PRI and VIR).
 """
 from __future__ import annotations
 
@@ -38,6 +39,7 @@ PRIV_ZIP, PRIV_CSV = "pss2324_pu_csv.zip", "pss2324_pu.csv"
 PUB_COLS = ["NCESSCH", "LEAID", "NAME", "OPSTFIPS", "STREET", "CITY", "STATE", "ZIP", "STFIP", "CNTY", "NMCNTY",
             "LOCALE", "LAT", "LON", "CBSA", "NMCBSA", "CBSATYPE", "CSA", "NMCSA", "CD", "SLDL", "SLDU", "SCHOOLYEAR"]
 PUB_YEAR, PRIV_YEAR = 2025, 2024
+TERRITORIES = ('PR', 'VI')   # built by pr_nces and vi_nces under their own country codes
 
 
 def fetch(refresh: bool) -> None:
@@ -64,6 +66,11 @@ def build(log: DropLog) -> dict:
     cols = ", ".join(f"'{c}': 'VARCHAR'" for c in PUB_COLS)
     con.execute(f"""CREATE TABLE pub AS SELECT * FROM read_csv('{pub}', delim='|', header=false, quote='"', escape='"', encoding='utf-8',
         columns={{{cols}}})""")
+    # Puerto Rico and the US Virgin Islands are separate countries in OpenStreetMap and the map; pr_nces and
+    # vi_nces carry their schools under PRI and VIR.
+    for sid, st in con.execute(f"SELECT NCESSCH, STATE FROM pub WHERE STATE IN {TERRITORIES} ORDER BY 1").fetchall():
+        log.add(src, f"pub:{sid}", "register_in_territory_module", f"STATE={st}; in pr_nces / vi_nces")
+    con.execute(f"DELETE FROM pub WHERE STATE IN {TERRITORIES}")
     assert con.execute("SELECT count(*) FROM pub WHERE NCESSCH NOT SIMILAR TO '[0-9]{12}'").fetchone()[0] == 0, \
         "EDGE file: unexpected NCESSCH (header row or column shift?)"
     con.execute(f"CREATE TABLE priv AS SELECT * FROM read_csv('{priv}', header=true, all_varchar=true)")
