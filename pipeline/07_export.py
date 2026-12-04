@@ -46,6 +46,8 @@ COLUMNS = """
   osm_only        true for an OpenStreetMap school in a country with a full official register that matched no register
                   school; such schools may be closed, duplicated or not schools at all
   licence         the terms of record_source (see sources.csv)
+  location_precision  exact for source-supplied coordinates, or admin_area for a generated point inside the
+                      reported administrative area when the register gives no coordinates
 """
 
 
@@ -56,9 +58,9 @@ https://www.rrmaximiliano.com/world-schools-map/
 https://github.com/RRMaximiliano/world-schools-map
 
 Each row is one school on the map: a record from an official school register where the country has one, otherwise
-an OpenStreetMap school. OpenStreetMap schools that matched a register school were replaced by the register record,
-so a school appears once. How the matching and the public or private classification work is in the repository's
-README.md and DECISIONS.md.
+an OpenStreetMap school. A match to a register with coordinates uses the register record. For registers without
+coordinates a name match keeps the OpenStreetMap coordinates. How the matching and the public or private
+classification work is in the repository's README.md and DECISIONS.md.
 
 Columns
 {COLUMNS}
@@ -85,16 +87,18 @@ def main() -> None:
         m = v["meta"]
         metas[src] = {k: m.get(k) or "" for k in ("source", "name", "publisher", "url", "licence", "licence_url",
                                                   "reference_year", "coverage")}
-        metas[src]["kind"] = "type only (no coordinates)" if m.get("kind") == "type_only" else "points"
+        kinds = {"type_only": "type only (no coordinates)", "approximate": "approximate (administrative area)"}
+        metas[src]["kind"] = kinds.get(m.get("kind"), "points")
         metas[src]["public_only"] = "true" if m.get("public_only") else ""
+        metas[src].update({f"boundary_{k}": v for k, v in m.get("boundaries", {}).items()})
     OSM.update(kind="points", public_only="")
 
     con = duckdb.connect()
     con.execute("SET threads TO 4")
     con.execute("CREATE TABLE lic (source VARCHAR, licence VARCHAR)")
     con.executemany("INSERT INTO lic VALUES (?, ?)", [(k, m["licence"] or "Not stated") for k, m in metas.items()])
-    # type_source: 03b writes "| type from <source>:<value>" when a type-only register typed an OpenStreetMap school,
-    # and "| type from OSM operator:type=" when an OpenStreetMap tag typed a register school whose own type is unknown.
+    # A coordinate-free register's type provenance follows an OSM tag if present, or starts the field otherwise.
+    # For a point register, "| type from OSM operator:type=" marks a type taken from OpenStreetMap.
     con.execute(f"""CREATE TABLE x AS SELECT
           s.source || ':' || s.source_id AS school_id, coalesce(s.name, '') AS name, s.country_iso3,
           round(s.lat, 6) AS lat, round(s.lon, 6) AS lon, coalesce(s.level, 'unknown') AS level,
@@ -102,12 +106,13 @@ def main() -> None:
           s.mgmt_type, coalesce(s.osm_group, 'unknown') AS operator_group, trim(coalesce(s.mgmt_type_raw, ''), ' |') AS mgmt_type_raw,
           CASE WHEN s.mgmt_type = 'unknown' THEN ''
                WHEN s.source <> 'osm' AND s.mgmt_type_raw LIKE '%| type from OSM operator:type=%' THEN 'osm'
-               WHEN s.source = 'osm' AND regexp_matches(s.mgmt_type_raw, '\\| type from [a-z0-9_]+:')
-                    THEN regexp_extract(s.mgmt_type_raw, '\\| type from ([a-z0-9_]+):', 1)
+               WHEN s.source = 'osm' THEN coalesce(
+                    nullif(regexp_extract(s.mgmt_type_raw, '(?:^|\\| )type from ([a-z0-9_]+):', 1), ''), 'osm')
                ELSE s.source END AS type_source,
           s.source AS record_source, s.source_id AS record_id,
           CASE WHEN s.source = 'osm' THEN 'https://www.openstreetmap.org/' || s.source_id ELSE '' END AS record_url,
-          s.year AS reference_year, coalesce(s.osm_only, false) AS osm_only, lic.licence
+          s.year AS reference_year, coalesce(s.osm_only, false) AS osm_only, lic.licence,
+          CASE WHEN s.loc_approx THEN 'admin_area' ELSE 'exact' END AS location_precision
         FROM '{PROCESSED / 'schools.parquet'}' s JOIN lic USING (source)
         ORDER BY s.country_iso3, s.source, s.source_id""")
     n_all = con.execute("SELECT count(*) FROM x").fetchone()[0]
@@ -116,7 +121,7 @@ def main() -> None:
     cols = [c[0] for c in con.execute("DESCRIBE x").fetchall()]
 
     def write_zip(path: Path, where: str, params: list, scope: str, stem: str) -> int:
-        rows = con.execute(f"SELECT * FROM x WHERE {where}", params).fetchall()
+        rows = con.execute(f"SELECT * FROM x WHERE {where} ORDER BY country_iso3, record_source, record_id", params).fetchall()
         used = sorted({r[cols.index("record_source")] for r in rows} | {r[cols.index("type_source")] for r in rows} - {""})
         buf = io.StringIO()
         w = csv.writer(buf, lineterminator="\n")
@@ -125,7 +130,8 @@ def main() -> None:
             w.writerow(["true" if v is True else "false" if v is False else "" if v is None else v for v in r])
         sbuf = io.StringIO()
         sw = csv.writer(sbuf, lineterminator="\n")
-        skeys = ["source", "name", "publisher", "url", "licence", "licence_url", "reference_year", "coverage", "kind", "public_only"]
+        skeys = ["source", "name", "publisher", "url", "licence", "licence_url", "reference_year", "coverage", "kind", "public_only",
+                 "boundary_name", "boundary_publisher", "boundary_url", "boundary_licence", "boundary_licence_url"]
         sw.writerow(skeys)
         for s in used:
             sw.writerow([metas[s].get(k, "") for k in skeys])
@@ -155,7 +161,9 @@ def main() -> None:
     write_zip(f, "true", [], "the world", "schools_world")
     out["world_zip"] = {"file": f.name, "bytes": f.stat().st_size, "n": n_all}
     f = EXPORT / "schools_world.parquet"
-    con.execute(f"COPY x TO '{f}' (FORMAT parquet, COMPRESSION zstd)")
+    con.execute("SET threads TO 1")
+    con.execute(f"""COPY (SELECT * FROM x ORDER BY country_iso3, record_source, record_id)
+        TO '{f}' (FORMAT parquet, COMPRESSION zstd)""")
     out["world_parquet"] = {"file": f.name, "bytes": f.stat().st_size, "n": n_all}
     stale = {p.name for p in EXPORT.glob("schools_*.zip")} - {c["file"] for c in out["countries"].values()} - {"schools_world.zip"}
     for name in sorted(stale):

@@ -107,21 +107,25 @@ def write_points(con: duckdb.DuckDBPyConnection, table: str, meta: dict, log: Dr
 #     build(log) -> dict                    writes write_type_only(); returns its stats
 #     admin_codes(lat, lon) -> list         municipality code for each point (None outside), same codes as the register
 #     normalize(name) -> str                core of a school name for matching (generic words such as "school" removed)
+# Approximate registers share this contract and provide admin_polygons() -> dict of codes to WGS84 polygons.
 TYPE_ONLY_COLUMNS = ["source", "source_id", "country_iso3", "admin_code", "name", "level", "mgmt_type_raw",
                      "mgmt_type", "year", "group"]
 
 
 def write_type_only(con: duckdb.DuckDBPyConnection, table: str, meta: dict, log: DropLog) -> dict:
-    """Validate and write a type-only register (no coordinates). Drops rows with no municipality or name."""
+    """Write a register without coordinates. Approximate registers can place schools without names."""
     src = meta["source"]
     con.execute("SET threads = 1")
     cols = [r[0] for r in con.execute(f"DESCRIBE {table}").fetchall()]
     missing = [c for c in TYPE_ONLY_COLUMNS if c not in cols]
     assert not missing, f"{src}: missing columns {missing}"
-    for sid, in con.execute(f"SELECT source_id FROM {table} WHERE admin_code IS NULL OR name IS NULL OR trim(name) = '' ORDER BY 1").fetchall():
-        log.add(src, sid, "register_no_municipality_or_name", "")
+    eligible = "true"
+    if meta.get("kind") != "approximate":
+        eligible = "admin_code IS NOT NULL AND name IS NOT NULL AND trim(name) <> ''"
+        for sid, in con.execute(f"SELECT source_id FROM {table} WHERE NOT ({eligible}) ORDER BY 1").fetchall():
+            log.add(src, sid, "register_no_municipality_or_name", "")
     con.execute(f"""CREATE OR REPLACE TABLE _ok AS SELECT * FROM {table}
-        WHERE admin_code IS NOT NULL AND name IS NOT NULL AND trim(name) <> ''
+        WHERE {eligible}
         QUALIFY row_number() OVER (PARTITION BY source_id ORDER BY admin_code, name) = 1""")
     out = out_path(src)
     con.execute(f"""COPY (SELECT {', '.join('"group"' if c == 'group' else c for c in TYPE_ONLY_COLUMNS)} FROM _ok

@@ -37,14 +37,14 @@ def coverage(recs, vals, osm, pop, integrated: dict) -> dict:
         for r in csv.DictReader(f):
             reg[r["iso3"]] = {k: v for k, v in r.items() if v and k != "iso3"}
     for iso, metas in integrated.items():   # registers in the pipeline override the checked status
-        # A country can have several registers (two language communities; regional point files plus a national type-only
-        # list). Names are joined; "coverage" is set only when no point register covers the whole country.
-        points = [m for m in metas if m.get("kind") != "type_only"]
+        # A country can have several registers. Names are joined, and every point register must have
+        # a coverage note for this country's point-register coverage to be marked partial.
+        points = [m for m in metas if m.get("kind") not in {"type_only", "approximate"}]
         uniq = lambda xs: "; ".join(dict.fromkeys(xs))  # noqa: E731
         reg[iso] = {**reg.get(iso, {}), "status": "integrated", "register_name": uniq(m["name"] for m in metas),
                     "publisher": uniq(m["publisher"] for m in metas), "register_url": metas[0]["url"],
                     "licence": uniq(m["licence"] for m in metas), "sources": [m["source"] for m in metas]}
-        if not points:
+        if all(m.get("kind") == "type_only" for m in metas):
             reg[iso]["type_only"] = True
         if any(m.get("public_only") for m in metas):   # lists public schools only: the non-state share is understated
             reg[iso]["public_only"] = True
@@ -101,6 +101,9 @@ def source_list(sr: dict) -> list[dict]:
                     "agreement": ag.get("share_agree"), "agreement_n": ag.get("n_osm_typed_and_matched"),
                     "coverage": m.get("coverage"), "type_only": m.get("kind") == "type_only", "public_only": bool(m.get("public_only")),
                     "osm_typed": v.get("n_osm_typed"), "osm_ambiguous": v.get("n_osm_ambiguous")})
+        if m.get("kind") == "approximate":
+            out[-1].update(approximate=True, placed=v["n_register_added"], matched_by_name=v["n_register_matched_by_name"],
+                           boundaries=m["boundaries"])
     return out
 
 
@@ -121,9 +124,17 @@ def write_sources_md(sources: list[dict]) -> None:
             used = (f"{s['rows']:,} listed; types only, no coordinates" if s.get("type_only") else f"{s['rows']:,}")
             matched = (f"{s['osm_typed']:,} of {s['osm_in_country']:,} typed by name" if s.get("type_only")
                        else f"{s['osm_matched']:,} of {s['osm_in_country']:,}")
+            if s.get("approximate"):
+                used = f"{s['placed']:,} placed within their localities"
+                matched = f"{s['matched_by_name']:,} matched by name ({s['osm_typed']:,} typed)"
             L.append(f"| {s['country_iso3']} | [{s['name']}]({s['url']}) | {s['publisher']} | {s['version']} | {s['retrieved']} | "
                      f"{s['licence']} | {used} | {matched} | {ag} |")
     L += ["", "Register notes:", ""] + [f"- **{s['country_iso3']}**: {s['notes']}" for s in sources if s["kind"] == "register" and s.get("notes")]
+    for s in sources:
+        if s.get("boundaries"):
+            b = s["boundaries"]
+            L.append(f"- **{s['country_iso3']} locality boundaries**: [{b['name']}]({b['url']}), "
+                     f"{b['publisher']} ([{b['licence']}]({b['licence_url']})). Used to generate approximate coordinates.")
     L += ["", "## History", "", "| Date | Change |", "|---|---|"] + [f"| {h['date']} | {h['change']} |" for h in hist]
     (ROOT / "SOURCES.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 

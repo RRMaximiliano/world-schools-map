@@ -6,6 +6,7 @@ Each point carries:
   id  OSM element, e.g. way/123 (for a link to openstreetmap.org), or the register's own ID
   s   register source id (only for schools from an official register)
   x   1 for an OpenStreetMap school in a country with a national register that matched no register school
+  ap  1 for a school placed approximately within its administrative area
   nm  name (first 80 characters), if any
   op  raw operator:type value, or the register's raw management value (first 40 characters), if any
   lv  level, if known
@@ -37,15 +38,17 @@ def main() -> None:
                  WHEN osm_group = 'religious' THEN 2
                  WHEN osm_group IN ('community', 'ngo_nonprofit') THEN 3
                  ELSE 4 END AS c,
-            left(name, 80) AS nm, left(mgmt_type_raw, 40) AS op, nullif(level, 'unknown') AS lv, source, osm_only
+            left(name, 80) AS nm, left(mgmt_type_raw, 40) AS op, nullif(level, 'unknown') AS lv, source, osm_only, loc_approx
         FROM s ORDER BY source, source_id""").fetchall()
     ndjson = INTERIM / "points.ndjson"
     counts = [0] * len(CATS)
     with open(ndjson, "w", encoding="utf-8") as f:
-        for lon, lat, sid, c, nm, op, lv, src, xo in rows:
+        for lon, lat, sid, c, nm, op, lv, src, xo, approx in rows:
             p = {"c": c, "id": sid}
             if xo:
                 p["x"] = 1  # OpenStreetMap school in a register country that matched no register school
+            if approx:
+                p["ap"] = 1
             if src != "osm":
                 p["s"] = src  # register source id; the page names it and drops the OpenStreetMap link
             if nm:

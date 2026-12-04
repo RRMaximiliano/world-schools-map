@@ -13,14 +13,41 @@ from collections import Counter
 import duckdb
 
 from common import LOGS, PROCESSED, SITE_DATA, read_json
+from registers import modules, out_path
 
 
-def drops(stage: str) -> Counter:
+def drops(stage: str, source: str | None = None) -> Counter:
     import gzip
     p = LOGS / f"drops_{stage}.csv"
     f = open(p, encoding="utf-8") if p.exists() else gzip.open(LOGS / f"drops_{stage}.csv.gz", "rt", encoding="utf-8")
     with f:
-        return Counter(r["reason"] for r in csv.DictReader(f))
+        return Counter(r["reason"] for r in csv.DictReader(f) if source is None or r["source"] == source)
+
+
+def check_approximate(stats, schools):
+    import shapely
+
+    counts = dict(duckdb.sql(f"SELECT source, count(*) FROM '{schools}' WHERE loc_approx GROUP BY 1").fetchall())
+    for module in modules():
+        if module.META.get("kind") != "approximate":
+            continue
+        src = module.META["source"]
+        s = stats["sources"][src]
+        n = counts.pop(src, 0)
+        assert n == s["n_register_added"], f"{src}: approximate count differs from the number placed"
+        assert drops("registers", src)["register_no_locality_polygon"] == s["n_register_no_locality_polygon"]
+        m = drops("matching", src)
+        assert m["register_matched_by_name"] == s["n_register_matched_by_name"]
+        assert m["osm_type_from_register"] == s["n_osm_typed"]
+        assert n + s["n_register_no_locality_polygon"] + s["n_register_matched_by_name"] == s["build"]["n_schools"]
+        polygons = module.admin_polygons()
+        rows = duckdb.sql(f"""SELECT p.source_id, p.lon, p.lat, r.admin_code
+            FROM '{schools}' p LEFT JOIN '{out_path(src)}' r USING (source, source_id)
+            WHERE p.source = '{src}' AND p.loc_approx ORDER BY p.source_id""").fetchall()
+        for sid, lon, lat, code in rows:
+            assert code in polygons and shapely.contains_xy(polygons[code], lon, lat), (
+                f"{src}:{sid} lies outside its locality ({code})")
+    assert not counts, f"unexpected sources with approximate points: {counts}"
 
 
 def main() -> None:
@@ -38,16 +65,24 @@ def main() -> None:
     r = read_json(PROCESSED / "stats_registers.json")
     assert r["n_osm"] == s["n_schools_deduplicated"], "combine step read a different OSM table"
     assert drops("matching")["osm_matched_to_register"] == r["n_osm_matched"], "match log differs from stats"
-    n_reg_files = sum(v["build"]["n_schools"] for v in r["sources"].values() if v["meta"].get("kind") != "type_only")
-    assert n_reg_files == r["n_register"], "register rows differ from the per-source builds"
-    combined = duckdb.sql(f"SELECT count(*), count(DISTINCT (source, source_id)) FROM '{PROCESSED / 'schools.parquet'}'").fetchone()
+    n_reg_files = sum(v["build"]["n_schools"] for v in r["sources"].values()
+                      if v["meta"].get("kind") not in {"type_only", "approximate"})
+    schools = PROCESSED / "schools.parquet"
+    combined = duckdb.sql(f"SELECT count(*), count(DISTINCT (source, source_id)) FROM '{schools}'").fetchone()
     assert combined[0] == combined[1] == r["n_combined"] == r["n_osm"] - r["n_osm_matched"] + r["n_register"], "combined rows do not reconcile"
     ok.append(f"OSM {r['n_osm']:,} - matched to a register {r['n_osm_matched']:,} + register schools {r['n_register']:,} "
               f"= {r['n_combined']:,} schools on the map")
-    cols = [c[0] for c in duckdb.sql(f"DESCRIBE SELECT * FROM '{PROCESSED / 'schools.parquet'}'").fetchall()]
+    description = duckdb.sql(f"DESCRIBE SELECT * FROM '{schools}'").fetchall()
+    cols = [c[0] for c in description]
     schema = ["source", "source_id", "country_iso3", "lat", "lon", "level", "mgmt_type_raw", "mgmt_type", "year"]
     assert cols[: len(schema)] == schema, f"common schema violated: {cols}"
     ok.append("common schema columns present and ordered")
+    assert description[-1][:2] == ("loc_approx", "BOOLEAN")
+    n_approx, n_null = duckdb.sql(f"SELECT count_if(loc_approx), count_if(loc_approx IS NULL) FROM '{schools}'").fetchone()
+    assert n_null == 0 and n_approx == r["n_register_approximate"]
+    assert n_reg_files + n_approx == r["n_register"], "register rows differ from the per-source builds"
+    check_approximate(r, schools)
+    ok.append(f"all {n_approx:,} approximate points reconcile with their sources and lie inside their localities")
     g = read_json(PROCESSED / "stats_grid.json")
     for res, rr in g["resolutions"].items():
         assert rr["n_schools"] == r["n_combined"], f"grid {res} total differs"

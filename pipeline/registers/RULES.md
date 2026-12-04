@@ -1,7 +1,8 @@
 # Rules for official school registers
 
 Every register module in this folder follows these rules, so the map means the same thing in every country. The
-module contract (META, fetch, build, and for type-only registers admin_codes and normalize) is in `__init__.py`.
+module contract (META, fetch, build, and the matching and boundary functions for registers without coordinates) is in
+`__init__.py`.
 Finished examples: `cl_mineduc.py` (point register, small), `us_nces.py` (two files merged), `pe_escale.py` (services
 collapsed to sites), `es_regions.py` (several regional sources in one module), `it_mim.py` (type-only register).
 
@@ -53,6 +54,20 @@ If a full register has a public/private field and a municipality code but no coo
 (META `kind: "type_only"`). It adds no schools; the pipeline gives its type to OpenStreetMap schools whose normalised
 name matches exactly one register school in the same municipality. You also need an open boundary file for those
 municipalities whose codes match the register's.
+
+## Registers with approximate locations
+
+A register with administrative codes can add schools at approximate positions if the register and its
+boundary source are openly licensed. Set META `kind: "approximate"`, record both sources and their licences,
+and provide `admin_polygons()` alongside `admin_codes()` and `normalize()`. The polygons are keyed by the
+register's administrative codes and use WGS84.
+
+First match within the area on a normalised name that is unique on both sides. Keep the OpenStreetMap
+location and use the register's management class when known. Log the matched register record. For the
+remaining schools, generate positions in stable record-ID order around an interior point of their area.
+Log each record without a matching polygon. Set `loc_approx` on the generated points and use the
+`admin_area` precision label in downloads. A category such as nomadic or special needs describes the
+population served. Classify ownership only when the register states it explicitly.
 
 ## Registers without a management field (locations only)
 

@@ -11,6 +11,8 @@
    (public against non-state). That agreement rate is a check on OpenStreetMap tags in countries with no register.
 4. Where the register has no type for a school but the matched OpenStreetMap school has one, the register record keeps
    the OpenStreetMap type (logged as register_type_from_osm_flag and marked in mgmt_type_raw).
+5. Coordinate-free registers match by name within the same administrative area. Approximate registers also add
+   unmatched records at generated positions inside that area.
 
 Inputs  data/processed/schools_osm.parquet, pipeline/registers/*.py, pipeline/crosswalks/<source>.csv
 Outputs data/processed/schools.parquet        the combined school table every later step reads (not in git)
@@ -23,6 +25,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+from collections import Counter
 
 import duckdb
 
@@ -45,8 +49,8 @@ def main() -> None:
     reg_log, match_log = DropLog("registers", compress=True), DropLog("matching", compress=True)
     stats: dict = {"match_rule": {"near_m": MATCH_NEAR_M, "far_m": MATCH_FAR_M, "name_similarity": MATCH_NAME, "tier2": TIER2},
                    "sources": {}}
-    metas, type_only = [], []
-    for m in modules():   # point registers add schools; type-only registers (no coordinates) only add types
+    metas, coordinate_free = [], []
+    for m in modules():
         meta = m.META
         print(f"== register {meta['source']} ({meta['country_iso3']})", flush=True)
         m.fetch(a.refresh)
@@ -54,8 +58,8 @@ def main() -> None:
         retrieved = sorted({v.get("retrieved_utc", "")[:10] for k, v in
                             ((k, manifest_entry(k)) for k in _manifest_keys(meta["source"])) if v})
         stats["sources"][meta["source"]] = {"meta": meta, "build": st, "retrieved": retrieved[-1] if retrieved else ""}
-        if meta.get("kind") == "type_only":
-            type_only.append(m)
+        if meta.get("kind") in {"type_only", "approximate"}:
+            coordinate_free.append(m)
         else:
             metas.append(meta)
         print(f"   {st['n_schools']:,} schools", flush=True)
@@ -65,8 +69,7 @@ def main() -> None:
     con.execute(f"CREATE TABLE osm AS SELECT * FROM '{PROCESSED / 'schools_osm.parquet'}'")
     parts = " UNION ALL ".join(f"SELECT * FROM '{out_path(me['source'])}'" for me in metas)
     con.execute(f"CREATE TABLE reg AS {parts}" if parts else
-                "CREATE TABLE reg AS SELECT * FROM osm WHERE false")
-    reg_countries = sorted({me["country_iso3"] for me in metas})
+                'CREATE TABLE reg AS SELECT *, osm_group AS "group" FROM osm WHERE false')
 
     norm = r"nullif(regexp_replace(lower(strip_accents(coalesce({x}, ''))), '[^\p{{L}}\p{{N}}]+', '', 'g'), '')"
     con.execute(f"""CREATE TABLE o AS SELECT source_id, country_iso3 AS iso, lat, lon, mgmt_type,
@@ -122,7 +125,13 @@ def main() -> None:
         QUALIFY row_number() OVER (PARTITION BY m.reg_source, m.reg_id ORDER BY m.dist_m, o.source_id) = 1""")
     for src, rid, mt, oid in con.execute("SELECT reg_source, reg_id, mgmt_type, osm_id FROM fill ORDER BY 1, 2").fetchall():
         match_log.add(src, rid, "register_type_from_osm_flag", f"register type unknown; took {mt} from {oid}")
-    assign = assign_types_from_type_only(con, type_only, stats, match_log)
+    assign, approx_matches = assign_types_from_type_only(con, coordinate_free, stats, match_log)
+    con.execute("""CREATE TABLE approx AS SELECT source, source_id, country_iso3, lat, lon, level,
+        mgmt_type_raw, mgmt_type, year, name, "group" FROM reg WHERE false""")
+    for m in coordinate_free:
+        if m.META.get("kind") == "approximate":
+            src = m.META["source"]
+            add_approximate_schools(con, m, approx_matches[src], stats["sources"][src], reg_log)
     # Countries with a point register covering the whole country: their unmatched OpenStreetMap schools are marked
     # osm_only (not in the official register): no point register matched it and no type-only register typed it.
     # Registers with a META "coverage" note cover only part of a country.
@@ -130,53 +139,65 @@ def main() -> None:
     con.execute("CREATE TABLE national_reg AS SELECT unnest(?::VARCHAR[]) AS iso", [national])
     con.register("assign_df", assign)
     con.execute("CREATE TABLE assign AS SELECT * FROM assign_df")
+    con.execute("SET threads TO 1")  # stable Parquet row groups
     con.execute(f"""COPY (
-        SELECT source, source_id, country_iso3, lat, lon, level, mgmt_type_raw, mgmt_type, year, osm_group, name, osm_only
+        SELECT source, source_id, country_iso3, lat, lon, level, mgmt_type_raw, mgmt_type, year, osm_group, name, osm_only, loc_approx
         FROM (
           SELECT o.source, o.source_id, o.country_iso3, o.lat, o.lon, o.level,
                  coalesce(a.mgmt_type_raw, o.mgmt_type_raw) AS mgmt_type_raw, coalesce(a.mgmt_type, o.mgmt_type) AS mgmt_type,
                  o.year, coalesce(a.osm_group, o.osm_group) AS osm_group, o.name,
-                 a.source_id IS NULL AND o.country_iso3 IN (SELECT iso FROM national_reg) AS osm_only
+                 a.source_id IS NULL AND o.country_iso3 IN (SELECT iso FROM national_reg) AS osm_only, false AS loc_approx
           FROM osm o LEFT JOIN assign a ON a.source_id = o.source_id
           WHERE o.source_id NOT IN (SELECT osm_id FROM matched)
           UNION ALL
           SELECT r.source, r.source_id, r.country_iso3, r.lat, r.lon, r.level,
                  CASE WHEN f.reg_id IS NULL THEN r.mgmt_type_raw ELSE r.mgmt_type_raw || ' | type from OSM operator:type=' || f.osm_raw END,
                  coalesce(f.mgmt_type, r.mgmt_type), r.year, coalesce(f.osm_group, r."group") AS osm_group, r.name,
-                 false AS osm_only
-          FROM reg r LEFT JOIN fill f ON f.reg_source = r.source AND f.reg_id = r.source_id)
+                 false, false
+          FROM reg r LEFT JOIN fill f ON f.reg_source = r.source AND f.reg_id = r.source_id
+          UNION ALL
+          SELECT source, source_id, country_iso3, lat, lon, level, mgmt_type_raw, mgmt_type, year, "group", name,
+                 false, true FROM approx)
         ORDER BY source, source_id) TO '{PROCESSED / 'schools.parquet'}' (FORMAT parquet, COMPRESSION zstd)""")
     q = lambda sql: con.execute(sql).fetchone()[0]  # noqa: E731
     stats["n_osm"] = q("SELECT count(*) FROM osm")
     stats["n_osm_matched"] = q("SELECT count(*) FROM matched")
     stats["n_osm_matched_tier2"] = q("SELECT count(*) FROM matched WHERE tier = 2")
-    stats["n_register"] = q("SELECT count(*) FROM reg")
+    stats["n_register_approximate"] = q("SELECT count(*) FROM approx")
+    stats["n_register"] = q("SELECT count(*) FROM reg") + stats["n_register_approximate"]
     stats["n_register_type_from_osm"] = q("SELECT count(*) FROM fill")
-    stats["n_osm_typed_by_type_only_register"] = q("SELECT count(*) FROM assign")
+    stats["n_osm_typed_by_type_only_register"] = sum(
+        s["n_osm_typed"] for s in stats["sources"].values() if s["meta"].get("kind") == "type_only")
+    stats["n_osm_typed_by_approximate_register"] = sum(
+        s["n_osm_typed"] for s in stats["sources"].values() if s["meta"].get("kind") == "approximate")
     stats["n_osm_only_in_register_countries"] = q(f"SELECT count(*) FROM '{PROCESSED / 'schools.parquet'}' WHERE osm_only")
     stats["n_combined"] = stats["n_osm"] - stats["n_osm_matched"] + stats["n_register"]
-    stats["register_countries"] = reg_countries
+    stats["register_countries"] = sorted({s["meta"]["country_iso3"] for s in stats["sources"].values()
+                                          if s["meta"].get("kind") != "type_only"})
     write_json(stats, PROCESSED / "stats_registers.json")
     reg_log.write()
     match_log.write()
     print(json.dumps({k: v for k, v in stats.items() if k != "sources"}, indent=1))
     for src, s in stats["sources"].items():
-        print(f"  {src}: {s['build']['n_schools']:,} register schools; {s['n_osm_matched']:,} of "
-              f"{s['n_osm_schools_in_country']:,} OSM schools matched; agreement {s.get('osm_tag_agreement')}")
+        if s["meta"].get("kind") != "approximate":
+            print(f"  {src}: {s['build']['n_schools']:,} register schools; {s['n_osm_matched']:,} of "
+                  f"{s['n_osm_schools_in_country']:,} OSM schools matched; agreement {s.get('osm_tag_agreement')}")
 
 
-def assign_types_from_type_only(con, mods, stats, log) -> dict:
+def assign_types_from_type_only(con, mods, stats, log) -> tuple[dict, dict[str, set[str]]]:
     """Give OpenStreetMap schools the type of a coordinate-free register school in the same municipality.
 
     A match needs the same municipality and the same normalised name, and the (municipality, name) key must occur
     exactly once among the register schools and once among the OpenStreetMap schools left after point-register
     matching. Ambiguous keys never match. Returns columns for a DuckDB table: source_id, mgmt_type, osm_group,
-    mgmt_type_raw.
+    mgmt_type_raw, plus the matched register IDs for each approximate source.
     """
     import numpy as np
     out = {"source_id": [], "mgmt_type": [], "osm_group": [], "mgmt_type_raw": []}
+    approx_matches = {}
     for m in mods:
         meta, src = m.META, m.META["source"]
+        approximate = meta.get("kind") == "approximate"
         o = con.execute("""SELECT source_id, lat, lon, coalesce(name, '') AS name, mgmt_type, mgmt_type_raw FROM osm
             WHERE country_iso3 = ? AND source_id NOT IN (SELECT osm_id FROM matched) ORDER BY source_id""",
                         [meta["country_iso3"]]).fetchall()
@@ -199,7 +220,7 @@ def assign_types_from_type_only(con, mods, stats, log) -> dict:
                 if k[1]:
                     okey.setdefault(k, []).append(x)
             for x in r:
-                if x[0] in done_r:
+                if x[0] in done_r or not x[1]:
                     continue
                 k = (x[1], kf(x[2]))
                 if k[1]:
@@ -212,24 +233,85 @@ def assign_types_from_type_only(con, mods, stats, log) -> dict:
                     continue
                 ox, rx = os_[0], rs[0]
                 done_o.add(ox[0]); done_r.add(rx[0])
+                detail = f"{pname} name key; {rx[0]} '{rx[2]}' in {k[0]}; osm type {ox[4]}; register type {rx[3]}"
+                if approximate:
+                    log.add(src, rx[0], "register_matched_by_name", f"{ox[0]}; {detail}")
+                    if rx[3] == "unknown":
+                        continue
                 if ox[4] != "unknown":
                     n_typed += 1
                     n_agree += (ox[4] == "public") == (rx[3] == "public")
                 out["source_id"].append(ox[0]); out["mgmt_type"].append(rx[3]); out["osm_group"].append(rx[4])
                 out["mgmt_type_raw"].append(f"{ox[5] or ''} | type from {src}:{rx[5]}".strip(" |"))
-                log.add(src, ox[0], "osm_type_from_register", f"{pname} name key; {rx[0]} '{rx[2]}' in {k[0]}; osm type {ox[4]}; register type {rx[3]}")
+                log.add(src, ox[0], "osm_type_from_register", detail)
                 n += 1
                 by_pass[pname] = by_pass.get(pname, 0) + 1
         s = stats["sources"][src]
         s.update({"n_osm_schools_in_country": len(o), "n_osm_matched": 0, "n_osm_typed": n, "n_osm_typed_by_pass": by_pass,
                   "n_osm_ambiguous": n_ambiguous,
                   "n_osm_with_municipality": sum(1 for c in codes if c)})
+        if approximate:
+            approx_matches[src] = done_r
+            s["n_register_matched_by_name"] = len(done_r)
         if n_typed:
             s["osm_tag_agreement"] = {"n_osm_typed_and_matched": n_typed, "n_agree": n_agree,
                                       "share_agree": round(n_agree / n_typed, 4)}
         print(f"  {src}: typed {n:,} of {len(o):,} OSM schools; {n_ambiguous:,} ambiguous", flush=True)
-    return {"source_id": np.array(out["source_id"], dtype=object), "mgmt_type": np.array(out["mgmt_type"], dtype=object),
-            "osm_group": np.array(out["osm_group"], dtype=object), "mgmt_type_raw": np.array(out["mgmt_type_raw"], dtype=object)}
+    return {k: np.array(v, dtype=object) for k, v in out.items()}, approx_matches
+
+
+def add_approximate_schools(con, module, matched, stats, log):
+    src = module.META["source"]
+    polygons = module.admin_polygons()
+    by_locality = {}
+    n_no_polygon = 0
+    for sid, code, iso, level, raw, mgmt, year, name, group in con.execute(f"""SELECT source_id, admin_code,
+        country_iso3, level, mgmt_type_raw, mgmt_type, year, name, "group" FROM '{out_path(src)}'
+        ORDER BY source_id""").fetchall():
+        if sid in matched:
+            continue
+        if code not in polygons:
+            log.add(src, sid, "register_no_locality_polygon", code or "missing locality code")
+            n_no_polygon += 1
+            continue
+        by_locality.setdefault(code, []).append((sid, iso, level, raw, mgmt, year, name, group))
+
+    added = []
+    for code, rows in sorted(by_locality.items()):
+        for (sid, iso, level, raw, mgmt, year, name, group), (lat, lon) in zip(
+                rows, locality_positions(polygons[code], len(rows)), strict=True):
+            added.append((src, sid, iso, lat, lon, level, raw, mgmt, year, name, group))
+    if added:
+        con.executemany("INSERT INTO approx VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", added)
+    stats["n_register_added"] = len(added)
+    stats["n_register_no_locality_polygon"] = n_no_polygon
+    stats["approximate_by_mgmt_type"] = dict(sorted(Counter(row[7] for row in added).items()))
+    print(f"  {src}: placed {len(added):,}; {len(matched):,} matched by name; {n_no_polygon:,} lack a locality polygon", flush=True)
+
+
+def locality_positions(polygon, count):
+    """Take golden-angle samples near an interior point, discarding positions outside the locality."""
+    import numpy as np
+    import shapely
+
+    # Leave a margin for converting coordinates to vector tiles and round once for the CSV exports.
+    interior = polygon.buffer(-0.00035)
+    if interior.is_empty:
+        interior = polygon
+    centre = interior.point_on_surface()
+    metres_per_degree = 111_195
+    index = np.arange(8 * count)
+    angle = index * (math.pi * (3 - math.sqrt(5)))
+    radius = 300 * np.sqrt(index / math.pi)
+    dy = radius * np.sin(angle) / metres_per_degree
+    dx = radius * np.cos(angle) / (metres_per_degree * math.cos(math.radians(centre.y)))
+    shapely.prepare(interior)
+    for scale in (1, 0.5, 0.25, 0.125, 0.0625):
+        lat, lon = np.round(centre.y + scale * dy, 6), np.round(centre.x + scale * dx, 6)
+        keep = np.flatnonzero(shapely.contains_xy(interior, lon, lat))[:count]
+        if len(keep) == count:
+            return zip(lat[keep], lon[keep])
+    raise ValueError("Locality is too small for approximate placement")
 
 
 def _manifest_keys(source: str):

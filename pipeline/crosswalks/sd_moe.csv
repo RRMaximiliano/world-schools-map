@@ -1,0 +1,9 @@
+value,mgmt_type,group,note
+normal,unknown,unknown,Standard category with no explicit ownership
+nongovernmental,private_unspecified,private,Explicitly non-governmental and funding unspecified
+nomadic,unknown,unknown,Population served
+special needs,unknown,unknown,Population served
+quranic,unknown,unknown,Instructional category with no explicit ownership
+displaced,unknown,unknown,Population served
+complementary,unknown,unknown,Programme category with no explicit ownership
+,unknown,unknown,Status missing

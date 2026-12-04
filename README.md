@@ -55,6 +55,8 @@ come from Google Fonts under the SIL Open Font Licence.
 - Clicking a school from zoom 8 pins its tooltip. For an OpenStreetMap school the tooltip links to the entry on
   openstreetmap.org, where anyone can correct it. Every pinned tooltip has a "report a problem" link that opens a
   GitHub issue with the school's record ID filled in.
+- From zoom 8, hollow rings mark schools placed approximately within the locality reported by their register.
+  In the Schools view, turn off "Show schools with approximate locations" in Map settings to hide the rings.
 - Each country card links to that country's school list, a zip with a CSV, `sources.csv` and a README. "Download
   data", at the foot of the sidebar, has the whole world as a zipped CSV and as Parquet, with the licence terms and the
   citation. The files are assets of the `data-latest` release, and `pipeline/07_export.py` builds them.

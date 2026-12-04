@@ -6,6 +6,14 @@ section. The sources themselves are in `SOURCES.md`; the per-country register ch
 
 ## Combining OpenStreetMap with official registers
 
+**Approximate locations from locality-only registers (2026-12-04).** The Sudan build starts with 3,841
+OpenStreetMap schools in `schools_osm.parquet`. The 2021 Ministry of Education and UNICEF workbook lists
+roughly 19,000 records. A unique name match within the same locality keeps the OpenStreetMap location
+and uses the register's ownership if specified. The remaining register schools with valid locality codes
+get generated positions inside their OCHA COD-AB locality. The cost is that an individual marker can
+represent a school whose site coordinates are unknown. Rings identify those markers, and a map setting
+can hide them. The download identifies their coordinate precision as `admin_area`.
+
 **Matching OpenStreetMap schools to register schools (2026-12-03).** An OpenStreetMap school is the same school as a
 register school, and is replaced by it, when it lies within 75 m, or within 400 m with a name similarity of at least
 0.88 (Jaro-Winkler on names folded to lower-case letters and digits). A second tier, applied only to schools the first

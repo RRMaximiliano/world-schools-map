@@ -48,7 +48,7 @@
         <button data-v="unk" aria-pressed="false"><i class="sw" data-type="4" aria-hidden="true"></i><span class="lab">Type unknown</span><span class="num" data-count="unknown"></span></button>
       </div>
       <p class="caption">Each dot is a 0.25° square, coloured by the most common known operator among its schools and sized by
-        how many there are. From zoom 8, every school is its own dot.</p>
+        how many there are. From zoom 8, each marker represents one school.</p>
       <p class="cities" id="cities">Close up:
         <span class="nw"><button data-city="2.35,48.86">Paris</button>,</span> <span class="nw"><button data-city="36.82,-1.29">Nairobi</button>,</span>
         <span class="nw"><button data-city="121.0,14.6">Manila</button>,</span> <span class="nw"><button data-city="-74.08,4.65">Bogotá</button>,</span>
@@ -58,6 +58,8 @@
         <div class="settings-body">
           <label class="check" id="showunk-row"><input type="checkbox" id="showunk" checked> Show squares where no school has a known type</label>
           <label class="check"><input type="checkbox" id="osmonly" checked> Show OpenStreetMap schools that no official register lists, in countries with a national register</label>
+          <label class="check"><input type="checkbox" id="showapprox" aria-describedby="approx-help" checked> Show schools with approximate locations</label>
+          <p class="note" id="approx-help">Controls individual markers from zoom 8. Summary counts include these schools.</p>
         </div>
       </details>
     </section>
@@ -188,7 +190,7 @@
     <div id="cmp-tip" hidden></div>
   </div>
   <p class="note" id="cmp-sum"></p>
-  <p class="note">Type known is the share of schools on the map whose operator is known, from an official register or an OpenStreetMap tag. Official register is the result of a check, in December 2026, of whether the country publishes an open school list with coordinates and public or private status. Enrolment year is the latest primary-level year reported to the UNESCO Institute for Statistics. Click a country to see it on the map.</p>
+  <p class="note">Type known is the share of schools on the map whose operator is known, from an official register or an OpenStreetMap tag. Official register is the result of a December 2026 check for open school lists with location or ownership data. Enrolment year is the latest primary-level year reported to the UNESCO Institute for Statistics. Click a country to see it on the map.</p>
   <p class="note">The UNICEF and ITU Giga project holds about 2.2 million school locations in 54 countries, with a public or private field, but its data needs an approved access key and each government decides what is shared, so the map does not use it yet. The full check, with every source and licence, is in <a href="https://github.com/RRMaximiliano/world-schools-map/blob/main/pipeline/sources/AUDIT_2026-12.md" target="_blank" rel="noopener">AUDIT_2026-12.md</a>.</p>
 </dialog>
 
@@ -218,7 +220,8 @@
   <p><b>Tagged share</b> counts the same OpenStreetMap schools in 1° squares at world view and 0.25° squares when zoomed in. Its private share divides the schools with a non-state <code>operator:type</code> by the schools with any <code>operator:type</code>. It is a share of mapped and tagged schools. Private schools often enrol fewer students than public ones, so this share would differ from the Enrolment share even if OpenStreetMap were complete. Do not read one as the other.</p>
 
   <h3>Official school registers</h3>
-  <p>Where a country publishes an open list of its schools with coordinates and public or private status, the map uses it. An OpenStreetMap school that lies within <span data-m="near"></span> m of a register school, or within <span data-m="far"></span> m with a similar name, is treated as the same school: the register record replaces it. OpenStreetMap schools with no match stay on the map. In total <span data-m="matched"></span> OpenStreetMap schools were matched and <span data-m="nreg"></span> register schools added. Each register's own management codes are translated to the classes below in a file under <code>pipeline/crosswalks/</code>.</p>
+  <p>For registers with coordinates, an OpenStreetMap school that lies within <span data-m="near"></span> m of a register school, or within <span data-m="far"></span> m with a similar name, is treated as the same school and replaced by the register record. OpenStreetMap schools with no match stay on the map. In total <span data-m="matched"></span> OpenStreetMap schools were replaced and <span data-m="nreg"></span> register schools added. Each register's management codes are translated to the classes below in a file under <code>pipeline/crosswalks/</code>.</p>
+  <p>Registers without coordinates can provide a school’s type through a unique name match within its locality. For Sudan, the map also adds unmatched register schools as rings at approximate locations within their localities.</p>
   <table id="reg-table"><thead><tr><th>Country</th><th>Register</th><th>Year</th><th>Schools</th><th>OSM tag agrees</th></tr></thead><tbody></tbody></table>
   <p class="note">OSM tag agrees: where a matched OpenStreetMap school carried an operator:type tag, the share for which the tag and the register agree on public against non-state. It is a check on OpenStreetMap tags in countries without a register.</p>
 

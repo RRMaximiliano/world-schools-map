@@ -10,7 +10,7 @@
 const BASE_STYLE = "https://tiles.openfreemap.org/styles/positron";
 const DETAIL_ZOOM = 5;   // street-map detail comes in from here; below it, plain land and sea as in Hotham's figure
 const PTS_ZOOM = 8;      // individual schools from here
-const DEFAULTS = { view: "schools", dsel: "top", showunk: true, osmonly: true, level: "prm", amode: "value", minyear: 0, dots: false,
+const DEFAULTS = { view: "schools", dsel: "top", showunk: true, osmonly: true, showapprox: true, level: "prm", amode: "value", minyear: 0, dots: false,
   bmode: "share", pdef: "priv", minknown: 5, bunit: "grid" };
 const S = { ...DEFAULTS };
 const LEVEL = { pre: "pre-primary", prm: "primary", sec: "secondary" };
@@ -20,6 +20,8 @@ const narrow = () => matchMedia("(max-width: 47.5rem)").matches;
 const SEA = "#f4f1ea", LAND = "#e6dfd1";
 // School types: 0 public, 1 private, 2 religious, 3 community/NGO, 4 unknown (same codes as the tiles).
 const TYPE_COL = ["#3b5ba9", "#c8364f", "#e39b1b", "#2e8b57", "#a89e8e"];
+const POINT_TYPE_COL = ["match", ["get", "c"], 0, TYPE_COL[0], 1, TYPE_COL[1], 2, TYPE_COL[2], 3, TYPE_COL[3], TYPE_COL[4]];
+const APPROX_POINT = ["has", "ap"];
 const TYPE_LAB = ["Public", "Private", "Religious operator", "Community or NGO", "Type unknown"];
 const TYPE_KEY = ["public", "private", "religious", "community_ngo", "unknown"];
 const NONSTATE_COL = "#8e2a6b";
@@ -91,8 +93,10 @@ function ptsCats() {
 }
 function ptsFilter() {
   const cats = ptsCats();
-  const f = cats ? ["in", ["get", "c"], ["literal", cats]] : ["has", "c"];
-  return S.osmonly || S.view === "share" ? f : ["all", f, ["!", ["has", "x"]]];
+  const f = ["all", cats ? ["in", ["get", "c"], ["literal", cats]] : ["has", "c"]];
+  if (!S.osmonly && S.view !== "share") f.push(["!", ["has", "x"]]);
+  if (!S.showapprox) f.push(["!", APPROX_POINT]);
+  return f;
 }
 
 /* ---------- enrolment and share expressions ---------- */
@@ -121,10 +125,12 @@ function schoolsLegend(z) {
   // In the Schools view on a wide screen the type list in the sidebar is the key, so only a caption goes here.
   const listIsKey = S.view === "schools" && !$("#legend-card").classList.contains("floating");
   const credit = `© OpenStreetMap contributors, ODbL. Dot-map design after Tristan Hotham's <i>Faith on the map</i>.`;
-  if (listIsKey) return `<p class="cap">${credit}</p>`;   // the caption under the list explains the dots
+  const ring = `<div class="row"><i class="dot ring" aria-hidden="true"></i><span>Approximate location (ring in the school’s type colour)</span></div>`;
+  if (listIsKey) return (S.showapprox ? ring : "") + `<p class="cap">${credit}</p>`;
   if (z >= PTS_ZOOM) {
     const cats = ptsCats() || [0, 1, 2, 3, 4];
-    return `<div class="lt">Each dot is one mapped school</div>` + cats.map((i) => dotRow(TYPE_COL[i], TYPE_LAB[i] + typeCount(i))).join("");
+    return `<div class="lt">Each marker is one mapped school</div>` +
+      cats.map((i) => dotRow(TYPE_COL[i], TYPE_LAB[i] + typeCount(i))).join("") + (S.showapprox ? ring : "");
   }
   const h = S.dsel === "top"
     ? `<div class="lt">Most common tagged type in the square</div>` +
@@ -176,6 +182,7 @@ function syncControls() {
   }
   $("#minyear").value = String(S.minyear); $("#pdef").value = S.pdef; $("#minknown").value = String(S.minknown);
   $("#showunk").checked = S.showunk; $("#dots").checked = S.dots; $("#osmonly").checked = S.osmonly;
+  $("#showapprox").checked = S.showapprox;
   for (const k of ["schools", "enrol", "share"]) {
     $(`#ctl-${k}`).hidden = S.view !== k;
     $(`#tab-${k}`).setAttribute("aria-selected", String(S.view === k));
@@ -217,7 +224,7 @@ function apply() {
 }
 
 /* ---------- URL state: #v=…&t=…&m=zoom/lat/lng&c=ISO ---------- */
-const HASH = { v: "view", t: "dsel", u: "showunk", xo: "osmonly", lv: "level", am: "amode", my: "minyear", d: "dots", bm: "bmode", pd: "pdef", mk: "minknown", bu: "bunit" };
+const HASH = { v: "view", t: "dsel", u: "showunk", xo: "osmonly", ap: "showapprox", lv: "level", am: "amode", my: "minyear", d: "dots", bm: "bmode", pd: "pdef", mk: "minknown", bu: "bunit" };
 const ALLOWED = { view: ["schools", "enrol", "share"], dsel: Object.keys(SEL), level: Object.keys(LEVEL), amode: ["value", "year"],
   minyear: [0, 2015, 2020], bmode: ["share", "coverage", "count"], pdef: ["priv", "privn"], minknown: [1, 5, 20], bunit: ["grid", "region"] };
 function readHash() {
@@ -318,7 +325,7 @@ const LV = { pre_primary: "pre-primary", primary: "primary", secondary: "seconda
 function reportLink(p, ll) {
   const title = `Problem with a school: ${p.nm || p.id}`;
   const body = [`School: ${p.nm || "(no name)"}`, `Record: ${p.s || "osm"}:${p.id}`,
-    ll ? `Location: ${ll[1].toFixed(5)}, ${ll[0].toFixed(5)}` : "", `Shown as: ${TYPE_LAB[p.c]}`, "",
+    ll ? `${p.ap ? "Approximate map position" : "Location"}: ${ll[1].toFixed(5)}, ${ll[0].toFixed(5)}` : "", `Shown as: ${TYPE_LAB[p.c]}`, "",
     "What is wrong (wrong type, wrong place, closed, duplicate, not a school)?", ""].join("\n");
   return `${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
@@ -330,6 +337,7 @@ function ptTip(p, pinned, ll) {
     const src = SOURCES[p.s] || { name: p.s, publisher: "" };
     return head + row("Register value", p.op ? `<code>${esc(p.op)}</code>` : "none") + lv +
       `<div class="note">From ${esc(src.name)}${src.publisher ? `, ${esc(src.publisher)}` : ""}.</div>` +
+      (p.ap ? `<div class="note">Approximate location: placed inside its locality; the register gives no coordinates.</div>` : "") +
       (pinned ? `<div class="note"><a href="${esc(reportLink(p, ll))}" target="_blank" rel="noopener">Report a problem with this school</a></div>`
         : `<div class="note">Click to report a problem.</div>`);
   }
@@ -455,12 +463,14 @@ function sourceText(iso) {
   const r = COVBYISO[iso], reg = r && r.reg;
   if (reg && reg.status === "integrated") {
     const srcs = Object.values(SOURCES).filter((x) => x.country_iso3 === iso), parts = [];
-    const pts = srcs.filter((x) => !x.type_only), typ = srcs.filter((x) => x.type_only);
+    const pts = srcs.filter((x) => !x.type_only && !x.approximate), typ = srcs.filter((x) => x.type_only);
+    const approx = srcs.filter((x) => x.approximate);
     const by = (x) => `${esc(x.name)} (${esc(x.publisher)}, ${esc(x.licence)})`;
     const agree = (x, what) => x.agreement != null ? ` Where ${what} already had an OpenStreetMap type tag, it agreed with the register on public or non-state for ${pct(100 * x.agreement, 0)} of ${fmt(x.agreement_n)}.` : "";
     if (pts.length) {
       const cov = pts.filter((x) => x.coverage).map((x) => pts.length > 1 ? `${esc(x.name)} covers ${esc(x.coverage)}` : `The register covers ${esc(x.coverage)}`);
-      parts.push(`${fmt(r.n_register)} schools and their public or private status come from ${pts.map(by).join(" and ")}.` +
+      const nPointSchools = r.n_register - approx.reduce((n, x) => n + x.placed, 0);
+      parts.push(`${fmt(nPointSchools)} schools and their public or private status come from ${pts.map(by).join(" and ")}.` +
         (reg.coverage ? ` ${cov.join("; ")}; other schools come from OpenStreetMap.` : "") +
         ` ${fmt(pts.reduce((a, x) => a + (x.osm_matched || 0), 0))} OpenStreetMap schools matched a register school and were replaced by it; ${fmt(r.n_osm)} more OpenStreetMap schools with no match stay on the map.` +
         (pts.length === 1 ? agree(pts[0], "a matched school") : ""));
@@ -468,6 +478,13 @@ function sourceText(iso) {
     for (const x of typ) {
       parts.push(`${by(x)} lists schools with public or private status but no coordinates${x.coverage ? `, used for ${esc(x.coverage)}` : ""}, so it adds no schools. ` +
         `${fmt(x.osm_typed)} OpenStreetMap schools took its type because their name matched one register school in the same municipality, and no other.${agree(x, "those schools")}`);
+    }
+    for (const x of approx) {
+      const b = x.boundaries;
+      parts.push(`${by(x)} gives localities for its schools. The map places ${fmt(x.placed)} schools approximately within their localities using ` +
+        `<a href="${esc(b.url)}">${esc(b.name)}</a> by ${esc(b.publisher)} (${esc(b.licence)}). ` +
+        `${fmt(x.matched_by_name)} schools matched by name and locality and keep their OpenStreetMap coordinates. ` +
+        `${fmt(x.osm_typed)} of those took their type from the register.${agree(x, "those schools")}`);
     }
     if (!pts.length) parts.push(`In all, ${pct(100 * r.pct, 0)} of the ${fmt(r.n)} schools on the map here have a known type.`);
     return parts.join(" ");
@@ -689,6 +706,7 @@ function wire() {
   seg("#dsel", "dsel"); seg("#level", "level"); seg("#amode", "amode"); seg("#bmode", "bmode"); seg("#bunit", "bunit");
   $("#showunk").addEventListener("change", (e) => { S.showunk = e.target.checked; apply(); });
   $("#osmonly").addEventListener("change", (e) => { S.osmonly = e.target.checked; apply(); });
+  $("#showapprox").addEventListener("change", (e) => { S.showapprox = e.target.checked; apply(); });
   $("#dots").addEventListener("change", (e) => { S.dots = e.target.checked; apply(); });
   $("#minyear").addEventListener("change", (e) => { S.minyear = +e.target.value; apply(); });
   $("#pdef").addEventListener("change", (e) => { S.pdef = e.target.value; apply(); });
@@ -761,10 +779,13 @@ function fillAbout() {
   set("near", rg.match_rule.near_m); set("far", rg.match_rule.far_m); set("matched", fmt(rg.n_osm_matched)); set("nreg", fmt(rg.n_register));
   $("#reg-table tbody").innerHTML = m.sources.filter((x) => x.kind === "register").map((x) =>
     `<tr><td>${esc(NAMES[x.country_iso3] || x.country_iso3)}</td><td><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a></td>` +
-    `<td>${esc(x.version)}</td><td>${fmt(x.rows)}${x.type_only ? `, types ${fmt(x.osm_typed)} OSM schools` : ""}</td><td>${x.agreement != null ? `${pct(100 * x.agreement, 0)} of ${fmt(x.agreement_n)}` : "no typed matches"}</td></tr>`).join("");
+    `<td>${esc(x.version)}</td><td>${x.approximate ? `${fmt(x.placed)} placed approximately, types ${fmt(x.osm_typed)} OSM schools` :
+      fmt(x.rows) + (x.type_only ? `, types ${fmt(x.osm_typed)} OSM schools` : "")}</td><td>${x.agreement != null ? `${pct(100 * x.agreement, 0)} of ${fmt(x.agreement_n)}` : "no typed matches"}</td></tr>`).join("");
   $("#src-list").innerHTML = m.sources.map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>, ${esc(x.publisher)}` +
     `${x.version ? `, ${esc(x.version)}` : ""}${x.retrieved ? `, retrieved ${esc(x.retrieved)}` : ""}. ${esc(x.licence)}.` +
-    `${x.rows ? ` ${fmt(x.rows)} schools used.` : ""}</li>`).join("");
+    `${x.rows ? ` ${fmt(x.rows)} schools ${x.approximate ? "listed" : "used"}.` : ""}</li>` +
+    (x.boundaries ? `<li><a href="${esc(x.boundaries.url)}">${esc(x.boundaries.name)}</a>, ${esc(x.boundaries.publisher)}. ` +
+      `<a href="${esc(x.boundaries.licence_url)}">${esc(x.boundaries.licence)}</a>. Used to generate approximate coordinates.</li>` : "")).join("");
   $("#density tbody").innerHTML = m.by_region.map((r) => `<tr><td>${r.region}</td><td>${fmt(r.n_schools)}</td><td>${r.schools_per_100k.toFixed(1)}</td><td>${pct(100 * r.share_known, 0)}</td></tr>`).join("");
   const L = m.layer_a;
   $("#about-years").textContent = ["pre", "prm", "sec"].map((k) =>
@@ -885,10 +906,11 @@ async function init() {
       paint: { "circle-radius": dotRadius(), "circle-color": dotColor(), "circle-opacity": 0.88,
         "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, 0, 7, 0.6], "circle-stroke-color": "#ffffff" } });
     add({ id: "pts", type: "circle", source: "points", "source-layer": "schools", minzoom: PTS_ZOOM, filter: ptsFilter(),
-      layout: { "circle-sort-key": ["case", ["==", ["get", "c"], 4], 0, 1] },
-      paint: { "circle-color": ["match", ["get", "c"], 0, TYPE_COL[0], 1, TYPE_COL[1], 2, TYPE_COL[2], 3, TYPE_COL[3], TYPE_COL[4]],
+      layout: { "circle-sort-key": ["+", ["case", APPROX_POINT, 0, 2], ["case", ["==", ["get", "c"], 4], 0, 1]] },
+      paint: { "circle-color": ["case", APPROX_POINT, getComputedStyle(document.documentElement).getPropertyValue("--color-bg-surface").trim(), POINT_TYPE_COL],
         "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 1.8, 11, 3.2, 14, 5.5],
-        "circle-stroke-color": "#ffffff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 9, 0, 11, 0.8] } });
+        "circle-stroke-color": ["case", APPROX_POINT, POINT_TYPE_COL, "#ffffff"],
+        "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 9, ["case", APPROX_POINT, 1, 0], 11, ["case", APPROX_POINT, 1.4, 0.8]] } });
     add({ id: "hover-a", type: "line", source: "countries", filter: ["==", ["get", "iso"], ""], paint: { "line-color": "#111", "line-width": 1.6 } });
     add({ id: "hover-r", type: "line", source: "regions", "source-layer": "regions", filter: ["==", ["get", "rid"], ""], paint: { "line-color": "#111", "line-width": 1.6 } });
     add({ id: "hover-b", type: "line", source: "grid", "source-layer": "grid", filter: ["==", ["get", "y"], -9999], paint: { "line-color": "#111", "line-width": 1.6 } });
