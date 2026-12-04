@@ -29,13 +29,12 @@ META = {
     "coverage": "MOE directory schools with unchanged 2019 map postal codes",
     "notes": ("MOE Geography Unit's public 2019 GeoSpace copy, checked against the 2026 MOE directory by "
               "exact name and postal code. The directory provides no locations for newer or relocated schools "
-              "and does not cover all special education or international schools."),
+              "and does not cover all special education or international schools. Stand-alone junior "
+              "colleges and the centralised institute are post-secondary in the Singapore Standard "
+              "Educational Classification."),
 }
 
-LEVELS = {
-    "PRIMARY": "primary", "SECONDARY": "secondary", "MIXED LEVEL": "multiple",
-    "JUNIOR COLLEGE": "secondary", "CENTRALISED INSTITUTE": "secondary",
-}
+LEVELS = {"PRIMARY": "primary", "SECONDARY": "secondary", "MIXED LEVEL": "multiple"}
 BBOX = (103.56, 104.12, 1.15, 1.48)
 
 
@@ -56,6 +55,8 @@ def build(log: DropLog) -> dict:
     if len(directory["records"]) != directory["total"]:
         raise ValueError("MOE directory export is incomplete")
     directory_keys = Counter(school_key(row["school_name"], row["postal_code"]) for row in directory["records"])
+    directory_levels = {school_key(row["school_name"], row["postal_code"]): row["mainlevel_code"]
+                        for row in directory["records"]}
     points = json.loads((folder / FILES[POINTS]).read_text())["features"]
     point_keys = Counter(school_key(p["properties"]["SCHOOL"], p["properties"]["POSTAL_COD"]) for p in points)
     lon_min, lon_max, lat_min, lat_max = BBOX
@@ -65,6 +66,10 @@ def build(log: DropLog) -> dict:
         sid = str(feature["id"])
         props = feature["properties"]
         name = props["SCHOOL"].strip()
+        level = LEVELS.get(props["TYPE_OF_SC"])
+        if level is None:
+            log.add(source, sid, "register_out_of_scope", props["TYPE_OF_SC"])
+            continue
         key = school_key(name, props["POSTAL_COD"])
         if directory_keys[key] != 1 or point_keys[key] != 1:
             log.add(source, sid, "register_no_current_site_match", f"{name}, {key[1]}")
@@ -79,7 +84,9 @@ def build(log: DropLog) -> dict:
         if category is None:
             unmapped[raw] += 1
             category = {"mgmt_type": "unknown", "group": "unknown"}
-        rows.append((source, sid, META["country_iso3"], lat, lon, LEVELS[props["TYPE_OF_SC"]], raw,
+        if level == "multiple" and directory_levels[key].startswith("MIXED LEVEL (S"):
+            level = "secondary"
+        rows.append((source, sid, META["country_iso3"], lat, lon, level, raw,
                      category["mgmt_type"], META["reference_year"], name, category["group"]))
     for value, count in sorted(unmapped.items()):
         log.add(source, value, "register_unmapped_management_value_flag", f"{count} schools")
