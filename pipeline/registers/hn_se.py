@@ -4,10 +4,10 @@ SIPLIE (Sistema de Planificación de la Infraestructura Educativa) is the Secret
 infrastructure planning system, run by its Dirección General de Construcciones Escolares y Bienes Inmuebles; OCHA
 ROLAC republished its 23 March 2020 extract on HDX (CC BY-IGO). It lists 17,525 centres with department,
 municipality, centre code, name, level (nivel), urban/rural zone, address, UTM and geographic coordinates. It has no
-management field: it is the planning register for the buildings of the public network (it feeds the Plan Maestro de
-Infraestructura Educativa, planmaestro.se.gob.hn), so its schools are coded public and META coverage says public
-schools only. A few names suggest private schools (for example bilingual schools); they cannot be told apart and stay
-public, which is the main judgement call in this module. The Secretaría's school administration system (SACE) offers no open bulk list.
+management field. It feeds the Plan Maestro de Infraestructura Educativa (planmaestro.se.gob.hn) for the public network,
+but nothing in the file or its documentation says it lists only public schools, and a few names suggest private
+bilingual schools. So its schools have type unknown: the register adds locations, and a school matched to an
+OpenStreetMap school keeps that school's type (see DECISIONS.md, Honduras). The Secretaría's school administration system (SACE) offers no open bulk list.
 
 Scope. Centres whose levels are only pre-basic (Pre-Básica-Jardines, Pre-Básica-CCPREB community pre-school
 centres) or only adult basic education (Básica - Adultos) are dropped. Centres with no level (512) are kept with
@@ -40,10 +40,10 @@ META = {
     "licence": "CC BY-IGO (HDX)",
     "licence_url": "https://creativecommons.org/licenses/by/3.0/igo/",
     "reference_year": 2020,
-    "coverage": "public schools only",
+    "coverage": "school sites in the 2020 planning register",
     "notes": ("Third-party copy: OCHA ROLAC's HDX copy of the Secretaría de Educación's SIPLIE school-infrastructure "
-              "extract of March 2020. The public school network only (no management field; private schools are not "
-              "in SIPLIE). Pre-basic-only and adult-only centres are dropped; 512 centres without a level are kept."),
+              "extract of March 2020. No management field, so types are unknown unless a matched OpenStreetMap school "
+              "has one. Pre-basic-only and adult-only centres are dropped; 512 centres without a level are kept."),
 }
 
 BBOX = (-89.4, -83.1, 12.9, 17.5)   # Honduras incl. the Bay Islands and Swan Islands

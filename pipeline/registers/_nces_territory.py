@@ -1,7 +1,7 @@
-"""Shared build for US territories' public schools from the NCES EDGE geocode file (pr_nces, vi_nces).
+"""Shared build for US territories' public schools from the NCES EDGE geocode file (pr_nces, vi_nces, gu_nces, as_nces, mp_nces).
 
 The EDGE 2024-25 geocode file covers the CCD universe of operational public schools in the states and the
-territories. OpenStreetMap places territory schools in their own countries (PRI, VIR), so their register points need
+territories. OpenStreetMap places territory schools in their own countries (PRI, VIR, GUM, ASM, MNP), so their register points need
 the territory's country code to be matched; us_nces leaves these territories out. EDGE has no school type or grade
 span, so every public school is kept with level unknown, as in us_nces.
 """

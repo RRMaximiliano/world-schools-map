@@ -1,2 +1,2 @@
 value,mgmt_type,group,note
-SIPLIE,public,public,"Every centre in SIPLIE, the Secretaría de Educación's infrastructure register of the public school network; the file has no management field and lists no private schools"
+SIPLIE,unknown,unknown,"SIPLIE, the Secretaria de Educacion's school infrastructure planning register, has no management field and does not state that it lists only public schools; some names suggest private bilingual schools. Locations only: a matched OpenStreetMap type is kept"
