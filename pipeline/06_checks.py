@@ -94,6 +94,7 @@ def main() -> None:
     pts = read_json(PROCESSED / "stats_points.json")
     assert pts["n_points"] == r["n_combined"], "point tiles do not hold every school"
     ok.append(f"point tiles hold all {pts['n_points']:,} schools")
+    assert pts.get("n_schools_in_locality_features", 0) == r.get("n_register_approximate", 0), "locality rings do not hold every approximate school"
     known = sum(v for k, v in s["by_mgmt_type"].items() if k != "unknown")
     assert known == s["n_known_type"]
     a = read_json(PROCESSED / "stats_layer_a.json")

@@ -300,28 +300,17 @@ def add_approximate_schools(con, module, matched, stats, log):
 
 
 def locality_positions(polygon, count):
-    """Take golden-angle samples near an interior point, discarding positions outside the locality."""
-    import numpy as np
-    import shapely
+    """Every school of a locality goes to one point inside it, the polygon's point_on_surface.
 
-    # Leave a margin for converting coordinates to vector tiles and round once for the CSV exports.
+    Generated positions spread around that point would look like real clusters of schools, so all the locality's
+    schools share the one point; 04b_points.py draws them as a single ring sized by their number.
+    """
+    # Leave a margin for converting coordinates to vector tiles, and round once for the CSV exports.
     interior = polygon.buffer(-0.00035)
     if interior.is_empty:
         interior = polygon
-    centre = interior.point_on_surface()
-    metres_per_degree = 111_195
-    index = np.arange(8 * count)
-    angle = index * (math.pi * (3 - math.sqrt(5)))
-    radius = 300 * np.sqrt(index / math.pi)
-    dy = radius * np.sin(angle) / metres_per_degree
-    dx = radius * np.cos(angle) / (metres_per_degree * math.cos(math.radians(centre.y)))
-    shapely.prepare(interior)
-    for scale in (1, 0.5, 0.25, 0.125, 0.0625):
-        lat, lon = np.round(centre.y + scale * dy, 6), np.round(centre.x + scale * dx, 6)
-        keep = np.flatnonzero(shapely.contains_xy(interior, lon, lat))[:count]
-        if len(keep) == count:
-            return zip(lat[keep], lon[keep])
-    raise ValueError("Locality is too small for approximate placement")
+    pt = interior.point_on_surface()
+    return [(round(pt.y, 6), round(pt.x, 6))] * count
 
 
 def _manifest_keys(source: str):

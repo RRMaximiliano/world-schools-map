@@ -10,9 +10,11 @@ section. The sources themselves are in `SOURCES.md`; the per-country register ch
 OpenStreetMap schools in `schools_osm.parquet`. The 2021 Ministry of Education and UNICEF workbook lists
 roughly 19,000 records. A unique name match within the same locality keeps the OpenStreetMap location
 and uses the register's ownership if specified. The remaining register schools with valid locality codes
-get generated positions inside their OCHA COD-AB locality. The cost is that an individual marker can
-represent a school whose site coordinates are unknown. Rings identify those markers, and a map setting
-can hide them. The download identifies their coordinate precision as `admin_area`. Type: the register's status
+share one point inside their OCHA COD-AB locality, and the map draws one ring per locality, sized by the number of
+schools. A first version spread each locality's schools around that point about 300 m apart; in Khartoum that drew
+dense discs of several hundred rings that looked like real clusters of schools, so it was replaced the same day. The
+cost of the ring is that the map shows where a locality's schools are listed, not where they stand. A map setting
+hides the rings. The download identifies their coordinate precision as `admin_area`. Type: the register's status
 field marks 3,141 schools "nongovernmental" and 14,723 "normal", with nomadic, quranic, special-needs and other
 categories for the rest; no value says government. Typing only the non-governmental schools would make every typed
 Sudanese school private, which the single-category rule in `pipeline/registers/RULES.md` forbids (Zambia's community

@@ -64,9 +64,10 @@ register's administrative codes and use WGS84.
 
 First match within the area on a normalised name that is unique on both sides. Keep the OpenStreetMap
 location and use the register's management class when known. Log the matched register record. For the
-remaining schools, generate positions in stable record-ID order around an interior point of their area.
-Log each record without a matching polygon. Set `loc_approx` on the generated points and use the
-`admin_area` precision label in downloads. A category such as nomadic or special needs describes the
+remaining schools, use one interior point of their area (`point_on_surface`) for every school in it. Do not spread
+them around that point: generated spreads look like real clusters of schools. The map draws one ring per area and
+type, sized by the number of schools. Log each record without a matching polygon. Set `loc_approx` on these schools
+and use the `admin_area` precision label in downloads. A category such as nomadic or special needs describes the
 population served. Classify ownership only when the register states it explicitly.
 
 ## Registers without a management field (locations only)

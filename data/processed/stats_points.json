@@ -1,5 +1,7 @@
 {
   "n_points": 3802511,
+  "n_locality_features": 185,
+  "n_schools_in_locality_features": 19350,
   "by_category": {
     "public": 2329196,
     "private": 633880,
@@ -11,5 +13,5 @@
     8,
     9
   ],
-  "pmtiles_bytes": 192961076
+  "pmtiles_bytes": 192052085
 }

@@ -6,7 +6,8 @@ Each point carries:
   id  OSM element, e.g. way/123 (for a link to openstreetmap.org), or the register's own ID
   s   register source id (only for schools from an official register)
   x   1 for an OpenStreetMap school in a country with a national register that matched no register school
-  ap  1 for a school placed approximately within its administrative area
+  ap  for schools a register lists by locality without coordinates: the number of such schools of this type at this
+      point. They share one point inside the locality, so each locality and type is a single feature.
   nm  name (first 80 characters), if any
   op  raw operator:type value, or the register's raw management value (first 40 characters), if any
   lv  level, if known
@@ -42,13 +43,19 @@ def main() -> None:
         FROM s ORDER BY source, source_id""").fetchall()
     ndjson = INTERIM / "points.ndjson"
     counts = [0] * len(CATS)
+    loc: dict = {}   # (source, lon, lat, category) -> [count, first ID]
     with open(ndjson, "w", encoding="utf-8") as f:
         for lon, lat, sid, c, nm, op, lv, src, xo, approx in rows:
+            if approx:
+                k = (src, lon, lat, c)
+                if k not in loc:
+                    loc[k] = [0, sid]
+                loc[k][0] += 1
+                counts[c] += 1
+                continue
             p = {"c": c, "id": sid}
             if xo:
                 p["x"] = 1  # OpenStreetMap school in a register country that matched no register school
-            if approx:
-                p["ap"] = 1
             if src != "osm":
                 p["s"] = src  # register source id; the page names it and drops the OpenStreetMap link
             if nm:
@@ -61,6 +68,10 @@ def main() -> None:
             f.write(json.dumps({"type": "Feature", "properties": p,
                                 "geometry": {"type": "Point", "coordinates": [lon, lat]}},
                                ensure_ascii=False, separators=(",", ":")) + "\n")
+        for (src, lon, lat, c), (n, sid) in sorted(loc.items()):
+            p = {"c": c, "id": sid, "s": src, "ap": n}
+            f.write(json.dumps({"type": "Feature", "properties": p, "geometry": {"type": "Point", "coordinates": [lon, lat]}},
+                               ensure_ascii=False, separators=(",", ":")) + "\n")
     tc = shutil.which("tippecanoe")
     if not tc:
         raise SystemExit("tippecanoe not found: install it (brew install tippecanoe) and rerun this step")
@@ -68,7 +79,8 @@ def main() -> None:
     subprocess.run([tc, "-o", str(out), "--force", "-l", "schools", f"-Z{MINZOOM}", f"-z{MAXZOOM}", "-r1",
                     "--no-feature-limit", "--no-tile-size-limit", "-n", "OSM schools", "-A",
                     "© OpenStreetMap contributors (ODbL)", "--quiet", str(ndjson)], check=True)
-    stats = {"n_points": len(rows), "by_category": dict(zip(CATS, counts)), "zoom": [MINZOOM, MAXZOOM],
+    stats = {"n_points": len(rows), "n_locality_features": len(loc), "n_schools_in_locality_features": sum(v[0] for v in loc.values()),
+             "by_category": dict(zip(CATS, counts)), "zoom": [MINZOOM, MAXZOOM],
              "pmtiles_bytes": out.stat().st_size}
     write_json(stats, PROCESSED / "stats_points.json")
     print(json.dumps(stats, indent=1))

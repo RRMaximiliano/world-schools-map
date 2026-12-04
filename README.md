@@ -55,8 +55,9 @@ come from Google Fonts under the SIL Open Font Licence.
 - Clicking a school from zoom 8 pins its tooltip. For an OpenStreetMap school the tooltip links to the entry on
   openstreetmap.org, where anyone can correct it. Every pinned tooltip has a "report a problem" link that opens a
   GitHub issue with the school's record ID filled in.
-- From zoom 8, hollow rings mark schools placed approximately within the locality reported by their register.
-  In the Schools view, turn off "Show schools with approximate locations" in Map settings to hide the rings.
+- From zoom 8, a hollow ring marks the schools a register lists by locality without coordinates: one ring per
+  locality, sized by the number of schools. "Show schools with approximate locations", in the Schools view's Map
+  settings, hides the rings.
 - Each country card links to that country's school list, a zip with a CSV, `sources.csv` and a README. "Download
   data", at the foot of the sidebar, has the whole world as a zipped CSV and as Parquet, with the licence terms and the
   citation. The files are assets of the `data-latest` release, and `pipeline/07_export.py` builds them.
@@ -230,8 +231,8 @@ There are four kinds of register:
   records whose state list has no ownership field.
 - **Approximate-location registers.** Sudan's register lists 19,379 schools by locality, without coordinates. A school
   whose name matches exactly one OpenStreetMap school in its locality keeps the OpenStreetMap location. The other
-  19,350 are placed at generated positions inside their locality and drawn as hollow rings, which a map setting
-  hides. The downloads mark them `admin_area` in `location_precision`. The register marks no school as government, so
+  19,350 share one point inside their locality, and the map draws one hollow ring per locality, sized by the number
+  of schools. The downloads give each school that point and mark it `admin_area` in `location_precision`. The register marks no school as government, so
   their type is unknown.
 
 `pipeline/03b_registers.py` combines the registers with OpenStreetMap. An OpenStreetMap school within 75 m of a

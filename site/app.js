@@ -125,7 +125,7 @@ function schoolsLegend(z) {
   // In the Schools view on a wide screen the type list in the sidebar is the key, so only a caption goes here.
   const listIsKey = S.view === "schools" && !$("#legend-card").classList.contains("floating");
   const credit = `© OpenStreetMap contributors, ODbL. Dot-map design after Tristan Hotham's <i>Faith on the map</i>.`;
-  const ring = `<div class="row"><i class="dot ring" aria-hidden="true"></i><span>Approximate location (ring in the school’s type colour)</span></div>`;
+  const ring = `<div class="row"><i class="dot ring" aria-hidden="true"></i><span>Schools a register lists by locality, without coordinates: one ring per locality, sized by number</span></div>`;
   if (listIsKey) return (S.showapprox ? ring : "") + `<p class="cap">${credit}</p>`;
   if (z >= PTS_ZOOM) {
     const cats = ptsCats() || [0, 1, 2, 3, 4];
@@ -330,6 +330,13 @@ function reportLink(p, ll) {
   return `${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
 function ptTip(p, pinned, ll) {
+  if (p.ap) {   // schools a register lists by locality only: one ring per locality and type
+    const src = SOURCES[p.s] || { name: p.s, publisher: "" };
+    return `<b class="t">${fmt(p.ap)} ${p.ap === 1 ? "school" : "schools"} listed in this locality</b>` +
+      `<div class="row-cat"><i class="dot" style="background:${TYPE_COL[p.c]}"></i>${TYPE_LAB[p.c]}</div>` +
+      `<div class="note">${esc(src.name)}${src.publisher ? `, ${esc(src.publisher)}` : ""}, gives localities but no coordinates. ` +
+      `The ring marks a point inside the locality, not the schools. Each school is a row in the country's download, at this point, marked <code>admin_area</code>.</div>`;
+  }
   const head = `<b class="t">${p.nm ? esc(p.nm) : "<i>No name</i>"}</b>` +
     `<div class="row-cat"><i class="dot" style="background:${TYPE_COL[p.c]}"></i>${TYPE_LAB[p.c]}</div>`;
   const lv = p.lv ? row("Level", LV[p.lv] || p.lv) : "";
@@ -907,10 +914,14 @@ async function init() {
         "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, 0, 7, 0.6], "circle-stroke-color": "#ffffff" } });
     add({ id: "pts", type: "circle", source: "points", "source-layer": "schools", minzoom: PTS_ZOOM, filter: ptsFilter(),
       layout: { "circle-sort-key": ["+", ["case", APPROX_POINT, 0, 2], ["case", ["==", ["get", "c"], 4], 0, 1]] },
-      paint: { "circle-color": ["case", APPROX_POINT, getComputedStyle(document.documentElement).getPropertyValue("--color-bg-surface").trim(), POINT_TYPE_COL],
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 1.8, 11, 3.2, 14, 5.5],
+      paint: { "circle-color": ["case", APPROX_POINT, "rgba(0,0,0,0)", POINT_TYPE_COL],   // locality rings are hollow
+        // A locality ring grows with the square root of its school count, so its area tracks the number.
+        "circle-radius": ["interpolate", ["linear"], ["zoom"],
+          8, ["case", APPROX_POINT, ["min", 22, ["+", 3, ["*", 0.7, ["sqrt", ["get", "ap"]]]]], 1.8],
+          11, ["case", APPROX_POINT, ["min", 30, ["+", 4, ["*", 1, ["sqrt", ["get", "ap"]]]]], 3.2],
+          14, ["case", APPROX_POINT, ["min", 40, ["+", 6, ["*", 1.4, ["sqrt", ["get", "ap"]]]]], 5.5]],
         "circle-stroke-color": ["case", APPROX_POINT, POINT_TYPE_COL, "#ffffff"],
-        "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 9, ["case", APPROX_POINT, 1, 0], 11, ["case", APPROX_POINT, 1.4, 0.8]] } });
+        "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 9, ["case", APPROX_POINT, 2, 0], 11, ["case", APPROX_POINT, 2.5, 0.8]] } });
     add({ id: "hover-a", type: "line", source: "countries", filter: ["==", ["get", "iso"], ""], paint: { "line-color": "#111", "line-width": 1.6 } });
     add({ id: "hover-r", type: "line", source: "regions", "source-layer": "regions", filter: ["==", ["get", "rid"], ""], paint: { "line-color": "#111", "line-width": 1.6 } });
     add({ id: "hover-b", type: "line", source: "grid", "source-layer": "grid", filter: ["==", ["get", "y"], -9999], paint: { "line-color": "#111", "line-width": 1.6 } });

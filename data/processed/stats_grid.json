@@ -26,7 +26,7 @@
         4,
         8
       ],
-      "n_cells": 91782,
+      "n_cells": 91756,
       "n_schools": 3802511,
       "n_cells_with_known_type": 63161,
       "n_cells_with_5plus_known": 39494,
@@ -37,12 +37,12 @@
         "private": 1601,
         "religious": 611,
         "community_ngo": 221,
-        "no_known_type": 28621
+        "no_known_type": 28595
       }
     }
   },
   "tippecanoe": "tippecanoe v2.79.0",
-  "pmtiles_bytes": 20398884,
+  "pmtiles_bytes": 20395443,
   "by_wb_region": [
     {
       "region": "South Asia",
