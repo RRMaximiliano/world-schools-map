@@ -168,7 +168,7 @@ def admin_codes(lat, lon) -> list:
 # --------------------------------------------------------------------------- name normaliser
 
 # Generic words and the usual acronyms of school names (Escola Municipal de Ensino Fundamental = EMEF, etc.).
-GENERIC = frozenset("""escola escolas colegio centro educacional educacao ensino fundamental medio basica basico
+GENERIC = frozenset("""escola escolas esc grau colegio centro educacional educacao ensino fundamental medio basica basico
     municipal estadual federal particular unidade integrada integral tempo instituto de da do das dos e
     em ee eem eef eefm eeef eeem eeefm emef emeif emeb emeief emefm emei ef cef cem ce cee ced ceeb ciep caic
     ue uei ueb uem ieef ete eeb ebm emeb emefi eemti eeti emti cemei
