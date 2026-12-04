@@ -1,0 +1,9 @@
+value,mgmt_type,group,note
+A carattere statale|Scuola a carattere statale,public,public,"Trentino school 'a carattere statale': run by the Province in place of the State (autonomous school system)"
+Altro|Scuola a carattere statale,public,public,Trentino school 'a carattere statale' with another management label
+Provinciale|Scuola provinciale,public,public,"Trentino provincial school (e.g. provincial vocational training centres), run by the Province"
+Provinciale|Scuola alle dipendenze della provincia,public,public,Trentino school run directly by the Province
+Altro|Scuola paritaria,private_unspecified,private,"Trentino paritaria (recognised non-state school, privately run; many vocational centres run by non-profit bodies); funding share not recorded, as for paritarie in it_mim"
+Paritaria|Scuola paritaria,private_unspecified,private,"Trentino paritaria (recognised non-state school); funding share not recorded, as in it_mim"
+Altro|Scuola parificata,private_unspecified,private,Trentino parificata (older status of a recognised private school)
+Altro|Scuola legalmentente riconosciuta,private_unspecified,private,Trentino legally recognised private school
