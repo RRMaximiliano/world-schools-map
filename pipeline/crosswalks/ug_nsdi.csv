@@ -1,0 +1,6 @@
+value,mgmt_type,group,note
+Government,public,public,Government-owned school in Uganda EMIS
+Private,private_unspecified,private,Private school in Uganda EMIS; funding share unavailable
+Community,private_unspecified,community,Community-owned school in Uganda EMIS; funding share unavailable
+Other,unknown,unknown,Unspecified other ownership category
+Unknown,unknown,unknown,Ownership not recorded in Uganda EMIS

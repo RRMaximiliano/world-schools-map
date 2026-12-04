@@ -1,2 +1,10 @@
 value,mgmt_type,group,note
 Community School,private_unspecified,community,Explicit community subtype; funding share unavailable
+Basic School,unknown,unknown,Subtype indicates grade level only (grades 1-9); managing body not recorded
+High School,unknown,unknown,Subtype indicates level only; managing body not recorded
+Middle School,unknown,unknown,Subtype indicates level only; managing body not recorded
+Primary School,unknown,unknown,Subtype indicates level only; managing body not recorded
+School,unknown,unknown,Generic school subtype; managing body not recorded
+School for the Blind,unknown,unknown,Special-education school subtype; managing body not recorded
+School for the Deaf,unknown,unknown,Special-education school subtype; managing body not recorded
+Secondary School,unknown,unknown,Subtype indicates level only; managing body not recorded

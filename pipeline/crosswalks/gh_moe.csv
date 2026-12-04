@@ -1,0 +1,5 @@
+value,mgmt_type,group,note
+public,public,public,Public school in Ghana MoE EMIS
+private,private_unspecified,private,Private school in Ghana MoE EMIS; funding share unavailable
+private_registered,private_independent,private,Registered private school in Ghana MoE EMIS (fee-paying, non-publicly funded)
+private_notregistered,private_independent,private,Unregistered private school in Ghana MoE EMIS (unaided/unrecognised)
