@@ -11,19 +11,19 @@ school is its own organisational unit with its `Código da Escola` listed as `Pr
 in `DadosPorEscola` belong to a public agrupamento or non-grouped public school (`Pública`). Schools appearing in
 multiple cycles are collapsed by `Código Escola DGEEC` with combined level (`primary`, `secondary`, or `multiple`).
 
-Municipal boundaries: geoBoundaries gbOpen PRT ADM2 (CC0 1.0, 308 municípios). Seven spelling quirks in
-geoBoundaries (`Alcanenena`, `Alijezur`, `Barriero`, `Ferriera do Alentejo`, `Povoa de Lanhosa`, `Setubul`,
-`Server do Vouga`) are mapped explicitly. Coverage is Continental Portugal (Azores and Madeira publish separately).
+Municipal boundaries: official DGT (Direção-Geral do Território) CAOP 2025 Continental municipalities WFS
+(`caop_continente:cont_municipios`, CC BY 4.0, 278 municípios, WGS84). Coverage is Continental Portugal
+(Azores and Madeira publish separately).
 """
 from __future__ import annotations
 
-import json
 import re
 import unicodedata
 
 import duckdb
 import numpy as np
 import openpyxl
+import pyogrio.raw
 import shapely
 
 import common
@@ -38,10 +38,11 @@ CYCLES = [
     ("Secundario_CH", "secondary"),
     ("Secundario_Profissional", "secondary"),
 ]
-URL_BOUNDS = ("https://www.geoboundaries.org/data/snapshots/"
-              "1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/"
-              "gbOpen/PRT/ADM2/geoBoundaries-PRT-ADM2.geojson")
-FILE_BOUNDS = "geoBoundaries-PRT-ADM2.geojson"
+URL_BOUNDS = ("https://geo2.dgterritorio.gov.pt/geoserver/caop_continente/wfs"
+              "?service=wfs&version=2.0.0&request=GetFeature"
+              "&typeNames=caop_continente:cont_municipios"
+              "&outputFormat=SHAPE-ZIP&srsName=EPSG:4326")
+FILE_BOUNDS = "caop_continente_2025_municipios.zip"
 
 DOWNLOAD_URLS = [
     *[f"{BASE}InfoEscolas2025_{c}_DadosPorEscola.xlsx" for c, _ in CYCLES],
@@ -54,27 +55,18 @@ META = {
     "kind": "type_only",
     "country_iso3": "PRT",
     "name": "InfoEscolas 2025 — Dados por Escola e por Unidade Orgânica (type-only)",
-    "publisher": "DGEEC, Ministério da Educação (Portugal); boundaries: geoBoundaries (CC0 1.0)",
+    "publisher": "DGEEC, Ministério da Educação (Portugal); boundaries: DGT CAOP 2025 (CC BY 4.0)",
     "url": "https://infoescolas.medu.pt/bds.asp",
     "download_urls": DOWNLOAD_URLS,
-    "licence": "Not stated (official ministry open data portal); boundaries: CC0 1.0",
-    "licence_url": None,
+    "licence": "Not stated (official ministry open data portal); boundaries: CC BY 4.0",
+    "licence_url": "https://dados.gov.pt/pt/datasets/carta-administrativa-oficial-de-portugal-caop2025-continente/",
     "reference_year": 2025,
     "coverage": "Continental Portugal (excludes Azores and Madeira)",
     "notes": ("Type-only register of all active primary, basic and secondary (general and vocational) schools in "
-              "Continental Portugal from DGEEC InfoEscolas 2025, joined to geoBoundaries PRT ADM2 municipalities. "
-              "Private schools are identified via DadosPorUO (Natureza da Unidade = Privada) and coded "
-              "private_unspecified (includes both association-contract and fee-paying schools)."),
-}
-
-MUNI_OVERRIDE = {
-    "alcanena": "alcanenena",
-    "aljezur": "alijezur",
-    "barreiro": "barriero",
-    "ferreira do alentejo": "ferriera do alentejo",
-    "povoa de lanhoso": "povoa de lanhosa",
-    "setubal": "setubul",
-    "sever do vouga": "server do vouga",
+              "Continental Portugal from DGEEC InfoEscolas 2025, joined to official DGT CAOP 2025 municipal "
+              "boundaries (278 Continental municípios). Private schools are identified via DadosPorUO "
+              "(Natureza da Unidade = Privada) and coded private_unspecified (includes both association-contract "
+              "and fee-paying schools)."),
 }
 
 
@@ -90,23 +82,26 @@ def fetch(refresh: bool) -> None:
         for suf in ("DadosPorEscola", "DadosPorUO"):
             fn = f"InfoEscolas2025_{cyc}_{suf}.xlsx"
             common.fetch(f"{BASE}{fn}", d / fn, refresh=refresh, note=f"DGEEC InfoEscolas 2025 {cyc} {suf}")
-    common.fetch(URL_BOUNDS, d / FILE_BOUNDS, refresh=refresh, note="geoBoundaries gbOpen PRT ADM2 (CC0 1.0)")
+    common.fetch(URL_BOUNDS, d / FILE_BOUNDS, refresh=refresh,
+                 note="DGT CAOP 2025 Continental municipalities WFS SHAPE-ZIP (CC BY 4.0)")
 
 
 def _load_bounds():
     d = raw_dir(META)
-    gj = json.loads((d / FILE_BOUNDS).read_text(encoding="utf-8"))
-    codes, geoms = [], []
-    for f in gj["features"]:
-        codes.append(_norm_muni(f["properties"]["shapeName"]))
-        geoms.append(shapely.geometry.shape(f["geometry"]))
-    return codes, geoms
+    meta, _, geoms_wkb, fields = pyogrio.raw.read(f"/vsizip/{d / FILE_BOUNDS}/cont_municipios.shp")
+    fld = list(meta["fields"])
+    mun_col = fields[fld.index("municipio")]
+    dtmn_col = fields[fld.index("dtmn")]
+    geoms = shapely.from_wkb(geoms_wkb)
+    codes = [str(c).strip() for c in dtmn_col]
+    name_to_code = {_norm_muni(str(n)): str(c).strip() for n, c in zip(mun_col, dtmn_col)}
+    return codes, geoms, name_to_code
 
 
 def build(log: DropLog) -> dict:
     src = META["source"]
     d = raw_dir(META)
-    bound_codes = set(_load_bounds()[0])
+    _, _, name_to_code = _load_bounds()
 
     # 1. Collect all private school DGEEC codes from DadosPorUO across all 5 cycles.
     priv_ids: set[str] = set()
@@ -131,10 +126,9 @@ def build(log: DropLog) -> dict:
             sid = str(int(code))
             name_s = str(name or "").strip()
             muni_s = str(muni or "").strip()
-            ac = _norm_muni(muni_s)
-            ac = MUNI_OVERRIDE.get(ac, ac)
-            if ac not in bound_codes:
-                log.add(src, sid, "register_unknown_municipality", f"{muni_s} -> {ac}; {name_s}")
+            ac = name_to_code.get(_norm_muni(muni_s))
+            if ac is None:
+                log.add(src, sid, "register_unknown_municipality", f"{muni_s}; {name_s}")
                 continue
             if sid in by_id:
                 if by_id[sid]["level"] != lvl:
@@ -167,7 +161,7 @@ _TREE: tuple | None = None
 def _tree():
     global _TREE
     if _TREE is None:
-        codes, geoms = _load_bounds()
+        codes, geoms, _ = _load_bounds()
         _TREE = (np.array(codes, dtype=object), geoms, shapely.STRtree(geoms))
     return _TREE
 
