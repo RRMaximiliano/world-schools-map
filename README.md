@@ -184,27 +184,27 @@ Registers come in three kinds:
   Spain's national register for regions without an open file).
   They add no schools: an OpenStreetMap school takes the register's status when its name matches exactly one register
   school in the same municipality, and no other OpenStreetMap school there has that name (57,995 schools typed).
-- **Location-only registers** (DR Congo, Angola, Zimbabwe, Sierra Leone, Liberia, Cambodia, Papua New Guinea, Samoa,
+- **Location-only registers** (Angola, Zimbabwe, Sierra Leone, Liberia, Cambodia, Papua New Guinea, Samoa,
   Honduras, Konya and İzmir in Turkey, most of Zambia) have coordinates but no management field.
   Their schools have type unknown unless a matched OpenStreetMap school has one, the rule also used for German Länder
   without an ownership field.
 
 `pipeline/03b_registers.py` combines them with OpenStreetMap. An OpenStreetMap school within 75 m of a register
 school, or within 400 m with a similar name (Jaro-Winkler 0.88 or more), is treated as the same school and replaced
-by the register record; a second tier catches probable duplicates. 631,630 OpenStreetMap schools matched (21,739 in
+by the register record; a second tier catches probable duplicates. 634,650 OpenStreetMap schools matched (21,988 in
 the second tier); every match is in `data/logs/drops_matching.csv.gz`. OpenStreetMap schools with no match stay on the
 map; in countries whose register covers the whole country they are labelled OpenStreetMap only (173,511), and a switch
 on the page hides them. Where a matched OpenStreetMap school had an `operator:type` tag, it agreed with the register
 on public against non-state for 92% to 100% of schools in most countries; the exceptions (Ireland, Hong Kong, Kenya,
-Peru, the Netherlands, Ecuador, Mali, Nigeria, Ukraine) are explained in `DECISIONS.md`, and in each the register's
+Peru, the Netherlands, Ecuador, Mali, Nigeria, Ukraine, DR Congo) are explained in `DECISIONS.md`, and in each the register's
 type is used.
 
 Registers that list only public schools (Pakistan, Thailand, Malaysia, Sri Lanka, Tunisia, Uruguay, the US
 territories) lower the Tagged share view's private share in those countries, because no private register balances
 them. The Enrolment view, from UNESCO figures, is unaffected and is the one to compare across countries.
 
-The map now holds 3,491,318 schools, 80% with a known public or private type: 1,419,681 from OpenStreetMap, of which
-631,630 were replaced by register records, and 2,703,267 from registers.
+The map now holds 3,539,756 schools, 81% with a known public or private type: 1,419,681 from OpenStreetMap, of which
+634,650 were replaced by register records, and 2,754,725 from registers.
 
 ## Common schema
 

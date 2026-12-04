@@ -136,18 +136,18 @@
         0,
         3
       ],
-      "n_cells": 11334,
-      "n_schools": 3491318,
-      "n_cells_with_known_type": 7746,
-      "n_cells_with_5plus_known": 5958,
-      "median_schools_per_cell": 37.0,
+      "n_cells": 11380,
+      "n_schools": 3539756,
+      "n_cells_with_known_type": 7921,
+      "n_cells_with_5plus_known": 6138,
+      "median_schools_per_cell": 38.0,
       "max_schools_per_cell": 16232,
       "cells_by_top_type": {
-        "public": 7329,
-        "private": 253,
-        "religious": 83,
-        "community_ngo": 81,
-        "no_known_type": 3588
+        "public": 7522,
+        "private": 249,
+        "religious": 76,
+        "community_ngo": 74,
+        "no_known_type": 3459
       }
     },
     "025": {
@@ -156,27 +156,27 @@
         4,
         8
       ],
-      "n_cells": 89396,
-      "n_schools": 3491318,
-      "n_cells_with_known_type": 60149,
-      "n_cells_with_5plus_known": 36424,
+      "n_cells": 90702,
+      "n_schools": 3539756,
+      "n_cells_with_known_type": 62269,
+      "n_cells_with_5plus_known": 38042,
       "median_schools_per_cell": 7.0,
       "max_schools_per_cell": 4819,
       "cells_by_top_type": {
-        "public": 57270,
-        "private": 1515,
-        "religious": 667,
-        "community_ngo": 697,
-        "no_known_type": 29247
+        "public": 59403,
+        "private": 1532,
+        "religious": 646,
+        "community_ngo": 688,
+        "no_known_type": 28433
       }
     }
   },
   "points": {
-    "public": 2154816,
-    "private": 577674,
-    "religious": 56725,
+    "public": 2210839,
+    "private": 584405,
+    "religious": 56530,
     "community_ngo": 12556,
-    "unknown": 689547
+    "unknown": 675426
   },
   "by_region": [
     {
@@ -213,11 +213,11 @@
     },
     {
       "region": "Sub-Saharan Africa",
-      "n_schools": 370287,
-      "n_known": 242761,
+      "n_schools": 418725,
+      "n_known": 305320,
       "population": 1321654217,
-      "schools_per_100k": 28.0,
-      "share_known": 0.656
+      "schools_per_100k": 31.7,
+      "share_known": 0.729
     },
     {
       "region": "Middle East, North Africa, Afghanistan & Pakistan",
@@ -238,9 +238,9 @@
   ],
   "registers": {
     "n_osm": 1419681,
-    "n_osm_matched": 631630,
-    "n_register": 2703267,
-    "n_combined": 3491318,
+    "n_osm_matched": 634650,
+    "n_register": 2754725,
+    "n_combined": 3539756,
     "match_rule": {
       "near_m": 75,
       "far_m": 400,
@@ -807,22 +807,22 @@
     },
     {
       "kind": "register",
-      "source": "cd_grid3",
+      "source": "cd_epst",
       "country_iso3": "COD",
-      "name": "GRID3 COD - Schools v1.0",
-      "publisher": "CIESIN (Columbia University) and Ministère de la Santé Publique, Hygiène et Prévention, DRC (GRID3 via HDX)",
-      "url": "https://data.humdata.org/dataset/grid3-cod-schools-v1-0",
-      "licence": "CC BY 4.0",
-      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-      "version": "2021",
+      "name": "EPST GPS — Cartographie des écoles",
+      "publisher": "DINACOPE / Ministère de l’Éducation Nationale et Nouvelle Citoyenneté, DRC",
+      "url": "https://www.secoperdc.com/carto2/index2.php",
+      "licence": "Not stated",
+      "licence_url": null,
+      "version": "2026",
       "retrieved": "2026-12-04",
-      "rows": 11364,
-      "notes": "GRID3 field-collected operational school points (source='GRID3' for all records; not derived from OpenStreetMap) covering five DRC provinces. No management field is included, so schools carry type unknown unless matched to an OpenStreetMap school with a type. Pre-primary-only schools (Ecole Maternelle) are dropped.",
-      "osm_matched": 518,
+      "rows": 62822,
+      "notes": "Undocumented endpoint: GET https://www.secoperdc.com/carto2/zua_ecole_gps.php?p=<antenne> (836 requests), discovered from the public map at https://www.secoperdc.com/carto2/index2.php (1 request) and its GET ?p2=<province> antenne selectors (60 requests, 897 total). Snapshot retrieved 2026-12-03. The GPS payload identifies the public or private sector. Managing network and private funding are unspecified.",
+      "osm_matched": 3538,
       "osm_in_country": 7333,
-      "agreement": null,
-      "agreement_n": null,
-      "coverage": "Haut-Katanga, Kasaï, Kasaï-Oriental, Kinshasa and Lomami",
+      "agreement": 0.27,
+      "agreement_n": 263,
+      "coverage": "schools with usable coordinates on the ministry's map",
       "type_only": false,
       "osm_typed": null,
       "osm_ambiguous": null

@@ -148,6 +148,8 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
   schools without running them. Hong Kong (6% of 33): OpenStreetMap tags aided schools by their sponsoring body
   (association, church). Zambia (2 of 26): OpenStreetMap tags community schools as public; the register's community
   subtype is used. Mali, type-only, agrees for 79% of 1,299.
+  DR Congo (27% of 263): 189 of the 192 disagreements are schools OpenStreetMap tags with a religious operator;
+  they are conventionné schools, run by churches under agreement with the state, which the ministry counts as public.
 
 - **Europe (2026-12-03).** France: overseas collectivities with their own country codes are dropped; schools under
   contract are government-dependent private, outside contract independent. United Kingdom: academies and free schools
