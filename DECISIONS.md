@@ -56,6 +56,13 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 
 ## Scope and classification by country
 
+- **Retried sources (2026-12-04).** Tanzania's ministry (PO-RALG) workbooks give 28,181 mainland schools with
+  ownership; 20 records sharing coordinates across different wards are dropped. Romania is type-only by SIRUTA
+  municipality from the ministry's school network as republished by Eurostat (GISCO) under Romania's open government
+  licence; its coordinates are not used. Wuhan's 2025 directories are type-only. The Pacific Community's school file
+  (ODC Attribution, from national EMIS data) answers the pipeline with an anti-bot challenge, so the eleven Pacific
+  states it covers stay unadded; Macao's map needs prior authorization to redistribute.
+
 - **Every country checked; small territories (2026-12-04).** All 241 countries and territories on the map now have a
   recorded check. French overseas collectivities with their own map codes (New Caledonia, French Polynesia,
   Saint-Martin, Saint-Barthélemy, Saint-Pierre-et-Miquelon) use the French national directory or the territory's own

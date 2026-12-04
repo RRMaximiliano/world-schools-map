@@ -22,7 +22,7 @@ META = {
     "licence": "Not stated",
     "licence_url": None,
     "reference_year": 2026,
-    "coverage": "Mainland Tanzania (26 regions), primary and secondary schools",
+    "coverage": "mainland Tanzania (Zanzibar not included)",
     "notes": ("Uses the 2026 primary and secondary BEST workbooks. Registration number identifies the school. "
               "Ownership is Government or Non-Government. Coordinates shared across different reported wards "
               "are excluded. Within-ward shared coordinates are flagged and the separately registered schools "
