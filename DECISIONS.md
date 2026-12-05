@@ -118,6 +118,49 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 
 ## Scope and classification by country
 
+- **Nepal, Ethiopia, Jordan and Turkey retries (2026-12-04).**
+  - **Nepal (`np_moest`, type-only):** Added the official Ministry of Education, Science and Technology school
+    directory (`school_list_B.tsv` from `moest-np/incubator`, CC0 1.0, May–June 2024) matched to all 753 OCHA
+    COD-AB v02 ADM3 municipalities (CC BY 3.0 IGO): 39,324 schools (28,105 `public`, 8,112 `private_independent`,
+    1,280 `private_unspecified` / group `religious`, 1,827 `unknown`). Type codes are verified against CEHRD Flash
+    I Report 2081 provincial totals: `2` = Community/Samudayik (documented in `PROBLEM_STATEMENT.md`, 28,459 active
+    vs 26,103–27,990 in Flash I 2080–2081), `1` = Institutional/Sansthagat (privately run and fee-funded, 8,123
+    active vs 8,149 in Flash I 2081, consistent with UIS private enrolment shares of 25.4% primary and 23.8%
+    secondary), `3` = Religious/traditional (Madarsa, Gumba/Vihar, Gurukul/Ashram; 1,281 active vs 1,195 in Flash I
+    2081; partial grants are not recorded per school so `private_unspecified`, group `religious`), and `4` =
+    undocumented mixed code (left `unknown`). Dropped 78 inactive (`status=0`) and 396 unambiguous pre-primary-only
+    records (ECD/Bal Bikas Kendra/Kindergarten/Nursery without formal school-level words). Used `type_only` rather
+    than `approximate` because OpenStreetMap already maps 25,367 schools in Nepal (18,272 untyped) and adding
+    unmatched rows at municipality points would double-count schools with spelling or Devanagari differences. Other
+    Nepal sources were checked and excluded: `emis.cehrd.gov.np`, `iemis.doe.gov.np`, `nationalgeoportal.gov.np`
+    and several municipal portals timed out; `gis.kathmandu.gov.np` Layer 1 (`School`, 821 polygons) carries
+    OpenStreetMap `@id` (`relation/...`) and `amenity=school` tags; BIPAD Portal's education layer
+    (`bipadportal.gov.np`) incorporates OpenStreetMap baseline data; HDX's OSGeo Nepal (`OvertureMap`), HOT OSM and
+    Kathmandu Valley Open Cities Project layers are OpenStreetMap/Overture-derived.
+  - **Ethiopia (`et_moe`, approximate):** Retried Ethiopian NSDI/SSGI: `ethionsdi.gov.et` still closes HTTP
+    connections and presents a self-signed TLS certificate on HTTPS (not bypassed), `nsdi.ssgi.gov.et` serves an
+    IIS default page, `www.moe.gov.et` timed out, and `emis.gov.et` (Addis Ababa) has no downloadable school table.
+    Added the official Ministry of Education woreda-level school list via OCHA Ethiopia on HDX (`ethiopia-schools`,
+    CC BY 4.0, 2023) as an approximate-location register paired with OCHA COD-AB v04 ADM3 woredas (CC BY 3.0 IGO),
+    following the Sudan (`sd_moe`) pattern (Ethiopia has only 1,933 OpenStreetMap schools for 135M people). Kept
+    39,455 formal school sites (36,281 primary, 3,132 secondary, 42 combined collapsed on identical woreda+name),
+    all with `mgmt_type` and `group` `unknown` (no ownership field in the workbook); dropped 31,255 rows
+    (`register_out_of_scope`: ANFE 19,940, non-formal ABE 4,296, KG 4,068, Pre-primary 1,969, placeholder `NA` 980,
+    O'Class/ASR/C2C 2). Reconciled 5,771 rows whose 2022/23 woreda P-codes changed after Ethiopia's 2023 regional
+    reorganization (SNNP split into Central/South/South West Ethiopia and Sidama, Shager City, contested Tigray
+    areas) to COD-AB v04 by unique within-region name match and 16 explicit 1-to-1 aliases (39,404 of 39,455 sites
+    in polygons; 51 sites in split/polygon-less woredas `ET010106`, `ET041099` and `ET041798` stay on their source
+    P-code and are logged).
+  - **Jordan and Turkey retries:** Jordan: `opendata.gov.jo` refused connections (`Connection refused` on HTTP and
+    HTTPS); `moe.gov.jo` and `portal.jordan.gov.jo` timed out; DoS (`dosweb.dos.gov.jo`, `jdp.dos.gov.jo`), RJGC
+    and Amman municipality hold no open school directory; HDX has only OpenStreetMap exports. Turkey: retried all
+    nine previously timed-out metropolitan portals — Istanbul (`data.ibb.gov.tr`, `sehirharitasi.ibb.gov.tr`),
+    Antalya (`acikveri.antalya.bel.tr`), Kocaeli, Kayseri (`acikveri`/`arcgis`, while `cbsanaliz` requires login),
+    Manisa and Malatya still timed out; Eskişehir and Balıkesir returned HTTPS read timeouts / HTTP 504; Antalya's
+    public ArcGIS server (`cbs.antalya.bel.tr`) holds only an empty `Nokta_Harita` layer, municipal offices,
+    park/beach fixtures and the excluded OSM-tagged building layer; Ankara's `seffaf.ankara.bel.tr` backend uses
+    encrypted requests and `acikveri.ankara.bel.tr` does not resolve.
+
 - **Turkey metropolitan municipalities (2026-12-04).** Added two metropolitan municipal GIS registers from undocumented
   public ArcGIS MapServer endpoints (no login or key, cached): Denizli (`tr_denizli`, 560 school sites: 516 public
   from `MEB_Resmi_Kurumlar` and 44 private_independent from `MEB_Ozel_Kurumlar`) and Muğla (`tr_mugla`, 96 location-only

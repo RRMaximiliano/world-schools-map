@@ -1,0 +1,5 @@
+value,mgmt_type,group,note
+1,private_independent,private,"Institutional (Sansthagat) private school; privately managed and fee-funded without regular government grants; matches CEHRD Flash I Report 2081 Institutional totals by province (8,123 active vs 8,149) and UIS private reporting"
+2,public,public,"Community (Samudayik) public school; explicitly documented in moest-np PROBLEM_STATEMENT.md as '2 = Samudayik / Government schools' and matches CEHRD Flash I Report 2080-2081 Community totals by province"
+3,private_unspecified,religious,"Religious / traditional school (Madarsa, Gumba/Vihar, Gurukul/Ashram); matches CEHRD Flash I Report 2081 Religious totals by province (1,281 active vs 1,195); run by religious bodies with partial grants whose share is not recorded per school"
+4,unknown,unknown,"Undocumented type code in school_list_B.tsv (1,857 active rows); names mix community and private schools and no fourth category appears in CEHRD Flash I totals"
