@@ -6,6 +6,38 @@ section. The sources themselves are in `SOURCES.md`; the per-country register ch
 
 ## Combining OpenStreetMap with official registers
 
+**Bangladesh primary-school management from IPEMIS (2026-12-04).** The Directorate of Primary Education's
+[public primary school directory](https://ipemis.dpe.gov.bd/search-school?lang=en_EN) gives a school code, name,
+district, upazila and school type. Its school list and a sampled detail page lack coordinates. The adapter accepts
+government primary schools, schools explicitly listed as newly nationalised, and the DPE-managed Primary Teachers'
+Training Institute experimental schools. The IPEMIS licence is Not stated. The two public JSON routes are recorded in
+`bd_banbeis.py` and cached through the download manifest, with at least two seconds between requests.
+
+IPEMIS shares the existing Bangladesh type-only adapter with the 2014 BANBEIS workbook, so each name must be unique
+across both registers within the same OCHA COD-AB upazila (CC BY 3.0 IGO). District spelling variants are listed in the
+adapter. An exact pair explicitly listed as a public primary school by both agencies is logged as one school.
+Ambiguous or unmatched localities and records with unresolved management cannot supply a type.
+
+The [LGED public WFS](https://gis.lged.gov.bd/Map/Public/published-map) full schema and all returned features have
+institution categories, locality codes and survey IDs. The omitted serial is reused across records and the image field
+is null. There are no school names or common national IDs to connect LGED's points to IPEMIS. The current public
+[BANBEIS Institute Search](https://institute-search.ieims.banbeis.gov.bd/) lists EIIN and institution types. The sampled
+institution detail adds management and locality fields but lacks point coordinates. The
+[Bangladesh GIS Platform](https://gis.gov.bd/) catalog responded with TLS verification enabled and listed zero maps
+under Education. These checks leave LGED's historical non-government and community categories unresolved.
+
+The 4 December snapshot returned 65,569 distinct school codes across 64 districts in 98 school-list pages.
+The type-only parquet retained 45,394 IPEMIS rows. The drop log records 20,067 without a matched locality or name
+and 108 public-primary duplicates from the BANBEIS workbook. In the Bangladesh-only comparison against the
+existing 84,134-school map, 27 previously unknown schools gained a public type and zero gained a private type.
+One existing private assignment became unknown because a public primary and a private secondary had the same
+name in one upazila. Both current official directories confirmed their respective classifications. IPEMIS matched
+28 OpenStreetMap schools, of which one already carried an OpenStreetMap type tag and agreed with the source.
+The projected unknown count fell from 47,215 to 47,189. Both register builds and drop logs were byte-identical
+across repeated runs against the same inputs. The comparison used the Bangladesh slice of
+`schools_osm.parquet` and `schools.parquet`; the local results are in
+`data/interim/bd_type_audit/ipemis_verification.json`.
+
 **Approximate locations from locality-only registers (2026-12-04).** The Sudan build starts with 3,841
 OpenStreetMap schools in `schools_osm.parquet`. The 2021 Ministry of Education and UNICEF workbook lists
 roughly 19,000 records. A unique name match within the same locality keeps the OpenStreetMap location

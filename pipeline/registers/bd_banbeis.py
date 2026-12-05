@@ -1,15 +1,17 @@
-"""Bangladesh: BANBEIS's EIIN register, typed by OCHA upazila."""
+"""Bangladesh: school management from BANBEIS and DPE, matched by OCHA upazila."""
 from __future__ import annotations
 
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from functools import lru_cache
 
 import duckdb
+from requests import RequestException
 
 import common
 from common import DropLog
 from registers import load_crosswalk, raw_dir, write_type_only
+from registers import _bd_ipemis as ipemis
 from registers._cod_admin import boundary_index, point_codes, read_admin3
 from registers.sk_cvti import _read_xls_rows
 
@@ -17,6 +19,7 @@ DIRECTORY = "https://data.gov.bd/api/download/?id=5ebda774-9bc9-431a-8ef6-e72f80
 BOUNDARIES = ("https://data.humdata.org/dataset/401d3fae-4262-48c9-891f-461fd776d49b/resource/"
               "05d85fe2-40c0-4b57-b1b5-be9c36a592fb/download/bgd_admin_boundaries.shp.zip")
 DIRECTORY_FILE = "Institutional-Information-2014.xls"
+BANBEIS_YEAR = 2014
 BOUNDARY_FILE = "bgd_admin_boundaries.shp.zip"
 LAYER = "bgd_admin3"
 XLS_SIGNATURE = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
@@ -25,22 +28,37 @@ SECONDARY_LEVELS = {
     "S.S.C(Vocational Independent)", "H.S.C(B.M Independent)", "H.S.C(Vocational Independent)",
     "TECHNICAL SCHOOL AND COLLEGE",
 }
+IPEMIS_DISTRICT_SPELLINGS = {
+    "brahmonbaria": "brahmanbaria",
+    "chapainawabganj": "chapainababganj",
+    "hobiganj": "habiganj",
+    "jaipurhat": "joypurhat",
+    "jhalokathi": "jhalokati",
+    "kishorganj": "kishoreganj",
+    "luxmipur": "lakshmipur",
+    "netrokona": "netrakona",
+}
 META = {
     "source": "bd_banbeis",
     "country_iso3": "BGD",
-    "name": "Institute Basic Information 2014 (type-only)",
-    "publisher": "Statistical Division, BANBEIS; Bangladesh Bureau of Statistics via UN OCHA for boundaries",
+    "name": "BANBEIS Institute Basic Information 2014 and DPE IPEMIS primary schools (type-only)",
+    "publisher": ("Statistical Division, BANBEIS; Directorate of Primary Education (DPE); "
+                  "Bangladesh Bureau of Statistics via UN OCHA for boundaries"),
     "url": "https://data.gov.bd/dataset/institute-basic-information",
-    "download_urls": [DIRECTORY, BOUNDARIES],
-    "licence": "Institute register: Not stated; boundaries: CC BY 3.0 IGO",
+    "download_urls": [DIRECTORY, BOUNDARIES, ipemis.DIRECTORY, ipemis.SCHOOLS, ipemis.DISTRICTS],
+    "licence": ("BANBEIS: Not stated; DPE IPEMIS: Not stated; "
+                "boundaries: Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO)"),
     "licence_url": "https://data.humdata.org/dataset/cod-ab-bgd",
-    "reference_year": 2014,
+    "reference_year": "2014 (BANBEIS); live directory (IPEMIS)",
     "kind": "type_only",
-    "coverage": "mostly secondary schools and madrasahs",
-    "notes": ("THANA_ID uses the same district and upazila components as COD-AB v03; the upazila component "
+    "coverage": "BANBEIS secondary schools and madrasahs, and DPE's public primary school directory",
+    "notes": (f"Undocumented endpoint: {ipemis.SCHOOLS} (district pages) and "
+              f"{ipemis.DISTRICTS}{{division}} (district lists), cached with a two-second request interval. "
+              "THANA_ID uses the same district and upazila components as COD-AB v03; the upazila component "
               "is four digits in COD-AB and division codes can change. Urban thanas without COD-AB polygons "
               "are omitted. Unresolved management cannot supply a type. MPO participation alone does not "
-              "document a school-wide public funding share."),
+              "document a school-wide public funding share. IPEMIS supplies school-specific management for public "
+              "primary schools, including those explicitly listed as newly nationalised. It supplies no points."),
 }
 
 
@@ -50,6 +68,10 @@ def fetch(refresh: bool) -> None:
                  note="BANBEIS Institutional Information, 2014")
     common.fetch(BOUNDARIES, directory / BOUNDARY_FILE, refresh=refresh, tries=1, timeout=120,
                  note="Bangladesh OCHA COD-AB v03 subnational administrative boundaries")
+    try:
+        ipemis.fetch(directory / "ipemis", refresh)
+    except (RequestException, ValueError) as exc:
+        print(f"  IPEMIS download incomplete: {exc}. Checking cached files at build time.")
 
 
 @lru_cache(maxsize=1)
@@ -91,6 +113,58 @@ def _upazila_codes() -> dict[str, str]:
     return {key: code for key, code in zip(keys, codes, strict=True) if counts[key] == 1}
 
 
+def _place_key(name: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", name.casefold()).replace("gonj", "ganj")
+
+
+def _ipemis_upazilas() -> dict[tuple[str, str], str]:
+    columns, _ = read_admin3(raw_dir(META) / BOUNDARY_FILE, LAYER, ["adm2_name", "adm3_name", "adm3_pcode"])
+    candidates = defaultdict(set)
+    for district, upazila, code in zip(*columns, strict=True):
+        candidates[_place_key(district), _place_key(upazila)].add(code)
+    return {key: next(iter(codes)) for key, codes in candidates.items() if len(codes) == 1}
+
+
+def _ipemis_rows(log, crosswalk, unresolved_names, unmapped):
+    source = META["source"]
+    upazilas = _ipemis_upazilas()
+    try:
+        rows = list(ipemis.school_rows(raw_dir(META) / "ipemis"))
+    except (FileNotFoundError, ValueError) as exc:
+        log.add(source, "ipemis", "register_snapshot_unavailable_flag", str(exc))
+        return
+    school_codes = Counter((row["schoolCode"] or "").strip() for _, row in rows)
+    for row_id, record in rows:
+        school_code = (record["schoolCode"] or "").strip()
+        sid = f"ipemis:{school_code}" if school_code else row_id
+        district = record["districtName"] or ""
+        upazila = record["upazilaName"] or ""
+        district_key = _place_key(district)
+        boundary_district = IPEMIS_DISTRICT_SPELLINGS.get(district_key, district_key)
+        upazila_key = _place_key(upazila)
+        if upazila_key == f"{district_key}sadar":
+            upazila_key = f"{boundary_district}sadar"
+        code = upazilas.get((boundary_district, upazila_key))
+        name = (record["schoolName"] or "").strip()
+        name_key = normalize(name)
+        raw = f"IPEMIS: {(record['schoolTypeName'] or '').strip()}"
+        category = crosswalk.get(raw)
+        if not code or not name_key:
+            log.add(source, sid, "register_no_municipality_or_name", f"{district} / {upazila}")
+        elif not school_code or school_codes[school_code] != 1:
+            unresolved_names.add((code, name_key))
+            reason = "register_repeated_source_id" if school_code else "register_missing_school_id"
+            log.add(source, sid, reason, row_id)
+        elif category is None or category["mgmt_type"] == "unknown":
+            if category is None:
+                unmapped[raw] += 1
+            unresolved_names.add((code, name_key))
+            log.add(source, sid, "register_unresolved_management", raw)
+        else:
+            yield {"source_id": sid, "admin_code": code, "name": name, "mgmt_type_raw": raw,
+                   "mgmt_type": category["mgmt_type"], "group": category["group"], "level": "primary", "year": None}
+
+
 def build(log: DropLog) -> dict:
     source = META["source"]
     crosswalk = load_crosswalk(source)
@@ -130,8 +204,23 @@ def build(log: DropLog) -> dict:
             log.add(source, record_id, "register_repeated_source_id", f"Workbook row {index}: {name}")
             continue
         rows[sid] = {"source_id": sid, "admin_code": code, "name": name, "mgmt_type_raw": raw,
-                     "mgmt_type": category["mgmt_type"], "group": category["group"]}
+                     "mgmt_type": category["mgmt_type"], "group": category["group"], "level": "secondary",
+                     "year": BANBEIS_YEAR}
 
+    dpe_rows = list(_ipemis_rows(log, crosswalk, unresolved_names, unmapped))
+    keys = Counter((record["admin_code"], normalize(record["name"])) for record in rows.values())
+    keys.update((record["admin_code"], normalize(record["name"])) for record in dpe_rows)
+    banbeis_primary = {
+        (record["admin_code"], normalize(record["name"])): record["source_id"]
+        for record in rows.values()
+        if record["mgmt_type_raw"] == "GOVERNMENT PRIMARY"
+    }
+    for record in dpe_rows:
+        key = (record["admin_code"], normalize(record["name"]))
+        if keys[key] == 2 and key in banbeis_primary and record["mgmt_type"] == "public":
+            log.add(source, record["source_id"], "register_repeated_school_across_sources", banbeis_primary[key])
+        else:
+            rows[record["source_id"]] = record
     for raw, count in sorted(unmapped.items()):
         log.add(source, raw, "register_unmapped_management_value_flag", f"{count} schools")
     eligible = []
@@ -142,8 +231,9 @@ def build(log: DropLog) -> dict:
             eligible.append(record)
     with duckdb.connect() as con:
         con.execute("""
-            CREATE TABLE reg AS SELECT *, ? AS source, ? AS country_iso3, ?::INTEGER AS year, 'secondary' AS level
+            CREATE TABLE reg AS SELECT *, ? AS source, ? AS country_iso3
             FROM (SELECT unnest(?::STRUCT(source_id VARCHAR, admin_code VARCHAR, name VARCHAR,
-                mgmt_type_raw VARCHAR, mgmt_type VARCHAR, "group" VARCHAR)[], recursive := true))
-        """, [source, META["country_iso3"], META["reference_year"], eligible])
+                mgmt_type_raw VARCHAR, mgmt_type VARCHAR, "group" VARCHAR, level VARCHAR, year INTEGER)[],
+                recursive := true))
+        """, [source, META["country_iso3"], eligible])
         return write_type_only(con, "reg", META, log)
