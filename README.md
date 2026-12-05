@@ -27,7 +27,7 @@ the square's schools, taken from an official register or an OpenStreetMap tag. T
 religious, and community or NGO. A tie goes to the type listed first. The dot's size is the number of schools. A grey
 dot is a square where no school has a known type. Buttons show one type at a time, sized by that type's count.
 
-From zoom 8 the map draws each of the 3,802,511 schools as its own dot. Hovering over a school shows its name, raw type
+From zoom 8 the map draws each of the 3,841,889 schools as its own dot. Hovering over a school shows its name, raw type
 and level. Clicking an OpenStreetMap school links to it on openstreetmap.org. Below zoom 5 the background is plain land
 and sea, and the street map appears from zoom 5. The dots show where schools are mapped and tagged. They do not show a
 share of students.
@@ -133,7 +133,7 @@ uv run python pipeline/run_all.py --refresh  # download every source again first
 uv run python pipeline/serve.py              # http://127.0.0.1:8000, serving the byte ranges that PMTiles needs
 ```
 
-Most of a run from cached files goes to `03b_registers.py`, which builds 167 registers, and to tippecanoe. A run with
+Most of a run from cached files goes to `03b_registers.py`, which builds 169 registers, and to tippecanoe. A run with
 `--refresh` downloads about 3.4 GB and sends up to about 1,000 spaced requests to some government map servers, so it
 takes much longer. `python -m http.server` does not work, because it ignores HTTP Range requests.
 
@@ -214,7 +214,7 @@ ending in `_flag` marks a record that is kept and flagged. Every other reason ma
 `DECISIONS.md` records every judgement call, with its evidence and how to reverse it: the matching rules, the scope
 and classification of each country's register, and the sources not used.
 
-121 countries and territories use at least one of 167 official school registers. `SOURCES.md`, written by the build,
+123 countries and territories use at least one of 169 official school registers. `SOURCES.md`, written by the build,
 lists each register with its version, retrieval date, licence, rows used and agreement with OpenStreetMap tags, and a
 dated history. `pipeline/sources/registry_status.csv` records the check of all 240 countries and territories on the
 map, with the reason wherever no usable open register was found. The page's coverage table shows the same status.
@@ -223,16 +223,19 @@ There are four kinds of register:
 
 - **Point registers.** 133 registers give coordinates. Their schools replace the matching OpenStreetMap schools, and
   the rest are added. A register that covers only some regions, or only public schools, is marked as partial.
-- **Type-only registers.** 33 registers list schools with public or private status but no coordinates. Examples are
-  Italy, Portugal, Ukraine, the Philippines, Bangladesh, Ghana, Niger, Morocco, Taiwan, Zhejiang in China, much of the
+- **Type-only registers.** 34 registers list schools with public or private status but no coordinates. Examples are
+  Italy, Portugal, Ukraine, the Philippines, Bangladesh, Nepal, Ghana, Niger, Morocco, Taiwan, Zhejiang in China, much of the
   Balkans and the Caucasus, and Spain's national register in regions without an open file. They add no schools. An
   OpenStreetMap school takes the register's status when its name matches exactly one register school in the same
-  municipality and no other OpenStreetMap school there has that name. 33,706 schools got their type this way.
+  municipality and no other OpenStreetMap school there has that name. 39,884 schools got their type this way.
 - **Location-only registers.** Angola, Zimbabwe, Sierra Leone, Liberia, Cambodia, Papua New Guinea, Samoa, Honduras,
   Konya, İzmir and Muğla in Turkey, and most of Zambia publish coordinates without a management field. Their schools
   have an unknown type unless a matched OpenStreetMap school has one. The same rule applies to German register
   records whose state list has no ownership field.
-- **Approximate-location registers.** Sudan's register lists 19,379 schools by locality, without coordinates. 16
+- **Approximate-location registers.** Sudan's and Ethiopia's ministries list schools by locality without
+  coordinates; together they add 58,728 schools at approximate locations. Ethiopia's list (2023, via OCHA) has 39,378
+  placed schools across 964 districts and no ownership field, so their type is unknown. Sudan's register lists 19,379
+  schools by locality. 16
   have no usable locality code and are dropped. 13 match exactly one OpenStreetMap school by name in their locality,
   which keeps its location. The other 19,350 share one point inside their locality, and the map draws one hollow ring
   per locality, sized by the number of schools. The downloads give each school that point and mark it `admin_area` in
@@ -257,8 +260,8 @@ Some registers list only public schools: Pakistan, Thailand, Malaysia, Sri Lanka
 territories. No private register balances them, so the Tagged share view understates the private share in those
 countries. The Enrolment view uses UNESCO figures and is the one to compare across countries.
 
-The map holds 3,802,511 schools, and 79.7% have a known public or private type. 1,419,681 come from OpenStreetMap,
-and register records replaced 724,111 of them. 3,106,941 come from registers, 19,350 of them at approximate locations.
+The map holds 3,841,889 schools, and 79.4% have a known public or private type. 1,419,681 come from OpenStreetMap,
+and register records replaced 724,111 of them. 3,146,319 come from registers, 58,728 of them at approximate locations.
 
 ## Common schema
 

@@ -313,13 +313,13 @@ BFA-2876,Séno,Province,BFA,10,0,0,0,0,0,0,6783.6
 BFA-2877,Yagha,Province,BFA,4,0,0,0,0,0,0,6419.1
 BFA-2878,Tapoa,Province,BFA,301,1,1,0,0,0,0,14328.5
 BFA-5989,Noumbiel,Province,BFA,13,0,0,0,0,0,0,2341.5
-BGD-1806,Dhaka,Division,BGD,23466,9767,9567,200,163,34,3,30687.4
-BGD-2432,Khulna,Division,BGD,10505,4258,4208,50,47,3,0,21926.4
-BGD-2475,Barisal,Division,BGD,7528,3319,3216,103,101,2,0,9147.8
-BGD-2476,Chittagong,Division,BGD,13016,7159,7007,152,149,2,1,29363.9
-BGD-2488,Sylhet,Division,BGD,5756,3425,3340,85,84,1,0,12021.6
-BGD-3255,Rajshahi,Division,BGD,12212,4989,4930,59,56,2,1,18927.4
-BGD-5492,Rangpur,Division,BGD,11620,3990,3955,35,34,1,0,15457.5
+BGD-1806,Dhaka,Division,BGD,23466,9776,9576,200,163,34,3,30687.4
+BGD-2432,Khulna,Division,BGD,10505,4262,4212,50,47,3,0,21926.4
+BGD-2475,Barisal,Division,BGD,7528,3322,3219,103,101,2,0,9147.8
+BGD-2476,Chittagong,Division,BGD,13016,7159,7008,151,148,2,1,29363.9
+BGD-2488,Sylhet,Division,BGD,5756,3432,3347,85,84,1,0,12021.6
+BGD-3255,Rajshahi,Division,BGD,12212,4991,4932,59,56,2,1,18927.4
+BGD-5492,Rangpur,Division,BGD,11620,3991,3956,35,34,1,0,15457.5
 BGR-2231,Sliven,Province,BGR,104,62,62,0,0,0,0,3574.8
 BGR-2232,Haskovo,Province,BGR,88,57,57,0,0,0,0,4031.0
 BGR-2233,Stara Zagora,Province,BGR,184,117,117,0,0,0,0,4864.1
@@ -999,16 +999,17 @@ EST-2349,Valga,County,EST,24,19,18,1,1,0,0,2055.2
 EST-2350,Viljandi,County,EST,35,30,27,3,3,0,0,3632.9
 EST-2351,Võru,County,EST,22,18,16,2,2,0,0,2437.1
 EST-2352,Saare,Municipality,EST,25,18,17,1,1,0,0,2972.7
-ETH-3109,Amhara,Administrative State,ETH,475,1,1,0,0,0,0,157166.6
-ETH-3110,Tigray,Administrative State,ETH,607,1,1,0,0,0,0,49509.4
-ETH-3111,Afar,Administrative State,ETH,18,0,0,0,0,0,0,94743.9
-ETH-3129,"Southern Nations, Nationalities and Peoples",Administrative State,ETH,222,1,1,0,0,0,0,114918.1
-ETH-3130,Gambela Peoples,Administrative State,ETH,28,0,0,0,0,0,0,25650.4
-ETH-3131,Oromiya,Administrative State,ETH,180,2,2,0,0,0,0,327871.4
-ETH-3132,Benshangul-Gumaz,Administrative State,ETH,13,0,0,0,0,0,0,50391.9
+ETH-3109,Amhara,Administrative State,ETH,10207,1,1,0,0,0,0,157166.6
+ETH-3110,Tigray,Administrative State,ETH,2829,1,1,0,0,0,0,49509.4
+ETH-3111,Afar,Administrative State,ETH,802,0,0,0,0,0,0,94743.9
+ETH-3129,"Southern Nations, Nationalities and Peoples",Administrative State,ETH,8064,1,1,0,0,0,0,114918.1
+ETH-3130,Gambela Peoples,Administrative State,ETH,348,0,0,0,0,0,0,25650.4
+ETH-3131,Oromiya,Administrative State,ETH,15673,2,2,0,0,0,0,327871.4
+ETH-3132,Benshangul-Gumaz,Administrative State,ETH,699,0,0,0,0,0,0,50391.9
 ETH-3133,Addis Ababa,Administrative State,ETH,343,2,1,1,1,0,0,554.4
-ETH-3134,Somali,Administrative State,ETH,42,1,1,0,0,0,0,312731.0
+ETH-3134,Somali,Administrative State,ETH,2258,1,1,0,0,0,0,312731.0
 ETH-3135,Dire Dawa,Administrative State,ETH,5,0,0,0,0,0,0,1066.1
+ETH-3136,Harari People,Administrative State,ETH,83,0,0,0,0,0,0,366.1
 FIN-3176,Lapland,Province,FIN,151,84,82,2,1,1,0,97826.0
 FIN-3177,Central Finland,Province,FIN,170,102,100,2,1,1,0,19320.7
 FIN-3178,Northern Savonia,Province,FIN,168,121,118,3,1,1,1,19864.4
@@ -2882,20 +2883,20 @@ NOR-922,Telemark,County,NOR,140,133,112,21,21,0,0,15155.5
 NOR-923,Vestfold,County,NOR,141,134,114,20,20,0,0,2145.0
 NOR-924,Østfold,County,NOR,176,166,145,21,21,0,0,4166.2
 NOR-925,Nord-Trøndelag,County,NOR,124,118,105,13,13,0,0,21733.6
-NPL-1095,Gandaki,District,NPL,1777,870,679,191,188,0,3,12007.9
-NPL-1124,Bheri,District,NPL,2074,143,86,57,48,0,9,10894.9
-NPL-1125,Dhawalagiri,Administrative Zone,NPL,450,9,6,3,2,0,1,7818.3
-NPL-1126,Karnali,Administrative Zone,NPL,1089,6,6,0,0,0,0,21260.0
-NPL-1127,Lumbini,Administrative Zone,NPL,3342,3,2,1,1,0,0,9088.8
-NPL-1128,Mahakali,Administrative Zone,NPL,966,63,31,32,26,0,6,7232.6
-NPL-1129,Seti,District,NPL,1616,44,20,24,24,0,0,12771.8
-NPL-1130,Bagmati,District,NPL,4659,3700,2484,1216,1132,1,83,9079.6
-NPL-1131,Janakpur,Administrative Zone,NPL,2835,1331,1331,0,0,0,0,9743.0
-NPL-1132,Narayani,Administrative Zone,NPL,2280,546,544,2,2,0,0,8965.2
-NPL-1133,Sagarmatha,Administrative Zone,NPL,1478,337,334,3,1,0,2,10709.0
-NPL-1134,Bhojpur,District,NPL,691,8,4,4,4,0,0,9531.0
-NPL-1135,Mechi,Administrative Zone,NPL,470,3,2,1,1,0,0,7875.9
-NPL-373,Rapti,Administrative Zone,NPL,1640,32,16,16,16,0,0,10679.4
+NPL-1095,Gandaki,District,NPL,1777,1117,895,222,221,0,1,12007.9
+NPL-1124,Bheri,District,NPL,2074,325,210,115,107,1,7,10894.9
+NPL-1125,Dhawalagiri,Administrative Zone,NPL,450,173,153,20,20,0,0,7818.3
+NPL-1126,Karnali,Administrative Zone,NPL,1089,192,188,4,4,0,0,21260.0
+NPL-1127,Lumbini,Administrative Zone,NPL,3342,477,280,197,195,2,0,9088.8
+NPL-1128,Mahakali,Administrative Zone,NPL,966,194,109,85,78,1,6,7232.6
+NPL-1129,Seti,District,NPL,1616,283,188,95,92,3,0,12771.8
+NPL-1130,Bagmati,District,NPL,4659,3756,2509,1247,1190,10,47,9079.6
+NPL-1131,Janakpur,Administrative Zone,NPL,2835,1544,1399,145,142,3,0,9743.0
+NPL-1132,Narayani,Administrative Zone,NPL,2280,840,661,179,177,2,0,8965.2
+NPL-1133,Sagarmatha,Administrative Zone,NPL,1478,497,400,97,92,4,1,10709.0
+NPL-1134,Bhojpur,District,NPL,691,249,132,117,117,0,0,9531.0
+NPL-1135,Mechi,Administrative Zone,NPL,470,167,71,96,96,0,0,7875.9
+NPL-373,Rapti,Administrative Zone,NPL,1640,115,72,43,43,0,0,10679.4
 NRU-4971,Boe,,NRU,2,0,0,0,0,0,0,1.0
 NRU-4982,Meneng,,NRU,1,0,0,0,0,0,0,4.7
 NRU-4983,Yaren,,NRU,1,0,0,0,0,0,0,1.7
@@ -3348,23 +3349,23 @@ SAU-885,Al Bahah,Region,SAU,12,0,0,0,0,0,0,10361.4
 SAU-886,`Asir,Region,SAU,188,5,4,1,1,0,0,77794.4
 SAU-887,Jizan,Region,SAU,225,5,4,1,1,0,0,15048.5
 SAU-888,Makkah,Region,SAU,423,3,1,2,1,1,0,138965.3
-SDN-148,Blue Nile,State,SDN,464,0,0,0,0,0,0,44662.4
-SDN-149,Red Sea,State,SDN,560,0,0,0,0,0,0,201402.7
-SDN-5856,Southern Darfur,State,SDN,1525,0,0,0,0,0,0,79163.2
-SDN-5857,Eastern Darfur,State,SDN,506,0,0,0,0,0,0,57378.9
-SDN-5858,Western Darfur,State,SDN,700,0,0,0,0,0,0,46623.2
-SDN-5859,Central Darfur,State,SDN,371,0,0,0,0,0,0,37625.1
-SDN-874,Khartoum,Region,SDN,4526,3,3,0,0,0,0,21230.6
-SDN-875,Gezira,State,SDN,3104,2,2,0,0,0,0,25214.6
-SDN-876,Gedarif,State,SDN,1168,0,0,0,0,0,0,59021.9
-SDN-877,River Nile,State,SDN,1130,0,0,0,0,0,0,127147.5
-SDN-878,Northern,State,SDN,763,1,1,0,0,0,0,365196.0
-SDN-879,White Nile,State,SDN,1459,0,0,0,0,0,0,38798.5
-SDN-880,Sennar,Region,SDN,1026,0,0,0,0,0,0,36415.5
-SDN-881,North Darfur,State,SDN,1099,0,0,0,0,0,0,293384.1
-SDN-882,South Kordufan,State,SDN,1164,0,0,0,0,0,0,139777.4
-SDN-883,North Kordufan,State,SDN,2637,1,1,0,0,0,0,244790.3
-SDN-884,Kassala,State,SDN,989,0,0,0,0,0,0,50960.8
+SDN-148,Blue Nile,State,SDN,464,293,286,7,7,0,0,44662.4
+SDN-149,Red Sea,State,SDN,560,462,391,71,71,0,0,201402.7
+SDN-5856,Southern Darfur,State,SDN,1525,1196,845,351,351,0,0,79163.2
+SDN-5857,Eastern Darfur,State,SDN,506,402,335,67,67,0,0,57378.9
+SDN-5858,Western Darfur,State,SDN,700,449,406,43,43,0,0,46623.2
+SDN-5859,Central Darfur,State,SDN,371,239,212,27,27,0,0,37625.1
+SDN-874,Khartoum,Region,SDN,4526,3767,1819,1948,1948,0,0,21230.6
+SDN-875,Gezira,State,SDN,3104,2389,2192,197,197,0,0,25214.6
+SDN-876,Gedarif,State,SDN,1168,827,776,51,51,0,0,59021.9
+SDN-877,River Nile,State,SDN,1130,784,743,41,41,0,0,127147.5
+SDN-878,Northern,State,SDN,763,524,510,14,14,0,0,365196.0
+SDN-879,White Nile,State,SDN,1459,1172,1137,35,35,0,0,38798.5
+SDN-880,Sennar,Region,SDN,1026,752,749,3,3,0,0,36415.5
+SDN-881,North Darfur,State,SDN,1099,849,771,78,78,0,0,293384.1
+SDN-882,South Kordufan,State,SDN,1164,871,826,45,45,0,0,139777.4
+SDN-883,North Kordufan,State,SDN,2637,2127,2023,104,104,0,0,244790.3
+SDN-884,Kassala,State,SDN,989,781,722,59,59,0,0,50960.8
 SDS-147,Northern Bahr el Ghazal,State,SSD,292,195,189,6,0,2,4,38153.5
 SDS-863,Lakes,State,SSD,172,121,111,10,1,7,2,38531.9
 SDS-864,Western Equatoria,State,SSD,305,270,208,62,14,28,20,81822.0

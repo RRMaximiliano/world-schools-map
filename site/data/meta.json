@@ -136,18 +136,18 @@
         0,
         3
       ],
-      "n_cells": 11472,
-      "n_schools": 3802511,
-      "n_cells_with_known_type": 8004,
-      "n_cells_with_5plus_known": 6189,
-      "median_schools_per_cell": 40.0,
+      "n_cells": 11501,
+      "n_schools": 3841889,
+      "n_cells_with_known_type": 8097,
+      "n_cells_with_5plus_known": 6287,
+      "median_schools_per_cell": 41.0,
       "max_schools_per_cell": 16232,
       "cells_by_top_type": {
-        "public": 7637,
-        "private": 268,
+        "public": 7728,
+        "private": 270,
         "religious": 74,
         "community_ngo": 25,
-        "no_known_type": 3468
+        "no_known_type": 3404
       }
     },
     "025": {
@@ -156,36 +156,36 @@
         4,
         8
       ],
-      "n_cells": 91756,
-      "n_schools": 3802511,
-      "n_cells_with_known_type": 63161,
-      "n_cells_with_5plus_known": 39494,
+      "n_cells": 92198,
+      "n_schools": 3841889,
+      "n_cells_with_known_type": 63409,
+      "n_cells_with_5plus_known": 39746,
       "median_schools_per_cell": 8.0,
       "max_schools_per_cell": 4819,
       "cells_by_top_type": {
-        "public": 60728,
-        "private": 1601,
+        "public": 60970,
+        "private": 1610,
         "religious": 611,
-        "community_ngo": 221,
-        "no_known_type": 28595
+        "community_ngo": 218,
+        "no_known_type": 28789
       }
     }
   },
   "points": {
-    "public": 2329196,
-    "private": 633880,
-    "religious": 56963,
-    "community_ngo": 11697,
-    "unknown": 770775
+    "public": 2345681,
+    "private": 638149,
+    "religious": 56988,
+    "community_ngo": 11655,
+    "unknown": 789416
   },
   "by_region": [
     {
       "region": "South Asia",
       "n_schools": 1512667,
-      "n_known": 1428800,
+      "n_known": 1431660,
       "population": 1692252900,
       "schools_per_100k": 89.4,
-      "share_known": 0.945
+      "share_known": 0.946
     },
     {
       "region": "Latin America & Caribbean",
@@ -213,11 +213,11 @@
     },
     {
       "region": "Sub-Saharan Africa",
-      "n_schools": 449727,
-      "n_known": 318605,
+      "n_schools": 489105,
+      "n_known": 336482,
       "population": 1321654217,
-      "schools_per_100k": 34.0,
-      "share_known": 0.708
+      "schools_per_100k": 37.0,
+      "share_known": 0.688
     },
     {
       "region": "Middle East, North Africa, Afghanistan & Pakistan",
@@ -239,8 +239,8 @@
   "registers": {
     "n_osm": 1419681,
     "n_osm_matched": 724111,
-    "n_register": 3106941,
-    "n_combined": 3802511,
+    "n_register": 3146319,
+    "n_combined": 3841889,
     "match_rule": {
       "near_m": 75,
       "far_m": 400,
@@ -625,24 +625,24 @@
       "kind": "register",
       "source": "bd_banbeis",
       "country_iso3": "BGD",
-      "name": "Institute Basic Information 2014 (type-only)",
-      "publisher": "Statistical Division, BANBEIS; Bangladesh Bureau of Statistics via UN OCHA for boundaries",
+      "name": "BANBEIS Institute Basic Information 2014 and DPE IPEMIS primary schools (type-only)",
+      "publisher": "Statistical Division, BANBEIS; Directorate of Primary Education (DPE); Bangladesh Bureau of Statistics via UN OCHA for boundaries",
       "url": "https://data.gov.bd/dataset/institute-basic-information",
-      "licence": "Institute register: Not stated; boundaries: CC BY 3.0 IGO",
+      "licence": "BANBEIS: Not stated; DPE IPEMIS: Not stated; boundaries: Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO)",
       "licence_url": "https://data.humdata.org/dataset/cod-ab-bgd",
-      "version": "2014",
-      "retrieved": "2026-12-04",
-      "rows": 28279,
-      "notes": "THANA_ID uses the same district and upazila components as COD-AB v03; the upazila component is four digits in COD-AB and division codes can change. Urban thanas without COD-AB polygons are omitted. Unresolved management cannot supply a type. MPO participation alone does not document a school-wide public funding share.",
+      "version": "2014 (BANBEIS); live directory (IPEMIS)",
+      "retrieved": "2026-12-05",
+      "rows": 73673,
+      "notes": "Undocumented endpoint: https://ipemis.dpe.gov.bd/load-lite-school-list (district pages) and https://api.ipemis.dpe.gov.bd/api/districts/lite/division/{division} (district lists), cached with a two-second request interval. THANA_ID uses the same district and upazila components as COD-AB v03; the upazila component is four digits in COD-AB and division codes can change. Urban thanas without COD-AB polygons are omitted. Unresolved management cannot supply a type. MPO participation alone does not document a school-wide public funding share. IPEMIS supplies school-specific management for public primary schools, including those explicitly listed as newly nationalised. It supplies no points.",
       "osm_matched": 0,
       "osm_in_country": 6386,
-      "agreement": 0.4286,
-      "agreement_n": 7,
-      "coverage": "mostly secondary schools and madrasahs",
+      "agreement": 0.5,
+      "agreement_n": 8,
+      "coverage": "BANBEIS secondary schools and madrasahs, and DPE's public primary school directory",
       "type_only": true,
       "public_only": false,
-      "osm_typed": 685,
-      "osm_ambiguous": 14
+      "osm_typed": 712,
+      "osm_ambiguous": 17
     },
     {
       "kind": "register",
@@ -1425,6 +1425,39 @@
       "public_only": false,
       "osm_typed": null,
       "osm_ambiguous": null
+    },
+    {
+      "kind": "register",
+      "source": "et_moe",
+      "country_iso3": "ETH",
+      "name": "Ethiopia - Schools",
+      "publisher": "Ethiopia Ministry of Education via OCHA Ethiopia (HDX)",
+      "url": "https://data.humdata.org/dataset/ethiopia-schools",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "version": "2023",
+      "retrieved": "2026-12-05",
+      "rows": 39455,
+      "notes": "Official Ministry of Education school list disaggregated to woreda (ADM3) P-code, without coordinates or an ownership field (all records mapped to unknown). Formal Primary and Secondary schools are kept; pre-primary (KG, Pre-primary, O'Class), non-formal programmes (ANFE, ABE) and placeholder NA rows are dropped, and identical school names with both Primary and Secondary rows in the same woreda are collapsed to one site. Woreda P-codes renumbered after 2023 regional changes (SNNP split, Sidama, Shager City, contested Tigray areas) are mapped to COD-AB v04 ADM3 polygons by unique within-region name match and explicit aliases; split or unmapped woredas keep their source P-code and are logged. Unmatched schools are placed at approximate positions inside their woredas.",
+      "osm_matched": 0,
+      "osm_in_country": 1933,
+      "agreement": null,
+      "agreement_n": null,
+      "coverage": null,
+      "type_only": false,
+      "public_only": false,
+      "osm_typed": 0,
+      "osm_ambiguous": 5,
+      "approximate": true,
+      "placed": 39378,
+      "matched_by_name": 26,
+      "boundaries": {
+        "name": "Ethiopia - Subnational Administrative Boundaries (COD-AB ADM3, v04)",
+        "publisher": "Central Statistical Agency (CSA) and OCHA Ethiopia via HDX",
+        "url": "https://data.humdata.org/dataset/cod-ab-eth",
+        "licence": "CC BY 3.0 IGO",
+        "licence_url": "https://creativecommons.org/licenses/by/3.0/igo/legalcode"
+      }
     },
     {
       "kind": "register",
@@ -2992,6 +3025,29 @@
     },
     {
       "kind": "register",
+      "source": "np_moest",
+      "country_iso3": "NPL",
+      "name": "Nepal School Directory (MoEST School Mapping List B)",
+      "publisher": "Nepal Ministry of Education, Science and Technology (moest-np); OCHA Nepal for boundaries",
+      "url": "https://github.com/moest-np/incubator/tree/main/2024-05_school_mapping",
+      "licence": "Register: CC0 1.0; boundaries: CC BY 3.0 IGO",
+      "licence_url": "https://github.com/moest-np/incubator/blob/main/LICENSE",
+      "version": "2024",
+      "retrieved": "2026-12-05",
+      "rows": 39324,
+      "notes": "Official Ministry of Education, Science and Technology school list (CC0 1.0, May-June 2024) covering all 753 local levels, without coordinates. Type codes are verified against CEHRD Flash I Report 2081 provincial totals: 2 = Community/Samudayik (public), 1 = Institutional/Sansthagat (private_independent), 3 = Religious/traditional (private_unspecified, group religious), 4 = undocumented/mixed (unknown). Inactive records (status=0) and unambiguous pre-primary-only centres are dropped; local-level names are reconciled to OCHA COD-AB v02 ADM3 municipality polygons.",
+      "osm_matched": 0,
+      "osm_in_country": 25367,
+      "agreement": 0.9478,
+      "agreement_n": 3104,
+      "coverage": null,
+      "type_only": true,
+      "public_only": false,
+      "osm_typed": 6151,
+      "osm_ambiguous": 1111
+    },
+    {
+      "kind": "register",
       "source": "pk_aepam",
       "country_iso3": "PAK",
       "name": "Pakistan Education Institutions GIS (Punjab Private/Non-SED 2016, KP NMDs 2017, Gilgit-Baltistan 2017)",
@@ -3378,7 +3434,7 @@
       "coverage": null,
       "type_only": false,
       "public_only": false,
-      "osm_typed": 0,
+      "osm_typed": 13,
       "osm_ambiguous": 6,
       "approximate": true,
       "placed": 19350,
