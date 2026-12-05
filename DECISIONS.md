@@ -122,7 +122,7 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
   - **Nepal (`np_moest`, type-only):** Added the official Ministry of Education, Science and Technology school
     directory (`school_list_B.tsv` from `moest-np/incubator`, CC0 1.0, May–June 2024) matched to all 753 OCHA
     COD-AB v02 ADM3 municipalities (CC BY 3.0 IGO): 39,324 schools (28,105 `public`, 8,112 `private_independent`,
-    1,280 `private_unspecified` / group `religious`, 1,827 `unknown`). Type codes are verified against CEHRD Flash
+    1,280 `private_unspecified` / group `religious`, 1,827 `unknown`). The source documents only code 2 (community or government); codes 1 and 3 are decoded, not stated, from the match between their provincial counts and the ministry's own Flash I report, which is strong evidence but an inference, recorded here so it can be reversed in `pipeline/crosswalks/np_moest.csv`. Type codes are checked against CEHRD Flash
     I Report 2081 provincial totals: `2` = Community/Samudayik (documented in `PROBLEM_STATEMENT.md`, 28,459 active
     vs 26,103–27,990 in Flash I 2080–2081), `1` = Institutional/Sansthagat (privately run and fee-funded, 8,123
     active vs 8,149 in Flash I 2081, consistent with UIS private enrolment shares of 25.4% primary and 23.8%
