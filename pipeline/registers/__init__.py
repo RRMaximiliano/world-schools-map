@@ -32,7 +32,9 @@ import duckdb
 
 from common import CROSSWALKS, INTERIM, RAW, DropLog
 
-GROUPS = {"public", "private", "religious", "community", "unknown"}
+# public_inferred: public by the project owner's reading of a register category that does not say "government"
+# (Sudan's "normal"); it counts as public everywhere and stays distinguishable in tooltips, cards and downloads.
+GROUPS = {"public", "public_inferred", "private", "religious", "community", "unknown"}
 MGMT = {"public", "private_government_dependent", "private_independent", "private_unspecified", "unknown"}
 COLUMNS = ["source", "source_id", "country_iso3", "lat", "lon", "level", "mgmt_type_raw", "mgmt_type", "year",
            "name", "group"]

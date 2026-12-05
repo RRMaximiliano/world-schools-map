@@ -35,7 +35,9 @@ COLUMNS = """
   level           primary, secondary, pre_primary, multiple or unknown
   management      public, non_state or unknown
   mgmt_type       UIS/OECD detail: public, private_government_dependent, private_independent, private_unspecified, unknown
-  operator_group  for non-state schools: private, religious, community or ngo_nonprofit; for public schools: public;
+  operator_group  for non-state schools: private, religious, community or ngo_nonprofit; for public schools: public,
+                  or public_inferred where the project reads a register category as public that the register does not
+                  call government (Sudan's "normal"; see DECISIONS.md);
                   otherwise untagged, unknown or unmapped
   mgmt_type_raw   the source's own value behind the classification, as published
   type_source     where the public or private status comes from: a register's source code, osm, or empty if unknown

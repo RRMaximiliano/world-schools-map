@@ -236,7 +236,9 @@ There are four kinds of register:
   have no usable locality code and are dropped. 13 match exactly one OpenStreetMap school by name in their locality,
   which keeps its location. The other 19,350 share one point inside their locality, and the map draws one hollow ring
   per locality, sized by the number of schools. The downloads give each school that point and mark it `admin_area` in
-  `location_precision`. The register marks no school as government, so their type is unknown.
+  `location_precision`. The register's status field says "nongovernmental" or "normal", never "government". By the
+  project owner's decision, "normal" schools count as public under a sub-level, `public_inferred`, which tooltips,
+  the country card and the downloads show separately. Nomadic, Quranic and other population categories stay unknown.
 
 `pipeline/03b_registers.py` combines the registers with OpenStreetMap. An OpenStreetMap school within 75 m of a
 register school, or within 400 m with a similar name, is the same school, and the register record replaces it. A
@@ -245,7 +247,8 @@ OpenStreetMap schools matched, 27,465 of them in the second tier, and `data/logs
 match.
 
 OpenStreetMap schools with no match stay on the map. In countries whose register covers the whole country, the page
-labels them "OpenStreetMap only" and has a switch to hide them. This build has 162,459. Where a matched OpenStreetMap
+labels them "OpenStreetMap only" and hides them by default; a switch in Map settings shows them. This build has
+162,459. Where a matched OpenStreetMap
 school had an `operator:type` tag, the tag agreed with the register on public against non-state for 92% to 100% of
 schools in most countries. `DECISIONS.md` explains the exceptions: Ireland, Hong Kong, Kenya, Peru, the Netherlands,
 Ecuador, Mali, Nigeria, Ukraine and DR Congo. In each of them the map uses the register's type.

@@ -10,7 +10,8 @@
 const BASE_STYLE = "https://tiles.openfreemap.org/styles/positron";
 const DETAIL_ZOOM = 5;   // street-map detail comes in from here; below it, plain land and sea as in Hotham's figure
 const PTS_ZOOM = 8;      // individual schools from here
-const DEFAULTS = { view: "schools", dsel: "top", showunk: true, osmonly: true, showapprox: true, level: "prm", amode: "value", minyear: 0, dots: false,
+// osmonly: OpenStreetMap-only schools (no register match in a full-register country) are hidden by default.
+const DEFAULTS = { view: "schools", dsel: "top", showunk: true, osmonly: false, showapprox: true, level: "prm", amode: "value", minyear: 0, dots: false,
   bmode: "share", pdef: "priv", minknown: 5, bunit: "grid" };
 const S = { ...DEFAULTS };
 const LEVEL = { pre: "pre-primary", prm: "primary", sec: "secondary" };
@@ -301,6 +302,7 @@ function cellTip(p) {
 // A country whose official list covers public schools only: register schools are all public, so the non-state share of
 // typed schools on the map is too low.
 const PUBLIC_ONLY_NOTE = "This country's official school list covers public schools only (or mostly), so the non-state share on the map is too low. The enrolment figures are the better guide.";
+const pubInf = (iso) => (COVBYISO[iso] && COVBYISO[iso].pub_inferred) || 0;
 const publicOnly = (iso) => !!(COVBYISO[iso] && COVBYISO[iso].reg && COVBYISO[iso].reg.public_only);
 function bTip(p) {
   const k = p.known, n = p.n, g = (key) => p[key] || 0;
@@ -329,18 +331,21 @@ function reportLink(p, ll) {
     "What is wrong (wrong type, wrong place, closed, duplicate, not a school)?", ""].join("\n");
   return `${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
+const INF_NOTE = "Counted as public because the register's only other ownership category is non-governmental; the register itself does not say government.";
 function ptTip(p, pinned, ll) {
   if (p.ap) {   // schools a register lists by locality only: one ring per locality and type
     const src = SOURCES[p.s] || { name: p.s, publisher: "" };
     return `<b class="t">${fmt(p.ap)} ${p.ap === 1 ? "school" : "schools"} listed in this locality</b>` +
-      `<div class="row-cat"><i class="dot" style="background:${TYPE_COL[p.c]}"></i>${TYPE_LAB[p.c]}</div>` +
+      `<div class="row-cat"><i class="dot" style="background:${TYPE_COL[p.c]}"></i>${TYPE_LAB[p.c]}${p.inf ? ", inferred" : ""}</div>` +
+      (p.inf ? `<div class="note">${INF_NOTE}</div>` : "") +
       `<div class="note">${esc(src.name)}${src.publisher ? `, ${esc(src.publisher)}` : ""}, gives localities but no coordinates. ` +
       `The ring marks a point inside the locality, not the schools. Each school is a row in the country's download, at this point, marked <code>admin_area</code>.</div>` +
       (pinned ? `<div class="note"><a href="${esc(reportLink({ ...p, nm: `${p.ap} schools listed in this locality` }, ll))}" target="_blank" rel="noopener">Report a problem with these schools</a></div>`
         : `<div class="note">Click to report a problem.</div>`);
   }
   const head = `<b class="t">${p.nm ? esc(p.nm) : "<i>No name</i>"}</b>` +
-    `<div class="row-cat"><i class="dot" style="background:${TYPE_COL[p.c]}"></i>${TYPE_LAB[p.c]}</div>`;
+    `<div class="row-cat"><i class="dot" style="background:${TYPE_COL[p.c]}"></i>${TYPE_LAB[p.c]}${p.inf ? ", inferred" : ""}</div>` +
+    (p.inf ? `<div class="note">${INF_NOTE}</div>` : "");
   const lv = p.lv ? row("Level", LV[p.lv] || p.lv) : "";
   if (p.s) {   // a school from an official register
     const src = SOURCES[p.s] || { name: p.s, publisher: "" };
@@ -418,7 +423,8 @@ function renderCard(iso) {
     const parts = [[0, p.osm_pub || 0], [1, p.osm_privn || 0], [2, p.osm_rel || 0], [3, p.osm_com || 0], [4, n - k]];
     osm = `<div class="kv"><span>Schools on the map</span><span>${fmt(n)}</span></div>` +
       `<div class="stack" role="img" aria-label="Schools by operator type">${parts.map(([i, c]) => c ? `<i style="inline-size:${100 * c / n}%;background:${TYPE_COL[i]}"></i>` : "").join("")}</div>` +
-      parts.map(([i, c]) => `<div class="kv"><span><i class="sw" style="background:${TYPE_COL[i]}"></i>${TYPE_LAB[i]}</span><span>${fmt(c)} (${pct(100 * c / n, 0)})</span></div>`).join("") +
+      parts.map(([i, c]) => `<div class="kv"><span><i class="sw" style="background:${TYPE_COL[i]}"></i>${TYPE_LAB[i]}</span><span>${fmt(c)} (${pct(100 * c / n, 0)})</span></div>` +
+        (i === 0 && pubInf(iso) ? `<div class="kv sub"><span>of which inferred from a register category</span><span>${fmt(pubInf(iso))}</span></div>` : "")).join("") +
       `<div class="kv"><span>Per 100,000 people</span><span>${p.osm_per100k != null ? p.osm_per100k.toFixed(1) : "no data"}</span></div>` +
       (k ? `<div class="kv"><span>Non-state share of typed schools</span><span>${pct(100 * (p.osm_priv || 0) / k, 0)}</span></div>` : "") +
       (k / n < 0.25 ? `<p class="warn">Only ${pct(100 * k / n, 0)} of schools here have a known type, so type shares describe a small and possibly selective sample.</p>` : "") +
@@ -520,7 +526,7 @@ function renderCoverage() {
   $("#cov-table tbody").innerHTML = rows.map((r) => `<tr data-iso="${esc(r.iso)}" tabindex="0">` +
     `<th scope="row">${esc(r.name)}</th><td>${r.n ? fmt(r.n) : "0"}</td><td>${r.per100k != null ? r.per100k.toFixed(1) : ""}</td>` +
     `<td class="pct"><span class="mini" aria-hidden="true"><i style="inline-size:${r.pct ? Math.max(1, 100 * r.pct) : 0}%"></i></span>${r.pct != null ? pct(100 * r.pct, 0) : ""}</td>` +
-    `<td class="src src-${r.src}">${SRC_LAB[r.src]}${r.reg && r.reg.coverage ? `<span class="cov-part">${esc(r.reg.coverage)}</span>` : ""}${r.reg && r.reg.type_only ? `<span class="cov-part">types existing schools; no coordinates</span>` : ""}</td><td>${r.prm_y || ""}</td></tr>`).join("") ||
+    `<td class="src src-${r.src}">${SRC_LAB[r.src]}${r.reg && r.reg.coverage ? `<span class="cov-part" title="${esc(r.reg.coverage)}">${esc(r.reg.coverage)}</span>` : ""}${r.reg && r.reg.type_only ? `<span class="cov-part">types existing schools; no coordinates</span>` : ""}</td><td>${r.prm_y || ""}</td></tr>`).join("") ||
     `<tr><td colspan="6" class="empty">No country matches.</td></tr>`;
   document.querySelectorAll("#cov-table th[data-sort]").forEach((th) =>
     th.setAttribute("aria-sort", th.dataset.sort === k ? (d < 0 ? "descending" : "ascending") : "none"));

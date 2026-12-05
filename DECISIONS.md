@@ -23,6 +23,19 @@ the other reading: the non-governmental share of the list, 16%, lies between UIS
 and secondary (20.2%) in 2019, which fits "normal" meaning government. Reading "normal" as public would be an
 inference the register does not state; it is left to the project owner.
 
+**Sudan's "normal" schools counted as public (2026-12-04).** Decided by the project owner, on the evidence above:
+"normal" schools count as public, with the group `public_inferred`, so they remain distinguishable. Tooltips say
+"inferred", the country card shows them as a sub-level of public, and the downloads give `operator_group =
+public_inferred`. With two ownership categories typed, "nongovernmental" now counts as private (unspecified funding),
+and the single-category rule is met. Nomadic, Quranic, special-needs, displaced and complementary schools stay unknown,
+because those values describe the population or programme, not the operator. Change: `pipeline/crosswalks/sd_moe.csv`.
+
+**OpenStreetMap-only schools hidden by default (2026-12-04).** Decided by the project owner. In a country whose
+register covers the whole country, an OpenStreetMap school that matches no register school is now hidden on the map
+unless the reader turns on "Show OpenStreetMap schools that no official register lists". This build has 162,459 such
+schools, most in the United States, where many are old imports of closed or non-school sites. They stay in the data,
+the country counts and the downloads, flagged `osm_only`. Change: `osmonly` in `DEFAULTS` in `site/app.js`.
+
 **Matching OpenStreetMap schools to register schools (2026-12-03).** An OpenStreetMap school is the same school as a
 register school, and is replaced by it, when it lies within 75 m, or within 400 m with a name similarity of at least
 0.88 (Jaro-Winkler on names folded to lower-case letters and digits). A second tier, applied only to schools the first

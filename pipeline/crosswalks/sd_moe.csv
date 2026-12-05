@@ -1,6 +1,6 @@
 value,mgmt_type,group,note
-normal,unknown,unknown,Standard category with no explicit ownership
-nongovernmental,unknown,unknown,"Non-governmental, but the register marks no school as government (the other values are normal, nomadic, quranic and so on), so typing these alone would make every typed Sudanese school private; kept unknown under RULES.md, see DECISIONS.md"
+normal,public,public_inferred,"Inferred public (project owner's decision, 2026-12-04): the register's other ownership value is nongovernmental, so normal is read as government; the register does not say so. See DECISIONS.md"
+nongovernmental,private_unspecified,private,"Explicitly non-governmental; funding unspecified. Typed now that normal counts as public (two categories typed, so the single-category rule is met)"
 nomadic,unknown,unknown,Population served
 special needs,unknown,unknown,Population served
 quranic,unknown,unknown,Instructional category with no explicit ownership

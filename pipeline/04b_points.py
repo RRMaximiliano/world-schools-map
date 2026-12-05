@@ -39,21 +39,24 @@ def main() -> None:
                  WHEN osm_group = 'religious' THEN 2
                  WHEN osm_group IN ('community', 'ngo_nonprofit') THEN 3
                  ELSE 4 END AS c,
-            left(name, 80) AS nm, left(mgmt_type_raw, 40) AS op, nullif(level, 'unknown') AS lv, source, osm_only, loc_approx
+            left(name, 80) AS nm, left(mgmt_type_raw, 40) AS op, nullif(level, 'unknown') AS lv, source, osm_only, loc_approx,
+            osm_group = 'public_inferred' AS inf
         FROM s ORDER BY source, source_id""").fetchall()
     ndjson = INTERIM / "points.ndjson"
     counts = [0] * len(CATS)
-    loc: dict = {}   # (source, lon, lat, category) -> [count, first ID]
+    loc: dict = {}   # (source, lon, lat, category, inferred) -> [count, first ID]
     with open(ndjson, "w", encoding="utf-8") as f:
-        for lon, lat, sid, c, nm, op, lv, src, xo, approx in rows:
+        for lon, lat, sid, c, nm, op, lv, src, xo, approx, inf in rows:
             if approx:
-                k = (src, lon, lat, c)
+                k = (src, lon, lat, c, bool(inf))
                 if k not in loc:
                     loc[k] = [0, sid]
                 loc[k][0] += 1
                 counts[c] += 1
                 continue
             p = {"c": c, "id": sid}
+            if inf:
+                p["inf"] = 1   # public by the project owner's reading of a register category (group public_inferred)
             if xo:
                 p["x"] = 1  # OpenStreetMap school in a register country that matched no register school
             if src != "osm":
@@ -68,8 +71,10 @@ def main() -> None:
             f.write(json.dumps({"type": "Feature", "properties": p,
                                 "geometry": {"type": "Point", "coordinates": [lon, lat]}},
                                ensure_ascii=False, separators=(",", ":")) + "\n")
-        for (src, lon, lat, c), (n, sid) in sorted(loc.items()):
+        for (src, lon, lat, c, inf), (n, sid) in sorted(loc.items()):
             p = {"c": c, "id": sid, "s": src, "ap": n}
+            if inf:
+                p["inf"] = 1
             f.write(json.dumps({"type": "Feature", "properties": p, "geometry": {"type": "Point", "coordinates": [lon, lat]}},
                                ensure_ascii=False, separators=(",", ":")) + "\n")
     tc = shutil.which("tippecanoe")
