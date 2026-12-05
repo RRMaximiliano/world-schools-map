@@ -533,10 +533,11 @@ function coverageSummary() {
     `<div><b>${fmt(total)}</b><span>schools on the map in ${fmt(COVERAGE.filter((r) => r.n).length)} countries and territories</span></div>` +
     `<div><b>${pct(100 * known / total, 0)}</b><span>of them have a known public or private type</span></div>` +
     `<div><b>${half} of ${withN.length}</b><span>countries with 100 or more schools on the map have a known type for at least half</span></div>` +
-    `<div><b>${counts.integrated} countries</b><span>use an official school register; ${counts.available} more registers found, ${checked} countries checked</span></div>`;
+    `<div><b>${counts.integrated} countries</b><span>use an official school register; ${counts.available} more ${counts.available === 1 ? "register" : "registers"} found, ${checked} countries checked</span></div>`;
 }
 function wireCoverage() {
-  $("#coverage-btn").addEventListener("click", () => { renderCoverage(); renderCompare(); $("#coverage").showModal(); });
+  // The chart is drawn after the dialog opens, at the width it has, so its labels stay readable on a phone.
+  $("#coverage-btn").addEventListener("click", () => { renderCoverage(); $("#coverage").showModal(); renderCompare(); });
   $("#cov-q").addEventListener("input", renderCoverage);
   $("#cov-src").addEventListener("change", renderCoverage);
   $("#cov-table thead").addEventListener("click", (e) => {
@@ -569,7 +570,9 @@ function cmpRows() {
   }).filter(Boolean).sort((a, b) => a.reg - b.reg || b.k - a.k);   // registers drawn last, on top
 }
 function renderCompare() {
-  const rows = cmpRows(), W = 640, H = 420, m = { t: 12, r: 16, b: 44, l: 52 };
+  const W = Math.max(300, Math.round($("#cmp-wrap").clientWidth || 640)), H = Math.round(Math.min(420, Math.max(260, W * 0.66)));
+  const rows = cmpRows(), m = { t: 12, r: 16, b: 44, l: 52 };
+  $("#cmp-chart").setAttribute("viewBox", `0 0 ${W} ${H}`);
   const sx = (v) => m.l + (v / 100) * (W - m.l - m.r), sy = (v) => H - m.b - (v / 100) * (H - m.t - m.b);
   const ticks = [0, 25, 50, 75, 100];
   const grid = ticks.map((t) => `<line class="g" x1="${sx(0)}" x2="${sx(100)}" y1="${sy(t)}" y2="${sy(t)}"/>` +
@@ -723,8 +726,9 @@ function wire() {
   document.addEventListener("click", (e) => {   // links between dialogs
     const b = e.target.closest("[data-open]"); if (!b) return;
     b.closest("dialog")?.close();
-    if (b.dataset.open === "coverage") { renderCoverage(); renderCompare(); }
+    if (b.dataset.open === "coverage") renderCoverage();
     $(`#${b.dataset.open}`).showModal();
+    if (b.dataset.open === "coverage") renderCompare();
   });
   $("#reset-btn").addEventListener("click", () => resetView(true));
   $("#sheet-toggle").addEventListener("click", () => setSheet($("#panel").classList.contains("collapsed")));
