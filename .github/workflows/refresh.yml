@@ -31,6 +31,7 @@ jobs:
   keep-cache:
     if: github.event_name == 'schedule' && github.event.schedule == '0 4 * * 1'
     runs-on: ubuntu-latest
+    permissions: {}   # restoring a cache needs no repository permissions
     steps:
       - uses: actions/cache/restore@v4
         with:
@@ -83,6 +84,16 @@ jobs:
           key: raw-${{ github.run_id }}
           restore-keys: raw-
 
+      - name: Record the refresh in the history
+        # Before the build, so the SOURCES.md it writes includes this month's line. Committed only if published.
+        run: |
+          uv run --no-project python - <<'EOF'
+          import csv, datetime
+          with open("pipeline/sources/history.csv", "a", newline="") as f:
+              csv.writer(f, lineterminator="\n").writerow([datetime.date.today().isoformat(),
+                  "Monthly refresh: every source downloaded again (see data/logs/refresh_report.md for changes and any source whose previous copy was kept)."])
+          EOF
+
       - name: Refresh and rebuild
         id: build
         run: |
@@ -91,7 +102,8 @@ jobs:
           exit "${PIPESTATUS[0]}"
 
       - name: Save raw downloads
-        if: always()
+        # Only after a successful build, so a broken or mixed set of downloads never becomes next month's fallback.
+        if: steps.build.outcome == 'success'
         uses: actions/cache/save@v4
         with:
           path: data/raw
@@ -106,25 +118,25 @@ jobs:
         run: |
           set -euo pipefail
           day=$(date -u +%Y-%m-%d)
+          # 1. Commit the build first, so the dated release can point at it.
+          sed -i -E "s/^version: .*/version: \"$day\"/; s/^date-released: .*/date-released: \"$day\"/" CITATION.cff
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/processed data/logs site/data SOURCES.md pipeline/sources/history.csv CITATION.cff
+          git commit -m "Monthly data refresh $day"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          sha=$(git rev-parse HEAD)
+          # 2. Then the files the committed data point to, and the dated release on that commit.
           tar -czf /tmp/register_builds.tar.gz -C data/interim/registers .
           gh release upload data-latest site/data/schools_points.pmtiles data/export/*.zip data/export/schools_world.parquet /tmp/register_builds.tar.gz --clobber
           if ! gh release view "data-$day" >/dev/null 2>&1; then
             n=$(python3 -c "import json; print(f\"{json.load(open('site/data/downloads.json'))['n_schools']:,}\")")
-            gh release create "data-$day" data/export/schools_world.zip data/export/schools_world.parquet \
+            gh release create "data-$day" data/export/schools_world.zip data/export/schools_world.parquet --target "$sha" \
               --title "Data build $day: $n schools" --latest=false \
-              --notes "Monthly refresh. Fixed data build for citation; see CITATION.cff and the README inside the zip. Gate report: data/logs/refresh_report.md in the commit for this build."
+              --notes "Monthly refresh. Fixed data build for citation; see CITATION.cff and the README inside the zip. Gate report: data/logs/refresh_report.md in commit $sha."
           fi
-          uv run python - <<'EOF'
-          import csv, datetime
-          with open("pipeline/sources/history.csv", "a", newline="") as f:
-              csv.writer(f, lineterminator="\n").writerow([datetime.date.today().isoformat(),
-                  "Monthly refresh: every source downloaded again (see data/logs/refresh_report.md for changes and any source whose previous copy was kept)."])
-          EOF
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/processed data/logs site/data SOURCES.md pipeline/sources/history.csv
-          git commit -m "Monthly data refresh $day"
-          git push
+          # 3. Last, the site, which reads both.
           gh workflow run pages.yml
 
       - name: Upload the report and run log
@@ -139,7 +151,8 @@ jobs:
           if-no-files-found: ignore
 
       - name: Open an issue when the refresh fails
-        if: failure()
+        # Scheduled (publishing) runs only; a manual trial run reports in its own log and artifact.
+        if: failure() && env.PUBLISH == 'true'
         run: |
           {
             echo "The monthly refresh of ${{ github.run_id }} did not publish."

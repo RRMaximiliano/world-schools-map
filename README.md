@@ -151,6 +151,7 @@ workflow downloads it before deploying. After a rebuild:
 ```sh
 gh release upload data-latest site/data/schools_points.pmtiles --clobber
 gh release upload data-latest data/export/*.zip data/export/schools_world.parquet --clobber   # downloads
+tar -czf /tmp/register_builds.tar.gz -C data/interim/registers . && gh release upload data-latest /tmp/register_builds.tar.gz --clobber   # refresh fallback
 git add -A && git commit -m "New data build" && git push   # or: gh workflow run pages.yml
 ```
 
@@ -231,11 +232,11 @@ There are four kinds of register:
   Konya, İzmir and Muğla in Turkey, and most of Zambia publish coordinates without a management field. Their schools
   have an unknown type unless a matched OpenStreetMap school has one. The same rule applies to German register
   records whose state list has no ownership field.
-- **Approximate-location registers.** Sudan's register lists 19,379 schools by locality, without coordinates. A school
-  whose name matches exactly one OpenStreetMap school in its locality keeps the OpenStreetMap location. The other
-  19,350 share one point inside their locality, and the map draws one hollow ring per locality, sized by the number
-  of schools. The downloads give each school that point and mark it `admin_area` in `location_precision`. The register marks no school as government, so
-  their type is unknown.
+- **Approximate-location registers.** Sudan's register lists 19,379 schools by locality, without coordinates. 16
+  have no usable locality code and are dropped. 13 match exactly one OpenStreetMap school by name in their locality,
+  which keeps its location. The other 19,350 share one point inside their locality, and the map draws one hollow ring
+  per locality, sized by the number of schools. The downloads give each school that point and mark it `admin_area` in
+  `location_precision`. The register marks no school as government, so their type is unknown.
 
 `pipeline/03b_registers.py` combines the registers with OpenStreetMap. An OpenStreetMap school within 75 m of a
 register school, or within 400 m with a similar name, is the same school, and the register record replaces it. A

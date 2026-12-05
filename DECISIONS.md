@@ -359,6 +359,22 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
   Norway downloaded. QLever answered 403 Forbidden to all seven OpenStreetMap queries, two hours after serving the first
   run, probably a rate limit; the run kept the first run's copies and the report named them. The pipeline does not get
   around such limits. Hubei (79 typed schools) and Shandong (110) were skipped again and reported as warnings.
+- **Second independent review (2026-12-04).** Gemini Neon reviewed the day's changes and found ten problems, all
+  checked against the code and fixed. Regions: the tiles started at zoom 2, so the view was blank at the opening zoom;
+  schools were placed in any country's units, so Rwanda's Western Province carried 443 schools and the label of DR
+  Congo (now 199 Rwandan schools), and points on a shared border fell through to an unordered nearest-unit search.
+  Each school now goes to a unit of its own country, boundary points included, and `06_checks.py` reconciles the
+  region totals. Refresh: the dated release was created before the commit it should point to, the history line was
+  added after `SOURCES.md` was written, `CITATION.cff` never changed, a partly refused QLever download could mix two
+  snapshots, a failed build still saved its downloads as next month's fallback, a skipped approximate register
+  crashed the checks, and the kept-build fallback trusted old row counts. All are fixed: commit, then release on that
+  commit; the seven QLever files are replaced together or not at all; the cache is saved only after a good build.
+  Chart: five countries whose register has no type field (Papua New Guinea, Zambia, Malta, Angola, Zimbabwe) were drawn
+  as register countries; the chart now asks where most of a country's types come from, using a per-country count of
+  register-typed schools in `coverage.json`. UK: the module sent a browser User-Agent; the Welsh site serves the
+  project's own, so it now does. Smaller fixes: the World Bank and UIS requests run to the current year, the keep-alive
+  job has no permissions, manual trial runs no longer open issues, and the About text, README and download README
+  match the code.
 - **States and provinces (2026-12-04).** The Tagged share view can count schools by Natural Earth's first-level units
   (1:10m, public domain) as well as by grid squares, with the same counts and colours. Natural Earth's units are not
   always the current official ones (it is a cartographic product, last updated 2022), so a region's name or outline can

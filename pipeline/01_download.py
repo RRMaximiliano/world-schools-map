@@ -18,9 +18,14 @@ Not downloaded
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
+import os
+import shutil
 
-from common import RAW, fetch, record, write_json
+from common import MANIFEST, RAW, fetch, record, write_json
+
+THIS_YEAR = datetime.date.today().year   # the World Bank and UIS requests run to the current year
 
 WB_INDICATORS = ["SE.PRE.PRIV.ZS", "SE.PRM.PRIV.ZS", "SE.SEC.PRIV.ZS", "SP.POP.TOTL"]
 WB_API = "https://api.worldbank.org/v2"
@@ -72,8 +77,8 @@ def world_bank(refresh: bool) -> None:
             print(f"  cached  {dest.relative_to(RAW.parent.parent)}")
             continue
         # per_page large enough for one page (about 17k rows per indicator); verify below.
-        url = f"{WB_API}/country/all/indicator/{ind}?format=json&per_page=30000&date=1970:2026"
-        fetch(url, dest, refresh=True, note=f"World Bank WDI indicator {ind}, all countries, 1970-2026")
+        url = f"{WB_API}/country/all/indicator/{ind}?format=json&per_page=30000&date=1970:{THIS_YEAR}"
+        fetch(url, dest, refresh=True, note=f"World Bank WDI indicator {ind}, all countries, 1970-{THIS_YEAR}")
         meta, rows = json.loads(dest.read_text())
         assert meta["pages"] == 1 and len(rows) == meta["total"], f"{ind}: paging incomplete {meta}"
 
@@ -83,9 +88,9 @@ def uis(refresh: bool) -> None:
     fetch(f"{UIS_API}/versions/default", d / "version.json", refresh=refresh,
           note="UIS data release version and publication date")
     for ind in UIS_INDICATORS:
-        url = (f"{UIS_API}/data/indicators?indicator={ind}&geoUnitType=NATIONAL&start=1970&end=2026"
+        url = (f"{UIS_API}/data/indicators?indicator={ind}&geoUnitType=NATIONAL&start=1970&end={THIS_YEAR}"
                "&indicatorMetadata=true&footnotes=true")
-        fetch(url, d / f"{ind}.json", refresh=refresh, note=f"UIS indicator {ind}, national, 1970-2026")
+        fetch(url, d / f"{ind}.json", refresh=refresh, note=f"UIS indicator {ind}, national, 1970-{THIS_YEAR}")
 
 
 def natural_earth(refresh: bool) -> None:
@@ -94,7 +99,40 @@ def natural_earth(refresh: bool) -> None:
 
 
 def osm(refresh: bool) -> None:
-    d = RAW / "osm"
+    """The seven QLever files must come from one index: a refresh downloads them into a staging folder and moves them
+    into place only if all seven arrive. Otherwise it keeps the previous set whole and logs every file as stale."""
+    final = RAW / "osm"
+    if refresh and all((final / n).exists() for n in OSM_FILES):
+        stage = RAW / "osm_refresh"
+        shutil.rmtree(stage, ignore_errors=True)
+        try:
+            _osm_into(stage, refresh=True, strict=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"  QLever refresh incomplete ({type(e).__name__}: {e}); keeping the previous snapshot")
+            from common import _log_refresh_failure
+            for n in OSM_FILES:
+                _log_refresh_failure(final / n, QLEVER, e)
+            shutil.rmtree(stage, ignore_errors=True)
+            return
+        for n in OSM_FILES:
+            os.replace(stage / n, final / n)
+        m = json.loads(MANIFEST.read_text())
+        for n in OSM_FILES:   # move the manifest entries from the staging folder
+            if f"osm_refresh/{n}" in m:
+                m[f"osm/{n}"] = m.pop(f"osm_refresh/{n}")
+        MANIFEST.write_text(json.dumps(dict(sorted(m.items())), indent=2) + "\n")
+        shutil.rmtree(stage, ignore_errors=True)
+        write_json({"query_template": OSM_QUERY, "ids_template": IDS_QUERY, "endpoint": QLEVER}, final / "query.json")
+        record(final / "query.json", QLEVER, "the SPARQL query used for schools_*.tsv")
+        return
+    _osm_into(final, refresh=refresh, strict=False)
+
+
+OSM_FILES = ["qlever_stats.json"] + [f"{k}_{e}.tsv" for k in ("schools", "ids") for e in ("node", "way", "relation")]
+
+
+def _osm_into(d, refresh: bool, strict: bool) -> None:
+    # strict: a download into the empty staging folder, so a failure raises instead of keeping a cached copy
     fetch(f"{QLEVER}?cmd=stats", d / "qlever_stats.json", refresh=refresh,
           note="QLever osm-planet index metadata; name-index gives the planet file date")
     for etype in ("node", "way", "relation"):
@@ -106,8 +144,9 @@ def osm(refresh: bool) -> None:
         fetch(QLEVER, d / f"ids_{etype}.tsv", refresh=refresh, method="POST",
               data={"query": IDS_QUERY % {"etype": etype}}, headers={"Accept": "text/tab-separated-values"},
               note=f"all OSM amenity=school {etype} IDs, for reconciliation with schools_{etype}.tsv")
-    write_json({"query_template": OSM_QUERY, "ids_template": IDS_QUERY, "endpoint": QLEVER}, d / "query.json")
-    record(d / "query.json", QLEVER, "the SPARQL query used for schools_*.tsv")
+    if not strict:
+        write_json({"query_template": OSM_QUERY, "ids_template": IDS_QUERY, "endpoint": QLEVER}, d / "query.json")
+        record(d / "query.json", QLEVER, "the SPARQL query used for schools_*.tsv")
 
 
 def main() -> None:

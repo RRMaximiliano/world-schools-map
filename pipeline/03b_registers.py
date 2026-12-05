@@ -74,8 +74,11 @@ def main() -> None:
                 print(f"   PREVIOUS BUILD KEPT: {why}", flush=True)
                 reg_log.add(src, src, "register_previous_build_kept_flag", why)
                 from common import _log_refresh_failure
-                _log_refresh_failure(out_path(src), meta.get("url", ""), e)
-                stats["sources"][src] = {"meta": meta, "build": p["build"], "retrieved": p.get("retrieved", ""), "stale": True}
+                _log_refresh_failure(out_path(src), meta.get("url", ""), e, retrieved=p.get("retrieved", ""))
+                # Count the rows of the parquet actually kept, not the previous stats, in case the two differ.
+                n_kept = duckdb.sql(f"SELECT count(*) FROM '{out_path(src)}'").fetchone()[0]
+                stats["sources"][src] = {"meta": meta, "build": {**p["build"], "n_schools": n_kept},
+                                         "retrieved": p.get("retrieved", ""), "stale": True}
                 metas.append(meta)
                 continue
             print(f"   SKIPPED: {why}", flush=True)
@@ -177,7 +180,7 @@ def main() -> None:
           WHERE o.source_id NOT IN (SELECT osm_id FROM matched)
           UNION ALL
           SELECT r.source, r.source_id, r.country_iso3, r.lat, r.lon, r.level,
-                 CASE WHEN f.reg_id IS NULL THEN r.mgmt_type_raw ELSE r.mgmt_type_raw || ' | type from OSM operator:type=' || f.osm_raw END,
+                 CASE WHEN f.reg_id IS NULL THEN r.mgmt_type_raw ELSE coalesce(r.mgmt_type_raw, '') || ' | type from OSM operator:type=' || f.osm_raw END,
                  coalesce(f.mgmt_type, r.mgmt_type), r.year, coalesce(f.osm_group, r."group") AS osm_group, r.name,
                  false, false
           FROM reg r LEFT JOIN fill f ON f.reg_source = r.source AND f.reg_id = r.source_id

@@ -32,6 +32,9 @@ def check_approximate(stats, schools):
         if module.META.get("kind") != "approximate":
             continue
         src = module.META["source"]
+        if src not in stats["sources"]:   # skipped in a refresh whose download failed; the gate reports it
+            assert counts.pop(src, 0) == 0, f"{src}: approximate points from a skipped register"
+            continue
         s = stats["sources"][src]
         n = counts.pop(src, 0)
         assert n == s["n_register_added"], f"{src}: approximate count differs from the number placed"
@@ -87,6 +90,10 @@ def main() -> None:
     for res, rr in g["resolutions"].items():
         assert rr["n_schools"] == r["n_combined"], f"grid {res} total differs"
     ok.append("grid totals equal the combined school count at both resolutions")
+    rg = read_json(PROCESSED / "stats_regions.json")
+    n_csv = duckdb.sql(f"SELECT sum(n) FROM read_csv('{PROCESSED / 'regions.csv'}')").fetchone()[0]
+    assert rg["n_in_regions"] == n_csv and rg["n_in_regions"] + rg["n_no_region"] == r["n_combined"], "region totals differ"
+    ok.append(f"regions hold {rg['n_in_regions']:,} schools; {rg['n_no_region']:,} lie in no region of their own country")
     bad = duckdb.sql(f"""SELECT iso FROM read_csv('{PROCESSED / 'osm_by_country.csv'}')
         WHERE pub + priv <> known OR privn + rel + com <> priv""").fetchall()
     assert not bad, f"type counts do not add up for {bad[:10]}"

@@ -73,7 +73,7 @@ no licence; check with the publisher before reusing those rows beyond research.
 
 Caveats
 Coverage differs a lot between countries; see "Coverage by country" on the map. Some registers list public schools
-only (sources.csv, column coverage), so non-state shares computed from those countries are too low. A share of schools
+only (sources.csv, column public_only), so non-state shares computed from those countries are too low. A share of schools
 is not a share of students.
 """
 

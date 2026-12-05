@@ -30,8 +30,21 @@ def rnd(coords, nd=3):
     return [rnd(c, nd) for c in coords]
 
 
+def register_typed() -> dict:
+    """Schools per country whose public or private status comes from an official register, using the markers that
+    03b_registers.py writes into mgmt_type_raw (see 07_export.py, column type_source)."""
+    import duckdb
+    rows = duckdb.sql(f"""SELECT country_iso3, count(*) FROM '{PROCESSED / 'schools.parquet'}'
+        WHERE mgmt_type <> 'unknown' AND (
+              (source <> 'osm' AND coalesce(mgmt_type_raw, '') NOT LIKE '%| type from OSM operator:type=%')
+           OR (source = 'osm' AND regexp_matches(coalesce(mgmt_type_raw, ''), '\\| type from [a-z0-9_]+:')))
+        GROUP BY 1""").fetchall()
+    return {iso: n for iso, n in rows if iso}
+
+
 def coverage(recs, vals, osm, pop, integrated: dict) -> dict:
     """Per-country coverage table for the page: mapped schools, tag coverage, UIS years, register status."""
+    reg_typed = register_typed()
     reg = {}
     with open(ROOT / "pipeline" / "sources" / "registry_status.csv", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -59,7 +72,8 @@ def coverage(recs, vals, osm, pop, integrated: dict) -> dict:
         row = {"iso": iso, "name": names.get(iso, iso)}
         if o:
             n, k = int(o["n"]), int(o["known"])
-            row |= {"n": n, "known": k, "priv": int(o["priv"]), "n_osm": int(o["n_osm"]), "n_register": int(o["n_register"])}
+            row |= {"n": n, "known": k, "priv": int(o["priv"]), "n_osm": int(o["n_osm"]), "n_register": int(o["n_register"]),
+                    "reg_typed": reg_typed.get(iso, 0)}   # typed by an official register, not by an OpenStreetMap tag
             if o["schools_per_100k"]:
                 row["per100k"] = float(o["schools_per_100k"])
         for lv in ("pre", "prm", "sec"):

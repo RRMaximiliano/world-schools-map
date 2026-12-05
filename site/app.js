@@ -335,7 +335,9 @@ function ptTip(p, pinned, ll) {
     return `<b class="t">${fmt(p.ap)} ${p.ap === 1 ? "school" : "schools"} listed in this locality</b>` +
       `<div class="row-cat"><i class="dot" style="background:${TYPE_COL[p.c]}"></i>${TYPE_LAB[p.c]}</div>` +
       `<div class="note">${esc(src.name)}${src.publisher ? `, ${esc(src.publisher)}` : ""}, gives localities but no coordinates. ` +
-      `The ring marks a point inside the locality, not the schools. Each school is a row in the country's download, at this point, marked <code>admin_area</code>.</div>`;
+      `The ring marks a point inside the locality, not the schools. Each school is a row in the country's download, at this point, marked <code>admin_area</code>.</div>` +
+      (pinned ? `<div class="note"><a href="${esc(reportLink({ ...p, nm: `${p.ap} schools listed in this locality` }, ll))}" target="_blank" rel="noopener">Report a problem with these schools</a></div>`
+        : `<div class="note">Click to report a problem.</div>`);
   }
   const head = `<b class="t">${p.nm ? esc(p.nm) : "<i>No name</i>"}</b>` +
     `<div class="row-cat"><i class="dot" style="background:${TYPE_COL[p.c]}"></i>${TYPE_LAB[p.c]}</div>`;
@@ -552,7 +554,7 @@ function wireCoverage() {
   $("#cov-table tbody").addEventListener("keydown", (e) => { if (e.key === "Enter") go(e.target.closest("tr[data-iso]")); });
   const svg = $("#cmp-chart");
   svg.addEventListener("click", (e) => go(e.target.closest("[data-iso]")));
-  svg.addEventListener("keydown", (e) => { if (e.key === "Enter") go(e.target.closest("[data-iso]")); });
+  svg.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(e.target.closest("[data-iso]")); } });
   svg.addEventListener("pointerover", (e) => cmpTip(e.target.closest("[data-iso]")));
   svg.addEventListener("focusin", (e) => cmpTip(e.target.closest("[data-iso]")));
   svg.addEventListener("pointerleave", () => cmpTip(null));
@@ -566,7 +568,9 @@ function cmpRows() {
     const p = BYISO[iso], k = p.osm_known || 0;
     if (k < CMP_MIN || p.prm_v == null) return null;
     const c = COVBYISO[iso] || {};
-    return { iso, name: p.name, x: p.prm_v, xy: p.prm_y, y: 100 * (p.osm_priv || 0) / k, k, reg: c.src === "integrated", po: publicOnly(iso) };
+    // Filled when most of the country's typed schools take their type from an official register (not every register
+    // has a type field: location-only registers leave typing to OpenStreetMap tags).
+    return { iso, name: p.name, x: p.prm_v, xy: p.prm_y, y: 100 * (p.osm_priv || 0) / k, k, reg: (c.reg_typed || 0) >= k / 2, po: publicOnly(iso) };
   }).filter(Boolean).sort((a, b) => a.reg - b.reg || b.k - a.k);   // registers drawn last, on top
 }
 function renderCompare() {
@@ -586,7 +590,7 @@ function renderCompare() {
     `<text class="ax" transform="translate(14 ${(sy(0) + sy(100)) / 2}) rotate(-90)">Non-state share of typed schools on the map</text></g>${dots}`;
   const near = rows.filter((r) => Math.abs(r.y - r.x) <= 10), regs = rows.filter((r) => r.reg), regNear = regs.filter((r) => Math.abs(r.y - r.x) <= 10);
   $("#cmp-sum").textContent = `${rows.length} countries have at least ${CMP_MIN} schools with a known type and a UNESCO primary figure. ` +
-    `In ${near.length} of them the two shares are within 10 points; among the ${regs.length} with an official register, ${regNear.length}.`;
+    `In ${near.length} of them the two shares are within 10 points; among the ${regs.length} where most types come from an official register, ${regNear.length}.`;
 }
 function cmpTip(el) {
   const t = $("#cmp-tip");
@@ -595,7 +599,7 @@ function cmpTip(el) {
   if (!r) return;
   t.innerHTML = `<b class="t">${esc(r.name)}</b>` + row("Private primary students", `${pct(r.x, 1)} in ${r.xy}`) +
     row("Non-state typed schools", pct(r.y, 1)) + row("Schools with a known type", fmt(r.k)) +
-    `<div class="note">${r.reg ? "Uses an official register." : "OpenStreetMap tags only."}${r.po ? " The register lists public schools only, so the map's share is too low." : ""} Click to open.</div>`;
+    `<div class="note">${r.reg ? "Most types come from an official register." : "Most types come from OpenStreetMap tags."}${r.po ? " The register lists public schools only, so the map's share is too low." : ""} Click to open.</div>`;
   t.hidden = false;
   const box = $("#cmp-wrap").getBoundingClientRect(), c = el.getBoundingClientRect();
   let x = c.right - box.left + 10, y = c.top - box.top - 10;
@@ -828,7 +832,7 @@ class HomeControl {
 // stopped), say so instead of showing an empty map.
 let dataErrorShown = false;
 function onMapError(e) {
-  if (dataErrorShown || !e.sourceId || !["grid", "points"].includes(e.sourceId)) return;
+  if (dataErrorShown || !e.sourceId || !["grid", "points", "regions"].includes(e.sourceId)) return;
   dataErrorShown = true;
   const st = $("#status");
   st.innerHTML = `The school data did not load, so the map shows no schools. If you are running the site on your own

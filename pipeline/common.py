@@ -132,6 +132,7 @@ def fetch(url: str, dest: Path, *, refresh: bool = False, method: str = "GET", d
             return dest
         except Exception as e:  # noqa: BLE001 - retry any network failure, then re-raise
             print(f"  attempt {attempt}/{tries} failed: {e}")
+            tmp.unlink(missing_ok=True)   # never leave a partial download behind
             if attempt == tries:
                 if refresh and dest.exists():
                     # A refresh keeps the previous copy when the source is down, and says so: the run goes on with
@@ -147,7 +148,7 @@ def fetch(url: str, dest: Path, *, refresh: bool = False, method: str = "GET", d
 REFRESH_FAILURES = ROOT / "data" / "logs" / "refresh_failures.csv"
 
 
-def _log_refresh_failure(dest: Path, url: str, err: Exception) -> None:
+def _log_refresh_failure(dest: Path, url: str, err: Exception, retrieved: str = "") -> None:
     import csv as _csv
     new = not REFRESH_FAILURES.exists()
     REFRESH_FAILURES.parent.mkdir(parents=True, exist_ok=True)
@@ -156,7 +157,8 @@ def _log_refresh_failure(dest: Path, url: str, err: Exception) -> None:
         if new:
             w.writerow(["file", "url", "error", "cached_retrieved_utc"])
         entry = (manifest_entry(str(dest.relative_to(RAW))) if dest.is_relative_to(RAW) else {}) or {}
-        w.writerow([str(dest.relative_to(ROOT)), url[:300], f"{type(err).__name__}: {str(err)[:200]}", entry.get("retrieved_utc", "")])
+        w.writerow([str(dest.relative_to(ROOT)), url[:300], f"{type(err).__name__}: {str(err)[:200]}",
+                    entry.get("retrieved_utc", "") or retrieved])
 
 
 # --------------------------------------------------------------------------- drop log

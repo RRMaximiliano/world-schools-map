@@ -39,8 +39,14 @@ def by_country(text: str) -> dict:
 
 def by_register(stats: dict) -> dict:
     """Schools each register adds, or for a type-only register the OpenStreetMap schools it typed."""
-    return {k: (v.get("n_osm_typed", 0) if v["meta"].get("kind") == "type_only" else v["build"]["n_schools"])
-            for k, v in stats["sources"].items()}
+    def n(v):
+        kind = v["meta"].get("kind")
+        if kind == "type_only":
+            return v.get("n_osm_typed", 0)
+        if kind == "approximate":   # schools placed, not rows read: a boundary change that breaks matching shows here
+            return v.get("n_register_added", 0)
+        return v["build"]["n_schools"]
+    return {k: n(v) for k, v in stats["sources"].items()}
 
 
 def main() -> int:

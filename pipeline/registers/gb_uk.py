@@ -151,36 +151,47 @@ def bng_to_wgs84(e: float, n: float) -> tuple[float, float]:
     return math.degrees(lat2), math.degrees(math.atan2(y2, x2))
 
 
-def _current_urls() -> tuple[str, str]:
-    """The newest GIAS daily extract (today or up to a week back) and the ODS linked from the Welsh landing page."""
+def _current_eng() -> str:
+    """The newest GIAS daily extract, today or up to a week back."""
     import datetime
+
+    import requests
+    for k in range(8):
+        day = (datetime.date.today() - datetime.timedelta(days=k)).strftime("%Y%m%d")
+        r = requests.head(URL_ENG_DAILY.format(day), headers={"User-Agent": common.USER_AGENT}, timeout=(30, 60),
+                          allow_redirects=True)
+        if r.status_code == 200:
+            return URL_ENG_DAILY.format(day)
+    raise RuntimeError("no GIAS extract in the last eight days")
+
+
+def _current_wls() -> str:
+    """The ODS linked from the Welsh Government's landing page."""
     import re
 
     import requests
-    h = {"User-Agent": common.USER_AGENT}
-    eng = URL_ENG
-    for k in range(8):
-        day = (datetime.date.today() - datetime.timedelta(days=k)).strftime("%Y%m%d")
-        r = requests.head(URL_ENG_DAILY.format(day), headers=h, timeout=(30, 60), allow_redirects=True)
-        if r.status_code == 200:
-            eng = URL_ENG_DAILY.format(day)
-            break
-    page = requests.get(URL_WLS_PAGE, headers={"User-Agent": "Mozilla/5.0"}, timeout=(30, 60)).text
-    m = re.search(r'href="(https://www\.gov\.wales/sites/default/files/publications/[^"]*address-list-schools[^"]*\.ods)"', page)
-    return eng, (m.group(1) if m else URL_WLS_ODS)
+    r = requests.get(URL_WLS_PAGE, headers={"User-Agent": common.USER_AGENT}, timeout=(30, 60))
+    r.raise_for_status()
+    m = re.search(r'href="(https://www\.gov\.wales/sites/default/files/publications/[^"]*address-list-schools[^"]*\.ods)"', r.text)
+    if not m:
+        raise RuntimeError("no address-list ODS link on the Welsh landing page")
+    return m.group(1)
 
 
 def fetch(refresh: bool) -> None:
     d = raw_dir(META)
-    eng, wls = URL_ENG, URL_WLS_ODS
-    if refresh:
-        try:
-            eng, wls = _current_urls()
-        except Exception as e:  # noqa: BLE001 - fall back to the known addresses; common.fetch keeps cached copies
-            print(f"  could not look up the current GIAS or Welsh addresses: {e}")
-    common.fetch(eng, d / "eng_gias.csv", refresh=refresh, note=f"DfE England GIAS daily extract ({eng[-12:-4]})")
-    common.fetch(wls, d / "wls_address_list.ods", refresh=refresh,
-                 headers={"User-Agent": "Mozilla/5.0"}, note=f"Welsh Government address list of schools ({wls.split('/')[-2]})")
+    # Look up the current address on a refresh, or when there is no cached copy (a fresh checkout). Each lookup
+    # falls back to the address known at the last build on its own, so one site's failure does not affect the other.
+    files = [("eng_gias.csv", _current_eng, URL_ENG, "DfE England GIAS daily extract"),
+             ("wls_address_list.ods", _current_wls, URL_WLS_ODS, "Welsh Government address list of schools")]
+    for name, lookup, known, note in files:
+        url = known
+        if refresh or not (d / name).exists():
+            try:
+                url = lookup()
+            except Exception as e:  # noqa: BLE001
+                print(f"  could not look up the current address for {name}: {e}")
+        common.fetch(url, d / name, refresh=refresh, note=f"{note} ({url.rsplit('/', 1)[-1]})")
     common.fetch(URL_WLS_WFS, d / "wls_maintained_wfs.geojson", refresh=refresh,
                  note="DataMapWales WFS maintained_schools_wg (EPSG:4326)")
     for off in SCT_OFFSETS:
