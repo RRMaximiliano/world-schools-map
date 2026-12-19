@@ -1181,6 +1181,37 @@
         "share_agree": 0.9765
       }
     },
+    "ck_spc": {
+      "meta": {
+        "source": "ck_spc",
+        "country_iso3": "COK",
+        "name": "Geographic mapping of school locations in the Pacific — Cook Islands",
+        "publisher": "Pacific Community (SPC), Statistics for Development Division (national EMIS data)",
+        "url": "https://pacificdata.org/data/dataset/geographic-mapping-of-school-locations-in-the-pacific",
+        "download_urls": [
+          "https://github.com/RRMaximiliano/world-schools-map/releases/download/source-spc-schools-2026-12-18/cok_schoollocations_4326.geojson"
+        ],
+        "licence": "ODC-By 1.0",
+        "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+        "reference_year": 2015,
+        "spc_code": "cok",
+        "notes": "SPC's GeoJSON for Cook Islands, downloaded by hand from the Pacific Data Hub on 2026-12-18 (the catalogue blocks scripted downloads) and mirrored unmodified on the project's source-spc-schools-2026-12-18 release. Schools were added to national EMIS in 2015. Locations only: no operator field."
+      },
+      "build": {
+        "n_schools": 29,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 29
+        },
+        "by_mgmt_type": {
+          "unknown": 29
+        }
+      },
+      "retrieved": "2026-12-19",
+      "n_osm_schools_in_country": 21,
+      "n_osm_matched": 14
+    },
     "cl_mineduc": {
       "meta": {
         "source": "cl_mineduc",
@@ -2226,6 +2257,77 @@
         "n_osm_typed_and_matched": 263,
         "n_agree": 261,
         "share_agree": 0.9924
+      }
+    },
+    "fj_spc": {
+      "meta": {
+        "source": "fj_spc",
+        "country_iso3": "FJI",
+        "name": "Geographic mapping of school locations in the Pacific — Fiji",
+        "publisher": "Pacific Community (SPC), Statistics for Development Division (national EMIS data)",
+        "url": "https://pacificdata.org/data/dataset/geographic-mapping-of-school-locations-in-the-pacific",
+        "download_urls": [
+          "https://github.com/RRMaximiliano/world-schools-map/releases/download/source-spc-schools-2026-12-18/fji_schoollocations_4326.geojson"
+        ],
+        "licence": "ODC-By 1.0",
+        "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+        "reference_year": 2015,
+        "spc_code": "fji",
+        "notes": "SPC's GeoJSON for Fiji, downloaded by hand from the Pacific Data Hub on 2026-12-18 (the catalogue blocks scripted downloads) and mirrored unmodified on the project's source-spc-schools-2026-12-18 release. Schools were added to national EMIS in 2015. Locations only: no operator field."
+      },
+      "build": {
+        "n_schools": 911,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 911
+        },
+        "by_mgmt_type": {
+          "unknown": 911
+        }
+      },
+      "retrieved": "2026-12-19",
+      "n_osm_schools_in_country": 186,
+      "n_osm_matched": 148
+    },
+    "fm_spc": {
+      "meta": {
+        "source": "fm_spc",
+        "country_iso3": "FSM",
+        "name": "Geographic mapping of school locations in the Pacific — Federated States of Micronesia",
+        "publisher": "Pacific Community (SPC), Statistics for Development Division (national EMIS data)",
+        "url": "https://pacificdata.org/data/dataset/geographic-mapping-of-school-locations-in-the-pacific",
+        "download_urls": [
+          "https://github.com/RRMaximiliano/world-schools-map/releases/download/source-spc-schools-2026-12-18/fsm_schoollocations_4326.geojson"
+        ],
+        "licence": "ODC-By 1.0",
+        "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+        "reference_year": 2015,
+        "spc_code": "fsm",
+        "notes": "SPC's GeoJSON for Federated States of Micronesia, downloaded by hand from the Pacific Data Hub on 2026-12-18 (the catalogue blocks scripted downloads) and mirrored unmodified on the project's source-spc-schools-2026-12-18 release. Schools were added to national EMIS in 2015. Public or private from the School Typ field."
+      },
+      "build": {
+        "n_schools": 152,
+        "n_bad_coordinates": 15,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 128,
+          "private": 20,
+          "unknown": 4
+        },
+        "by_mgmt_type": {
+          "public": 128,
+          "private_unspecified": 20,
+          "unknown": 4
+        }
+      },
+      "retrieved": "2026-12-19",
+      "n_osm_schools_in_country": 93,
+      "n_osm_matched": 56,
+      "osm_tag_agreement": {
+        "n_osm_typed_and_matched": 26,
+        "n_agree": 26,
+        "share_agree": 1.0
       }
     },
     "fo_torshavn": {
@@ -3606,6 +3708,37 @@
       "n_osm_schools_in_country": 2466,
       "n_osm_matched": 1223
     },
+    "ki_spc": {
+      "meta": {
+        "source": "ki_spc",
+        "country_iso3": "KIR",
+        "name": "Geographic mapping of school locations in the Pacific — Kiribati",
+        "publisher": "Pacific Community (SPC), Statistics for Development Division (national EMIS data)",
+        "url": "https://pacificdata.org/data/dataset/geographic-mapping-of-school-locations-in-the-pacific",
+        "download_urls": [
+          "https://github.com/RRMaximiliano/world-schools-map/releases/download/source-spc-schools-2026-12-18/kir_schoollocations_4326.geojson"
+        ],
+        "licence": "ODC-By 1.0",
+        "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+        "reference_year": 2015,
+        "spc_code": "kir",
+        "notes": "SPC's GeoJSON for Kiribati, downloaded by hand from the Pacific Data Hub on 2026-12-18 (the catalogue blocks scripted downloads) and mirrored unmodified on the project's source-spc-schools-2026-12-18 release. Schools were added to national EMIS in 2015. Locations only: no operator field."
+      },
+      "build": {
+        "n_schools": 140,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 140
+        },
+        "by_mgmt_type": {
+          "unknown": 140
+        }
+      },
+      "retrieved": "2026-12-19",
+      "n_osm_schools_in_country": 76,
+      "n_osm_matched": 35
+    },
     "kr_moe": {
       "meta": {
         "source": "kr_moe",
@@ -4371,6 +4504,41 @@
         "share_agree": 1.0
       }
     },
+    "mh_spc": {
+      "meta": {
+        "source": "mh_spc",
+        "country_iso3": "MHL",
+        "name": "Geographic mapping of school locations in the Pacific — Marshall Islands",
+        "publisher": "Pacific Community (SPC), Statistics for Development Division (national EMIS data)",
+        "url": "https://pacificdata.org/data/dataset/geographic-mapping-of-school-locations-in-the-pacific",
+        "download_urls": [
+          "https://github.com/RRMaximiliano/world-schools-map/releases/download/source-spc-schools-2026-12-18/mhl_schoollocations_4326.geojson"
+        ],
+        "licence": "ODC-By 1.0",
+        "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+        "reference_year": 2015,
+        "spc_code": "mhl",
+        "notes": "SPC's GeoJSON for Marshall Islands, downloaded by hand from the Pacific Data Hub on 2026-12-18 (the catalogue blocks scripted downloads) and mirrored unmodified on the project's source-spc-schools-2026-12-18 release. Schools were added to national EMIS in 2015. Operator from the Authority field."
+      },
+      "build": {
+        "n_schools": 111,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 85,
+          "religious": 22,
+          "private": 2,
+          "community": 2
+        },
+        "by_mgmt_type": {
+          "public": 85,
+          "private_unspecified": 26
+        }
+      },
+      "retrieved": "2026-12-19",
+      "n_osm_schools_in_country": 17,
+      "n_osm_matched": 9
+    },
     "mk_mon": {
       "meta": {
         "source": "mk_mon",
@@ -5070,6 +5238,68 @@
         "share_agree": 0.9478
       }
     },
+    "nr_spc": {
+      "meta": {
+        "source": "nr_spc",
+        "country_iso3": "NRU",
+        "name": "Geographic mapping of school locations in the Pacific — Nauru",
+        "publisher": "Pacific Community (SPC), Statistics for Development Division (national EMIS data)",
+        "url": "https://pacificdata.org/data/dataset/geographic-mapping-of-school-locations-in-the-pacific",
+        "download_urls": [
+          "https://github.com/RRMaximiliano/world-schools-map/releases/download/source-spc-schools-2026-12-18/nru_schoollocations_4326.geojson"
+        ],
+        "licence": "ODC-By 1.0",
+        "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+        "reference_year": 2015,
+        "spc_code": "nru",
+        "notes": "SPC's GeoJSON for Nauru, downloaded by hand from the Pacific Data Hub on 2026-12-18 (the catalogue blocks scripted downloads) and mirrored unmodified on the project's source-spc-schools-2026-12-18 release. Schools were added to national EMIS in 2015. Locations only: no operator field."
+      },
+      "build": {
+        "n_schools": 6,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 6
+        },
+        "by_mgmt_type": {
+          "unknown": 6
+        }
+      },
+      "retrieved": "2026-12-19",
+      "n_osm_schools_in_country": 4,
+      "n_osm_matched": 3
+    },
+    "nu_spc": {
+      "meta": {
+        "source": "nu_spc",
+        "country_iso3": "NIU",
+        "name": "Geographic mapping of school locations in the Pacific — Niue",
+        "publisher": "Pacific Community (SPC), Statistics for Development Division (national EMIS data)",
+        "url": "https://pacificdata.org/data/dataset/geographic-mapping-of-school-locations-in-the-pacific",
+        "download_urls": [
+          "https://github.com/RRMaximiliano/world-schools-map/releases/download/source-spc-schools-2026-12-18/niu_schoollocations_4326.geojson"
+        ],
+        "licence": "ODC-By 1.0",
+        "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+        "reference_year": 2015,
+        "spc_code": "niu",
+        "notes": "SPC's GeoJSON for Niue, downloaded by hand from the Pacific Data Hub on 2026-12-18 (the catalogue blocks scripted downloads) and mirrored unmodified on the project's source-spc-schools-2026-12-18 release. Schools were added to national EMIS in 2015. Public or private from the typ field."
+      },
+      "build": {
+        "n_schools": 2,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 2
+        },
+        "by_mgmt_type": {
+          "public": 2
+        }
+      },
+      "retrieved": "2026-12-19",
+      "n_osm_schools_in_country": 2,
+      "n_osm_matched": 2
+    },
     "pe_escale": {
       "meta": {
         "source": "pe_escale",
@@ -5637,6 +5867,39 @@
         "share_agree": 0.997
       }
     },
+    "pw_spc": {
+      "meta": {
+        "source": "pw_spc",
+        "country_iso3": "PLW",
+        "name": "Geographic mapping of school locations in the Pacific — Palau",
+        "publisher": "Pacific Community (SPC), Statistics for Development Division (national EMIS data)",
+        "url": "https://pacificdata.org/data/dataset/geographic-mapping-of-school-locations-in-the-pacific",
+        "download_urls": [
+          "https://github.com/RRMaximiliano/world-schools-map/releases/download/source-spc-schools-2026-12-18/plw_schoollocations_4326.geojson"
+        ],
+        "licence": "ODC-By 1.0",
+        "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+        "reference_year": 2015,
+        "spc_code": "plw",
+        "notes": "SPC's GeoJSON for Palau, downloaded by hand from the Pacific Data Hub on 2026-12-18 (the catalogue blocks scripted downloads) and mirrored unmodified on the project's source-spc-schools-2026-12-18 release. Schools were added to national EMIS in 2015. Public or private from the type field. Points the file says were copied from OpenStreetMap or Google Maps are dropped."
+      },
+      "build": {
+        "n_schools": 16,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "public": 12,
+          "private": 4
+        },
+        "by_mgmt_type": {
+          "public": 12,
+          "private_unspecified": 4
+        }
+      },
+      "retrieved": "2026-12-19",
+      "n_osm_schools_in_country": 19,
+      "n_osm_matched": 5
+    },
     "ro_gisco": {
       "meta": {
         "source": "ro_gisco",
@@ -5797,6 +6060,37 @@
       "retrieved": "2026-12-03",
       "n_osm_schools_in_country": 556,
       "n_osm_matched": 28
+    },
+    "sb_spc": {
+      "meta": {
+        "source": "sb_spc",
+        "country_iso3": "SLB",
+        "name": "Geographic mapping of school locations in the Pacific — Solomon Islands",
+        "publisher": "Pacific Community (SPC), Statistics for Development Division (national EMIS data)",
+        "url": "https://pacificdata.org/data/dataset/geographic-mapping-of-school-locations-in-the-pacific",
+        "download_urls": [
+          "https://github.com/RRMaximiliano/world-schools-map/releases/download/source-spc-schools-2026-12-18/slb_schoollocations_4326.geojson"
+        ],
+        "licence": "ODC-By 1.0",
+        "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+        "reference_year": 2015,
+        "spc_code": "slb",
+        "notes": "SPC's GeoJSON for Solomon Islands, downloaded by hand from the Pacific Data Hub on 2026-12-18 (the catalogue blocks scripted downloads) and mirrored unmodified on the project's source-spc-schools-2026-12-18 release. Schools were added to national EMIS in 2015. Locations only: no operator field. Kindergartens (about a third of the file) are dropped."
+      },
+      "build": {
+        "n_schools": 708,
+        "n_bad_coordinates": 74,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 708
+        },
+        "by_mgmt_type": {
+          "unknown": 708
+        }
+      },
+      "retrieved": "2026-12-19",
+      "n_osm_schools_in_country": 59,
+      "n_osm_matched": 34
     },
     "sd_moe": {
       "meta": {
@@ -6340,6 +6634,37 @@
         "share_agree": 1.0
       }
     },
+    "tk_spc": {
+      "meta": {
+        "source": "tk_spc",
+        "country_iso3": "TKL",
+        "name": "Geographic mapping of school locations in the Pacific — Tokelau",
+        "publisher": "Pacific Community (SPC), Statistics for Development Division (national EMIS data)",
+        "url": "https://pacificdata.org/data/dataset/geographic-mapping-of-school-locations-in-the-pacific",
+        "download_urls": [
+          "https://github.com/RRMaximiliano/world-schools-map/releases/download/source-spc-schools-2026-12-18/tkl_schoollocations_4326.geojson"
+        ],
+        "licence": "ODC-By 1.0",
+        "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+        "reference_year": 2015,
+        "spc_code": "tkl",
+        "notes": "SPC's GeoJSON for Tokelau, downloaded by hand from the Pacific Data Hub on 2026-12-18 (the catalogue blocks scripted downloads) and mirrored unmodified on the project's source-spc-schools-2026-12-18 release. Schools were added to national EMIS in 2015. Locations only: no operator field."
+      },
+      "build": {
+        "n_schools": 3,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 3
+        },
+        "by_mgmt_type": {
+          "unknown": 3
+        }
+      },
+      "retrieved": "2026-12-19",
+      "n_osm_schools_in_country": 0,
+      "n_osm_matched": 0
+    },
     "tn_me": {
       "meta": {
         "source": "tn_me",
@@ -6376,6 +6701,37 @@
         "n_agree": 8,
         "share_agree": 1.0
       }
+    },
+    "to_spc": {
+      "meta": {
+        "source": "to_spc",
+        "country_iso3": "TON",
+        "name": "Geographic mapping of school locations in the Pacific — Tonga",
+        "publisher": "Pacific Community (SPC), Statistics for Development Division (national EMIS data)",
+        "url": "https://pacificdata.org/data/dataset/geographic-mapping-of-school-locations-in-the-pacific",
+        "download_urls": [
+          "https://github.com/RRMaximiliano/world-schools-map/releases/download/source-spc-schools-2026-12-18/ton_schoollocations_4326.geojson"
+        ],
+        "licence": "ODC-By 1.0",
+        "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+        "reference_year": 2015,
+        "spc_code": "ton",
+        "notes": "SPC's GeoJSON for Tonga, downloaded by hand from the Pacific Data Hub on 2026-12-18 (the catalogue blocks scripted downloads) and mirrored unmodified on the project's source-spc-schools-2026-12-18 release. Schools were added to national EMIS in 2015. Locations only: no operator field (name prefixes such as GPS are not used to classify)."
+      },
+      "build": {
+        "n_schools": 165,
+        "n_bad_coordinates": 17,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 165
+        },
+        "by_mgmt_type": {
+          "unknown": 165
+        }
+      },
+      "retrieved": "2026-12-19",
+      "n_osm_schools_in_country": 110,
+      "n_osm_matched": 82
     },
     "tr_denizli": {
       "meta": {
@@ -6545,6 +6901,37 @@
       "retrieved": "2026-12-04",
       "n_osm_schools_in_country": 17409,
       "n_osm_matched": 51
+    },
+    "tv_spc": {
+      "meta": {
+        "source": "tv_spc",
+        "country_iso3": "TUV",
+        "name": "Geographic mapping of school locations in the Pacific — Tuvalu",
+        "publisher": "Pacific Community (SPC), Statistics for Development Division (national EMIS data)",
+        "url": "https://pacificdata.org/data/dataset/geographic-mapping-of-school-locations-in-the-pacific",
+        "download_urls": [
+          "https://github.com/RRMaximiliano/world-schools-map/releases/download/source-spc-schools-2026-12-18/tuv_schoollocations_4326.geojson"
+        ],
+        "licence": "ODC-By 1.0",
+        "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+        "reference_year": 2024,
+        "spc_code": "tuv",
+        "notes": "SPC's GeoJSON for Tuvalu, downloaded by hand from the Pacific Data Hub on 2026-12-18 (the catalogue blocks scripted downloads) and mirrored unmodified on the project's source-spc-schools-2026-12-18 release. Schools were added to national EMIS in 2015. Locations only: no operator field. SPC replaced this file in July 2024."
+      },
+      "build": {
+        "n_schools": 30,
+        "n_bad_coordinates": 0,
+        "n_repeated_ids": 0,
+        "by_group": {
+          "unknown": 30
+        },
+        "by_mgmt_type": {
+          "unknown": 30
+        }
+      },
+      "retrieved": "2026-12-19",
+      "n_osm_schools_in_country": 4,
+      "n_osm_matched": 4
     },
     "tw_moe": {
       "meta": {
@@ -7124,15 +7511,15 @@
     }
   },
   "n_osm": 1419681,
-  "n_osm_matched": 724111,
-  "n_osm_matched_tier2": 27465,
+  "n_osm_matched": 724503,
+  "n_osm_matched_tier2": 27492,
   "n_register_approximate": 58728,
-  "n_register": 3146319,
-  "n_register_type_from_osm": 2334,
+  "n_register": 3148592,
+  "n_register_type_from_osm": 2341,
   "n_osm_typed_by_type_only_register": 39884,
   "n_osm_typed_by_approximate_register": 13,
-  "n_osm_only_in_register_countries": 162459,
-  "n_combined": 3841889,
+  "n_osm_only_in_register_countries": 162658,
+  "n_combined": 3843770,
   "register_countries": [
     "AGO",
     "ALA",
@@ -7155,6 +7542,7 @@
     "CHL",
     "CHN",
     "COD",
+    "COK",
     "COL",
     "CRI",
     "CYM",
@@ -7167,8 +7555,10 @@
     "EST",
     "ETH",
     "FIN",
+    "FJI",
     "FRA",
     "FRO",
+    "FSM",
     "GBR",
     "GRC",
     "GTM",
@@ -7185,6 +7575,7 @@
     "KAZ",
     "KEN",
     "KHM",
+    "KIR",
     "KOR",
     "KWT",
     "LBN",
@@ -7199,6 +7590,7 @@
     "MCO",
     "MDA",
     "MEX",
+    "MHL",
     "MLT",
     "MNP",
     "MOZ",
@@ -7209,11 +7601,14 @@
     "NCL",
     "NFK",
     "NGA",
+    "NIU",
     "NLD",
     "NOR",
+    "NRU",
     "PAK",
     "PER",
     "PHL",
+    "PLW",
     "PNG",
     "POL",
     "PRI",
@@ -7223,6 +7618,7 @@
     "RWA",
     "SDN",
     "SGP",
+    "SLB",
     "SLE",
     "SLV",
     "SPM",
@@ -7231,8 +7627,11 @@
     "SVN",
     "SWE",
     "THA",
+    "TKL",
+    "TON",
     "TUN",
     "TUR",
+    "TUV",
     "TZA",
     "UGA",
     "URY",

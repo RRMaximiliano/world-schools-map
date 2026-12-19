@@ -118,6 +118,44 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 
 ## Scope and classification by country
 
+- **Pacific Community school locations, twelve places (2026-12-18).**
+  - **Source and access:** SPC's "Geographic mapping of school locations in the Pacific" on the Pacific Data Hub
+    (Statistics for Development Division, from national EMIS, temporal coverage 2015, ODC-By 1.0). The catalogue still
+    returns HTTP 403 to scripted requests, and that block was not circumvented. The twelve GeoJSON files were downloaded on 2026-12-18 in an ordinary browser session and mirrored
+    unmodified, with SHA-256 checksums, on the release `source-spc-schools-2026-12-18`. Tuvalu's file matches the
+    catalogue's MD5. `_pacific_spc.fetch()` downloads the mirror and refuses a file whose checksum differs. SPC's
+    support desk (ticket #PDH491) confirmed that republishing is fine under the licence and asked for a link back to
+    the Pacific Data Hub; the module, release notes and status rows carry that link. When SPC finishes moving the data
+    to its GeoServer (expected by the end of January 2027), the modules switch to it only if it serves scripted
+    requests.
+  - **Modules:** one per place, written by the shared helper `_pacific_spc.py`: `ck_spc`, `fj_spc`, `fm_spc`,
+    `ki_spc`, `mh_spc`, `nu_spc`, `nr_spc`, `pw_spc`, `sb_spc`, `tk_spc`, `to_spc` and `tv_spc`. Papua New Guinea,
+    Samoa and Vanuatu are in the same dataset but keep their governments' own registers (`pg_doe`, `ws_semis`,
+    `vu_moet`).
+  - **Schools kept:** 2,273 sites:
+    - Fiji 911, Solomon Islands 708, Tonga 165, Micronesia 152, Kiribati 140 and Marshall Islands 111;
+    - Tuvalu 30, Cook Islands 29, Palau 16, Nauru 6, Tokelau 3 and Niue 2.
+    Reference year 2015, except Tuvalu, which SPC replaced in July 2024.
+  - **Scope:** Where a file has a level field (Micronesia, Marshall Islands, Niue, Nauru and Palau), its ECE,
+    kindergarten, preschool and college values are dropped. Other files have no level field, so names with an
+    unambiguous pre-primary word (ECE, Kindy, Kindergarten, Preschool, Nursery) are dropped instead. Solomon Islands
+    loses 476 kindergartens this way. Six institutions outside primary and secondary education are named one by
+    one and dropped: four Kiribati training and teacher-training bodies, Palau Community College and Fiji's Early
+    Intervention Centre. No rule uses words such as "College", which most Pacific secondary schools carry.
+  - **Locations dropped or flagged:** 106 points at (0, 0) are dropped (Solomon Islands 74, Tonga 17, Micronesia
+    15). Four records repeating a name at the same point are collapsed to one site. Palau's file gives a source for
+    each point: the 6 points copied from OpenStreetMap and the 3 copied from Google Maps places are dropped under
+    the project's no-OpenStreetMap-derived, no-commercial-POI rule. Its 2 island-level positions are kept and flagged.
+  - **Classification:** Only four files record who runs a school, and the crosswalks use only those fields:
+    - Micronesia `School Typ`: Public, or the misspelling Publuc, maps to `public`; Private maps to
+      `private_unspecified`.
+    - Marshall Islands `Authority`: Public maps to `public`. Six named churches map to `private_unspecified`, group
+      `religious`. The cooperative board maps to group `community`. A private individual maps to group `private`.
+    - Niue `typ` Pub maps to `public`.
+    - Palau `type`: Pub maps to `public`; Priv maps to `private_unspecified`.
+    The other eight places are location-only (`unknown`). Name prefixes such as Tonga's GPS (Government Primary
+    School) are not used to classify.
+
 - **Nepal, Ethiopia, Jordan and Turkey retries (2026-12-04).**
   - **Nepal (`np_moest`, type-only):** Added the official Ministry of Education, Science and Technology school
     directory (`school_list_B.tsv` from `moest-np/incubator`, CC0 1.0, May–June 2024) matched to all 753 OCHA
@@ -228,7 +266,8 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
   municipality from the ministry's school network as republished by Eurostat (GISCO) under Romania's open government
   licence; its coordinates are not used. (Superseded later the same day: ro_gisco_points uses the same release's coordinates as a point register; see the Eurostat entry.) Wuhan's 2025 directories are type-only. The Pacific Community's school file
   (ODC Attribution, from national EMIS data) answers the pipeline with an anti-bot challenge, so the eleven Pacific
-  states it covers stay unadded; Macao's map needs prior authorization to redistribute.
+  states it covers stay unadded; Macao's map needs prior authorization to redistribute. (Superseded on 2026-12-18:
+  see the Pacific entry.)
 
 - **Every country checked; small territories (2026-12-04).** All 241 countries and territories on the map now have a
   recorded check. French overseas collectivities with their own map codes (New Caledonia, French Polynesia,

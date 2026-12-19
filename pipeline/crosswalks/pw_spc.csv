@@ -1,0 +1,4 @@
+value,mgmt_type,group,note
+Pub,public,public,type = Pub.
+Priv,private_unspecified,private,type = Priv; operator and funding not recorded.
+Not recorded,unknown,unknown,type blank.

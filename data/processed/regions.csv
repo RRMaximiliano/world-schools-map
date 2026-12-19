@@ -650,12 +650,15 @@ COG-3346,Plateaux,Region,COG,1,0,0,0,0,0,0,40092.0
 COG-4855,Brazzaville,Region,COG,155,9,3,6,6,0,0,6053.4
 COG-5855,Pointe Noire,Region,COG,170,1,1,0,0,0,0,66.7
 COK-4950,Atiu,,COK,1,0,0,0,0,0,0,21.1
-COK-4952,Mangaia,,COK,1,0,0,0,0,0,0,38.8
-COK-4953,Rarotonga,,COK,13,0,0,0,0,0,0,64.5
-COK-4954,Mitiaro,,COK,1,0,0,0,0,0,0,20.3
-COK-4956,Palmerston,,COK,2,0,0,0,0,0,0,14.6
-COK-4960,Rakahanga,,COK,1,0,0,0,0,0,0,1.4
+COK-4952,Mangaia,,COK,2,0,0,0,0,0,0,38.8
+COK-4953,Rarotonga,,COK,16,0,0,0,0,0,0,64.5
+COK-4954,Mitiaro,,COK,2,0,0,0,0,0,0,20.3
+COK-4955,Mauke,,COK,1,0,0,0,0,0,0,12.7
+COK-4956,Palmerston,,COK,4,0,0,0,0,0,0,14.6
+COK-4959,Pukapuka,,COK,1,0,0,0,0,0,0,1.4
+COK-4960,Rakahanga,,COK,2,0,0,0,0,0,0,1.4
 COK-4961,Manihiki,,COK,1,0,0,0,0,0,0,2.4
+COK-4962,Penrhyn,,COK,1,0,0,0,0,0,0,11.5
 COL-1283,Amazonas,Commissiary,COL,125,91,86,5,5,0,0,110002.1
 COL-1314,Antioquia,Department,COL,6591,5885,5205,680,675,0,5,63771.5
 COL-1315,Boyacá,Department,COL,2572,1850,1605,245,245,0,0,23050.3
@@ -1028,10 +1031,11 @@ FIN-3190,North Karelia,Province,FIN,105,64,61,3,1,1,1,21307.7
 FIN-3191,Finland Proper,Region,FIN,296,187,183,4,3,1,0,9686.3
 FIN-3192,Satakunta,Region,FIN,161,99,95,4,3,1,0,8374.4
 FIN-3193,Uusimaa,Province,FIN,823,557,506,51,46,4,1,9006.4
-FJI-2617,Central,Division,FJI,78,0,0,0,0,0,0,4592.4
-FJI-2618,Eastern,Division,FJI,12,0,0,0,0,0,0,1413.7
-FJI-2619,Northern,Division,FJI,27,3,1,2,0,2,0,6373.7
-FJI-2620,Western,Division,FJI,68,1,1,0,0,0,0,6615.6
+FJI-2617,Central,Division,FJI,282,0,0,0,0,0,0,4592.4
+FJI-2618,Eastern,Division,FJI,121,0,0,0,0,0,0,1413.7
+FJI-2619,Northern,Division,FJI,203,3,1,2,0,2,0,6373.7
+FJI-2620,Western,Division,FJI,311,1,1,0,0,0,0,6615.6
+FJI-2658,Rotuma,Division,FJI,5,0,0,0,0,0,0,39.8
 FLK-5152,Falkland Islands,,FLK,2,0,0,0,0,0,0,11579.5
 FRA-1442,Martinique,Overseas department,FRA,438,417,324,93,93,0,0,1103.9
 FRA-2000,Guyane française,Overseas department,FRA,274,264,236,28,28,0,0,83749.8
@@ -1135,10 +1139,10 @@ FRA-5355,Vosges,Metropolitan department,FRA,506,460,394,66,66,0,0,5989.4
 FRA-5356,Yonne,Metropolitan department,FRA,494,466,420,46,46,0,0,7486.3
 FRA-5357,Yvelines,Metropolitan department,FRA,1075,1019,808,211,211,0,0,2259.5
 FRO-1443,Eysturoyar,Region,FRO,66,12,11,1,1,0,0,1323.6
-FSM-4941,Pohnpei,,FSM,15,0,0,0,0,0,0,400.9
-FSM-4942,Chuuk,,FSM,54,40,38,2,0,0,2,72.1
-FSM-4943,Yap,,FSM,14,0,0,0,0,0,0,95.2
-FSM-4944,Kosrae,,FSM,6,0,0,0,0,0,0,114.4
+FSM-4941,Pohnpei,,FSM,38,29,26,3,3,0,0,400.9
+FSM-4942,Chuuk,,FSM,72,70,62,8,7,0,1,72.1
+FSM-4943,Yap,,FSM,24,16,12,4,4,0,0,95.2
+FSM-4944,Kosrae,,FSM,10,8,7,1,1,0,0,114.4
 GAB-2168,Estuaire,Province,GAB,201,81,36,45,36,9,0,19824.6
 GAB-2186,Ogooué-Ivindo,Province,GAB,4,0,0,0,0,0,0,43126.2
 GAB-2187,Wouleu-Ntem,Province,GAB,11,1,1,0,0,0,0,38140.8
@@ -2035,7 +2039,7 @@ KHM-1798,Kep,Province,KHM,31,1,0,1,1,0,0,134.6
 KHM-1800,Krong Preah Sihanouk,Municipality,KHM,91,0,0,0,0,0,0,1383.9
 KHM-1801,Svay Rieng,Province,KHM,351,1,1,0,0,0,0,2762.1
 KHM-1802,Takêv,Province,KHM,538,0,0,0,0,0,0,3382.3
-KIR+00?,Kiribati,,KIR,68,4,2,2,0,2,0,926.1
+KIR+00?,Kiribati,,KIR,153,4,2,2,0,2,0,926.1
 KNA-5100,Saint Anne Sandy Point,Parish,KNA,6,2,0,2,2,0,0,16.6
 KNA-5101,Saint George Basseterre,Parish,KNA,10,0,0,0,0,0,0,35.2
 KNA-5102,Saint George Gingerland,Parish,KNA,2,0,0,0,0,0,0,17.0
@@ -2479,8 +2483,8 @@ MEX-2734,Veracruz,State,MEX,17110,16120,14798,1322,1322,0,0,71363.4
 MEX-2735,Chiapas,State,MEX,10939,10770,10349,421,421,0,0,73805.3
 MEX-2736,Quintana Roo,State,MEX,1625,1540,1178,362,362,0,0,44109.5
 MEX-2737,Yucatán,State,MEX,2155,2022,1736,286,286,0,0,38579.8
-MHL-4968,Railik Chain,,MHL,7,0,0,0,0,0,0,82.1
-MHL-4969,Ratak Chain,,MHL,9,0,0,0,0,0,0,83.9
+MHL-4968,Railik Chain,,MHL,36,30,19,11,1,10,0,82.1
+MHL-4969,Ratak Chain,,MHL,41,39,27,12,0,10,2,83.9
 MKD-2894,Resen,Statistical Region,MKD,8,2,2,0,0,0,0,762.0
 MKD-2896,Bitola,Statistical Region,MKD,26,2,2,0,0,0,0,759.6
 MKD-2897,Demir Hisar,Statistical Region,MKD,10,0,0,0,0,0,0,477.2
@@ -2847,7 +2851,7 @@ NIC-666,Matagalpa,Department,NIC,91,1,1,0,0,0,0,8659.4
 NIC-667,Nueva Segovia,Department,NIC,24,0,0,0,0,0,0,3341.5
 NIC-668,Boaco,Department,NIC,14,0,0,0,0,0,0,4332.2
 NIC-669,Chontales,Department,NIC,24,1,1,0,0,0,0,7429.2
-NIU-5481,Niue,,NIU,2,0,0,0,0,0,0,221.7
+NIU-5481,Niue,,NIU,2,2,2,0,0,0,0,221.7
 NLD-3483,Noord-Brabant,Province,NLD,1291,1115,181,934,266,667,1,5193.3
 NLD-3484,Utrecht,Province,NLD,723,607,146,461,137,323,1,1393.1
 NLD-3485,Zuid-Holland,Province,NLD,2087,1727,529,1198,424,769,5,3189.8
@@ -2898,7 +2902,9 @@ NPL-1134,Bhojpur,District,NPL,691,249,132,117,117,0,0,9531.0
 NPL-1135,Mechi,Administrative Zone,NPL,470,167,71,96,96,0,0,7875.9
 NPL-373,Rapti,Administrative Zone,NPL,1640,115,72,43,43,0,0,10679.4
 NRU-4971,Boe,,NRU,2,0,0,0,0,0,0,1.0
-NRU-4982,Meneng,,NRU,1,0,0,0,0,0,0,4.7
+NRU-4973,Denigomodu,,NRU,1,0,0,0,0,0,0,1.2
+NRU-4976,Baiti,,NRU,1,0,0,0,0,0,0,1.7
+NRU-4982,Meneng,,NRU,2,0,0,0,0,0,0,4.7
 NRU-4983,Yaren,,NRU,1,0,0,0,0,0,0,1.7
 NZL-3334,Manawatu-Wanganui,Regional Council,NZL,206,0,0,0,0,0,0,22201.6
 NZL-3396,Gisborne District,Unitary Authority,NZL,55,0,0,0,0,0,0,8415.3
@@ -3096,16 +3102,20 @@ PHL-5557,Muntinlupa,Highly Urbanized City,PHL,69,44,27,17,10,7,0,106.9
 PHL-5558,Taguig,Highly Urbanized City,PHL,112,47,36,11,8,3,0,73.1
 PHL-5559,Pateros,Independent Municipality,PHL,5,3,2,1,1,0,0,1.7
 PHL-5560,Lucena,Highly Urbanized City,PHL,83,70,66,4,2,2,0,110.0
-PLW-5244,Aimeliik,,PLW,2,0,0,0,0,0,0,44.4
-PLW-5245,Airai,,PLW,2,0,0,0,0,0,0,48.8
-PLW-5249,Koror,,PLW,5,0,0,0,0,0,0,58.8
-PLW-5250,Melekeok,,PLW,1,0,0,0,0,0,0,16.6
+PLW-5244,Aimeliik,,PLW,2,1,1,0,0,0,0,44.4
+PLW-5245,Airai,,PLW,3,2,1,1,1,0,0,48.8
+PLW-5246,Angaur,,PLW,1,1,1,0,0,0,0,17.7
+PLW-5248,Kayangel,,PLW,1,1,1,0,0,0,0,13.3
+PLW-5249,Koror,,PLW,10,6,3,3,3,0,0,58.8
+PLW-5250,Melekeok,,PLW,1,1,1,0,0,0,0,16.6
 PLW-5251,Ngaraard,,PLW,4,0,0,0,0,0,0,31.6
 PLW-5252,Ngarchelong,,PLW,1,0,0,0,0,0,0,13.4
+PLW-5253,Ngardmau,,PLW,1,1,1,0,0,0,0,33.3
 PLW-5254,Ngatpang,,PLW,1,0,0,0,0,0,0,38.9
 PLW-5256,Ngeremlengui,,PLW,1,0,0,0,0,0,0,71.7
 PLW-5257,Ngiwal,,PLW,1,0,0,0,0,0,0,22.8
-PLW-5258,Peleliu,,PLW,1,0,0,0,0,0,0,22.4
+PLW-5258,Peleliu,,PLW,1,1,1,0,0,0,0,22.4
+PLW-5259,Sonsorol,,PLW,1,1,1,0,0,0,0,1.4
 PNG-1238,Enga,Province,PNG,233,163,79,84,0,84,0,12772.8
 PNG-1239,East Sepik,Province,PNG,411,291,132,159,0,159,0,42718.8
 PNG-1240,Madang,Province,PNG,472,9,1,8,0,8,0,29756.2
@@ -3398,14 +3408,16 @@ SGP-4875,South East,,SGP,110,72,71,1,1,0,0,79.1
 SHN-4863,Ascension,,SHN,1,0,0,0,0,0,0,89.5
 SHN-4864,Saint Helena,,SHN,3,0,0,0,0,0,0,125.6
 SHN-4865,Tristan da Cunha,,SHN,1,0,0,0,0,0,0,153.1
-SLB-1260,Malaita,Province,SLB,16,2,2,0,0,0,0,4442.8
-SLB-1262,Central,Province,SLB,6,0,0,0,0,0,0,563.3
-SLB-1263,Guadalcanal,Province,SLB,5,1,0,1,1,0,0,5350.5
-SLB-1934,Temotu,Province,SLB,2,0,0,0,0,0,0,880.5
-SLB-3507,Western,Province,SLB,6,1,1,0,0,0,0,5225.5
-SLB-3508,Choiseul,Province,SLB,5,0,0,0,0,0,0,3023.0
-SLB-3509,Makira,Province,SLB,1,0,0,0,0,0,0,3115.8
-SLB-5130,Capital Territory (Honiara),Province,SLB,18,0,0,0,0,0,0,30.5
+SLB-1260,Malaita,Province,SLB,199,2,2,0,0,0,0,4442.8
+SLB-1261,Rennell and Bellona,Province,SLB,12,0,0,0,0,0,0,673.8
+SLB-1262,Central,Province,SLB,42,0,0,0,0,0,0,563.3
+SLB-1263,Guadalcanal,Province,SLB,89,1,0,1,1,0,0,5350.5
+SLB-1264,Isabel,Province,SLB,38,0,0,0,0,0,0,4068.2
+SLB-1934,Temotu,Province,SLB,38,0,0,0,0,0,0,880.5
+SLB-3507,Western,Province,SLB,138,1,1,0,0,0,0,5225.5
+SLB-3508,Choiseul,Province,SLB,52,0,0,0,0,0,0,3023.0
+SLB-3509,Makira,Province,SLB,68,0,0,0,0,0,0,3115.8
+SLB-5130,Capital Territory (Honiara),Province,SLB,44,0,0,0,0,0,0,30.5
 SLE-760,Southern,Province,SLE,2170,0,0,0,0,0,0,20064.8
 SLE-761,Western,Province,SLE,2734,5,2,3,3,0,0,654.0
 SLE-762,Northern,Province,SLE,4077,5,1,4,3,1,0,35990.0
@@ -3861,11 +3873,11 @@ TLS-550,Manatuto,District|Regencies,TLS,26,20,18,2,0,2,0,1769.8
 TLS-551,Manufahi,District|Regencies,TLS,16,6,6,0,0,0,0,1300.6
 TLS-552,Viqueque,District|Regencies,TLS,16,4,3,1,0,1,0,1901.1
 TLS-553,Lautém,District|Regencies,TLS,36,8,8,0,0,0,0,1877.8
-TON-4945,Tongatapu,,TON,81,1,1,0,0,0,0,261.0
-TON-4946,Vava'u,,TON,6,0,0,0,0,0,0,132.0
-TON-4947,Niuas,,TON,3,0,0,0,0,0,0,56.5
-TON-4948,Ha'apai,,TON,11,0,0,0,0,0,0,92.8
-TON-4949,Eua,,TON,7,0,0,0,0,0,0,79.1
+TON-4945,Tongatapu,,TON,108,1,1,0,0,0,0,261.0
+TON-4946,Vava'u,,TON,35,0,0,0,0,0,0,132.0
+TON-4947,Niuas,,TON,7,0,0,0,0,0,0,56.5
+TON-4948,Ha'apai,,TON,12,0,0,0,0,0,0,92.8
+TON-4949,Eua,,TON,10,0,0,0,0,0,0,79.1
 TTO-50,Eastern Tobago,Region,TTO,11,0,0,0,0,0,0,151.7
 TTO-5090,Western Tobago,Region,TTO,37,0,0,0,0,0,0,140.9
 TTO-51,Diego Martin,Region,TTO,22,0,0,0,0,0,0,127.3
@@ -3986,7 +3998,7 @@ TUR-5518,Yalova,Province,TUR,64,35,35,0,0,0,0,688.4
 TUR-5519,Düzce,Province,TUR,195,18,18,0,0,0,0,2573.9
 TUR-5520,Karabük,Province,TUR,48,16,16,0,0,0,0,3969.0
 TUR-5521,Bartın,Province,TUR,34,12,11,1,1,0,0,2107.2
-TUV+00?,Tuvalu,,TUV,4,0,0,0,0,0,0,23.2
+TUV+00?,Tuvalu,,TUV,24,0,0,0,0,0,0,23.2
 TWN-1156,Kaohsiung City,Special Municipality,TWN,386,344,331,13,13,0,0,3036.2
 TWN-1158,Pingtung,County,TWN,234,201,197,4,4,0,0,2859.8
 TWN-1160,Tainan City,Special Municipality,TWN,325,269,260,9,9,0,0,2211.8
