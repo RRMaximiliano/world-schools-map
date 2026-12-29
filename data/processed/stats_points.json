@@ -1,17 +1,17 @@
 {
-  "n_points": 3843770,
+  "n_points": 3835683,
   "n_locality_features": 1401,
   "n_schools_in_locality_features": 58728,
   "by_category": {
-    "public": 2345883,
-    "private": 638175,
-    "religious": 57010,
-    "community_ngo": 11656,
-    "unknown": 791046
+    "public": 2338115,
+    "private": 638172,
+    "religious": 57011,
+    "community_ngo": 11655,
+    "unknown": 790730
   },
   "zoom": [
     8,
     9
   ],
-  "pmtiles_bytes": 192258880
+  "pmtiles_bytes": 191895362
 }

@@ -899,7 +899,8 @@ async function init() {
     map.addImage("hatch", hatch(), { pixelRatio: 2 });
     map.addSource("countries", { type: "geojson", data: countries,
       attribution: 'Enrolment: <a href="https://uis.unesco.org">UNESCO UIS</a> (CC BY-SA 3.0 IGO) · Boundaries: Natural Earth' });
-    const osm = 'Schools © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)';
+    const osm = 'Schools © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)'
+      + ' · Philippine public schools: <a href="https://www.deped.gov.ph/">DepEd</a> EMISD (FOI-2026-12-0497)';
     map.addSource("grid", { type: "vector", url: "pmtiles://" + new URL("data/schools_grid.pmtiles", location.href).href, attribution: osm });
     map.addSource("regions", { type: "vector", url: "pmtiles://" + new URL("data/regions.pmtiles", location.href).href, attribution: "Regions: Natural Earth" });
     map.addSource("points", { type: "vector", url: "pmtiles://" + new URL("data/schools_points.pmtiles", location.href).href, attribution: osm });

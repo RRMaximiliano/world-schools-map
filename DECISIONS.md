@@ -118,6 +118,35 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
 
 ## Scope and classification by country
 
+- **The Philippines: DepEd's SY 2024-2025 public school coordinates, released under FOI (2026-12-28).**
+  - **Source:** DepEd's Planning Service, Education Management Information System Division (EMISD), sent the workbook
+    "SY 2024-2025 List of Schools with Longitude & Latitude" on 2026-12-21 in answer to Freedom of Information request
+    FOI-2026-12-0497. It lists 47,954 DepEd-managed public schools from the Learner Information System (as of
+    2025-01-30), with coordinates from the National School Building Inventory (as of 2025-07-07). EMISD wrote that
+    DepEd has no coordinates for private schools, so the register is public only and flagged so. The reply did not
+    say whether the data may be republished, so the licence is recorded as "Not stated" and the map credits DepEd
+    EMISD in its attribution line, its source list and the README, as the register rules require for official data
+    without a stated licence.
+  - **Access:** DepEd released the workbook to the project; it does not publish it. The file stays local under
+    `data/raw/registers/ph_deped_foi/` and is neither committed nor mirrored. `ph_deped_foi.fetch()` checks its
+    SHA-256 and fails when the file is absent, so the monthly refresh keeps the last local build of this register.
+  - **Replaces `ph_geo_deped`:** the Global Education Observatory copy of the SY 2015/16 coordinates (40,543 points)
+    is retired, because the two lists cover the same public schools and the newer one is larger and current. The
+    SY 2020/21 master list (`ph_deped`) still types OpenStreetMap schools, private ones included.
+  - **Schools kept:** 46,315. Dropped, each logged: 736 points outside the school's region on OCHA COD-AB v03
+    (checked against the "Old Region" column, because the boundaries predate the Negros Island Region; MIMAROPA maps
+    to Region IV-B), 540 without coordinates or at (0, 0), 190 at a point shared by three or more schools or by two
+    schools in different localities, 68 with both coordinates given to one decimal place (about 11 km), 61 outside
+    the country, 36 second schools at the same point and locality collapsed into the first, and 8 mobile schools.
+    Level comes from "Modified COC": purely elementary is primary, junior or senior high only is secondary, and K to 10
+    or K to 12 is multiple.
+  - **Effect:** the register matches 40,832 of the 50,093 OpenStreetMap schools in the Philippines, against 26,973
+    for the 2015/16 copy, and agrees with their `operator:type` tag for 99.85% of the 39,878 tagged matches. The
+    Philippines falls from 63,663 to 55,576 schools: the newer list replaces 13,859 more OpenStreetMap schools that
+    the old copy left standing beside its own points. With fewer unmatched OpenStreetMap schools left, `ph_deped`
+    types 3,879 instead of 13,251, and the known-type share in the Philippines moves from 94.3% to 94.0%. The refresh
+    gate reports both register changes as failures; they are this intended replacement, not a regression.
+
 - **Pacific Community school locations, twelve places (2026-12-18).**
   - **Source and access:** SPC's "Geographic mapping of school locations in the Pacific" on the Pacific Data Hub
     (Statistics for Development Division, from national EMIS, temporal coverage 2015, ODC-By 1.0). The catalogue still
@@ -220,7 +249,9 @@ tags 673 of 675 (99.7%), against 291 of 291 for the full name. Change: `normaliz
   public, and the former non-government and community primary schools, nationalised from 2013, are left unknown. With
   no names, these points match OpenStreetMap schools only by distance. The Philippines: DepEd's 2015/16 coordinates of
   public schools, through the Global Education Observatory's CC BY copy, each checked by school ID against the
-  2020/21 master list; the register is public only and flagged so. Indonesia: the education ministry's 2015 school
+  2020/21 master list; the register is public only and flagged so. (Superseded on 2026-12-28: DepEd's SY 2024-2025
+  list, released under FOI, replaces these coordinates; see the Philippines entry under Scope and classification.)
+  Indonesia: the education ministry's 2015 school
   facilities (via OCHA, CC BY) and 267 public-works madrasah sites, both restricted to areas no other Indonesian
   register covers, with no exact or near duplicates against them.
 

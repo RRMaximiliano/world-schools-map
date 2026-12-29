@@ -5445,56 +5445,53 @@
         "n_municipalities": 1628
       },
       "retrieved": "2026-12-04",
-      "n_osm_schools_in_country": 23120,
+      "n_osm_schools_in_country": 9261,
       "n_osm_matched": 0,
-      "n_osm_typed": 13251,
+      "n_osm_typed": 3879,
       "n_osm_typed_by_pass": {
-        "full": 13251
+        "full": 3879
       },
-      "n_osm_ambiguous": 2220,
-      "n_osm_with_municipality": 23106,
+      "n_osm_ambiguous": 362,
+      "n_osm_with_municipality": 9247,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 12286,
-        "n_agree": 12274,
-        "share_agree": 0.999
+        "n_osm_typed_and_matched": 3022,
+        "n_agree": 3010,
+        "share_agree": 0.996
       }
     },
-    "ph_geo_deped": {
+    "ph_deped_foi": {
       "meta": {
-        "source": "ph_geo_deped",
+        "source": "ph_deped_foi",
         "country_iso3": "PHL",
         "public_only": true,
-        "name": "DepEd School Geographical Location, SY 2015/16",
-        "publisher": "Philippine Department of Education via Global Education Observatory and BetterGov.PH",
-        "url": "https://github.com/Global-Education-Observatory/geo-dataset",
-        "download_urls": [
-          "https://raw.githubusercontent.com/Global-Education-Observatory/geo-dataset/main/db/geo/phl_geo.csv",
-          "https://www.kaggle.com/api/v1/datasets/download/bendlikeabamboo/philippines-deped-basic-education-master-list-2020"
-        ],
-        "licence": "CC BY 4.0",
-        "licence_url": "https://github.com/Global-Education-Observatory/geo-dataset/blob/main/LICENSE",
-        "reference_year": 2015,
-        "coverage": "public schools with 2015/16 coordinates",
-        "notes": "CC BY third-party copy. GEO's published phl_geo.py reads latitude and longitude directly from the DepEd SY 2015/16 School Geographical Location workbook. The map uses the SY 2020/21 DepEd master list to verify public sector and region by permanent school ID. GEO uses geoBoundaries regions for the point locations. Missing ADM1 matches and region conflicts are excluded. The dataset has no current school operating or campus relocation information."
+        "name": "DepEd SY 2024-2025 List of Schools with Longitude & Latitude (FOI-2026-12-0497)",
+        "publisher": "Department of Education (DepEd), Planning Service, Education Management Information System Division (EMISD)",
+        "url": "https://www.deped.gov.ph/",
+        "download_urls": [],
+        "licence": "Not stated",
+        "licence_url": "",
+        "reference_year": 2024,
+        "coverage": "public schools, SY 2024-2025",
+        "notes": "Released by DepEd EMISD under Freedom of Information request FOI-2026-12-0497 on 2026-12-21. School list from the Learner Information System (2025-01-30); coordinates from the National School Building Inventory (2025-07-07). DepEd has no coordinates for private schools. Points must fall inside the school's region on OCHA's COD-AB v03 boundaries."
       },
       "build": {
-        "n_schools": 40543,
+        "n_schools": 46315,
         "n_bad_coordinates": 0,
         "n_repeated_ids": 0,
         "by_group": {
-          "public": 40543
+          "public": 46315
         },
         "by_mgmt_type": {
-          "public": 40543
+          "public": 46315
         }
       },
-      "retrieved": "2026-12-04",
+      "retrieved": "2026-12-29",
       "n_osm_schools_in_country": 50093,
-      "n_osm_matched": 26973,
+      "n_osm_matched": 40832,
       "osm_tag_agreement": {
-        "n_osm_typed_and_matched": 26443,
-        "n_agree": 26383,
-        "share_agree": 0.9977
+        "n_osm_typed_and_matched": 39878,
+        "n_agree": 39818,
+        "share_agree": 0.9985
       }
     },
     "pk_aepam": {
@@ -7511,15 +7508,15 @@
     }
   },
   "n_osm": 1419681,
-  "n_osm_matched": 724503,
-  "n_osm_matched_tier2": 27492,
+  "n_osm_matched": 738362,
+  "n_osm_matched_tier2": 26074,
   "n_register_approximate": 58728,
-  "n_register": 3148592,
+  "n_register": 3154364,
   "n_register_type_from_osm": 2341,
-  "n_osm_typed_by_type_only_register": 39884,
+  "n_osm_typed_by_type_only_register": 30512,
   "n_osm_typed_by_approximate_register": 13,
   "n_osm_only_in_register_countries": 162658,
-  "n_combined": 3843770,
+  "n_combined": 3835683,
   "register_countries": [
     "AGO",
     "ALA",

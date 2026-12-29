@@ -14,3 +14,6 @@ data/processed/schools_osm.parquet
 data/export/
 # Full log of a monthly refresh run; kept as a workflow artifact, not in git
 data/logs/refresh_run.log
+# DepEd's SY 2024-2025 school workbook, released to the project under FOI-2026-12-0497: local only, never committed
+# or mirrored (data/raw/ above already covers it; listed so the rule survives a change there)
+data/raw/registers/ph_deped_foi/

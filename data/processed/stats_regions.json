@@ -1,12 +1,12 @@
 {
   "n_regions_in_source": 4596,
   "n_regions_with_schools": 4441,
-  "n_schools": 3843770,
-  "n_assigned_within": 3807351,
-  "n_assigned_nearest": 33559,
-  "n_no_region": 2860,
-  "n_in_regions": 3840910,
+  "n_schools": 3835683,
+  "n_assigned_within": 3799633,
+  "n_assigned_nearest": 33140,
+  "n_no_region": 2910,
+  "n_in_regions": 3832773,
   "nearest_max_deg": 0.05,
   "simplify_deg": 0.005,
-  "pmtiles_bytes": 15566826
+  "pmtiles_bytes": 15566376
 }

@@ -27,7 +27,7 @@ the square's schools, taken from an official register or an OpenStreetMap tag. T
 religious, and community or NGO. A tie goes to the type listed first. The dot's size is the number of schools. A grey
 dot is a square where no school has a known type. Buttons show one type at a time, sized by that type's count.
 
-From zoom 8 the map draws each of the 3,843,770 schools as its own dot. Hovering over a school shows its name, raw type
+From zoom 8 the map draws each of the 3,835,683 schools as its own dot. Hovering over a school shows its name, raw type
 and level. Clicking an OpenStreetMap school links to it on openstreetmap.org. Below zoom 5 the background is plain land
 and sea, and the street map appears from zoom 5. The dots show where schools are mapped and tagged. They do not show a
 share of students.
@@ -264,8 +264,8 @@ Some registers list only public schools: Pakistan, Thailand, Malaysia, Sri Lanka
 territories. No private register balances them, so the Tagged share view understates the private share in those
 countries. The Enrolment view uses UNESCO figures and is the one to compare across countries.
 
-The map holds 3,843,770 schools, and 79.4% have a known public or private type. 1,419,681 come from OpenStreetMap,
-and register records replaced 724,503 of them. 3,148,592 come from registers, 58,728 of them at approximate locations.
+The map holds 3,835,683 schools, and 79.4% have a known public or private type. 1,419,681 come from OpenStreetMap,
+and register records replaced 738,362 of them. 3,154,364 come from registers, 58,728 of them at approximate locations.
 
 ## Common schema
 
@@ -295,6 +295,7 @@ has the rules every register follows.
 | World Bank WDI: `SE.PRE/PRM/SEC.PRIV.ZS`, `SP.POP.TOTL` | Cross-check of Layer A, and population for densities | CC BY 4.0, © World Bank |
 | OpenStreetMap, through QLever (University of Freiburg) | Layer B | © OpenStreetMap contributors, ODbL 1.0. `schools.parquet`, `grid_*.csv`, `osm_by_country.csv`, `schools_grid.pmtiles` and the download files are derived databases under the ODbL. |
 | Official school registers | Layer B | Each register keeps its publisher's terms. `SOURCES.md` lists them, and every download file repeats them in `sources.csv`. |
+| Department of Education (DepEd), Planning Service, Education Management Information System Division (EMISD), *SY 2024-2025 List of Schools with Longitude & Latitude* | Layer B, public school locations in the Philippines | Released to Rony Rodriguez-Ramirez under Freedom of Information request FOI-2026-12-0497 on 21 December 2026. DepEd states no licence, so the map credits DepEd EMISD wherever it shows these schools. The list covers public schools only, because DepEd does not hold coordinates for private schools. The workbook itself is not redistributed. |
 | Natural Earth admin-0 countries at 1:10m and 1:50m, admin-1 states and provinces at 1:10m, and populated places (v5.x) | Boundaries, regions and search | Public domain. Natural Earth draws de facto boundaries, and the map takes no position on any dispute. |
 | OpenFreeMap "positron" base map | Page background | © OpenMapTiles, data © OpenStreetMap contributors. The page loads it at runtime and falls back to a plain background if it is unreachable. |
 | MapLibre GL JS 4.7.1, PMTiles 3.2.1, from unpkg | Front end | BSD-3-Clause |
